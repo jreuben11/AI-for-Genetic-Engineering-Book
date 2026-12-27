@@ -1,5 +1,13 @@
 # Appendix F - Pipeline Cookbook
 
+- [Coverage](#coverage)
+- [Shared configuration](#shared-configuration)
+- [Virtual screening](#virtual-screening)
+- [Spatial](#spatial)
+- [Compute and cost](#compute-and-cost)
+- [Reproducible model simulation](#reproducible-model-simulation)
+- [Pending](#pending)
+
 Reference workflows for the analyses this book runs at scale, and the reproducibility bundle for the models it fits. The division follows the advice in Ch. 18: where nf-core has a released pipeline for a domain, that pipeline is better tested than anything written from scratch, so this appendix gives the configuration and the composition rather than a replacement. Where nf-core has none, it gives the workflow.
 
 What was executed, and under what:

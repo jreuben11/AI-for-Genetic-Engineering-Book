@@ -1,5 +1,13 @@
 # Appendix E - Companion Libraries
 
+- [Layout](#layout)
+- [gebook: chapter-to-module mapping](#gebook-chapter-to-module-mapping)
+- [seqkernels: chapter-to-module mapping](#seqkernels-chapter-to-module-mapping)
+- [The parity requirement](#the-parity-requirement)
+- [Build](#build)
+- [What belongs in which language](#what-belongs-in-which-language)
+- [Pending](#pending)
+
 The code in this book is organized as two installable artefacts rather than as a directory of scripts. `gebook` is a Python distribution of JAX reference implementations; `seqkernels` is a Rust crate that compiles to both a Rust library and a Python extension module, following the build in Ch. 17. The split follows the convention in `CONVENTIONS.md`: JAX for models, training and inference; Rust for sequence indexing, k-mer and alignment kernels, graph traversal and genome-scale inner loops.
 
 The environment that pins both is the pixi project in Ch. 18, which fixes the Python, JAX and bioinformatics tool versions together, because a JAX version and a `samtools` version can each break a pipeline and neither is captured by the other's lockfile.

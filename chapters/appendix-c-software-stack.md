@@ -1,5 +1,16 @@
 # Appendix C - Software Stack
 
+- [Bioinformatics](#bioinformatics)
+- [ML for biology](#ml-for-biology)
+- [Cheminformatics](#cheminformatics)
+- [Computational biochemistry](#computational-biochemistry)
+- [Systems biology](#systems-biology)
+- [Synthetic biology](#synthetic-biology)
+- [Drug discovery](#drug-discovery)
+- [Cancer, pathogen, breeding, connectomics, nanotechnology, aging, privacy, literature and quantum](#cancer-pathogen-breeding-connectomics-nanotechnology-aging-privacy-literature-and-quantum)
+  - [Secure multiparty GWAS](#secure-multiparty-gwas)
+- [Workflows and Rust crates](#workflows-and-rust-crates)
+
 Each entry gives what the tool does, the language or interface through which it is used, and a citation or project URL. Project URLs were resolved rather than recalled; where a project states no citation, the entry says so rather than supplying one. Version numbers are deliberately absent — they go stale faster than this book will — except where a name distinguishes two incompatible tools.
 
 ## Bioinformatics
