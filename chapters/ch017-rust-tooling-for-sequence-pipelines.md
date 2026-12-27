@@ -1,5 +1,16 @@
 # Chapter 17 - Rust Tooling for Sequence Pipelines
 
+- [Why Rust in this stack](#why-rust-in-this-stack)
+- [Zero-copy readers](#zero-copy-readers)
+- [Packed k-mers](#packed-k-mers)
+- [Minimizers](#minimizers)
+- [Suffix arrays, BWT and the FM-index](#suffix-arrays-bwt-and-the-fm-index)
+- [SIMD alignment](#simd-alignment)
+- [Graphs](#graphs)
+- [Parallelism](#parallelism)
+- [Python bindings](#python-bindings)
+- [The existing ecosystem](#the-existing-ecosystem)
+
 ## Why Rust in this stack
 
 Genomic inner loops are the part of the pipeline where Python is not an option: matching billions of k-mers, backward-searching an FM-index, computing alignment matrices, traversing assembly graphs. These are tight loops over large arrays with irregular memory access, and they are the steps that dominate wall-clock time in real pipelines.

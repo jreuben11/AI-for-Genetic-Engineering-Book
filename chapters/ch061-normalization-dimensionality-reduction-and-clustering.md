@@ -1,5 +1,15 @@
 # Chapter 61 - Normalization, Dimensionality Reduction, and Clustering
 
+- [Normalization for sparse counts](#normalization-for-sparse-counts)
+  - [scran pooling deconvolution](#scran-pooling-deconvolution)
+  - [Regularized negative-binomial regression](#regularized-negative-binomial-regression)
+- [Feature selection](#feature-selection)
+- [PCA on the correct scale](#pca-on-the-correct-scale)
+- [Building the kNN graph](#building-the-knn-graph)
+- [Leiden clustering](#leiden-clustering)
+  - [The resolution-selection problem](#the-resolution-selection-problem)
+- [UMAP and t-SNE, and what their geometry supports](#umap-and-t-sne-and-what-their-geometry-supports)
+
 The standard single-cell workflow is a chain of five transformations: size-factor normalization, variance stabilization, feature selection, principal component projection, and graph-based clustering, followed by a two-dimensional embedding for display. Each step assumes the output of the previous one has properties the previous step does not guarantee. PCA assumes additive homoscedastic noise, which raw counts do not have; the $k$-nearest-neighbour graph assumes Euclidean distances in the PC space are meaningful, which depends on the normalization; modularity-based clustering assumes communities exist at a single scale, which tissue does not respect; and UMAP assumes nothing about global geometry while being read as though it did. Understanding where each assumption breaks is what separates a defensible cell-type assignment from a picture.
 
 ## Normalization for sparse counts

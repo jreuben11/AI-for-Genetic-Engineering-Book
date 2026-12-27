@@ -1,7 +1,7 @@
 # Chapter 249 - Thermodynamics of Metabolic Networks
 
 - [Transformed Gibbs energies](#transformed-gibbs-energies)
-- [Estimating $\Delta_r G'^\circ$](#estimating-delta_r-gcirc)
+- [Estimating Δ<sub>r</sub>*G*′°](#estimating-delta_r-gcirc)
 - [Feasibility constraints in network models](#feasibility-constraints-in-network-models)
 - [Max-min driving force](#max-min-driving-force)
 - [Routes that pass stoichiometry and fail thermodynamics](#routes-that-pass-stoichiometry-and-fail-thermodynamics)

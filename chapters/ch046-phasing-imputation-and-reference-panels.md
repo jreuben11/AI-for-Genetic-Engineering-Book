@@ -1,5 +1,15 @@
 # Chapter 46 - Phasing, Imputation, and Reference Panels
 
+- [Read-backed phasing](#read-backed-phasing)
+  - [The weighted minimum error correction formulation](#the-weighted-minimum-error-correction-formulation)
+  - [HapCUT2](#hapcut2)
+- [The Li-Stephens model](#the-li-stephens-model)
+  - [Making K small: PBWT and composite haplotypes](#making-k-small-pbwt-and-composite-haplotypes)
+  - [SHAPEIT5 and the rare-variant problem](#shapeit5-and-the-rare-variant-problem)
+- [Imputation](#imputation)
+- [Low-coverage designs](#low-coverage-designs)
+- [Pangenome-aware imputation](#pangenome-aware-imputation)
+
 A diploid genotype call states how many copies of an allele a sample carries, not which parental chromosome carries it. Phase, the assignment of alleles to haplotypes, is required to decide whether two heterozygous loss-of-function variants in one gene are a compound heterozygote (one functional copy destroyed on each chromosome, so no functional protein) or in cis (one intact chromosome, so a carrier). It is required to relate a regulatory variant to the coding variant it modulates, to measure allele-specific expression, to type HLA and KIR haplotypes, to build the phased assemblies of (Ch. 30), and to construct the reference panels on which imputation depends.
 
 Three sources of phase information exist and are routinely combined. **Physical phasing** reads it off molecules: any sequencing fragment covering two heterozygous sites observes their configuration directly. **Statistical phasing** infers it from the fact that a chromosome is a mosaic of segments shared with other chromosomes in the population, so the correct phase is the one that makes the sample's haplotypes look like other people's. **Mendelian phasing** uses parental genotypes, which resolve phase at every site where the parents are not all heterozygous.

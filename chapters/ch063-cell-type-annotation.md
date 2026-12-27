@@ -1,5 +1,14 @@
 # Chapter 63 - Cell-Type Annotation
 
+- [Marker-based annotation](#marker-based-annotation)
+- [Reference-based annotation](#reference-based-annotation)
+  - [SingleR](#singler)
+  - [CellTypist](#celltypist)
+  - [Azimuth and weighted-nearest-neighbour references](#azimuth-and-weighted-nearest-neighbour-references)
+- [LLM-assisted annotation](#llm-assisted-annotation)
+- [The Cell Ontology](#the-cell-ontology)
+- [Validating an annotation](#validating-an-annotation)
+
 Annotation assigns a biological identity to each cell or each cluster. It is the step at which an unsupervised partition (Ch. 61) acquires meaning, and the step most often treated as bookkeeping when it is in fact the main inferential commitment in a single-cell study. Every downstream result, differential expression between conditions, composition shifts, communication inference (Ch. 66), is conditioned on the labels, and label error propagates without trace.
 
 Three structural facts constrain the problem. Cell type is not a well-defined partition of a continuum: many tissues contain states that grade into one another, and the number of distinguishable types depends on sequencing depth and cell count. Labels are hierarchical, so "T cell" and "CD4 central memory T cell" are both correct and differ only in granularity, which makes flat accuracy a category error. And the ground truth against which methods are scored is itself manual annotation, so a benchmark measures agreement with an expert, not correctness.

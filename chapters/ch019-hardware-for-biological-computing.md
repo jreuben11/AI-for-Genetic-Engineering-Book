@@ -1,5 +1,16 @@
 # Chapter 19 - Hardware for Biological Computing
 
+- [Why specialized hardware appears here](#why-specialized-hardware-appears-here)
+- [GPU](#gpu)
+- [Pre-alignment filtering](#pre-alignment-filtering)
+- [ASIC accelerators](#asic-accelerators)
+- [Processing in and near memory](#processing-in-and-near-memory)
+- [In-storage processing](#in-storage-processing)
+- [Basecalling on device](#basecalling-on-device)
+- [Programmable vector extensions](#programmable-vector-extensions)
+- [Hardware for the ML side](#hardware-for-the-ml-side)
+- [Co-design, honestly](#co-design-honestly)
+
 ## Why specialized hardware appears here
 
 Sequencing output has grown faster than single-thread CPU performance for over a decade, so the gap between data produced and data analysed is widening by construction. The workloads that dominate genome analysis are also badly matched to general-purpose cores: approximate string matching over billions of short queries, index lookups with no locality, graph traversal, and dynamic programming over narrow bands. These are memory-bound — the arithmetic is trivial, the data movement is not — so adding cores or FLOPS buys little, and the architectural response is to move computation closer to the data or to build a datapath shaped like the algorithm.

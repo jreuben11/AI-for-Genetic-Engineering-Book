@@ -1,5 +1,16 @@
 # Chapter 74 - Mass Spectrometry Fundamentals
 
+- [From proteins to measurable ions](#from-proteins-to-measurable-ions)
+  - [Protease specificity and missed cleavages](#protease-specificity-and-missed-cleavages)
+  - [The LC-MS/MS cycle](#the-lc-msms-cycle)
+- [Fragmentation and the ion series](#fragmentation-and-the-ion-series)
+  - [Activation methods](#activation-methods)
+- [Instrument classes, resolution and accuracy](#instrument-classes-resolution-and-accuracy)
+- [Duty cycle, data-dependent acquisition and its stochasticity](#duty-cycle-data-dependent-acquisition-and-its-stochasticity)
+- [Ion mobility as an orthogonal separation](#ion-mobility-as-an-orthogonal-separation)
+- [Why data-independent acquisition exists](#why-data-independent-acquisition-exists)
+- [What reaches the software](#what-reaches-the-software)
+
 A mass spectrometer measures one quantity: the mass-to-charge ratio of an ion. Everything a proteomics experiment reports — which proteins are present, which residues carry a phosphate, how much of each changed between conditions — is inferred from that single scalar, measured for intact peptide ions and again for the pieces they break into. The inference is underdetermined at every stage, and the chapters that follow (Ch. 75-79) are, in effect, successive attempts to constrain it. The vocabulary and the arithmetic needed for all of them are set out here.
 
 ## From proteins to measurable ions

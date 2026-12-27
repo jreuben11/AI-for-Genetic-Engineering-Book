@@ -1,5 +1,15 @@
 # Chapter 58 - Differential Expression
 
+- [The count model](#the-count-model)
+- [Dispersion estimation](#dispersion-estimation)
+  - [edgeR: weighted likelihood empirical Bayes](#edger-weighted-likelihood-empirical-bayes)
+  - [DESeq2: log-normal prior and MAP shrinkage](#deseq2-log-normal-prior-and-map-shrinkage)
+- [limma-voom](#limma-voom)
+- [Design matrices](#design-matrices)
+- [Multiple testing](#multiple-testing)
+- [Power and replicate count](#power-and-replicate-count)
+- [Where it fails](#where-it-fails)
+
 Differential expression testing asks whether the expected count of a gene differs between conditions after accounting for sequencing depth, and whether the observed difference exceeds what biological and technical variation would produce by chance. The hard part is the second clause. With three replicates per group a gene's variance is estimated from two residual degrees of freedom, which is not enough to distinguish a real effect from a noisy one. Every method in current use is a scheme for borrowing variance information across genes, and the schemes differ in what they shrink, how far, and whether the resulting uncertainty is propagated into the test statistic.
 
 ## The count model

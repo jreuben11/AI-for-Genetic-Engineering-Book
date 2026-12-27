@@ -1,5 +1,18 @@
 # Chapter 30 - Haplotype-Resolved and Diploid Assembly
 
+- [Output formats and what each one is](#output-formats-and-what-each-one-is)
+  - [Phasing error metrics](#phasing-error-metrics)
+- [hifiasm](#hifiasm)
+  - [The phased assembly graph](#the-phased-assembly-graph)
+  - [Trio binning on parental k-mers](#trio-binning-on-parental-k-mers)
+  - [Hi-C phasing as max-cut](#hi-c-phasing-as-max-cut)
+  - [Ultralong mode: the double graph](#ultralong-mode-the-double-graph)
+- [Verkko](#verkko)
+- [What the two approaches cost and deliver](#what-the-two-approaches-cost-and-deliver)
+  - [Reported outcomes on HG002](#reported-outcomes-on-hg002)
+- [Hybrid strategies and when to use what](#hybrid-strategies-and-when-to-use-what)
+  - [Failure modes common to both](#failure-modes-common-to-both)
+
 A diploid genome is two genomes. Collapsing them into one consensus discards every heterozygous site's phase, every allele-specific regulatory relationship, and the copy number of any locus where the two haplotypes differ. The practical target is a *haplotype-resolved* assembly: two sets of contigs, each contig drawn entirely from one haplotype, each set covering one complete parental genome. The reads available are individually too short to span the repeats that separate haplotype-distinguishing variants, too error-prone to resolve those variants, or both, and the methods below exist to bridge that gap.
 
 ## Output formats and what each one is

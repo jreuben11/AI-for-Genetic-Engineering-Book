@@ -1,5 +1,13 @@
 # Chapter 62 - Batch Correction and Atlas Integration
 
+- [What integration methods produce](#what-integration-methods-produce)
+- [Harmony: iterative soft clustering with linear correction](#harmony-iterative-soft-clustering-with-linear-correction)
+- [Conditional variational autoencoders: scVI and scANVI](#conditional-variational-autoencoders-scvi-and-scanvi)
+- [scArches: architectural surgery for reference mapping](#scarches-architectural-surgery-for-reference-mapping)
+- [scIB and the trade-off no single score can show](#scib-and-the-trade-off-no-single-score-can-show)
+- [When correction removes real biology](#when-correction-removes-real-biology)
+- [Building and querying an atlas](#building-and-querying-an-atlas)
+
 A batch effect in single-cell data is any systematic difference between groups of cells that is attributable to how they were collected rather than to what they are: dissociation protocol, chemistry version, sequencing run, donor, tissue handling time, laboratory. Integration is the attempt to produce a representation in which cells of the same biological type from different batches are neighbours and cells of different types are not. The structural difficulty is that batch and biology are almost always confounded. A donor is a batch and also a genotype; a protocol is a batch and also a selective filter on which cell types survive dissociation. No algorithm can separate variation that the experiment did not separate, and every integration method that appears to do so is imposing a prior about which differences are nuisance.
 
 Normalization, PCA, kNN graph construction, Leiden clustering and UMAP are prerequisites here and are treated in Ch. 61; upstream quality control and doublet removal in Ch. 60. This chapter concerns what happens to the embedding afterwards.

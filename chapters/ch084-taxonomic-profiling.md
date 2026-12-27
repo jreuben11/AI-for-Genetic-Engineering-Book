@@ -1,5 +1,15 @@
 # Chapter 84 - Taxonomic Profiling
 
+- [k-mer classification against a lowest-common-ancestor index](#k-mer-classification-against-a-lowest-common-ancestor-index)
+  - [Kraken2's index](#kraken2s-index)
+  - [Root bias, and the cost of a crowded database](#root-bias-and-the-cost-of-a-crowded-database)
+  - [Why read-level counts are not abundances, and what Bracken assumes](#why-read-level-counts-are-not-abundances-and-what-bracken-assumes)
+- [Marker-gene profiling](#marker-gene-profiling)
+  - [The unknown fraction](#the-unknown-fraction)
+- [Joint amino-acid and DNA classification](#joint-amino-acid-and-dna-classification)
+- [Post-hoc refinement from dataset-internal features](#post-hoc-refinement-from-dataset-internal-features)
+- [What benchmarks measure, and what they do not](#what-benchmarks-measure-and-what-they-do-not)
+
 A 150 bp read from an environmental sample has a true origin, and the question of which taxon it came from has an answer only to the extent that something related is in the reference database. Classifier design is largely a set of choices about what to do when nothing closely related is there: assign the read to the nearest relative and be wrong at species level, assign it to a high-ranking ancestor and be uninformative, or leave it unclassified and understate the community. All three choices are made by every tool, and the rank at which each is made is the main thing that distinguishes them.
 
 Two quantities get conflated and should not be. **Relative sequence abundance** is the share of DNA, or of reads, that a taxon contributes. **Relative taxon abundance** is the share of cells or genomes. They differ by genome length and by rRNA copy number for amplicon data (Ch. 83). Read-level classifiers natively estimate the first; marker-gene profilers natively estimate the second. Benchmarks that do not state which they measure produce rankings that reverse when the convention is switched.

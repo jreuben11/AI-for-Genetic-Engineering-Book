@@ -1,5 +1,15 @@
 # Chapter 57 - Bulk RNA-seq
 
+- [The generative model](#the-generative-model)
+- [Splice-aware alignment: STAR](#splice-aware-alignment-star)
+- [Selective alignment: salmon](#selective-alignment-salmon)
+- [Pseudoalignment: kallisto](#pseudoalignment-kallisto)
+- [The EM for transcript-level quantification](#the-em-for-transcript-level-quantification)
+  - [The identifiability problem](#the-identifiability-problem)
+  - [Bias models](#bias-models)
+- [Normalization](#normalization)
+  - [Inferential consequences](#inferential-consequences)
+
 Bulk RNA-seq measures a pooled molar fraction. A library is a sample of cDNA fragments drawn from a population of polyadenylated (or rRNA-depleted) RNA molecules extracted from millions of cells, and the only quantity the data constrain directly is the relative frequency with which fragments originate from each transcript. Every downstream number, counts per gene, TPM, log fold change, is a transformation of that frequency under assumptions about fragment generation, and the assumptions differ between the three dominant quantification strategies in ways that change which genes are called differentially expressed.
 
 ## The generative model

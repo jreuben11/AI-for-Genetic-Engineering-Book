@@ -1,5 +1,13 @@
 # Chapter 31 - Scaffolding, Gap Filling, and Curation
 
+- [AGP: the record of what was done](#agp-the-record-of-what-was-done)
+- [Long-read scaffolding: ntLink](#long-read-scaffolding-ntlink)
+- [Hi-C scaffolding: YaHS](#hi-c-scaffolding-yahs)
+- [Reference-guided scaffolding: RagTag](#reference-guided-scaffolding-ragtag)
+- [Gap closure](#gap-closure)
+- [Manual curation](#manual-curation)
+- [The pipeline behind a published diploid reference](#the-pipeline-behind-a-published-diploid-reference)
+
 An assembler emits contigs: contiguous sequence it believes it read. Scaffolding orders and orients those contigs into longer objects using evidence that constrains adjacency without supplying the intervening sequence, and records the unknown spans as runs of N. The output is therefore a claim about structure that is weaker than the claim a contig makes about sequence, and conflating the two is the most common way published assembly statistics mislead (Ch. 32). Gap filling attempts to convert scaffold gaps back into sequence. Curation is the human step that neither of the previous two can replace, and which every reference-grade diploid assembly published to date has required.
 
 ## AGP: the record of what was done

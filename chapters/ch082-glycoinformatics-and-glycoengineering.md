@@ -1,5 +1,12 @@
 # Chapter 82 - Glycoinformatics and Glycoengineering
 
+- [What a glycan is](#what-a-glycan-is)
+- [Nomenclature, formats and databases](#nomenclature-formats-and-databases)
+- [Where glycans attach, and site prediction](#where-glycans-attach-and-site-prediction)
+- [Glycopeptide identification from MS/MS](#glycopeptide-identification-from-msms)
+- [Machine learning on glycans](#machine-learning-on-glycans)
+- [Glycoengineering of antibodies](#glycoengineering-of-antibodies)
+
 A peptide of length n drawn from 20 amino acids has 20ⁿ possibilities and exactly one way to connect each pair of residues. A glycan built from the ten monosaccharides common in mammals has, at each junction, a choice of which hydroxyl group on the acceptor residue is used (typically positions 2, 3, 4 or 6), a choice of stereochemistry at the new bond (α or β), and no restriction to a linear chain: one residue can carry several others. The structure is a tree, not a string, and the branching factor multiplies into the count. That is why glycomics has no equivalent of a sequencing run, why glycan databases hold hundreds of thousands rather than hundreds of millions of entries, and why glycan structure assignment from mass spectra is usually left at the level of composition.
 
 ## What a glycan is

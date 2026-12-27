@@ -1,5 +1,14 @@
 # Chapter 14 - Data Quality, Leakage, and Splits
 
+- [Why random splits fail here](#why-random-splits-fail-here)
+- [Forms of leakage](#forms-of-leakage)
+- [Homology-aware splitting](#homology-aware-splitting)
+- [Genomic splits](#genomic-splits)
+- [Temporal splits](#temporal-splits)
+- [Cell line versus primary cell](#cell-line-versus-primary-cell)
+- [Label quality](#label-quality)
+- [A checklist that catches most of it](#a-checklist-that-catches-most-of-it)
+
 ## Why random splits fail here
 
 A random train/test split estimates generalization under the assumption that examples are independent draws from one distribution. Biological sequence data violates this at the root: every sequence is related to every other by descent. Genomes contain high-copy repeats and segmental duplications (Ch. 2); protein families contain thousands of homologues; public datasets contain the same entity deposited many times. A random split therefore places near-copies of test examples in the training set, and the model is scored on retrieval, not on generalization.

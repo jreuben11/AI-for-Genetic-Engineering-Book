@@ -1,5 +1,19 @@
 # Chapter 71 - Spatial Foundation Models
 
+- [Nicheformer: spatial data, no spatial coordinates](#nicheformer-spatial-data-no-spatial-coordinates)
+- [CellPLM: cells as tokens, coordinates as positional encoding](#cellplm-cells-as-tokens-coordinates-as-positional-encoding)
+- [SToFM: distance as an attention bias](#stofm-distance-as-an-attention-bias)
+  - [Sub-slices and virtual cells](#sub-slices-and-virtual-cells)
+  - [The pair-biased attention block](#the-pair-biased-attention-block)
+  - [Objectives and corpus](#objectives-and-corpus)
+  - [What was measured](#what-was-measured)
+- [Tissue embedding fields: moving the choice to query time](#tissue-embedding-fields-moving-the-choice-to-query-time)
+  - [Compositional readout](#compositional-readout)
+  - [The encoder](#the-encoder)
+  - [Evaluation](#evaluation)
+- [From cell to niche to tissue](#from-cell-to-niche-to-tissue)
+- [What has not been independently reproduced](#what-has-not-been-independently-reproduced)
+
 A single-cell foundation model (Ch. 437) learns a representation of a dissociated cell. A spatial foundation model has to learn a representation of a cell *in a tissue*, which raises a question the dissociated setting never poses: what is the unit of representation? A transcript, a cell, a spot, a square bin, a neighbourhood, a tissue region and a whole section are all legitimate objects of inquiry, and the choice fixed at pretraining time determines which questions the frozen encoder can answer. Four designs span the available answers, and the differences between them are mostly differences in this choice rather than in architecture or corpus size.
 
 Each design inherits the platform trade-off described in Ch. 67: image-based assays give single-cell or subcellular localization over a panel of a few hundred to a few thousand genes, sequencing-based assays give whole-transcriptome coverage at spot resolution. A model pretrained on image-based data has a small, assay-dependent gene vocabulary; one pretrained on spot data has coarse spatial support. Every model below resolves this differently, and the resolution is load-bearing for what transfers.

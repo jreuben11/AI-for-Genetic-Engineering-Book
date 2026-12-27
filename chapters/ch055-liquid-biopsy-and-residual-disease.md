@@ -1,5 +1,17 @@
 # Chapter 55 - Liquid Biopsy and Residual Disease
 
+- [How much material there is](#how-much-material-there-is)
+- [Limit of detection from sampling statistics](#limit-of-detection-from-sampling-statistics)
+  - [A Bayesian detection test](#a-bayesian-detection-test)
+- [Fragmentomics](#fragmentomics)
+  - [Fragment length](#fragment-length)
+  - [End motifs](#end-motifs)
+  - [Nucleosome footprints](#nucleosome-footprints)
+- [Methylation-based detection](#methylation-based-detection)
+- [Tumour-informed and tumour-naive MRD](#tumour-informed-and-tumour-naive-mrd)
+- [Clonal haematopoiesis as the dominant confounder](#clonal-haematopoiesis-as-the-dominant-confounder)
+- [Statistics of early-detection screening](#statistics-of-early-detection-screening)
+
 Cell-free DNA (cfDNA) is the double-stranded DNA circulating in plasma, released mainly by apoptotic cells and protected from nuclease digestion by the histone octamer, which is why its length distribution peaks at the nucleosomal unit. In a person without cancer almost all of it is haematopoietic. In a person with cancer some fraction is circulating tumour DNA (ctDNA), and every clinical question about it reduces to measuring that fraction, or deciding whether it is non-zero, from a few millilitres of plasma.
 
 Three properties set the difficulty. The quantity of material is fixed by physiology and cannot be increased by sequencing harder. cfDNA from tumour and from blood cells is chemically identical, so discrimination rests entirely on sequence, methylation or fragmentation differences. And the dominant non-tumour source, clonal haematopoiesis, carries mutations in exactly the genes that cancer panels target.

@@ -1,5 +1,21 @@
 # Chapter 83 - Metagenomic Study Design
 
+- [What 16S amplicon sequencing measures](#what-16s-amplicon-sequencing-measures)
+  - [Primer bias](#primer-bias)
+  - [Copy number, and why amplicon abundance is not quantitative](#copy-number-and-why-amplicon-abundance-is-not-quantitative)
+  - [ASVs replaced OTUs because labels have to be reusable](#asvs-replaced-otus-because-labels-have-to-be-reusable)
+  - [ITS for fungi](#its-for-fungi)
+- [Shotgun sequencing: what it buys and what it costs](#shotgun-sequencing-what-it-buys-and-what-it-costs)
+  - [Host depletion](#host-depletion)
+- [Contamination, which is the design problem](#contamination-which-is-the-design-problem)
+  - [Controls, and what each one answers](#controls-and-what-each-one-answers)
+  - [decontam, and the two signals it uses](#decontam-and-the-two-signals-it-uses)
+  - [Where this has decided a scientific question](#where-this-has-decided-a-scientific-question)
+- [Depth](#depth)
+  - [Rarefaction and its critics](#rarefaction-and-its-critics)
+- [Longitudinal design](#longitudinal-design)
+- [What fixes the ceiling on a metagenomic result](#what-fixes-the-ceiling-on-a-metagenomic-result)
+
 A 16S amplicon survey counts reads derived from one short stretch of one gene, amplified with primers that match some taxa better than others, from a gene that is present in 1 to 15 copies depending on the organism. It does not count cells, and no normalisation applied afterwards recovers cell counts from it. Shotgun sequencing counts DNA mass fractions instead, which is a different quantity with a different set of biases. Most of what a metagenomic dataset can and cannot support is fixed by choices made before sequencing: marker gene or shotgun, depth, host depletion, which negative controls were collected, and how samples are nested within subjects. Of those, the controls are the only ones that cannot be approximated later at any cost.
 
 ## What 16S amplicon sequencing measures

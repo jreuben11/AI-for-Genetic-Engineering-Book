@@ -1,5 +1,12 @@
 # Chapter 87 - Functional Annotation of Communities
 
+- [Gene calling on fragments](#gene-calling-on-fragments)
+- [Homology transfer, and why orthology is the conservative version](#homology-transfer-and-why-orthology-is-the-conservative-version)
+- [From genes to pathways](#from-genes-to-pathways)
+- [The unannotated fraction](#the-unannotated-fraction)
+- [Metatranscriptomics](#metatranscriptomics)
+- [Metaproteomics](#metaproteomics)
+
 Annotating a community metagenome means answering, for several million predicted protein sequences, what each one does. Two things are true of the answer at once: the pipeline is almost entirely homology transfer from a reference database, and roughly a third of the sequences have no homologue informative enough to transfer from. The annotated fraction gets reported, the unannotated fraction gets dropped from the analysis, and the resulting functional profile is a profile of the characterised subset of the community's biology, presented as the community's biology.
 
 ## Gene calling on fragments

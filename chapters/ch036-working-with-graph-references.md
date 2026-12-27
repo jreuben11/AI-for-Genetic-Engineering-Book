@@ -1,5 +1,23 @@
 # Chapter 36 - Working with Graph References
 
+- [Graph read mapping](#graph-read-mapping)
+  - [vg giraffe, short reads](#vg-giraffe-short-reads)
+  - [Giraffe, long reads](#giraffe-long-reads)
+  - [GraphAligner and minigraph](#graphaligner-and-minigraph)
+  - [Haplotype sampling](#haplotype-sampling)
+- [Variant definition as a bubble decomposition](#variant-definition-as-a-bubble-decomposition)
+  - [Snarls, superbubbles, ultrabubbles](#snarls-superbubbles-ultrabubbles)
+  - [From snarls to VCF](#from-snarls-to-vcf)
+  - [Bubble finding and allele enumeration in Rust](#bubble-finding-and-allele-enumeration-in-rust)
+- [Projection to linear coordinates](#projection-to-linear-coordinates)
+- [Orchestrating graph genotyping](#orchestrating-graph-genotyping)
+- [Layout and visualisation](#layout-and-visualisation)
+  - [Why generic layout fails](#why-generic-layout-fails)
+  - [GPU acceleration](#gpu-acceleration)
+  - [ODGI](#odgi)
+  - [Bandage and the interactive tier](#bandage-and-the-interactive-tier)
+- [Tooling maturity gaps](#tooling-maturity-gaps)
+
 A pangenome graph changes three things that every downstream tool assumes: that a locus is a position on a totally ordered axis, that annotation is a fixed interval set, and that the reference is stable across time. Each assumption fails in a specific way, and the failures are not symmetric. Coordinates break structurally and permanently. Annotation breaks because nobody has produced the resources. Reproducibility breaks because graph releases change faster than linear ones and the parameters that change the result are rarely reported (Ch. 35).
 
 ## Graph read mapping

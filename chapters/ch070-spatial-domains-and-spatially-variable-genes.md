@@ -1,5 +1,21 @@
 # Chapter 70 - Spatial Domains and Spatially Variable Genes
 
+- [Domain detection](#domain-detection)
+  - [BayesSpace: a Potts prior over labels](#bayesspace-a-potts-prior-over-labels)
+  - [SpaGCN: histology as a third coordinate](#spagcn-histology-as-a-third-coordinate)
+  - [STAGATE: learned attention over a spatial neighbour network](#stagate-learned-attention-over-a-spatial-neighbour-network)
+  - [SEDR: separate expression and graph embeddings](#sedr-separate-expression-and-graph-embeddings)
+  - [Splane: domains from composition, across slices](#splane-domains-from-composition-across-slices)
+  - [The benchmark](#the-benchmark)
+- [Spatially variable genes](#spatially-variable-genes)
+  - [What the test actually asks](#what-the-test-actually-asks)
+  - [SpatialDE: Gaussian-process variance decomposition](#spatialde-gaussian-process-variance-decomposition)
+  - [SPARK and SPARK-X](#spark-and-spark-x)
+  - [Moran's I and Geary's C](#morans-i-and-gearys-c)
+  - [Multiple testing](#multiple-testing)
+- [Running the tools](#running-the-tools)
+- [Where this fails](#where-this-fails)
+
 Two unsupervised questions follow directly from a spatial expression matrix with coordinates. *Domain detection* partitions locations into contiguous regions of coherent expression, recovering tissue architecture (cortical layers, tumour nests, germinal centres) without annotation. *Spatially variable gene* (SVG) detection tests each gene for dependence between its expression and position, returning a ranked list rather than a partition. The first is clustering with a spatial prior; the second is a per-gene hypothesis test with a spatial alternative.
 
 Clustering expression alone (Ch. 61) produces domains that are speckled: adjacent spots of the same tissue layer land in different clusters because their count vectors differ by sampling noise, and the resulting map has no contiguity even though tissue does. Every method below adds spatial information, and they differ in where it enters: in the graph, in the attention weights, in the prior over labels, or in the input features.

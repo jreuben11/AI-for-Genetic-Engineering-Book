@@ -1,5 +1,17 @@
 # Chapter 85 - Metagenome Assembly and Binning
 
+- [Assembly of complex communities](#assembly-of-complex-communities)
+- [Binning: two signals and an unsupervised clustering problem](#binning-two-signals-and-an-unsupervised-clustering-problem)
+  - [Composition](#composition)
+  - [Co-abundance](#co-abundance)
+  - [Assembly-graph adjacency](#assembly-graph-adjacency)
+- [From distance-based clustering to learned embeddings](#from-distance-based-clustering-to-learned-embeddings)
+  - [TaxVAMB: taxonomy as a second modality](#taxvamb-taxonomy-as-a-second-modality)
+  - [DNA language model features](#dna-language-model-features)
+- [What rigorous benchmarking reports](#what-rigorous-benchmarking-reports)
+  - [How benchmarks mislead](#how-benchmarks-mislead)
+- [Pipeline](#pipeline)
+
 Assembling a single genome is an attempt to reconstruct one sequence from reads drawn at roughly uniform depth. A metagenome offers neither: coverage spans five or more orders of magnitude across organisms in the same sample, and the sample contains sets of genomes at 99%-plus identity whose reads cannot be separated at all. Every assembler and every binner is a particular compromise between those two facts, and the compromise is visible in the output: on real MEGAHIT coassemblies of CAMI2 data, contigs covered 44.99% of the source genomes for the marine dataset, 14.1% for plant-associated and 8.4% for strain-madness, with mean contig lengths of 1,076, 954 and 670 bp (Yazhini et al., *Brief. Bioinform.* 2025, 26:bbaf617). The binning problem begins with fragments of that size.
 
 ## Assembly of complex communities

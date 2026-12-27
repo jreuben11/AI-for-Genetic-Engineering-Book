@@ -1,5 +1,14 @@
 # Chapter 11 - Representing Structure
 
+- [Coordinates](#coordinates)
+- [Distance and contact maps](#distance-and-contact-maps)
+- [Internal coordinates](#internal-coordinates)
+- [Frames and SE(3) representations](#frames-and-se3-representations)
+- [Pairwise representations](#pairwise-representations)
+- [Voxels and point clouds](#voxels-and-point-clouds)
+- [Molecular graphs](#molecular-graphs)
+- [Choosing](#choosing)
+
 Structure is geometry, and geometry has symmetries that a representation either respects or forces the model to learn. A protein's function is unchanged by translating or rotating it; a molecule's energy is unchanged by permuting identical atoms. Choosing a representation is largely choosing which of these invariances are free and which must be paid for in data.
 
 The relevant groups: **E(3)** (rotations, reflections, translations), **SE(3)** (rotations and translations, no reflections — the physical group, since chirality is real and a mirror-image protein is a different molecule), and **permutation** of identical nodes. A representation is *invariant* if the output is unchanged under the group action, *equivariant* if the output transforms correspondingly. Prediction of a scalar (energy, binding affinity, a classification) wants invariance; prediction of geometry (coordinates, forces, a docked pose) wants equivariance.

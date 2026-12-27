@@ -1,5 +1,20 @@
 # Chapter 52 - Clonal Architecture
 
+- [From allele fraction to cancer cell fraction](#from-allele-fraction-to-cancer-cell-fraction)
+- [Purity and ploidy](#purity-and-ploidy)
+  - [ASCAT](#ascat)
+  - [Battenberg](#battenberg)
+  - [FACETS](#facets)
+  - [The purity-ploidy degeneracy](#the-purity-ploidy-degeneracy)
+- [Clustering cancer cell fractions](#clustering-cancer-cell-fractions)
+  - [The methods in use](#the-methods-in-use)
+- [What bulk cannot resolve](#what-bulk-cannot-resolve)
+  - [Resolution is set by depth and purity jointly](#resolution-is-set-by-depth-and-purity-jointly)
+  - [Identifiability is up to partitions, not populations](#identifiability-is-up-to-partitions-not-populations)
+  - [Subclonal copy number and subclonal mutation are confounded](#subclonal-copy-number-and-subclonal-mutation-are-confounded)
+  - [The subclonal tail is not evidence of a subclone](#the-subclonal-tail-is-not-evidence-of-a-subclone)
+- [Commands](#commands)
+
 A tumour is a population of cells related by descent, and bulk sequencing measures that population only through the allele fractions of its mutations. Subclonal reconstruction is the inverse problem: recover the number of cell populations, each one's size, and which mutations each carries, from allele fractions, local copy number and purity. The forward map is a mixture, so the inverse problem is a deconvolution, and which features of the population that deconvolution identifies is a question about the mixture rather than about the algorithm. Building a phylogeny from the recovered clusters is (Ch. 53); the copy-number measurement itself is (Ch. 45).
 
 ## From allele fraction to cancer cell fraction

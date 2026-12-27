@@ -1,5 +1,15 @@
 # Chapter 66 - Cell-Cell Communication and Niche Inference
 
+- [Resources](#resources)
+- [Inference methods](#inference-methods)
+  - [CellPhoneDB: permutation on cluster labels](#cellphonedb-permutation-on-cluster-labels)
+  - [CellChat: a mass-action score with cofactors](#cellchat-a-mass-action-score-with-cofactors)
+  - [NicheNet: from receptor to downstream target genes](#nichenet-from-receptor-to-downstream-target-genes)
+  - [Method disagreement](#method-disagreement)
+- [Confounding by abundance and depth](#confounding-by-abundance-and-depth)
+- [What an inferred interaction does and does not support](#what-an-inferred-interaction-does-and-does-not-support)
+- [Niche inference](#niche-inference)
+
 Cell-cell communication inference takes a dissociated single-cell expression matrix with cluster labels and returns a list of ligand-receptor pairs annotated with a sender cluster, a receiver cluster and a score. The computation is uncontroversial. What the output means is not, and the gap between the computation and the biological claim usually attached to it is the subject of this chapter.
 
 The underlying biology has four modes with different physical requirements. Autocrine signalling needs only that a cell express both ligand and receptor. Juxtacrine signalling needs physical contact, so sender and receiver must be adjacent. Paracrine signalling needs the ligand to diffuse a distance set by its size, charge and the extracellular matrix, typically tens to a few hundred micrometres. Endocrine signalling acts through circulation and can connect cells in different organs. A dissociated experiment destroys the information distinguishing the first three and never contained the fourth. Every method below works on co-expression and assigns a mode by database annotation, not by measurement.

@@ -1,5 +1,14 @@
 # Chapter 3 - Transcriptional Regulation
 
+- [The control problem](#the-control-problem)
+- [Elements](#elements)
+- [Transcription factors and the recognition problem](#transcription-factors-and-the-recognition-problem)
+  - [Position weight matrices](#position-weight-matrices)
+- [Chromatin](#chromatin)
+- [Three-dimensional organization](#three-dimensional-organization)
+- [The cis-regulatory code](#the-cis-regulatory-code)
+- [Where regulation modelling fails](#where-regulation-modelling-fails)
+
 ## The control problem
 
 Every cell in a body carries the same genome and expresses a different subset of it. Transcriptional regulation is the mechanism, and it is the layer most genomic machine learning tries to model: given a stretch of DNA and a cellular context, predict whether and how much a gene is transcribed.

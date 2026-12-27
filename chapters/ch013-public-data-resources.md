@@ -1,5 +1,14 @@
 # Chapter 13 - Public Data Resources
 
+- [Sequence archives](#sequence-archives)
+- [Protein sequence and structure](#protein-sequence-and-structure)
+- [Functional genomics](#functional-genomics)
+- [Human variation and phenotype](#human-variation-and-phenotype)
+- [Single cell and spatial](#single-cell-and-spatial)
+- [Proteomics, metabolomics, communities](#proteomics-metabolomics-communities)
+- [Chemistry and bioactivity](#chemistry-and-bioactivity)
+- [Licensing, access and provenance](#licensing-access-and-provenance)
+
 Record sizes below are release-pinned and grow; treat them as scale indicators and read the version in use from the release notes, not from this table. Every figure in a paper should name the release it came from, because allele frequencies, annotations and structure counts all change between releases in ways that change conclusions.
 
 ## Sequence archives

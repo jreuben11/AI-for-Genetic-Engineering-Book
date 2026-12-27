@@ -1,5 +1,18 @@
 # Chapter 29 - The Telomere-to-Telomere Era
 
+- [What a linear reference omitted](#what-a-linear-reference-omitted)
+  - [Segmental duplications](#segmental-duplications)
+  - [Satellite arrays](#satellite-arrays)
+  - [Ribosomal DNA](#ribosomal-dna)
+  - [Acrocentric short arms](#acrocentric-short-arms)
+- [Why CHM13](#why-chm13)
+- [The data requirements for automated T2T assembly](#the-data-requirements-for-automated-t2t-assembly)
+  - [The accuracy-length tradeoff](#the-accuracy-length-tradeoff)
+  - [Coverage targets](#coverage-targets)
+  - [Phasing information](#phasing-information)
+  - [Where the automated pipeline still fails](#where-the-automated-pipeline-still-fails)
+- [Reference semantics after T2T](#reference-semantics-after-t2t)
+
 A reference genome is a coordinate system. GRCh38 is a good one for the 92% of the human genome that can be reached with Sanger-sequenced BAC clones and short reads, and it is undefined for the rest. The undefined fraction is not randomly distributed: it is exactly the fraction where sequence is repeated, and repetition is what defeats both clone-based physical mapping and short-read assembly. T2T-CHM13 (Nurk et al., *Science*, 2022) closed that fraction for one haploid human genome, and the methods developed to do it (Ch. 24, Ch. 30) are now the standard route to any new reference-grade assembly.
 
 ## What a linear reference omitted

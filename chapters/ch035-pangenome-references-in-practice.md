@@ -1,5 +1,19 @@
 # Chapter 35 - Pangenome References in Practice
 
+- [The HPRC draft human pangenome reference](#the-hprc-draft-human-pangenome-reference)
+- [HPRC2](#hprc2)
+- [Population-specific graphs](#population-specific-graphs)
+  - [Twenty near-complete Japanese haplotypes](#twenty-near-complete-japanese-haplotypes)
+  - [The Emirati T2T-level graph of 58 genomes](#the-emirati-t2t-level-graph-of-58-genomes)
+  - [T2T-YAO and single-genome population references](#t2t-yao-and-single-genome-population-references)
+- [What a graph reference changes](#what-a-graph-reference-changes)
+  - [Coordinates](#coordinates)
+  - [Annotation](#annotation)
+  - [Reproducibility](#reproducibility)
+- [Haplotype count against haplotype completeness](#haplotype-count-against-haplotype-completeness)
+- [Obtaining and citing the resources](#obtaining-and-citing-the-resources)
+- [Choosing a reference](#choosing-a-reference)
+
 Graph construction (Ch. 34) produces a file. A *reference* is something else: a versioned, citable, annotated artefact that a community agrees to compute against, with coordinates that other people's results can be expressed in. Between 2023 and 2026 several such artefacts appeared, at human population scale and for specific populations, and the differences between them determine what a given study can and cannot conclude.
 
 ## The HPRC draft human pangenome reference

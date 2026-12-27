@@ -1,5 +1,14 @@
 # Chapter 24 - Assembly Algorithms
 
+- [The problem is ill-posed](#the-problem-is-ill-posed)
+- [Overlap-layout-consensus and string graphs](#overlap-layout-consensus-and-string-graphs)
+- [de Bruijn graphs](#de-bruijn-graphs)
+- [Multiplex de Bruijn graphs](#multiplex-de-bruijn-graphs)
+- [hifiasm and read-level graphs](#hifiasm-and-read-level-graphs)
+- [Repeat resolution](#repeat-resolution)
+- [Bubbles and superbubbles](#bubbles-and-superbubbles)
+- [Where assembly fails](#where-assembly-fails)
+
 Assembly reconstructs a genome from reads that are individually far shorter than the repeats they must span. The algorithmic core is a graph whose vertices and edges encode local sequence agreement and whose paths encode candidate reconstructions; the biology enters as the repeat structure that makes most of those paths wrong. De Bruijn graphs and string graphs are developed here; haplotype-resolved assembly outcomes and phasing strategies are in Ch. 30, assembly evaluation in Ch. 32.
 
 ## The problem is ill-posed

@@ -1,5 +1,14 @@
 # Chapter 78 - Quantification and Statistics
 
+- [What the number is](#what-the-number-is)
+- [MaxLFQ: delayed normalisation and pairwise ratios](#maxlfq-delayed-normalisation-and-pairwise-ratios)
+- [Ratio compression in isobaric labelling](#ratio-compression-in-isobaric-labelling)
+- [Missing values and why imputation defaults are wrong](#missing-values-and-why-imputation-defaults-are-wrong)
+- [Normalisation](#normalisation)
+- [Testing](#testing)
+- [Plasma proteomics at cohort scale](#plasma-proteomics-at-cohort-scale)
+- [Batch effects, and why biomarkers do not replicate](#batch-effects-and-why-biomarkers-do-not-replicate)
+
 A mass spectrometer does not measure protein abundance. It measures ion current at a mass-to-charge ratio over a retention-time window, for whichever peptides happened to be selected for fragmentation or fell inside an isolation window, after a sample-preparation process that destroys the protein and recovers a sequence-dependent fraction of its peptides. Every number downstream is an inference built on that measurement, and the inference carries three structural problems that no amount of instrument performance removes: the signal is not comparable across peptides, the missing values are not missing at random, and the technical variation is confounded with how the experiment was laid out.
 
 ## What the number is

@@ -1,5 +1,17 @@
 # Chapter 99 - Ancient DNA and Admixture
 
+- [Damage geometry depends on the library protocol](#damage-geometry-depends-on-the-library-protocol)
+- [Authentication, and what it can and cannot establish](#authentication-and-what-it-can-and-cannot-establish)
+- [Reference bias](#reference-bias)
+- [Pseudohaploid calling](#pseudohaploid-calling)
+- [Capture panels and what they condition on](#capture-panels-and-what-they-condition-on)
+- [The f-statistic family](#the-f-statistic-family)
+- [The block jackknife](#the-block-jackknife)
+- [Admixture graphs](#admixture-graphs)
+- [qpAdm](#qpadm)
+- [Archaic introgression mapping](#archaic-introgression-mapping)
+- [What the record cannot tell you](#what-the-record-cannot-tell-you)
+
 DNA in a dead cell is a substrate with no repair machinery. Depurination removes purines outright and the backbone breaks at the resulting abasic sites, so inserts recovered from Holocene remains are typically shorter than a standard Illumina read and from Pleistocene remains shorter still; the fragment-length distribution is a property of the sample, not of the library protocol. Hydrolytic deamination converts cytosine to uracil, which a polymerase reads as thymine, and because deamination is much faster in single-stranded DNA (Lindahl and Nyberg, 1974) the rate is concentrated in the single-stranded overhangs at fragment termini. Over both, the endogenous fraction — the proportion of molecules in an extract derived from the organism rather than from soil microbes, handlers and reagents — declines with time and temperature, often to well under one percent, so most sequencing effort on an ancient library characterises the microbial community of a bone.
 
 The consequence that organises everything below: the damage signature is simultaneously the authentication signal and the error process. A library with no C-to-T excess at fragment ends cannot be distinguished from modern contamination, and a library with a large one carries an elevated error rate at every transition site in the genome. Removing the damage to clean the data removes the evidence that the data are ancient; using the damage to authenticate requires propagating it as noise. Read alignment, duplicate marking and variant calling in general are Ch. 37-41.

@@ -1,5 +1,14 @@
 # Chapter 80 - Metabolomics and Lipidomics
 
+- [A feature is not a compound](#a-feature-is-not-a-compound)
+- [Peak detection](#peak-detection)
+- [Retention-time alignment and correspondence](#retention-time-alignment-and-correspondence)
+- [Annotation of adducts, isotopes and fragments](#annotation-of-adducts-isotopes-and-fragments)
+- [Identification and its confidence levels](#identification-and-its-confidence-levels)
+- [Computational structure elucidation](#computational-structure-elucidation)
+- [Lipidomics](#lipidomics)
+- [Isotope tracing](#isotope-tracing)
+
 A single untargeted LC-MS run on an Orbitrap yields tens of thousands of chromatographic features, and only a minority correspond to distinct compounds. Chi, Mitchell, Zheng and Li report a median of 50,771 features in positive-mode and 48,212 in negative-mode Orbitrap studies, of which 18,117 and 11,783 pass basic signal-to-noise and peak-shape filters, and roughly 16,000 group into 5,000-6,000 pre-annotation units averaging about three features each (bioRxiv 2025.02.04.636472, published in *Metabolomics* as "Assessing the metabolomics 'dark matter' by a detectable khipu model"). About 30% of those units match the Human Metabolome Database by neutral mass (31.8% positive, 28.6% negative). Untargeted metabolomics is therefore a feature-detection and feature-grouping problem first, a compound-identification problem second, and the two are routinely conflated when a paper reports "40,000 metabolites".
 
 Definitions used throughout. A *metabolite* is a small molecule (conventionally below about 1,500 Da) that participates in cellular chemistry: sugars, amino acids, organic acids, nucleotides, lipids, cofactors, and the products of their transformation. A *lipid* is a metabolite whose structure is dominated by hydrocarbon chains, making it poorly soluble in water. An *adduct* is the ion actually observed: the neutral molecule M plus or minus a charged species, for example [M+H]⁺ (protonated), [M+Na]⁺, [M-H]⁻, [M+NH₄]⁺. *m/z* is mass-to-charge ratio, the quantity a mass analyser measures. *MS1* is the survey scan of intact precursor ions; *MS/MS* (MS2) is the spectrum of fragments produced by colliding one selected precursor with gas. *Retention time* (RT) is the elution time from the chromatographic column. Instrument classes, acquisition modes and fragment-ion nomenclature are covered in Ch. 74.

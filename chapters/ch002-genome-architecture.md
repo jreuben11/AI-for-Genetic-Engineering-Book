@@ -1,5 +1,11 @@
 # Chapter 2 - Genome Architecture
 
+- [Chromosomes and coordinates](#chromosomes-and-coordinates)
+- [The gene](#the-gene)
+- [Non-coding sequence](#non-coding-sequence)
+- [Ploidy, phase and the limits of a linear reference](#ploidy-phase-and-the-limits-of-a-linear-reference)
+- [What an ML practitioner should take from this](#what-an-ml-practitioner-should-take-from-this)
+
 ## Chromosomes and coordinates
 
 The human nuclear genome is partitioned into 22 autosomes plus X and Y, present in two copies per somatic cell. Each chromosome is one linear DNA duplex, from roughly 45 Mb (chr21) to 250 Mb (chr1). The telomere-to-telomere reference T2T-CHM13 is 3.05 Gb of nuclear sequence and adds approximately 200 Mb that the prior GRCh38 reference lacked, concentrated in centromeric satellite arrays, segmental duplications and the ribosomal DNA arrays (Nurk et al., *Science* 2022; preprint figures: 238 Mb non-syntenic, of which 182 Mb novel, including ~68 Mb of segmental duplication, ~180 Mb of centromeric satellite and ~10 Mb of rDNA). Mitochondria carry a separate 16,569 bp circular genome at high copy number per cell, which is why mitochondrial variants have allele fractions rather than genotypes (heteroplasmy).

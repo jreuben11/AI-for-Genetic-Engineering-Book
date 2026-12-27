@@ -1,5 +1,19 @@
 # Chapter 93 - Phylogenetic Inference
 
+- [Parsimony](#parsimony)
+- [Distance methods](#distance-methods)
+- [Maximum likelihood](#maximum-likelihood)
+- [Substitution models](#substitution-models)
+  - [Rate heterogeneity across sites](#rate-heterogeneity-across-sites)
+  - [Mixtures over amino-acid composition](#mixtures-over-amino-acid-composition)
+  - [Nonreversible models and the root](#nonreversible-models-and-the-root)
+- [Partitions and mixtures](#partitions-and-mixtures)
+- [Model selection and model adequacy](#model-selection-and-model-adequacy)
+- [Bayesian inference](#bayesian-inference)
+- [Branch support](#branch-support)
+- [Concordance factors](#concordance-factors)
+- [Where inference fails](#where-inference-fails)
+
 A phylogeny is a graph-structured latent variable: a bifurcating tree whose leaves are observed sequences, whose internal nodes are unobserved ancestors, and whose edges carry an expected amount of evolutionary change. Inference takes an aligned matrix of $n$ sequences by $m$ sites (alignment itself is Ch. 22) and returns a topology, branch lengths and the parameters of a stochastic process over characters. The estimand is discrete in one coordinate and continuous in the others; the discrete coordinate has $(2n-5)!!$ values for unrooted bifurcating trees, $2.8 \times 10^{74}$ at $n = 50$.
 
 Three criteria dominate — minimise character changes, fit a distance matrix, or maximise or integrate a likelihood under an explicit substitution process — and they do not estimate one quantity. Parsimony and distance methods estimate a topology; likelihood estimates a topology *given a model*; Bayesian inference a distribution over topologies given a model and priors.

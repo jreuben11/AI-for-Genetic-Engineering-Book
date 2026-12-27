@@ -1,5 +1,17 @@
 # Chapter 41 - Hybrid and Multi-Technology Calling
 
+- [Merging callsets is not combining evidence](#merging-callsets-is-not-combining-evidence)
+- [Encoding two technologies in one network](#encoding-two-technologies-in-one-network)
+  - [Shared encoding: DeepVariant's hybrid model](#shared-encoding-deepvariants-hybrid-model)
+  - [Structured encoding: HELLO](#structured-encoding-hello)
+- [Shallow hybrid sequencing](#shallow-hybrid-sequencing)
+  - [Construction](#construction)
+  - [Results](#results)
+  - [The shallow frontier](#the-shallow-frontier)
+  - [The cost claim, and its conditions](#the-cost-claim-and-its-conditions)
+- [The cost-accuracy frontier for clinical sequencing](#the-cost-accuracy-frontier-for-clinical-sequencing)
+- [Pipeline](#pipeline)
+
 ## Merging callsets is not combining evidence
 
 The default way to use two sequencing technologies on one sample is to call each separately and reconcile the VCFs. Every version of that is defective.

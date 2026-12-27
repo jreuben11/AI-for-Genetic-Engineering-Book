@@ -1,5 +1,18 @@
 # Chapter 34 - Pangenome Graph Construction
 
+- [Sequence graphs and variation graphs](#sequence-graphs-and-variation-graphs)
+- [GFA semantics](#gfa-semantics)
+  - [Segment versus stable coordinates](#segment-versus-stable-coordinates)
+- [minigraph: incremental, reference-anchored, structural-variant-only](#minigraph-incremental-reference-anchored-structural-variant-only)
+- [Minigraph-Cactus: base-level refinement of an SV skeleton](#minigraph-cactus-base-level-refinement-of-an-sv-skeleton)
+- [PGGB: reference-free induction from all-pairs alignment](#pggb-reference-free-induction-from-all-pairs-alignment)
+- [Comparison](#comparison)
+- [Graph complexity control](#graph-complexity-control)
+- [The GBWT and GBZ index family](#the-gbwt-and-gbz-index-family)
+  - [Construction](#construction)
+  - [GBWTGraph and GBZ](#gbwtgraph-and-gbz)
+- [Parsing GFA](#parsing-gfa)
+
 A linear reference genome is a single mosaic haplotype. Every sample analysed against it is described as a list of differences from that one path through sequence space, which works for substitutions and short indels and fails for everything that has no corresponding interval on the reference: long insertions, multi-allelic tandem arrays, structurally divergent haplotypes at HLA, KIR and the amylase locus. The pangenome graph replaces the single path with a graph whose vertices carry sequence and whose embedded paths are the genomes themselves. This chapter defines the data model, the three production construction pipelines, and the index family that makes such graphs queryable at genome scale.
 
 ## Sequence graphs and variation graphs

@@ -1,5 +1,18 @@
 # Chapter 45 - Copy Number, Mosaicism, and Clonality
 
+- [Copy number from read depth](#copy-number-from-read-depth)
+- [B-allele frequency](#b-allele-frequency)
+- [Segmentation](#segmentation)
+  - [Circular binary segmentation](#circular-binary-segmentation)
+  - [Hidden Markov models](#hidden-markov-models)
+- [Mosaicism, clonality and the detection floor](#mosaicism-clonality-and-the-detection-floor)
+- [Clonal haematopoiesis](#clonal-haematopoiesis)
+- [Single-cell copy number](#single-cell-copy-number)
+- [Detecting mosaic editing outcomes in engineered cell populations](#detecting-mosaic-editing-outcomes-in-engineered-cell-populations)
+  - [Amplicon sequencing and its quantification model](#amplicon-sequencing-and-its-quantification-model)
+  - [Allele dropout and the resulting bias](#allele-dropout-and-the-resulting-bias)
+  - [Orthogonal depth-based detection in engineered populations](#orthogonal-depth-based-detection-in-engineered-populations)
+
 Copy-number variation (CNV) is a change in the number of copies of a genomic interval, from a few hundred bases to a whole chromosome. Two orthogonal signals carry it in sequencing data: read depth, which measures total copies, and allelic imbalance at heterozygous sites, which measures the ratio between the two parental copies. Neither alone determines the state. Depth cannot distinguish two copies from one copy of each parental haplotype duplicated, and allelic imbalance cannot distinguish a deletion from a copy-neutral loss of heterozygosity (LOH). Both signals degrade toward zero as the fraction of cells carrying the event falls, and the fraction, not the event, is the quantity of interest in mosaicism, clonality and engineered cell populations alike.
 
 Structural-variant discovery from split and discordant reads is (Ch. 42); somatic point mutation calling is (Ch. 43); tumour purity, ploidy and subclonal reconstruction are (Ch. 52). What remains is the depth and allele-balance measurement itself, its segmentation, and the regimes in which the event is present in only a minority of cells.

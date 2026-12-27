@@ -1,5 +1,21 @@
 # Chapter 33 - Polishing and Neural Consensus
 
+- [Read consensus: DeepConsensus](#read-consensus-deepconsensus)
+  - [Inputs](#inputs)
+  - [Architecture](#architecture)
+  - [The alignment loss](#the-alignment-loss)
+  - [Reported effect](#reported-effect)
+- [Assembly polishing: Medaka and dorado polish](#assembly-polishing-medaka-and-dorado-polish)
+  - [Medaka](#medaka)
+  - [dorado polish](#dorado-polish)
+- [Measured performance](#measured-performance)
+- [When polishing introduces error](#when-polishing-introduces-error)
+  - [Homopolymers](#homopolymers)
+  - [Atypical DNA modifications](#atypical-dna-modifications)
+  - [Model and draft mismatch](#model-and-draft-mismatch)
+  - [Repeat regions and paralog pull](#repeat-regions-and-paralog-pull)
+  - [When not to polish at all](#when-not-to-polish-at-all)
+
 Polishing is consensus calling given an existing sequence hypothesis. The draft supplies coordinates, reads are aligned to it, and a model decides what each position should have been. The operation appears at two distinct points in a pipeline, and conflating them produces most of the confusion in this area: *read* polishing improves individual reads before assembly, and *assembly* polishing improves a consensus after. DeepConsensus and `dorado correct` do the first. Medaka and `dorado polish` do the second.
 
 Both are learned models over alignment-derived features, and both share a structural hazard: a polisher trained on one error distribution, applied to data from another, systematically converts correct bases into incorrect ones while the standard accuracy metrics report improvement (Ch. 32).

@@ -1,5 +1,16 @@
 # Chapter 51 - Driver Discovery
 
+- [The structure of the inference](#the-structure-of-the-inference)
+- [The background rate problem](#the-background-rate-problem)
+  - [What a covariate set can and cannot fix](#what-a-covariate-set-can-and-cannot-fix)
+  - [Learned background models](#learned-background-models)
+- [Burden and recurrence](#burden-and-recurrence)
+- [Hotspots](#hotspots)
+- [dN/dS in somatic tissue](#dnds-in-somatic-tissue)
+- [Non-coding drivers and the false-positive history](#non-coding-drivers-and-the-false-positive-history)
+- [Combining methods and curating the result](#combining-methods-and-curating-the-result)
+- [Commands](#commands)
+
 Driver discovery asks which genes or genomic elements carry more mutations, or more damaging mutations, than a neutral process would produce. Every method is a comparison against a background expectation, so the quality of a driver list is the quality of its background model, and the field's false-positive history is almost entirely a history of background models that were wrong in a specific, predictable way.
 
 ## The structure of the inference

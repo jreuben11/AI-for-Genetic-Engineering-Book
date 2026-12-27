@@ -1,5 +1,13 @@
 # Chapter 22 - Multiple Sequence Alignment
 
+- [The objective and its intractability](#the-objective-and-its-intractability)
+- [Progressive alignment](#progressive-alignment)
+- [Consistency](#consistency)
+- [MUSCLE and alignment ensembles](#muscle-and-alignment-ensembles)
+- [Scaling to millions of sequences](#scaling-to-millions-of-sequences)
+- [Structure-informed alignment](#structure-informed-alignment)
+- [Alignment quality and its downstream effect](#alignment-quality-and-its-downstream-effect)
+
 A multiple sequence alignment (MSA) is the input to nearly every model of molecular evolution: phylogenetic inference, ancestral sequence reconstruction, selection tests, profile construction for homology search (Ch. 21), coevolutionary contact prediction, and the evolutionary conditioning of structure predictors. It is also the step at which the largest uncontrolled error enters those models, because the alignment is treated as observed data when it is in fact an inference with its own uncertainty.
 
 ## The objective and its intractability

@@ -1,5 +1,21 @@
 # Chapter 89 - Mining Metagenomes for Engineering Parts
 
+- [CRISPR effector discovery](#crispr-effector-discovery)
+  - [The genomic-context signal](#the-genomic-context-signal)
+  - [From locus to candidate effector](#from-locus-to-candidate-effector)
+  - [Compact effectors](#compact-effectors)
+  - [The validation gap](#the-validation-gap)
+- [Robust enzymes from environment-conditioned search](#robust-enzymes-from-environment-conditioned-search)
+- [Phage and anti-phage systems](#phage-and-anti-phage-systems)
+  - [Defence islands as the search signal](#defence-islands-as-the-search-signal)
+  - [Learned alternatives and what they add](#learned-alternatives-and-what-they-add)
+  - [Anti-CRISPR proteins](#anti-crispr-proteins)
+- [Biosynthetic gene cluster detection](#biosynthetic-gene-cluster-detection)
+  - [Rule-based detection](#rule-based-detection)
+  - [Learned detection](#learned-detection)
+  - [Clustering and scale](#clustering-and-scale)
+- [Structure-based mining at metagenome scale](#structure-based-mining-at-metagenome-scale)
+
 A mining campaign is judged by one number: the fraction of ordered candidates that work in the assay. Doron et al. filtered 14,083 protein families across more than 45,000 bacterial and archaeal genomes down to 335 candidate families, then 41 candidate systems, then 28 with broad phylogenetic distribution, cloned 61 representative instances, and found that 9 of the 26 systems successfully tested (35%) protected against at least one phage (*Science* 2018, 359:eaar4120), compared with three of six known systems used as positive controls in the same assay. Gussow et al. ranked 1,546,505 candidate anti-CRISPR proteins, reported 2,500 candidate families covering 16,919 putative proteins, synthesised 29 genes, cloned 23, and obtained four active inhibitors of type I-C CRISPR-Cas, two of which were new (*Nat. Commun.* 2020, doi:10.1038/s41467-020-17652-0). These rates (tens of percent for a well-chosen genomic-context signal, under ten percent for a learned ranking over a near-unconstrained search space) set the scale against which any new method has to be read.
 
 The asymmetry that shapes every design decision here is that corpus-scale computation is cheap and wet-lab validation is not. A structural search over hundreds of millions of predicted models runs overnight; synthesising, cloning, expressing and assaying one candidate costs days of bench time and a non-trivial reagent budget, and the budget is typically ten to a hundred constructs. The useful figure of merit is therefore precision at the top of the ranked list, not AUROC over the whole corpus, and a method that improves AUROC while leaving precision at a few percent has not improved the campaign. Mordret et al. state the problem plainly for defence-system prediction: "A common limitation of all approaches evaluated is the precision which remains very low. This hinders the speed of discovery of novel systems which still requires manual curation" (Mordret et al., 2025, bioRxiv 2025.01.08.631966).
