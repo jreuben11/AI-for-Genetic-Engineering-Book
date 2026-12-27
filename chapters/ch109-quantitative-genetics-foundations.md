@@ -160,7 +160,7 @@ $$\mathbf G_1 = \frac{\mathbf Z\mathbf Z'}{\sum_j 2p_jq_j}, \qquad \mathbf G_2 =
 
 They correspond to different priors on SNP effects. $\mathbf G_1$ is the covariance implied by effects of equal variance per allele copy, so common variants explain more. $\mathbf G_2$, the default in GCTA and in PLINK 2's `--make-rel`, implies equal variance explained per SNP, so rare alleles have larger effects. LD-adjusted schemes such as LDAK (Speed et al. 2012, Am J Hum Genet 91:1011) implement a third assumption in which SNPs in regions of high linkage disequilibrium count less.
 
-Linkage disequilibrium (LD) is the correlation of allele counts between sites. It arises because ancestral haplotypes are broken up slowly by recombination, and it lets a genotyped marker stand in for an ungenotyped causal variant nearby (Appendix A).
+Linkage disequilibrium (LD) is the correlation of allele counts between sites. It arises because ancestral haplotypes are broken up slowly by recombination, and it lets a genotyped marker stand in for an ungenotyped causal variant nearby (Ch. 100).
 
 The entries of $\mathbf G$ are relative to the allele frequencies used to centre it. Frequencies from the current sample make the average relationship about zero, and many pairs come out negative. Frequencies of the pedigree founders put $\mathbf G$ on the scale of $\mathbf A$, which is required before the two are combined in single-step models (Ch. 110). The code below drops founder haplotypes through a pedigree with explicit crossovers and compares the two matrices.
 

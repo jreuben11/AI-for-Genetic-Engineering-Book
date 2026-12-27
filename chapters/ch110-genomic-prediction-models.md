@@ -296,7 +296,7 @@ Consider estimating $M_e$ independent effects, each explaining $h^2/M_e$ of phen
 
 $$r^2=\frac{N h^2}{N h^2+M_e}$$
 
-(Daetwyler et al. 2008, PLoS ONE 3:e3395; Goddard 2009, Genetica 136:245). $M_e$, the effective number of chromosome segments, summarises how many independent quantities the genome presents. Goddard's approximation is $M_e=2N_eL/\ln(4N_eL)$ for effective population size $N_e$ (the size of an idealised population with the same drift; Appendix A) and genome length $L$ in Morgans. It can be estimated from data as the inverse variance of realised around expected relationships.
+(Daetwyler et al. 2008, PLoS ONE 3:e3395; Goddard 2009, Genetica 136:245). $M_e$, the effective number of chromosome segments, summarises how many independent quantities the genome presents. Goddard's approximation is $M_e=2N_eL/\ln(4N_eL)$ for effective population size $N_e$ (the size of an idealised population with the same drift; Ch. 97) and genome length $L$ in Morgans. It can be estimated from data as the inverse variance of realised around expected relationships.
 
 ```python
 def daetwyler(N, h2, Me):
