@@ -76,7 +76,7 @@ Noise-driven switching sets the retention time. In the stochastic system the sta
 
 ## Recombinase memory
 
-A serine integrase (Bxb1, φC31, TP901-1, and the curated orthogonal sets, Ch. 312) catalyses recombination between *attB* and *attP*, producing *attL* and *attR*. Because the integrase alone cannot recombine *attL* with *attR*, the operation is unidirectional and the state is permanent until a recombination directionality factor (RDF) is supplied, which converts the enzyme into an excisionase. The DNA sequence is the memory, so it survives dormancy, dilution and loss of the recombinase, and it is copied to daughter cells.
+A serine integrase (Bxb1, φC31, TP901-1, and the curated orthogonal sets, Ch. 428) catalyses recombination between *attB* and *attP*, producing *attL* and *attR*. Because the integrase alone cannot recombine *attL* with *attR*, the operation is unidirectional and the state is permanent until a recombination directionality factor (RDF) is supplied, which converts the enzyme into an excisionase. The DNA sequence is the memory, so it survives dormancy, dilution and loss of the recombinase, and it is copied to daughter cells.
 
 The two elementary operations, set by relative site orientation:
 

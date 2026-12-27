@@ -13,7 +13,7 @@ A genomic surveillance system is an estimator. It takes a population of infectio
 
 The filters are mostly necessary and sometimes deliberately chosen: targeting travellers, outbreaks or severe cases is correct practice for detection and wrong practice for frequency estimation, and the damage comes from merging both into one database with no field recording which was which. The quantities a surveillance system can recover, and the prevalence floor below which it recovers nothing, follow from the design and the number of genomes, and both can be computed before a specimen is collected.
 
-Nomenclature and lineage assignment are Ch. 103; `pangolin` and `nextclade` appear below as pipeline components only. Phylodynamics is Ch. 104, transmission reconstruction Ch. 105, resistance prediction Ch. 107, wastewater and metagenomic biosurveillance Ch. 108, pandemic-scale placement Ch. 94. Read mapping and variant calling in general are Ch. 37-41; amplicon-scheme primer dropout belongs here, because it determines what a surveillance genome contains. Public repositories are Ch. 13, pipeline engineering Ch. 18.
+Nomenclature and lineage assignment are Ch. 103; `pangolin` and `nextclade` appear below as pipeline components only. Phylodynamics is Ch. 104, transmission reconstruction Ch. 105, resistance prediction Ch. 107, wastewater and metagenomic biosurveillance Ch. 108, pandemic-scale placement Ch. 94. Read mapping is Ch. 23 and variant calling in general Ch. 38-41; amplicon-scheme primer dropout belongs here, because it determines what a surveillance genome contains. Public repositories are Ch. 13, pipeline engineering Ch. 18.
 
 ## Sampling designs and what each can estimate
 

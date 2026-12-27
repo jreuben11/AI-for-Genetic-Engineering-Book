@@ -45,7 +45,7 @@ Beyond the criteria, a set of facts that will be needed later and is expensive t
 
 ## Audit trails for computationally designed molecules
 
-Where a molecule's structure originated in a generative model or was selected by a predictive model, the record must support reconstruction. This matters for three reasons: regulatory submissions increasingly ask how a molecule was selected (Ch. 417); IP prosecution may require evidence of conception; and a failure analysis is impossible without knowing what the model was asked and what it said.
+Where a molecule's structure originated in a generative model or was selected by a predictive model, the record must support reconstruction. This matters for two reasons: IP prosecution may require evidence of conception, and a failure analysis is impossible without knowing what the model was asked and what it said. Regulators do not currently require it — the FDA's draft guidance puts AI used in drug discovery outside its scope (Ch. 417) — so the record is kept for internal reasons rather than for a filing.
 
 The minimum record per design cycle:
 

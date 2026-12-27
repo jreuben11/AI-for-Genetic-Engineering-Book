@@ -461,7 +461,7 @@ $$C(\tau)\,u = \lambda\,C(0)\,u$$
 
 where $C(\tau)$ is the time-lagged covariance — **time-lagged independent component analysis**. TICA is therefore not a heuristic preprocessing step but the exact variational solution within the span of the chosen features, which is why TICA coordinates discretize better than PCA coordinates: PCA maximizes variance, TICA maximizes autocorrelation, and it is slowness that defines a metastable state.
 
-The **VAMP** scores extend this to non-reversible dynamics by replacing eigenvalues with singular values of the Koopman operator, giving a cross-validatable model-selection criterion over featurizations, lag times and cluster counts. VAMPnets replace the fixed basis with a neural network trained on the same score, learning the featurization and the discretization jointly (Ch. 214).
+The **VAMP** scores extend this to non-reversible dynamics by replacing eigenvalues with singular values of the Koopman operator, giving a cross-validatable model-selection criterion over featurizations, lag times and cluster counts. VAMPnets replace the fixed basis with a neural network trained on the same score, learning the featurization and the discretization jointly (Ch. 207).
 
 ### Coarse-graining and kinetics
 

@@ -173,7 +173,7 @@ Terms that appear unexplained in experimental papers and cannot be reconstructed
 
 ## M
 
-**MAGE.** Multiplex automated genome engineering: repeated cycles of introducing single-stranded oligonucleotides at many loci at once, generating combinatorial genomic diversity in a population rather than one edit in one strain (Ch. 321).
+**MAGE.** Multiplex automated genome engineering: repeated cycles of introducing single-stranded oligonucleotides at many loci at once, generating combinatorial genomic diversity in a population rather than one edit in one strain (Ch. 358; Ch. 345 for the recoding use).
 
 **Michael acceptor.** An electrophilic group that reacts with nucleophiles such as cysteine thiols. Deliberate as a covalent warhead; a liability and a frequent source of screening artefacts when unintended.
 

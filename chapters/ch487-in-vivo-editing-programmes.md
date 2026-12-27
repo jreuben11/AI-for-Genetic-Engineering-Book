@@ -116,6 +116,6 @@ The honest ordering that follows from these results:
 
 **Eye and CNS** are reachable by local administration and by engineered capsids, with the primate transfer caveat of Ch. 432.
 
-**Muscle** is reachable systemically at doses near the toxicity ceiling, which is why capsid potency rather than editing efficiency is the limiting variable (Ch. 431).
+**Muscle** is reachable systemically at doses near the toxicity ceiling, which is why capsid potency rather than editing efficiency is the limiting variable (Ch. 432).
 
 **Everything else** is a delivery research programme. A target whose tissue has no demonstrated route is not a therapeutic programme yet, and saying so early is more useful than demonstrating excellent editing in a dish.

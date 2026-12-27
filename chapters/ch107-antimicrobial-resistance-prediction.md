@@ -466,7 +466,7 @@ ariba run card_prepared reads_1.fq.gz reads_2.fq.gz ariba_out
 ariba summary --preset all ariba_summary ariba_out/report.tsv
 ```
 
-Organism-specific pipelines bind a curated catalogue to a variant caller (Ch. 37-41):
+Organism-specific pipelines bind a curated catalogue to a variant caller (Ch. 38-41):
 
 ```bash
 # M. tuberculosis against the WHO catalogue as packaged by TB-Profiler.

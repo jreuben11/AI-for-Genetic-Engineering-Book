@@ -18,7 +18,7 @@ A phylogeny is continuous. Every internal node is a candidate lineage, every bra
 
 The consequence propagates silently. A lineage frequency series, a growth-rate estimate, a cluster-based outbreak alert — each treats the label as if it denoted a natural kind with a fixed extension, when it denotes a committee's or a threshold's decision at a particular moment, implemented by a tool of a particular version. Two errors compound and are routinely conflated: *designation* error, where the label set itself is wrong, incomplete or revised, and *assignment* error, where a sequence is mapped to the wrong member of a correct label set.
 
-Phylogenetic inference is Ch. 93 and parsimony placement onto mutation-annotated trees Ch. 94; both are taken as given. Pangenome graphs are Ch. 34, locus homology Ch. 95, assembly Ch. 29-33, variant calling Ch. 37-41. Defining a cluster is the subject here; inferring transmission inside one is Ch. 105.
+Phylogenetic inference is Ch. 93 and parsimony placement onto mutation-annotated trees Ch. 94; both are taken as given. Pangenome graphs are Ch. 34, locus homology Ch. 95, assembly Ch. 29-33, variant calling Ch. 38-41. Defining a cluster is the subject here; inferring transmission inside one is Ch. 105.
 
 ## Pango: designation rules and the shape they impose
 
