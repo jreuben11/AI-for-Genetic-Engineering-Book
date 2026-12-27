@@ -1,6 +1,6 @@
 # Chapters
 
-Index of all 513 chapters. Chapter numbers follow `ai-for-genetic-engineering-outline.md`, which is the authoritative source for scope; filenames follow `CONVENTIONS.md`. A missing file is a chapter not yet written.
+Index of all 513 chapters and the eight appendices. Chapter numbers follow `ai-for-genetic-engineering-outline.md`, which is the authoritative source for scope; filenames follow `CONVENTIONS.md`. A missing file is a chapter not yet written.
 
 
 ## Part I — Molecular Foundations for the Computational Reader
@@ -835,3 +835,16 @@ Index of all 513 chapters. Chapter numbers follow `ai-for-genetic-engineering-ou
 | 511 | AI Scientists in Biology | [`ch511-ai-scientists-in-biology.md`](ch511-ai-scientists-in-biology.md) |
 | 512 | Theoretical Biology | [`ch512-theoretical-biology.md`](ch512-theoretical-biology.md) |
 | 513 | Open Problems | [`ch513-open-problems.md`](ch513-open-problems.md) |
+
+## Appendices
+
+| # | Appendix | File |
+|---|----------|------|
+| A | Mathematical Background | [`appendix-a-mathematical-background.md`](appendix-a-mathematical-background.md) |
+| B | Biological and Chemical Reference Tables | [`appendix-b-biological-and-chemical-reference-tables.md`](appendix-b-biological-and-chemical-reference-tables.md) |
+| C | Software Stack | [`appendix-c-software-stack.md`](appendix-c-software-stack.md) |
+| D | Datasets and Benchmarks Index | [`appendix-d-datasets-and-benchmarks-index.md`](appendix-d-datasets-and-benchmarks-index.md) |
+| E | Companion Libraries | [`appendix-e-companion-libraries.md`](appendix-e-companion-libraries.md) |
+| F | Pipeline Cookbook | [`appendix-f-pipeline-cookbook.md`](appendix-f-pipeline-cookbook.md) |
+| G | Wet-Lab, Medicinal-Chemistry, and Synthetic-Biology Glossary for Computational Readers | [`appendix-g-wet-lab-medicinal-chemistry-and-synthetic-biology-glossary-for-computational-readers.md`](appendix-g-wet-lab-medicinal-chemistry-and-synthetic-biology-glossary-for-computational-readers.md) |
+| H | Regulatory and Policy Reference | [`appendix-h-regulatory-and-policy-reference.md`](appendix-h-regulatory-and-policy-reference.md) |
