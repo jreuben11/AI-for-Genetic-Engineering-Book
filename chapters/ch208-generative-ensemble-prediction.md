@@ -16,7 +16,24 @@ The regression target is the Fréchet mean under squared FAPE loss rather than a
 
 Training is two-stage: fine-tune on the PDB, then on molecular dynamics. The MD corpus is ATLAS — 1,390 proteins, three 100 ns replicates each, split 1,265 train / 39 validation / 82 test. A `+Templates` variant conditions on a static structure; a distilled variant predicts the denoised structure in one pass.
 
-On the ATLAS test split, AlphaFlow-MD reaches per-target RMSF Pearson 0.85 against 0.51-0.55 for MSA subsampling at depths 32 to 256, pairwise-RMSD Pearson 0.48 against 0.03-0.22, and root-mean Wasserstein distance 2.61 against 3.62-6.15. Weak-contact Jaccard is 0.62 against 0.30-0.40 (Jing et al., Table 1). The weakest metric is collective motion: PCA cosine similarity exceeds 0.5 on only 44% of targets. Distillation costs accuracy on every metric. Inference is about 70 s per structure against 4 s for MSA subsampling.
+Medians across the 82 test ensembles (Jing et al., Table 1):
+
+| Metric | AlphaFlow-MD | MSA subsampling (32 / 48 / 64 / 256) | AlphaFlow-MD+Templates |
+|---|---|---|---|
+| Pairwise RMSD Pearson $r$ ↑ | 0.48 | 0.03 / 0.12 / 0.22 / 0.15 | **0.94** |
+| Global RMSF $r$ ↑ | 0.60 | 0.13 / 0.23 / 0.29 / 0.26 | **0.91** |
+| Per-target RMSF $r$ ↑ | 0.85 | 0.51 / 0.52 / 0.51 / 0.55 | 0.90 |
+| Root mean $W_2$ distance ↓ | 2.61 | 6.15 / 5.32 / 4.28 / 3.62 | **1.95** |
+| Joint PCA $W_2$ distance ↓ | 2.25 | 5.51 / 4.51 / 3.57 / 3.02 | **1.58** |
+| % targets with PC cosine similarity > 0.5 ↑ | 44 | 15 / 18 / 21 / 21 | 44 |
+| Weak contacts Jaccard ↑ | 0.62 | 0.40 / 0.40 / 0.37 / 0.30 | 0.62 |
+| Transient contacts Jaccard ↑ | 0.41 | 0.23 / 0.26 / 0.27 / 0.27 | **0.47** |
+| Exposed-residue Jaccard ↑ | 0.50 | 0.34 / 0.37 / 0.37 / 0.33 | 0.50 |
+| Exposed-residue MI matrix Spearman $\rho$ ↑ | 0.25 | 0.14 / 0.11 / 0.10 / 0.06 | 0.25 |
+
+The `+Templates` column deserves attention beyond its headline numbers. Conditioning on a static experimental structure nearly doubles the pairwise-RMSD correlation (0.48 to 0.94) and cuts the Wasserstein distance by a quarter, while leaving the two hardest metrics — collective-mode overlap at 44% of targets and the exposure mutual-information correlation at 0.25 — exactly unchanged. Conditioning fixes the *scale* of the predicted fluctuations and does nothing for their *coupling*. This is the empirical case for predicting displacements from a reference structure rather than folding de novo, which is the design choice Gibbs makes explicitly (Ch. 209), and it bounds what that choice buys.
+
+Distillation costs accuracy on every metric. Inference is about 70 s per structure against 4 s for MSA subsampling.
 
 The authors state the governing limitation plainly: evaluation is bounded by ATLAS timescales and they do not assess whether the model captures slower conformational changes. A model trained on 100 ns replicates has seen the fast end of the ensemble and nothing else.
 

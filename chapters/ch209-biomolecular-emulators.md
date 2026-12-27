@@ -6,11 +6,19 @@ An *emulator* is trained to reproduce the output distribution of molecular dynam
 
 BioEmu is a sequence-conditioned denoising diffusion model over a coarse backbone representation (Lewis et al., *Science* 2025, doi 10.1126/science.adv9817; bioRxiv 2024.12.05.626885). The training strategy is the contribution: three sources of supervision, each supplying something the others cannot.
 
-Pretraining on a clustered AlphaFold DB teaches what protein backbones look like. Fine-tuning on more than 200 ms of aggregate all-atom molecular dynamics — including 46 ms over about 1,100 CATH domains — teaches what the fluctuations around those backbones look like. Fine-tuning on more than 750,000 MEGAscale stability measurements (Ch. 218) teaches the relative free energy of folded and unfolded states, which is information no amount of short MD contains, because MD of a stable domain never unfolds it.
+Pretraining on a clustered AlphaFold DB teaches what protein backbones look like. Fine-tuning on over 200 ms of aggregate all-atom molecular dynamics for small-to-medium proteins — of which 46 ms is dedicated to 1,100 CATH domains — teaches what the fluctuations around those backbones look like. Fine-tuning on over 750,000 experimental measurements from the MEGAscale dataset (Ch. 218) teaches the relative free energy of folded and unfolded states, which is information no amount of short MD contains, because MD of a stable domain never unfolds it.
 
-Reported accuracy: free-energy mean absolute error 0.74 kcal/mol on the twelve DESRES fast folders, 0.91 kcal/mol on a seventeen-system CATH test set, and under 0.8 kcal/mol on MEGAscale. Validation covered roughly 100 curated proteins including 34 cryptic-pocket cases, plus Complexin II (134 residues, disordered) and ACE2 (614 residues). Cost: 10,000 structures in minutes to hours on a single GPU, under about one GPU-hour per experiment against 2,000 to more than 100,000 GPU-hours for the reference MD.
+Reported accuracy, with the quantity each figure actually measures:
 
-Those free-energy MAEs are the central claim and deserve care in reading. They are errors in $\Delta G$ between macrostates that the model sampled, computed from sample frequencies. They are not evidence that the full distribution is Boltzmann-weighted, and Ch. 210 documents systems where it is not.
+- **0.74 kcal/mol** mean error between the MD and model **two-dimensional free-energy landscapes** for the DESRES fast folders. This is a landscape comparison in a projected space, not a per-macrostate $\Delta G$ error.
+- **0.91 kcal/mol** free-energy mean error over the converged CATH test set, which is the 17 CATH systems with more than 100 µs of simulation time.
+- **Below 0.8 kcal/mol** mean absolute error against MEGAscale stability.
+
+Validation included 34 curated cases of experimentally validated cryptic-pocket formation, plus Complexin II (134 residues, disordered) and ACE2 (614 residues).
+
+Cost: 10,000 independent structures within minutes to a few hours on a single GPU; for the fast folders specifically, under 1 GPU-minute for chignolin to about 1 GPU-hour for $\lambda$-repressor, against MD costs from 2,000 GPU-hours for chignolin to more than 100,000 for NTL9 — a speedup of four to five orders of magnitude.
+
+Those free-energy errors are the central claim and the projection matters for reading them. An error computed between two-dimensional landscapes is an average over a projected surface, and a model can match a projected landscape while misordering states that the projection collapses together. They are not evidence that the full distribution is Boltzmann-weighted, and Ch. 210 documents systems where it is not.
 
 Three structural limitations shape what BioEmu v1.0 can be used for. It models the backbone, with side chains added post hoc by a packer, so side-chain-governed heterogeneity is outside the model. It handles no protein-protein or protein-ligand interactions. And it emits samples without weights, so any population read off sample frequency is a claim about the model's calibration rather than a measurement.
 
