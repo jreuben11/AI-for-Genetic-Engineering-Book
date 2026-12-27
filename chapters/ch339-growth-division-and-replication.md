@@ -38,14 +38,12 @@ With no segregation mechanism, each plasmid partitions independently, so the pro
 
 ```python
 import numpy as np
-from math import comb
 
 def inheritance_probability(copies_per_plasmid, n_plasmids, n_daughters=2):
     """Random partitioning: probability one daughter gets >=1 of every plasmid.
 
     Each copy goes to a daughter independently with probability 1/n_daughters.
     """
-    p_miss_one = (1.0 / n_daughters) ** 0  # placeholder for clarity
     # probability a given plasmid is absent from a given daughter
     p_absent = (1.0 - 1.0 / n_daughters) ** copies_per_plasmid
     p_complete = (1.0 - p_absent) ** n_plasmids

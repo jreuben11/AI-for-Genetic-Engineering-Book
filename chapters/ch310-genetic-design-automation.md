@@ -186,7 +186,7 @@ Other tools in the GDA space target what Cello does not:
 
 - **iBioSim, SBOLDesigner, Phoenix** — design entry, model generation and analysis over SBOL, including sequential circuits.
 - **Eugene, Pigeon, Owl** — constraint specification and visualization.
-- **CellMincer-class and RBS/promoter design tools** — part-level sequence design against a predictor rather than selection from a library (Ch. 311), which turns technology mapping from discrete selection into continuous optimization.
+- **RBS and promoter design tools** — part-level sequence design against a predictor rather than selection from a library (Ch. 311), which turns technology mapping from discrete selection into continuous optimization.
 - **d-Tailor, DNA Chisel** — multi-objective sequence optimization under hard constraints (restriction sites, repeats, GC, codon usage), the step every flow needs before synthesis.
 
 ```python

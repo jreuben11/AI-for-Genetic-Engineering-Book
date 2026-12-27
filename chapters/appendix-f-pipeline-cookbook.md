@@ -709,4 +709,4 @@ Parameter estimation itself is not in the archive, and should not be: the archiv
 
 ## Pending
 
-Part XII (Ch. 102 to Ch. 108) adds a surveillance shape this appendix does not cover: a pipeline that runs continuously on arriving samples rather than over a fixed cohort, where turnaround time is the binding constraint and a resumed run is the normal case rather than a recovery (Ch. 102). `nf-core/viralrecon` (12 releases) is the released pipeline for the viral assembly and intrahost calling part of it.
+Part XII (Ch. 102 to Ch. 105, Ch. 107, Ch. 108) adds a surveillance shape this appendix does not cover: a pipeline that runs continuously on arriving samples rather than over a fixed cohort, where turnaround time is the binding constraint and a resumed run is the normal case rather than a recovery (Ch. 102). `nf-core/viralrecon` (12 releases) is the released pipeline for the viral assembly and intrahost calling part of it.

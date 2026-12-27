@@ -36,7 +36,7 @@ The first generated genome shown to be functional is a bacteriophage, and the de
 
 After tropism filtering, 100% of Evo 1 and 53.8% of Evo 2 generations remained; after diversification, 10.4% and 17.2%. The tropism filter is simultaneously a functional filter and a containment measure — requiring $\geq$ 60% spike identity to $\Phi$X174 selects for designs that infect *E. coli* C and against designs with altered host range.
 
-**Results.** 302 candidates were curated from ~300 screened designs; 285 were synthesised and assembled, with 17 failing high-complexity DNA synthesis (Ch. 145). Sixteen transformations inhibited growth of *E. coli* C. None of the 285 assemblies inhibited *E. coli* K-12.
+**Results.** 302 candidates were curated from the generated set; 285 were synthesised and assembled, with 17 failing high-complexity DNA synthesis (Ch. 145). Sixteen transformations inhibited growth of *E. coli* C. None of the 285 assemblies inhibited *E. coli* K-12.
 
 **Divergence of the functional set.** Genome lengths were 99-105% of $\Phi$X174. Against their nearest *Microviridae* training genome, the 16 had 67-392 novel mutations and 93.0-98.8% nucleotide identity. Evo-$\Phi$2147 was the most divergent at 392 mutations and 93.0% ANI, below the 95% ANI level that typically delimits a species; Evo-$\Phi$36 shares 96.9% identity with $\Phi$X174. Mutations in 13 genomes could not be traced to any known natural sequence. Nine of the viable genomes had no acquired mutations relative to their synthesised sequences; seven had SNVs or deletions.
 
@@ -54,7 +54,7 @@ The other route to writing genomes is reduction and resynthesis rather than gene
 
 **Recoded genomes.** *E. coli* Syn61 (Fredens et al., *Nature* 2019; Robertson et al., *Science* 2021) compresses the genetic code by removing codons genome-wide, freeing codons for non-canonical amino acids and conferring resistance to phages that depend on the removed tRNAs — a case where the design objective was achieved by systematic substitution rather than by generation (Ch. 345).
 
-The synthesis constraint is binding in all of these. Assembling $10^5$-$10^7$ bp requires hierarchical assembly of synthesised fragments, and every fragment is subject to the constraints of Ch. 145: repeats defeat assembly, extreme GC windows fail synthesis, and 17 of 285 phage genomes failed high-complexity synthesis outright at only 5.4 kb. A generated genome with the statistical properties of a natural genome will contain repeats, because natural genomes do.
+The synthesis constraint is binding in all of these. Assembling $10^5$-$10^7$ bp requires hierarchical assembly of synthesised fragments, and every fragment is subject to the constraints of Ch. 145: repeats defeat assembly, extreme GC windows fail synthesis, and 17 of 302 phage genomes failed high-complexity synthesis outright at only 5.4 kb. A generated genome with the statistical properties of a natural genome will contain repeats, because natural genomes do.
 
 ## What generation would need to achieve
 

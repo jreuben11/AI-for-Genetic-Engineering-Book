@@ -139,7 +139,7 @@ Related lines: multi-conditional diffusion for PROTAC design (DesignMaster, bioR
 
 ## Degrader ADMET
 
-PROTACs typically have molecular weights of 800–1,100 Da, high heavy-atom counts, and many rotatable bonds, placing them beyond rule-of-five space. The ADMET predictors of Ch. 161 are trained on small molecules and do not transfer.
+PROTACs typically have molecular weights of 700–1,100 Da, high heavy-atom counts, and many rotatable bonds, placing them beyond rule-of-five space. The ADMET predictors of Ch. 161 are trained on small molecules and do not transfer.
 
 **Permeability** is the dominant liability. Passive permeation of a molecule this size depends on *chameleonicity* — the ability to adopt compact, intramolecularly hydrogen-bonded conformations in membrane-like environments and extended polar conformations in water. Conformational persistence across an ensemble, rather than compactness at one minimum, is what correlates with passive permeability across PROTAC ensembles (bioRxiv 10.64898/2026.10.05.756765), which makes this a conformer-ensemble problem (Ch. 160) rather than a descriptor problem. The modelling difficulty is compounded by data: public PAMPA measurements are scarce and inconsistent, and assembling a usable set has required LLM-assisted extraction from literature with expert review (arXiv:2610.07998).
 

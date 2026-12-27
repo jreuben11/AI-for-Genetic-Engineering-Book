@@ -27,7 +27,7 @@ Ternary-complex equilibrium, the hook effect, cooperativity $\alpha$ and the pre
 
 ## Degrader-specific developability
 
-Degraders sit in or beyond the bRo5 space: molecular weight 700–1,100 Da, high rotatable-bond count, and two pharmacophores. The resulting properties are poor by conventional criteria and the molecules work anyway, which is why conventional MPO (Ch. 381) must be re-derived for the modality.
+Degraders sit in or beyond the bRo5 space: molecular weight 700–1,100 Da (Ch. 200), high rotatable-bond count, and two pharmacophores. The resulting properties are poor by conventional criteria and the molecules work anyway, which is why conventional MPO (Ch. 381) must be re-derived for the modality.
 
 | Property | Typical degrader | Why it is tolerated or not |
 |---|---|---|

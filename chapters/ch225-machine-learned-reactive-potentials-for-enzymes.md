@@ -102,7 +102,7 @@ Absolute barriers run above experiment throughout, and the paper's own accountin
 
 Stated limitations: the model inherits DFT systematic error; it is untested on strong charge transfer or multiple spin and electronic states (which is Ch. 230's entire subject); long-range electrostatics and polarization are implicit and not modifiable — there is no embedding parameter to adjust, which removes a knob and also removes a correction route; and it remains far slower than a classical force field, so enhanced sampling and its attendant complexities are mandatory rather than optional.
 
-The PETase comparison is worth holding against the QM/MM literature: a QM/MM acylation barrier of 12.1 kcal/mol for FAST-PETase against 16.5 for wild type (Ch. 231) is roughly 50 and 69 kJ/mol, against this work's 79.03 kJ/mol for the wild-type enzyme. Different methods on the same reaction differ by 10-30 kJ/mol, which is the context any single number belongs in.
+The PETase comparison is worth holding against the QM/MM literature: a QM/MM acylation barrier of 12.1 kcal/mol for FAST-PETase against 16.5 for wild type (Ch. 231) is roughly 50 and 69 kJ/mol, against this work's 79.03 kJ/mol for the wild-type enzyme. Comparing wild type against wild type, the methods differ by about 10 kJ/mol; the larger apparent gap comes from differencing a five-mutation variant against wild type, which is a mutational effect and not a method disagreement (Ch. 231).
 
 ## Foundation potentials and their domain
 

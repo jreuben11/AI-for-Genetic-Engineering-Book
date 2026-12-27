@@ -362,4 +362,4 @@ The cost of crossing the boundary is per-call, not per-element, so the rule that
 
 ## Pending
 
-Part XII (Ch. 102 to Ch. 108) contributes no new module. Its lineage assignment and resistance-catalogue work composes `seqkernels::align`, `seqkernels::graph` and `gebook.popgen` as they stand, and its typing schemes are reference data rather than kernels (Appendix D).
+Part XII (Ch. 102 to Ch. 105, Ch. 107, Ch. 108) contributes no new module. Its lineage assignment and resistance-catalogue work composes `seqkernels::align`, `seqkernels::graph` and `gebook.popgen` as they stand, and its typing schemes are reference data rather than kernels (Appendix D).

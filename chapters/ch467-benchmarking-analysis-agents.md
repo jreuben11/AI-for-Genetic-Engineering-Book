@@ -113,7 +113,7 @@ def evidence_dependence_audit(agent, tasks, anonymise_fn, corrupt_fn):
 
 Across the benchmark set the consistent picture:
 
-- No system solves half of a long-horizon, research-scale benchmark; the best mean scores sit between roughly 0.5 and 0.67 with feedback.
+- No system comes near saturating a long-horizon, research-scale benchmark; the best mean scores sit between 0.54 and 0.67 with in-context feedback, so none reaches two-thirds of the available credit.
 - Performance falls on dependent subtasks, so error propagation is a measured cost, not a theoretical one.
 - Feedback helps, which means these systems are substantially better as collaborators with a human correcting them than as autonomous analysts.
 - Failure modes are specific and partly mechanically detectable — substituted filters, memory answers, missing artefacts, broken sample accounting — so the engineering response is checks, not better prompting.
