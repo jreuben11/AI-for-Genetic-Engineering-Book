@@ -218,7 +218,7 @@ Not citation problems. Reported, not fixed. The previous pass found that a bad c
 
 **Figures with no identifier**
 
-- **Ch. 290** carries three figures that could not be confirmed from the source abstract and were left in place: the 282,828-LP count, the 2.7 mmol gDW^-1 h^-1 inter-solver spread, and the attribution of 682,000 LP/s to an A100 specifically, where the source says only "one GPU". Four other figures in the same passage were confirmed. The passage now carries arXiv:2610.14566; before this pass it had none.
+- **Ch. 290's three unconfirmed figures are now verified** against the body of Cumbo, arXiv:2610.14566. All three are the paper's own: "All 282,828 LPs generated during this envelope simulation were computationally certified as optimal and unique"; exact solvers "return divergent, equally valid exchange fluxes that differ by up to 2.7 mmol gDW-1 h-1 for the exact same LP"; and the 682,000 LP/s figure is indeed an A100, the Methods naming an NVIDIA A100-PCIE-40GB. The passage carries the identifier; before this pass it had none. No edit needed.
 - **Ch. 290** also carries "Wang et al. resolve the contradiction" with the 93.8% and 36.5% coexistence figures and no venue or identifier.
 - **Ch. 435** retains "HLA-A*02:01 at roughly 25-30% in European-ancestry populations" with no source.
 - **Ch. 395 and Ch. 200** give PROTAC molecular weight as 700-1,100 Da and 800-1,100 Da respectively, both unsourced, in chapters that now cite each other.
