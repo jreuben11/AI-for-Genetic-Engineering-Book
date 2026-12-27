@@ -112,9 +112,9 @@ The modules receiving concentrated effort, and the specific gap each addresses:
 - **Segregation.** Reconstituting ParABS or an equivalent, or consolidating the genome onto a single replicon. Addresses criterion 5, which bounds everything above it.
 - **Ribosome synthesis.** In vitro ribosome assembly (iSAT-class approaches) coupled to expression, so that translation capacity is regenerated rather than inherited. Addresses criterion 6 and is the hardest item.
 - **Energy autonomy.** Light-driven or substrate-level ATP generation coupled to expression, with enough flux to support translation rather than only to demonstrate the module (Ch. 338).
-- **Metabolic coupling.** Making metabolic state control expression rather than merely power it, so the cell responds to resource scarcity (bioRxiv 10.64898/2026.07.01.735941).
+- **Metabolic coupling.** Making metabolic state control expression rather than merely power it, so the cell responds to resource scarcity (Ch. 338).
 - **Spatial organization.** Condensate organelles and cytoskeletal analogues, which also supply the positioning that segregation and division require (Ch. 327).
-- **Communication and populations.** Signal exchange between compartments, which reduces expression noise relative to isolated vesicles (bioRxiv 10.64898/2026.09.24.754039) and makes consortium behaviour available at this scale (Ch. 353).
+- **Communication and populations.** Signal exchange between compartments, which reduces expression noise relative to isolated vesicles (Ch. 336) and makes consortium behaviour available at this scale (Ch. 353).
 
 What the list shows is that the remaining work is not one breakthrough. Segregation, division and ribosome synthesis are three independent multi-year problems, each with identified candidate solutions and none solved, and the closure condition requires all three plus their integration — which is the content of the assessment that the field is far from the initial conditions rather than close to the finish.
 

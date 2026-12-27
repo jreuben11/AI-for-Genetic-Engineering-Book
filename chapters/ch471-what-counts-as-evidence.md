@@ -116,7 +116,7 @@ The inflation in this literature has identifiable mechanisms, and naming them is
 
 **Selective reporting of splits and metrics.** With many defensible choices and no preregistration, the reported configuration is the best one found. This is why the leakage audits of Ch. 14 found that a large share of claimed improvement does not clear a no-model rule: not because anyone cheated, but because the pipeline from choice to publication selects for the configuration that looks best.
 
-**Baselines implemented by the method's authors.** A baseline tuned less carefully than the method is not a baseline. The measured consequence appears throughout Track H: trivial baselines beat published models whenever someone implements them carefully (Ch. 439's mean-training-delta at 3.5× GEARS; Ch. 423's alignment counts at ρ 0.96 against a trained oracle's 0.018).
+**Baselines implemented by the method's authors.** A baseline tuned less carefully than the method is not a baseline. The measured consequence appears throughout Track H: trivial baselines beat published models whenever someone implements them carefully, and Ch. 473 catalogues the cases.
 
 **Benchmark saturation and silent retirement.** A benchmark is used until models saturate it, then abandoned without the field recording what the saturation meant (Ch. 472).
 

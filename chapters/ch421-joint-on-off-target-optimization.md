@@ -48,7 +48,7 @@ The masking is the important detail. No public cohort carries both validated eff
 
 ## Generative design: searching rather than filtering
 
-Filtering enumerated spacers is limited to spacers that exist in the target window. When the design freedom is larger — choosing among many windows in a gene, designing a spacer for a synthetic target site, or designing paired guides for excision — the problem becomes generation under multi-objective constraints.
+Filtering enumerated spacers is limited to spacers that exist in the target window. When the design freedom is larger — choosing among many windows in a gene, designing a spacer for a synthetic target site, or designing paired guides for excision — the problem becomes generation under multi-objective constraints, in the form Ch. 459 treats generally.
 
 CRISPGen (Malekpouri and Lotfi, *Computational Biology and Chemistry*, 2026) is the clearest recent instance of the architecture this suggests: a conditional latent diffusion model over spacer sequence, with dual critics — one for predicted efficacy, one for predicted off-target burden — supplying a reinforcement-learning signal that steers generation toward the Pareto region. The pattern (latent generative model + learned critics + policy optimization) is the same one used for molecules in Track C and proteins in Track B, and it imports the same vulnerability: the critics are the objective, so the optimizer optimizes the critics.
 

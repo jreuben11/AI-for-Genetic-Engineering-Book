@@ -32,7 +32,7 @@ Four quantities set the ceiling, and none of them is an editing quantity.
 
 The duration row explains most modality choices. A nuclease needs to act once; sustained expression only adds off-target exposure (Ch. 425's guide-independent channel is dose-and-duration dependent) and immunogenicity. So for nuclease editing, a transient modality is strictly better if it can reach the tissue — which is why LNP/mRNA displaced AAV for liver editing, and why RNP electroporation dominates *ex-vivo* cell therapy. AAV retains the indications where transient delivery cannot reach: central nervous system, retina, muscle, and any application needing gene *addition* rather than editing.
 
-The cargo row explains the rest. A prime editor at ~6.3 kb does not fit in AAV at all and requires dual-AAV split-intein reconstitution, which multiplies the dose requirement and adds a reconstitution-efficiency term; base editors at ~5.2 kb are in the same position. This is what drives the compaction campaigns of Ch. 429.
+The cargo row explains the rest. A prime editor at ~6.3 kb does not fit in AAV at all and requires dual-AAV split-intein reconstitution, which multiplies the dose requirement and adds a reconstitution-efficiency term; base editors at ~5.2 kb are in the same position. This is what drives the compaction campaigns of Ch. 429. Ch. 434 reads this table off as a decision procedure for the non-viral vehicles.
 
 ## What is a prediction problem here
 

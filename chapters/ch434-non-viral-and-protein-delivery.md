@@ -84,7 +84,7 @@ The engineering problems are concrete and unsolved at the level AAV has reached:
 
 ## Choosing a modality
 
-The decision is driven by cargo, duration, tissue and dosing:
+The decision is driven by cargo, duration, tissue and dosing, which the modality matrix of Ch. 430 sets out across all four vehicles. Reading it off for the non-viral cases:
 
 - **Transient editor into an accessible cell type, *ex vivo*** → RNP electroporation. Highest efficiency, lowest duration, no vector.
 - **Transient editor into liver, *in vivo*** → LNP/mRNA. Redosable, no pre-existing immunity, hepatic by default.

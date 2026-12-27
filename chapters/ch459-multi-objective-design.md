@@ -159,7 +159,7 @@ What a real specification contains, with the canonical chapter for each.
 
 *Proteins and enzymes:* activity (Ch. 450), selectivity, thermostability, solubility and aggregation propensity, expression yield, immunogenicity (Ch. 435), and for therapeutics the developability panel — viscosity, polyreactivity, chemical liability motifs (deamidation, oxidation, isomerization sites).
 
-*Guide RNAs:* on-target activity (Ch. 419), off-target burden (Ch. 420), repair-outcome precision (Ch. 424), and for therapeutic programmes the absence of off-targets in cancer-associated genes.
+*Guide RNAs:* on-target activity (Ch. 419), off-target burden (Ch. 420), the joint treatment of the two (Ch. 421), repair-outcome precision (Ch. 424), and for therapeutic programmes the absence of off-targets in cancer-associated genes.
 
 *Capsids:* production fitness, target-tissue transduction, off-target-tissue detargeting, pre-existing-antibody evasion, cross-species transfer (Ch. 431, Ch. 432).
 
