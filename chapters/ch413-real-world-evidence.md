@@ -27,7 +27,7 @@ The two omissions that defeat most analyses are **death** and **loss to follow-u
 
 **Healthy-adherer bias** is the one that calibrates the field's credibility. Across multiple randomized trials, patients adherent to *placebo* have substantially lower mortality than non-adherent placebo patients — the coronary drug project found roughly 15% versus 28% five-year mortality for good and poor adherers to placebo, and the association persisted after adjustment for 40 baseline covariates. Adherence is a marker of unmeasured health behaviour that no covariate set captures, and any observational comparison of treated versus untreated inherits it.
 
-**Immortal time bias** arises when the exposure definition requires surviving long enough to be exposed. If "treated" means receiving the drug at any point during follow-up, then treated patients must have survived to that point, and the unexposed person-time before treatment is misclassified. This single error has produced a long series of spurious observational benefits, and it is fully avoidable by the design in Section 3.
+**Immortal time bias** arises when the exposure definition requires surviving long enough to be exposed. If "treated" means receiving the drug at any point during follow-up, then treated patients must have survived to that point, and the unexposed person-time before treatment is misclassified. This single error has produced a long series of spurious observational benefits, and target trial emulation, below, avoids it by construction.
 
 **Depletion of susceptibles** biases prevalent-user designs: patients already tolerating a drug have been selected for not having had an early adverse event, so a prevalent-user cohort understates early harm.
 
