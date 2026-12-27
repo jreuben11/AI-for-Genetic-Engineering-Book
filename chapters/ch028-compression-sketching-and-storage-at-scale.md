@@ -46,9 +46,9 @@ The FM-index (Ch. 17 is canonical for its construction) stores a text in space p
 
 ### The r-index and the move structure
 
-The run-length-encoded BWT has $r$ runs, and for a collection of near-identical genomes $r \ll n$: adding a haplotype adds runs only where it differs. The *r-index* stores the BWT in $O(r)$ space and still supports backward search, which makes pangenome-scale full-text indexing feasible. SPUMONI applies it to matching-statistic computation, which is the structure Sigmoni uses for raw-signal classification (Ch. 25).
+The run-length-encoded BWT has $r$ runs, and for a collection of near-identical genomes $r \ll n$: adding a haplotype adds runs only where it differs. The *r-index* (Gagie, Navarro and Prezza, 2018, 2020) stores the BWT in $O(r)$ space and still supports backward search, sampling the suffix array at run boundaries — two values per run — so that locate works without the $O(n/\text{rate})$ position array of the plain FM-index. This makes pangenome-scale full-text indexing feasible. SPUMONI applies it to matching-statistic computation, which is the structure Sigmoni uses for raw-signal classification (Ch. 25).
 
-The $O(r)$-space win comes with a cache-locality loss: each LF step is a rank query on a compressed structure, which is a dependent chain of random memory accesses. The *move structure* (Nishimoto and Tabei) replaces the rank query with arithmetic. It stores one table row per BWT run holding the run character $c$, its length $\ell$, its BWT offset $p$, the LF-image $\pi$ of the run head, and the index $\xi$ of the run containing $\pi$. An LF step reads one row, jumps via $\pi$, and adds the within-run offset; a "fast-forward" corrects the case where the jump lands in a preceding run. Splitting runs bounds the number of fast-forwards, adding at most $rd - 1$ rows for a parameter $d$.
+The $O(r)$-space win comes with a cache-locality loss: each LF step is a rank query on a compressed structure, which is a dependent chain of random memory accesses. The *move structure* (Nishimoto and Tabei, 2021) replaces the rank query with arithmetic. It stores one table row per BWT run holding the run character $c$, its length $\ell$, its BWT offset $p$, the LF-image $\pi$ of the run head, and the index $\xi$ of the run containing $\pi$. An LF step reads one row, jumps via $\pi$, and adds the within-run offset; a "fast-forward" corrects the case where the jump lands in a preceding run. Splitting runs bounds the number of fast-forwards, adding at most $rd - 1$ rows for a parameter $d$.
 
 **Movi** (Zakeri et al., *iScience*, 2024) implements this. The measured trade is stark.
 
@@ -64,6 +64,23 @@ The $O(r)$-space win comes with a cache-locality loss: each LF step is a rank qu
 | | Movi | 79 GB | |
 
 Movi-default was 30x faster than SPUMONI on the PML task with an index 4.7x larger; its median inner-loop latency was 91 ns against SPUMONI's 2228 ns. Movi's index grew 1.2x from 5 to 94 HPRC haplotypes against SPUMONI's 1.86x, so the gap narrows as the collection becomes more redundant: the move table is already run-structured, while the r-index's auxiliary structures are not.
+
+The pseudo-matching length these structures compute is not the longest exact match, and comparing a PML rate against a MEM rate overstates the speed advantage. On one million short reads the PML corresponded to the longest MEM for 195 of them and for none of the long reads, averaging 22-27% shorter (Li, ropebwt3, 2024). PML is adequate for classification, where only the presence of a long match matters, and not for seeding an alignment.
+
+### Building a run-length index
+
+Construction, not query, is the bottleneck. Prefix-free parsing (Boucher, Gagie, Kuhnle, Langmead, Manzini and Mun, 2019) underlies MONI and Movi but needs more memory than the input sequences, which bounds the collection size a given machine can index at all. `ropebwt3` (Li, *Bioinformatics*, 2024) builds the BWT incrementally instead: compute the partial multi-string BWT of a batch with `libsais`, then merge it into a run-length-encoded B+-tree holding the accumulated BWT, giving $O(n \log r)$ time and $O(r \log r)$ space with no temporary disk and the ability to append genomes to a finished index. On 100 haplotype-resolved human assemblies (about 600 Gb including both strands):
+
+| Tool | Elapsed | Peak RAM | Working disk |
+|---|---|---|---|
+| grlBWT | 8.3 h | 84.8 GB | ~2 TB |
+| ropebwt3 | 20.5 h | 83.0 GB | none |
+| pfp-thresholds | <51.7 h | 788.1 GB | - |
+| metagraph (lossless k-mer) | 16.9 h | 251.0 GB | - |
+
+On 320 HPRC human assemblies ropebwt3 took 81.2 h at 99.2 GB (64.9 h at 170.5 GB with merge and partial construction overlapped), against 23.3 h and 270.4 GB for grlBWT. On 7.33 Tb of AllTheBacteria assemblies it took 25.6 days at 67.3 GB peak, producing a 14.66-trillion-symbol double-strand BWT whose final static index is 27.6 GB. Query throughput against the 100-genome human index on 125 bp short reads was 1758.5 kb/s for SMEMs of 31 bp or longer at 10.6 GB, against 453.2 kb/s and 68.4 GB for MONI and 5894.0 kb/s at 47.6 GB for Movi's pseudo-matching length.
+
+Run-based sampling is not universally the right choice, and the bacterial case shows where it inverts. The standard r-index samples two suffix-array values per run, so for a BWT with 17.6 billion runs it would exceed 200 GB, while an FM-index sampling one position per 8,192 bp of text takes 17.5 GB (Li, 2024). Sampling by run wins only when $r \ll n/\text{rate}$, which holds for a redundant collection of one species and fails for a diverse one.
 
 ### k-mer dictionaries
 

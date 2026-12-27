@@ -167,7 +167,7 @@ Index of all 513 chapters. Chapter numbers follow `ai-for-genetic-engineering-ou
 | 103 | Lineage Definition and Nomenclature | [`ch103-lineage-definition-and-nomenclature.md`](ch103-lineage-definition-and-nomenclature.md) |
 | 104 | Phylodynamics | [`ch104-phylodynamics.md`](ch104-phylodynamics.md) |
 | 105 | Transmission Reconstruction | [`ch105-transmission-reconstruction.md`](ch105-transmission-reconstruction.md) |
-| 106 | Variant Risk Assessment | [`ch106-variant-risk-assessment.md`](ch106-variant-risk-assessment.md) |
+| 106 | Variant Risk Assessment | not written |
 | 107 | Antimicrobial Resistance Prediction | [`ch107-antimicrobial-resistance-prediction.md`](ch107-antimicrobial-resistance-prediction.md) |
 | 108 | Environmental and Wastewater Monitoring | [`ch108-environmental-and-wastewater-monitoring.md`](ch108-environmental-and-wastewater-monitoring.md) |
 

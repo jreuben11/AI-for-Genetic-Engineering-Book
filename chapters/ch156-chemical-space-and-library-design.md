@@ -76,7 +76,7 @@ LE above ~0.3 and LLE above ~5 are conventional targets for a lead. Both inherit
 
 ### Structural alerts
 
-**PAINS** (pan-assay interference compounds) is a set of 480 substructure filters derived by Baell and Holloway from six AlphaScreen HTS campaigns against protein–protein interaction targets. The original paper is explicit that the alerts are assay-specific and frequency-derived. In practice PAINS is applied universally and the resulting flags are over-read: a PAINS hit is a prompt to check for interference mechanisms (redox cycling, aggregation, covalent reaction, fluorescence), not a verdict. Several PAINS classes contain approved drugs. Published reanalyses have found that a substantial fraction of PAINS-flagged compounds are not frequent hitters in ChEMBL.
+**PAINS** (pan-assay interference compounds) is a set of 480 substructure filters derived by Baell and Holloway from six AlphaScreen HTS campaigns, and it is the alert set most often applied as though it were a verdict. Its assay-specific derivation, the approved drugs it flags, and the reanalyses showing that much of what it flags is not promiscuous are in Ch. 378. At the library-design stage the consequence is narrow: flagging a compound is a reason to route it to a separate pool, not to delete it from the design.
 
 Other alert sets: **BRENK** (105 alerts for unwanted functionality in lead compounds), **NIH/MLSMR** filters, **Glaxo/Dundee** hard filters, and the **REOS** property-plus-substructure scheme. RDKit ships all of the common catalogues:
 

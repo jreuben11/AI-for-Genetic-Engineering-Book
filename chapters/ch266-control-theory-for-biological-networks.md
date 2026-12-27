@@ -30,21 +30,9 @@ The **internal model principle** states that a controller achieving asymptotic r
 
 Araujo and Liotta showed that the topological requirement extends to networks of arbitrary size: RPA-capable networks decompose into a small number of module classes — opposer modules, which contain the integral action, and balancer modules, which route it — so the search for RPA topologies is a search over compositions of these, not over arbitrary graphs.
 
-## Antithetic integral feedback
+The integrator the principle demands is hard to build, because a species whose concentration is the time integral of an error must be removed by nothing but the error-correcting reaction, and everything in a growing cell dilutes. The **antithetic integral feedback** motif (Briat, Gupta and Khammash, *Cell Systems* 2016) obtains integral action from the mutual sequestration of two controller species, whose difference integrates the output error and fixes the setpoint at the ratio $\mu/\theta$ of two controller rate constants — a reference production rate and an output sensing rate — independent of every plant parameter. It is the molecular instance the rest of this chapter refers to; the sequestration chemistry, the error that dilution of the controller species reintroduces, and the expression burden are Ch. 331.
 
-The engineering problem is that integration is hard to implement in chemistry: a species whose concentration is the time integral of an error signal must neither degrade nor dilute, and everything in a growing cell dilutes.
-
-The **antithetic integral feedback** motif (Briat, Gupta and Khammash, *Cell Systems* 2016) solves this with sequestration. Two controller species $z_1$ and $z_2$ annihilate each other:
-
-$$\dot{z}_1 = \mu - \eta z_1 z_2, \qquad \dot{z}_2 = \theta\, y - \eta z_1 z_2,$$
-
-where $\mu$ is a constant reference input, $y$ is the output being controlled, and $z_1$ actuates the process. Subtracting:
-
-$$\frac{d}{dt}(z_1 - z_2) = \mu - \theta y,$$
-
-so $z_1 - z_2$ integrates the error $\mu - \theta y$ exactly, regardless of $\eta$ and of every parameter in the process. At steady state the integrator's state is constant, forcing $y^\ast = \mu/\theta$ — the setpoint depends only on the two controller parameters, not on the plant. That is RPA, structurally.
-
-Biological realizations use sigma factor / anti-sigma factor pairs, sense–antisense RNA, or a protein–protease pair; the sequestration reaction must be fast and near-irreversible relative to the process dynamics. The motif was implemented in *E. coli* and shown to deliver robust perfect adaptation of gene expression *in vivo* (Aoki et al., *Nature* 2019), which is the field's cleanest demonstration that a control-theoretic design principle transfers to a living system.
+The principle shows up directly in simulation: a proportional controller and an antithetic integral controller on the same plant, hit with the same step disturbance.
 
 ```python
 import jax
@@ -100,11 +88,11 @@ RPA is not free, and the trade-offs are quantitative.
 
 **Stability and the waterbed effect.** Adding an integrator adds a pole at the origin and 90 degrees of phase lag, which reduces the phase margin. In a loop with transcriptional delay, enough integral gain produces oscillation. Bode's sensitivity integral makes the trade-off formal: for a stable loop with relative degree at least two, $\int_0^\infty \ln|S(j\omega)|\, d\omega = \pi \sum \mathrm{Re}(p_k)$ over unstable poles, so sensitivity suppressed at low frequency must be amplified at some other frequency. A controller that rejects slow disturbances perfectly amplifies fast ones. In biological terms: a circuit that holds its output constant against nutrient shifts will show increased response to fast fluctuations, and that amplification is unavoidable, not a tuning defect.
 
-**Noise.** Analyses of antithetic integral feedback's stochastic behaviour show a trade-off between adaptation speed and output variance: increasing the controller gain tightens the mean setpoint and increases fluctuations, because the controller species themselves are present at low copy number and their sequestration is a noisy process. Deterministic RPA does not imply small variance, and a circuit validated on population means may have large single-cell spread.
+**Noise.** Deterministic RPA is a statement about means. A controller assembled from species at low copy number has an output variance set by its own fluctuations, which the adaptation theorem says nothing about, so stochastic behaviour has to be checked separately at the copy numbers the implementation will have (Ch. 250).
 
 **Burden.** The controller is protein, with the allocation cost of Ch. 251. Fast sequestration requires both controller species at adequate concentration, and a high-gain antithetic controller is expensive.
 
-**PID extensions.** Filo, Kumar and Khammash (*Nature Communications* 2022) constructed a hierarchy of biomolecular proportional-integral-derivative controllers, adding proportional and derivative actions to the antithetic core to improve transient performance — settling time, overshoot, and stability margin — while retaining RPA. Derivative action in chemistry is implemented by an incoherent feedforward branch (Ch. 252), which is the standard trick for differentiating a signal with molecules.
+**PID extensions.** Filo, Kumar and Khammash (*Nature Communications* 2022) constructed a hierarchy of biomolecular proportional-integral-derivative controllers, adding proportional and derivative actions to the antithetic core to improve transient performance — settling time, overshoot, and stability margin — while retaining RPA. Derivative action in chemistry is implemented by an incoherent feedforward branch (Ch. 330), which is the standard trick for differentiating a signal with molecules.
 
 ## Retroactivity and modularity
 

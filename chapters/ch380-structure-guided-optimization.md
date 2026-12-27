@@ -57,16 +57,9 @@ A caution that applies to every water-thermodynamics method: the estimates are s
 
 ## 3. Selectivity through structural divergence
 
-Selectivity is designed against the *differences* between the target site and the anti-target site, which means the anti-target structures are as important as the target's.
+Selectivity is designed against the *differences* between the target site and the anti-target site, which means the anti-target structures are as important as the target's and that an anti-target without a structure cannot be designed against, only measured against. Which differences are exploitable — gatekeeper size, the DFG-out conformational preference, non-conserved allosteric pockets, a non-conserved cysteine — is the subject of Ch. 172.
 
-The kinase case is the worked example. The ATP site is conserved; selectivity comes from non-conserved features:
-
-- **Gatekeeper residue.** Small gatekeepers (Thr, Ala) open the hydrophobic back pocket; large ones (Met, Phe) close it. A back-pocket-occupying inhibitor is automatically selective against the large-gatekeeper subset.
-- **DFG-out / type II binding.** Inhibitors that stabilize the inactive DFG-out conformation exploit a conformational preference that varies across the kinome, giving selectivity that is conformational rather than sequence-based.
-- **Allosteric pockets.** The MEK allosteric site, the ABL myristoyl pocket (asciminib), and the αC-helix-out pockets are non-conserved by construction.
-- **Covalent targeting of a non-conserved cysteine.** The strongest selectivity mechanism available, because it depends on a residue present in only a handful of kinases — the basis of ibrutinib (BTK C481), osimertinib (EGFR C797) and the KRAS G12C inhibitors.
-
-The design procedure is a structural alignment of the binding sites, not the full proteins, followed by identification of positions that differ, followed by a modification that contacts a differing position.
+What the structure supplies is the procedure. Align the binding *sites*, not the full proteins: a global superposition is dominated by the conserved fold and will misregister the pocket by more than the distances that matter here. Then enumerate the positions that differ, and design a modification that contacts one of them. A modification that contacts only conserved positions cannot produce selectivity however much potency it buys, and this is the check worth running before synthesis rather than after.
 
 ```python
 from Bio.PDB import PDBParser, Superimposer
@@ -91,10 +84,14 @@ def binding_site_divergence(target_pdb, antitarget_pdb, target_ligand_resname,
         if np.min(np.linalg.norm(coords[:, None] - lig_coords[None], axis=-1)) < radius:
             site.append(res)
 
-    # Align on CA of the whole chain, then find nearest anti-target residue per site residue
+    # Superimpose on the site's own CAs, not the whole chain: a global fit is
+    # dominated by the conserved fold and misregisters the pocket.
     t_ca = {r.id[1]: r["CA"] for r in t.get_residues() if "CA" in r}
     a_ca = {r.id[1]: r["CA"] for r in a.get_residues() if "CA" in r}
-    shared = sorted(set(t_ca) & set(a_ca))
+    site_ids = {r.id[1] for r in site}
+    shared = sorted(site_ids & set(t_ca) & set(a_ca))
+    if len(shared) < 6:                      # too few equivalences: fall back globally
+        shared = sorted(set(t_ca) & set(a_ca))
     sup = Superimposer()
     sup.set_atoms([t_ca[i] for i in shared], [a_ca[i] for i in shared])
     sup.apply([at for at in a.get_atoms()])

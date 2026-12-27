@@ -70,9 +70,9 @@ Two general lessons: equivariant many-body architectures transfer better than de
 
 The most aggressive current approach abandons the ML/MM partition entirely and treats all atoms with one potential (Gao et al., arXiv:2609.09293). `eSEN-omol`, a UMA-based model trained on OMol25 at $\omega$B97M-V/def2-TZVPD — a higher level than the B3LYP or PBE typical of QM/MM — runs on the whole chain with explicit solvent, up to 54,000 atoms, on 8-32 H200 GPUs, with about 1.0 µs aggregate sampling and roughly 1000× the speed of typical QM/MM.
 
-Validation: force $R^2 = 0.9998$ against $\omega$B97M-V on about 350-atom chorismate mutase clusters with MAE 0.006 eV/Å; C$\alpha$ RMSD below 2 Å over multiple nanoseconds; a hexane dielectric constant of 1.87 ± 0.17 recovered from an NaCl potential of mean force.
+The validation chain is worth copying, because it tests the three things a partition-free potential has to get right. Forces on about 350-atom chorismate mutase clusters along the reaction coordinate matched the $\omega$B97M-V reference at $R^2 = 0.9998$ with MAE 0.006 eV/Å. Unbiased 2 ns simulations of the three enzymes in explicit solvent stayed folded at C$\alpha$ RMSD below 1 Å, and 1FME — a peptide with 14 of 28 residues charged, included precisely because implicit long-range electrostatics are the obvious failure point — stayed within 1.76 Å. And the implicitly encoded long-range behaviour was checked against three independent references: the dipole density correlation function of bulk water, and NaCl potentials of mean force in water and in hexane, the latter giving a hexane dielectric constant of 1.87 ± 0.17 out to 20 Å from a 6 Å model cutoff.
 
-Results and their comparisons:
+Coupled to off-the-shelf enhanced sampling — replica-exchange umbrella sampling, well-tempered metadynamics, OPES and OPES flooding — the results and their comparisons:
 
 | System | Computed $\Delta G^\ddagger$ (kJ/mol) | Reference |
 |---|---|---|
@@ -81,12 +81,16 @@ Results and their comparisons:
 | Same, gas phase | 169.0 | 169.8 QM |
 | PETase acylation (6EQE + BHET, 54k atoms) | 79.03 ± 4.2 | 75.19 ± 0.4 from $k_{\text{cat}}$ |
 | PETase deacylation | 60.72 ± 3.0 | — |
-| NDPK (1KDN, 32k atoms), step 1 | 27.49 ± 1.05 | — |
-| NDPK, rate-limiting step 2 | 73.05 ± 1.86 | 55.6 from $k_{\text{cat}}$; 148.4 prior AM1 cluster |
+| NDPK (1KDN, 32k atoms), step 1, proton hop from doubly protonated His122 | 27.49 ± 1.05 | — |
+| NDPK, rate-limiting step 2, S$_\text{N}$2-like phosphoryl transfer | 73.05 ± 1.86 | 55.6 from $k_{\text{cat}}$; 148.4 prior AM1 cluster |
 
-Predicted $k_{\text{enz}}/k_{\text{water}}$ for chorismate mutase is $3.2 \times 10^7$ against an experimental $10^6$-$10^7$. Two mechanistic findings came out of the ability to sample properly: PETase proceeds in two steps through tetrahedral intermediates, contradicting concerted QM/MM pictures, and Mg$^{2+}$ in NDPK adopted octahedral hexacoordination with no ion-specific corrections.
+Rate constants from OPES flooding give $k_{\text{enz}}/k_{\text{water}} = 3.2 \times 10^7$ for chorismate mutase against an experimental $10^6$-$10^7$, and the kinetic activation energies agree with the thermodynamic barriers to within about 1.5 kJ/mol — two estimates by independent routes, which is the available consistency check on a biased free-energy surface.
 
-Stated limitations: the model inherits DFT systematic error; it is untested on strong charge transfer or multiple spin and electronic states (which is Ch. 230's entire subject); and long-range electrostatics and polarization are implicit and not modifiable — there is no embedding parameter to adjust, which removes a knob and also removes a correction route.
+Three mechanistic findings came out of the ability to sample properly. PETase acylation rather than deacylation is rate-limiting, against the QM/MM study using the same collective variables and umbrella protocol at DFTB3. Both half-reactions proceed in two steps through tetrahedral intermediates, agreeing with the higher-level M06-2X QM/MM work and against the DFTB3 result of a single concerted step — consistent with the general finding that PBE and DFTB3 smooth free-energy surfaces while functionals carrying exact exchange localize charge along the breaking bond. And in NDPK the two-step path displaces a previously hypothesized concerted proton-plus-phosphoryl transfer whose transition state sits about 100 kJ/mol above the reactant, with Mg$^{2+}$ adopting octahedral hexacoordination with no ion-specific corrections.
+
+Absolute barriers run above experiment throughout, and the paper's own accounting of why is the transferable part: $\omega$B97M-V/def2-TZVPD overestimates the chorismate mutase gas-phase barrier by about 10 kJ/mol against DLPNO-CCSD(T)/def2-QZVPPD, which is the size of the enzyme-barrier discrepancy, while the *relative* barrier reduction between water and enzyme differs from experiment by only about 6.5 kJ/mol. The systematic error is in the reference functional and largely cancels in a difference — the same cancellation as in the EMLE case above, and the same operating rule: mechanism, ordering and $\Delta\Delta G^\ddagger$, not absolute $k_{\text{cat}}$. The NDPK comparison is weaker still on the experimental side: $k_{\text{cat}}$ reports the full catalytic cycle, which is diffusion-limited, so 55.6 kJ/mol bounds the chemical barrier from above rather than measuring it. The umbrella-sampling estimate exceeds that bound by about 17 kJ/mol, a roughly fivefold reduction in deviation from the prior AM1 cluster model.
+
+Stated limitations: the model inherits DFT systematic error; it is untested on strong charge transfer or multiple spin and electronic states (which is Ch. 230's entire subject); long-range electrostatics and polarization are implicit and not modifiable — there is no embedding parameter to adjust, which removes a knob and also removes a correction route; and it remains far slower than a classical force field, so enhanced sampling and its attendant complexities are mandatory rather than optional.
 
 The PETase comparison is worth holding against the QM/MM literature: a QM/MM acylation barrier of 12.1 kcal/mol for FAST-PETase against 16.5 for wild type (Ch. 231) is roughly 50 and 69 kJ/mol, against this work's 79.03 kJ/mol for the wild-type enzyme. Different methods on the same reaction differ by 10-30 kJ/mol, which is the context any single number belongs in.
 

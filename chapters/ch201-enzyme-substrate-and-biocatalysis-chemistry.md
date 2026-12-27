@@ -47,7 +47,9 @@ Catalysis is transition-state stabilization. An enzyme binds the transition stat
 The workflow:
 
 1. **Compute the transition state** for the uncatalyzed reaction at an adequate level of theory (Ch. 192 §7 — barriers need 1–2 kcal mol⁻¹, so a semi-local functional is not enough), locating the saddle point and confirming it by a single imaginary frequency and an intrinsic reaction coordinate calculation.
-2. **Build a theozyme**: place idealized catalytic functional groups — a general base, an oxyanion-stabilizing hydrogen-bond donor, a metal, a $\pi$-stacking residue — around the transition state and optimize their positions quantum-mechanically. The result is a geometric specification: distances, angles, and dihedrals between catalytic atoms and transition-state atoms.
+2. **Build a theozyme**: place idealized catalytic functional groups — a general base, an oxyanion-stabilizing hydrogen-bond donor, a metal, a $\pi$-stacking residue — around the transition state and optimize their positions quantum-mechanically. The result is a geometric specification: distances, angles, and dihedrals between catalytic atoms and transition-state atoms, each with a tolerance.
+
+   The alternative provenance is extraction rather than construction: take a characterized active site from the PDB or M-CSA and keep the catalytic residues' functional-group atoms, which fixes the arrangement to one that demonstrably works and restricts the design to chemistry some enzyme already performs. Quantum-chemical construction is the only route for a reaction no natural enzyme catalyzes, and the price is that the arrangement rests on the computed transition state alone: nothing outside the calculation establishes that the groups placed there are sufficient, or that no further group is needed.
 3. **Match the theozyme into a scaffold**, finding backbone positions whose side chains can adopt the prescribed geometry (RosettaMatch and its successors), then design the surrounding sequence.
 4. **Validate** the designed geometry, then the mechanism (Ch. 196 §4), then experimentally.
 
@@ -100,6 +102,8 @@ def check_catalytic_geometry(coords, constraints, tol_dist=0.5, tol_ang=20.0):
             "worst": max(report, key=lambda r: r["deviation"] / r["constraint"].get(
                 "tol", tol_dist if r["constraint"]["type"] == "distance" else tol_ang))}
 ```
+
+Report per-constraint deviations rather than an aggregate RMSD over the catalytic atoms. A design meeting a 1.5 Å mean catalytic RMSD can carry a 2.5 Å error in the general-base geometry alone, which is the difference between a catalyst and a binder, and the aggregate hides exactly that.
 
 Geometric satisfaction is necessary and far from sufficient, which is the central fact about computational enzyme design: designs that satisfy their constraints to within tolerance are typically $10^3$–$10^6$ slower than natural enzymes catalyzing comparable reactions, and directed evolution closes much of the gap without changing the designed geometry much. What evolution adds is the part the design did not specify:
 

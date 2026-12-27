@@ -14,7 +14,7 @@ Four mechanistic facts determine everything downstream:
 
 $$\alpha = \frac{K_d^{\text{binary}}}{K_d^{\text{ternary}}}$$
 
-measures whether the induced interface helps ($\alpha > 1$, positive cooperativity) or fights ($\alpha < 1$). Highly cooperative degraders tolerate weak warheads; non-cooperative ones do not.
+measures whether the induced interface helps ($\alpha > 1$, positive cooperativity) or fights ($\alpha < 1$). Highly cooperative degraders tolerate weak warheads; non-cooperative ones do not. It is measured by comparing the binary and ternary affinities — ITC, SPR, or a TR-FRET ternary assay — and reported values span $\alpha < 0.1$ to $\alpha > 10$.
 
 **The hook effect.** At high degrader concentration, binary complexes with POI and with E3 outcompete the ternary complex, and degradation *falls*. A dose–response curve that turns over at high dose is mechanism, not assay failure, and a single-concentration screen can therefore miss an active degrader entirely. The deterministic three-body equilibrium is textbook; what matters in cells is its stochastic version, where low copy numbers make ternary formation unreliable rather than merely reduced (arXiv:2611.33753).
 
@@ -46,12 +46,24 @@ def ternary_complex(L_tot, P_tot, E_tot, Kd_P, Kd_E, alpha=1.0,
     return p * e * l / denom
 
 doses = np.logspace(-11, -4, 60)
-ternary = np.array([ternary_complex(d, 1e-7, 1e-7, 1e-8, 1e-8, alpha=10)
-                    for d in doses])
-# The maximum of this curve, not its high-dose plateau, is the useful dose:
-# beyond it, binary complexes dominate and degradation falls.
-peak_dose = doses[ternary.argmax()]
+for alpha in (0.3, 1.0, 10.0):
+    tc = np.array([ternary_complex(d, 1e-7, 1e-7, 1e-8, 1e-8, alpha=alpha)
+                   for d in doses])
+    # The maximum of this curve, not its high-dose plateau, is the useful
+    # dose: beyond it, binary complexes dominate and degradation falls.
+    window = doses[tc > 0.5 * tc.max()]
+    print(f"alpha={alpha:>5}: peak at {doses[tc.argmax()]:.2e} M, "
+          f"max [PLE] {tc.max():.2e} M, "
+          f"half-maximal window {window.max() / window.min():.0f}x")
 ```
+
+```text
+alpha=  0.3: peak at 1.08e-07 M, max [PLE] 3.33e-08 M, half-maximal window 7x
+alpha=  1.0: peak at 1.08e-07 M, max [PLE] 5.37e-08 M, half-maximal window 9x
+alpha= 10.0: peak at 1.08e-07 M, max [PLE] 8.19e-08 M, half-maximal window 20x
+```
+
+Cooperativity does not move the peak in this parameterization, where both binary affinities are equal and both proteins are at the same concentration; it raises the peak and widens the dose range around it. That widening is the practical reason to engineer cooperativity rather than merely measure it, since the usable window is bounded above as well as below.
 
 **Lysine presentation.** Ubiquitin transfer needs a surface lysine on the target positioned within reach of the E2 active site in the assembled complex. A stable ternary complex with no accessible lysine in the right place degrades nothing, which is why ternary-complex prediction alone does not predict degradation.
 
@@ -59,9 +71,41 @@ peak_dose = doses[ternary.argmax()]
 
 ## 2. Predicting the ternary complex
 
-Docking a PROTAC is the Ch. 164 problem with every difficulty amplified: two proteins whose relative orientation is unknown, a highly flexible linker, and a quality criterion that is a protein–protein interface rather than a pocket fit. Protein–protein docking with linker-conformer filtering is the classical pipeline; learned approaches now include SE(3)-equivariant ternary complex prediction (arXiv:2502.18875) and diffusion docking for glue-induced complexes (DiffTernary, bioRxiv 10.64898/2026.11.09.765352). Generative sampling with physics-based scoring has been used to reconstruct non-canonical glue interfaces — those lacking a recognizable degron motif — and to predict degrader resistance mutations (arXiv:2612.09095), which is the most functionally meaningful validation available for a predicted interface.
+The structural precedent that makes the prediction worth attempting: the BRD4^BD2^–MZ1–VHL complex (Gadd et al., *Nat Chem Biol* 2017) showed that MZ1's selectivity for BRD4 over BRD2/3, despite a non-selective warhead, comes from protein–protein contacts formed only in the ternary complex. Degrader selectivity can therefore exceed warhead selectivity, which is why a promiscuous warhead is an acceptable starting point and why the interface, not the warhead, is the object to predict.
 
-Co-folding models (Ch. 166) are now routinely applied to these systems. The caution from Ch. 167 applies with extra force: **a predicted glue-induced structure establishes neither cooperativity nor selectivity nor degradation.** It is a geometric hypothesis. Cooperativity is a thermodynamic quantity requiring the binary and ternary affinities; selectivity requires the same calculation against every other protein the remodelled E3 surface might recognize; degradation requires lysine geometry, kinetics, and a cell. Reporting a predicted ternary structure as evidence of a degrader is the field's characteristic overclaim.
+Docking a PROTAC is the Ch. 164 problem with every difficulty amplified: two proteins whose relative orientation is unknown, a highly flexible linker, and a quality criterion that is a protein–protein interface rather than a pocket fit. Protein–protein docking with linker-conformer filtering is the classical pipeline — PRosettaC and the Ciulli-group protocols implement it, and the linker-span filter is its discriminating step because it is geometrically exact where the scoring function is not:
+
+```python
+import numpy as np
+
+def linker_feasible(target_exit_vector, ligase_exit_vector, linker_atoms,
+                    max_extension_per_atom=1.25, min_fraction=0.4):
+    """Can a linker of N heavy atoms span the two attachment points in this
+    docked pose? Upper bound is near-fully-extended; lower bound reflects
+    that a collapsed linker is entropically and sterically penalized."""
+    d = np.linalg.norm(np.asarray(target_exit_vector) -
+                       np.asarray(ligase_exit_vector))
+    max_span = linker_atoms * max_extension_per_atom
+    return {
+        "attachment_distance_A": float(d),
+        "max_span_A": max_span,
+        "feasible": min_fraction * max_span <= d <= max_span,
+        "extension_fraction": float(d / max_span) if max_span else None,
+    }
+
+def screen_poses(poses, linker_atoms):
+    """Filter docked target-ligase poses by linker geometry before scoring,
+    which is far cheaper than scoring them."""
+    return [p for p in poses
+            if linker_feasible(p["target_exit"], p["ligase_exit"],
+                               linker_atoms)["feasible"]]
+```
+
+The `extension_fraction` is the design handle: poses requiring near-full extension (>0.9) are strained and usually disappear on resampling, while poses at 0.5–0.8 survive. A further structural point constrains how any of these outputs should be read — degrader ternary complexes are ensembles, a crystal structure resolves one member, and a single predicted pose misrepresents the system, so the useful output of a sampling protocol is a scored ensemble.
+
+Learned approaches now include SE(3)-equivariant ternary complex prediction (arXiv:2502.18875) and diffusion docking for glue-induced complexes (DiffTernary, bioRxiv 10.64898/2026.11.09.765352). Generative sampling with physics-based scoring has been used to reconstruct non-canonical glue interfaces — those lacking a recognizable degron motif — and to predict degrader resistance mutations (arXiv:2612.09095), which is the most functionally meaningful validation available for a predicted interface.
+
+Co-folding models (Ch. 166) are now routinely applied to these systems, on a training set containing few degrader ternary complexes and with no established performance figure on them. The caution from Ch. 167 applies with extra force: **a predicted glue-induced structure establishes neither cooperativity nor selectivity nor degradation.** It is a geometric hypothesis. Cooperativity is a thermodynamic quantity requiring the binary and ternary affinities; selectivity requires the same calculation against every other protein the remodelled E3 surface might recognize; degradation requires lysine geometry, kinetics, and a cell. Reporting a predicted ternary structure as evidence of a degrader is the field's characteristic overclaim.
 
 Experimental ground truth is correspondingly valuable and scarce. Native mass spectrometry resolves ternary stoichiometry and shows that linker length and warhead identity affect the complex differently (bioRxiv 10.64898/2026.09.29.755516), and curated MD atlases of cereblon neosurface organization across glue complexes (bioRxiv 10.64898/2026.12.14.774073) give the structural reference that model evaluation needs.
 

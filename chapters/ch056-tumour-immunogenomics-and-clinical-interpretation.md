@@ -60,21 +60,9 @@ The defaults encode the field's assumptions: a 500 nM IC50 binding threshold, a 
 
 ### What fraction of predicted neoantigens is real
 
-TESLA pooled predictions from 28 teams (25 analysed) across six patients, three with metastatic melanoma and three with NSCLC, and tested 608 top-ranked peptides for immunogenicity. Thirty-seven, or 6 percent, were immunogenic; the median team had 51 peptides tested and 3 immunogenic (Wells et al., *Cell* 2020, PMC7652061). That 6 percent is the number against which any claimed improvement in neoantigen prediction must be measured, and it is a rate among peptides the teams ranked at the top, not among all candidates.
+Six percent, measured prospectively: the TESLA consortium tested 608 top-ranked peptides from 25 pipelines across six patients and found 37 immunogenic (Wells et al., *Cell* 2020, PMC7652061). The benchmark, the threshold set it derived and the precision each stage of that filter buys are (Ch. 404). The rate applies to peptides the teams ranked at the top, not to all candidates, so it is an upper bound on what a pipeline's output is worth rather than a base rate.
 
-The features separating immunogenic from non-immunogenic peptides, with the thresholds the consortium derived:
-
-| Feature | Threshold for immunogenicity | What it measures |
-| --- | --- | --- |
-| Binding affinity | below 34 nM | far stricter than the conventional 500 nM |
-| Binding stability | above 1.4 h | pMHC complex half-life, not affinity |
-| Tumour abundance | above 33 TPM | the most common reason immunogenic peptides were filtered out |
-| Agretopicity | below 0.1 | mutant over wild-type binding affinity ratio |
-| Foreignness | above $10^{-16}$ | similarity to known pathogen epitopes |
-
-Ranking by binding affinity alone gave precision below 20 percent. Filtering on the presentation features (affinity, stability, abundance) raised optimal precision to about 50 percent at 55 percent recall. Adding the recognition criterion (agretopicity below 0.1 or foreignness above $10^{-16}$, odds ratio 14.3) raised precision above 70 percent at 45 percent recall, filtering out 98 percent of non-immunogenic peptides.
-
-Three failure modes follow directly. The 34 nM affinity threshold is a sixteen-fold tightening of the conventional cutoff, so any pipeline using 500 nM is operating at precision below 20 percent by construction. The 33 TPM abundance threshold is high: a neoantigen in a gene expressed at 5 TPM is unlikely to be immunogenic but is also unlikely to be filtered out by a pipeline using the default `--expn-val 1.0`, and abundance was the most common reason a genuinely immunogenic peptide was discarded, so the threshold trades recall for precision in both directions. Agretopicity requires a wild-type affinity prediction, so it inherits the predictor's error on the wild-type peptide as well as the mutant, and it is undefined for frameshift and fusion neoantigens that have no wild-type counterpart.
+Two of those thresholds contradict the defaults above. The 34 nM affinity cutoff is roughly fifteen-fold tighter than the conventional 500 nM, so a pipeline left at the default selects in the regime where affinity ranking has almost no precision. And a neoantigen in a gene expressed at 5 TPM passes `--expn-val 1.0` unchallenged while falling far below the 33 TPM at which immunogenicity becomes likely, so the default expression filter is not doing the work the data says it should.
 
 ## HLA typing
 

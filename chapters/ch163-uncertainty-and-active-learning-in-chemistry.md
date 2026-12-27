@@ -1,16 +1,10 @@
 # Chapter 163 - Uncertainty and Active Learning in Chemistry
 
-A molecular property model's point prediction is only half the output a project can use. The other half is how much to trust it, because the decision it feeds — synthesize or not, measure or not — is a decision under a budget. This chapter covers calibrated uncertainty, the distribution-free guarantees available, and the acquisition strategies that turn uncertainty into a compound-selection policy.
+A molecular property model's point prediction is only half the output a project can use. The other half is how much to trust it, because the decision it feeds — synthesize or not, measure or not — is a decision under a budget, and a compound selected on an overconfident prediction costs a synthesis slot that a better-calibrated model would have spent elsewhere.
 
 ## 1. Decomposing the uncertainty
 
-Split predictive variance into two parts:
-
-$$\underbrace{\mathrm{Var}[y \mid x]}_{\text{total}} = \underbrace{\mathbb{E}_\theta\!\left[\sigma^2(x;\theta)\right]}_{\text{aleatoric}} + \underbrace{\mathrm{Var}_\theta\!\left[\mu(x;\theta)\right]}_{\text{epistemic}}$$
-
-**Aleatoric** uncertainty is assay noise and label error: irreducible by more data at the same assay. For public bioactivity data it is 0.5–0.7 log units (Ch. 157), and it sets the floor on achievable RMSE.
-
-**Epistemic** uncertainty is model ignorance: reducible by labelling the right compounds. This is the quantity active learning exploits, and separating it from aleatoric noise is the whole point of the decomposition — acquiring compounds in a region with high aleatoric noise buys nothing.
+Predictive variance splits into an aleatoric term, $\mathbb{E}_\theta[\sigma^2(x;\theta)]$, and an epistemic term, $\mathrm{Var}_\theta[\mu(x;\theta)]$ (Ch. 475). The chemistry-specific content is what each term is made of. Aleatoric uncertainty here is assay noise and label error, which for public bioactivity data runs at 0.5–0.7 log units (Ch. 157) and sets the floor on achievable RMSE; no amount of additional ChEMBL data moves it. Epistemic uncertainty is reducible by labelling the right compounds, and it is the only term active learning can exploit — acquiring compounds in a region with high aleatoric noise buys nothing, which is why the estimators below are judged on whether they separate the two rather than on whether they produce a number.
 
 ## 2. Estimators
 
@@ -112,45 +106,9 @@ A study of calibrated uncertainty across 22 TDC ADMET datasets (arXiv:2611.09373
 
 ## 4. Conformal prediction
 
-Conformal prediction converts any point predictor into interval or set predictions with a finite-sample marginal coverage guarantee, assuming only exchangeability. This is the only uncertainty construct in the field with a theorem.
+Split conformal prediction converts any point predictor into intervals with a finite-sample marginal coverage guarantee under exchangeability, and the variance-normalized score $s_i = |y_i - \hat\mu(x_i)| / \hat\sigma(x_i)$ is the form to deploy, since constant-width intervals carry no triage information (Ch. 475). Mondrian stratification by scaffold, cluster or predicted-uncertainty bin is the chemistry-appropriate taxonomy, and it is where the minimum calibration size per stratum binds.
 
-**Split (inductive) conformal regression.** Hold out a calibration set of size $n$. Compute non-conformity scores $s_i = |y_i - \hat\mu(x_i)|$, take
-
-$$\hat q = \text{the } \left\lceil (n+1)(1-\alpha) \right\rceil \text{-th smallest } s_i,$$
-
-and predict $[\hat\mu(x) \pm \hat q]$. Then $\mathbb{P}(y \in \hat C(x)) \ge 1 - \alpha$.
-
-**Normalized (Mondrian) conformal.** Constant-width intervals are useless for compound triage. Normalize by the heuristic uncertainty, $s_i = |y_i - \hat\mu(x_i)| / \hat\sigma(x_i)$, so interval width tracks $\hat\sigma$. This is the construction to use: the guarantee is preserved and the intervals become informative.
-
-```python
-import numpy as np
-
-class NormalizedConformal:
-    def __init__(self, alpha=0.1):
-        self.alpha, self.q = alpha, None
-
-    def calibrate(self, mu_cal, sigma_cal, y_cal):
-        s = np.abs(y_cal - mu_cal) / np.maximum(sigma_cal, 1e-9)
-        n = len(s)
-        k = int(np.ceil((n + 1) * (1 - self.alpha)))
-        if k > n:
-            raise ValueError(f"need n >= {int(np.ceil(1/self.alpha)) - 1} "
-                             f"calibration points for alpha={self.alpha}")
-        self.q = np.sort(s)[k - 1]
-        return self
-
-    def interval(self, mu, sigma):
-        h = self.q * np.maximum(sigma, 1e-9)
-        return mu - h, mu + h
-```
-
-Three properties to keep straight:
-
-- **Coverage is marginal, not conditional.** A 90% conformal predictor covers 90% of test compounds overall; it may cover 99% of the easy ones and 60% of a novel scaffold. Mondrian conformal with groups defined by scaffold, cluster or predicted-uncertainty bin recovers approximate conditional coverage per group, at the cost of needing enough calibration points per group.
-- **Exchangeability is the assumption, and chemistry violates it.** A calibration set drawn from a screening library and a test set from a new series are not exchangeable. Conformal prediction under label shift and covariate shift requires reweighting; the molecular-property formulation is developed in arXiv:2608.17678.
-- **The minimum calibration size is $\lceil 1/\alpha \rceil - 1$.** For $\alpha = 0.05$ that is 19 points; the guarantee is vacuous below it.
-
-For classification, conformal produces prediction *sets* — possibly empty (the compound conforms to no class) or containing both labels (ambiguous). Empty and full sets are informative outputs, and collapsing them to a single label discards the information.
+The assumption is what chemistry breaks. A calibration set drawn from a screening library and a test set from a new series are not exchangeable, and the failure is not subtle: coverage on a novel scaffold can sit far below nominal while marginal coverage is exact. Conformal prediction under covariate and label shift requires reweighting, and the molecular-property formulation is developed in arXiv:2608.17678.
 
 ## 5. Active learning
 
@@ -168,22 +126,13 @@ For **model improvement** (building a predictive model):
 - *Query by committee*: maximize ensemble disagreement.
 - *Expected model change / BAIT / BADGE*: maximize the expected gradient norm or its Fisher-information analogue; handles batching natively by selecting a diverse spanning set in gradient space.
 
-For **optimization** (finding the best compound):
-- *Greedy / exploitation*: maximize $\hat\mu(x)$. Surprisingly hard to beat when the model is decent and the budget is small, which is the usual pharma regime.
-- *Upper confidence bound*: $\hat\mu(x) + \kappa \hat\sigma(x)$.
-- *Expected improvement*: $\mathbb{E}[\max(0, y - y^*)]$, closed form under a Gaussian predictive.
-- *Thompson sampling*: draw $\tilde f$ from the posterior and take its argmax. Natively parallel — draw $B$ samples for a batch of $B$ — and the method of choice for synthon-space search at scale (Ch. 169).
+For **optimization** (finding the best compound), the standard acquisitions — greedy exploitation, upper confidence bound, expected improvement, Thompson sampling — and the batch constructions that keep them from collapsing onto one point are treated in Ch. 454. Two bear on chemistry specifically. Greedy exploitation is hard to beat at the budget a pharma project actually has, so it is the baseline any acquisition must clear. And Thompson sampling is the method of choice for synthon-space search at scale (Ch. 169), because $B$ posterior draws give a batch of $B$ with no further machinery and the pool is far too large to optimize an acquisition surface over.
 
 ```python
 import numpy as np
-from scipy.stats import norm
+from rdkit import DataStructs
 
-def expected_improvement(mu, sigma, best, xi=0.01):
-    s = np.maximum(sigma, 1e-9)
-    z = (mu - best - xi) / s
-    return (mu - best - xi) * norm.cdf(z) + s * norm.pdf(z)
-
-def batch_select(mu, sigma, fps, best, k=96, kappa=1.0, div_thresh=0.7):
+def batch_select(mu, sigma, fps, k=96, kappa=1.0, div_thresh=0.7):
     """UCB with a diversity constraint: no two picks above `div_thresh` Tanimoto."""
     score = mu + kappa * sigma
     order = np.argsort(-score)

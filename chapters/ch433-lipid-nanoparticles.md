@@ -2,23 +2,11 @@
 
 An LNP is a four-component formulation that encapsulates nucleic acid, is taken up by endocytosis, and releases its cargo into the cytosol when the endosome acidifies. It delivered the COVID-19 mRNA vaccines and the first systemic *in-vivo* CRISPR therapy, and it is the default modality for liver editing. Its design problem is unlike capsid engineering: the search space is chemistry × composition × process rather than sequence, the structure-activity relationship is non-additive across those axes, and the key functional step — endosomal escape — is both rate-limiting and almost never measured directly.
 
-## Composition and what each component does
+## What the design variables are
 
-**Ionizable lipid** (~50 mol%) is the active component. It carries a tertiary amine with a pKa near 6.5: neutral at physiological pH 7.4, which limits circulation toxicity and complement activation, and protonated in the acidifying endosome, where the resulting cationic charge drives fusion with anionic endosomal lipids and membrane destabilization. The apparent pKa of the formulated particle, not of the free lipid, is the predictive quantity, and the window for hepatic delivery is narrow — roughly 6.2-6.8, with activity falling sharply outside it.
+Four components at a molar ratio near 50 : 38.5 : 10 : 1.5 — ionizable lipid, cholesterol, helper phospholipid, PEG-lipid — with the apparent pKa of the formulated particle the dominant parameter; the chemistry of each component, the structure–activity relationships over them, and the ApoE-driven corona that makes the liver the default destination are (Ch. 203).
 
-**Helper phospholipid** (~10 mol%; DSPC, or DOPE) sets bilayer phase behaviour. DOPE favours the inverted hexagonal phase and generally improves endosomal escape; DSPC gives more stable particles. The choice interacts with the ionizable lipid's own geometry, which is one of the non-additive couplings.
-
-**Cholesterol** (~38.5 mol%) fills packing defects and modulates membrane fluidity. Cholesterol analogues with modified sterol rings alter endosomal trafficking and have produced measurable delivery gains, which is a reminder that the "structural" components are not inert.
-
-**PEG-lipid** (~1.5 mol%) controls particle size during formation and provides steric stabilization in circulation. It is also the component that limits repeat dosing, because anti-PEG antibodies drive accelerated blood clearance, and the component most implicated in immediate hypersensitivity reactions. PEG molar fraction has an outsized effect on size and on biodistribution relative to its small share of the formulation.
-
-**Process** matters as much as composition. Microfluidic mixing of an ethanolic lipid phase with an aqueous nucleic-acid phase at a specified flow-rate ratio and total flow rate determines particle size, polydispersity and encapsulation efficiency. The same four lipids at the same ratios, mixed differently, are a different particle.
-
-## The protein corona and why the liver
-
-Systemically administered LNPs adsorb serum proteins. Apolipoprotein E binds preferentially to many ionizable-lipid formulations and is recognized by hepatic LDL receptor, so ApoE adsorption is the mechanism of hepatocyte tropism. This is why liver delivery is easy and everything else is hard: the default biodistribution is set by a serum protein, not by a targeting ligand.
-
-Selective organ targeting (SORT) exploits this by adding a fifth, charged lipid: a permanently cationic lipid shifts delivery to lung, an anionic lipid to spleen, with the shift attributable to a change in corona composition rather than to receptor engagement. The effect is reproducible and striking, and the mechanistic account — which corona proteins and which receptors — remains incomplete, which is why extrahepatic LNP design is still largely empirical.
+Two additions to that account define what a model here is fitted to. Process is a design variable rather than a nuisance: microfluidic mixing of an ethanolic lipid phase with an aqueous nucleic-acid phase at a given flow-rate ratio and total flow rate sets size, polydispersity and encapsulation efficiency, so the same four lipids at the same ratios, mixed differently, are a different particle. And organ selectivity is reachable by composition alone — a fifth, permanently charged lipid shifts delivery to lung or spleen by changing the corona — with no mechanistic account of which proteins and which receptors carry the shift, so extrahepatic design is an empirical search over composition, which is what makes an interpretable model more useful here than a more accurate opaque one.
 
 ## High-throughput barcoded screens
 
@@ -100,8 +88,8 @@ Grouping on the ionizable lipid is this field's version of the grouping problem 
 
 Ionizable lipids are surfactants, and potency correlates with membrane disruption. Cytotoxicity is therefore a co-objective rather than a constraint to be checked afterwards, and until recently it was data-poor relative to potency — a public cytotoxicity dataset for ionizable LNPs, released specifically to support data-driven safe design, is the kind of resource that changes which objective can be modelled. Lipid biodegradability (ester linkages that hydrolyse) was the chemical response to the same problem and is now standard in clinical-stage lipids.
 
-The immunological axis is separate: LNP-mediated complement activation-related pseudoallergy, anti-PEG responses, and the intrinsic adjuvanticity of ionizable lipids, which is desirable in a vaccine and undesirable in a repeat-dosed therapeutic.
+The immunological axis is separate: LNP-mediated complement activation-related pseudoallergy, anti-PEG antibodies that drive accelerated blood clearance and so cap repeat dosing — the PEG-lipid being also the component most implicated in immediate hypersensitivity reactions — and the intrinsic adjuvanticity of ionizable lipids, which is desirable in a vaccine and undesirable in a repeat-dosed therapeutic.
 
 ## What is not modelled
 
-Endosomal escape, which is the rate-limiting step, is measured by few groups and by indirect methods (galectin recruitment assays, split-fluorophore cytosolic reporters). Published efficiency estimates put cytosolic release at a low single-digit percentage of internalized cargo. No formulation model in the literature predicts escape efficiency as such; models predict functional delivery, which is the product of uptake and escape, and therefore cannot say which to improve. This is the measurement that would most change LNP design, and the argument for it is the same one as for capsids: the field optimizes what it can measure, and the step it cannot measure is the one that limits it.
+Endosomal escape, which is the rate-limiting step and releases only a few percent of internalized cargo (Ch. 203), is measured by few groups and by indirect methods (galectin recruitment assays, split-fluorophore cytosolic reporters). No formulation model in the literature predicts escape efficiency as such; models predict functional delivery, which is the product of uptake and escape, and therefore cannot say which to improve. This is the measurement that would most change LNP design, and the argument for it is the same one as for capsids: the field optimizes what it can measure, and the step it cannot measure is the one that limits it.

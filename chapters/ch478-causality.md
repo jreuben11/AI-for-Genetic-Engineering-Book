@@ -62,13 +62,17 @@ Reporting the power alongside the network is the discipline that distinguishes "
 
 ## Instrumental variables and Mendelian randomization
 
-When a controlled intervention is impossible — human biology, most of the time — a natural experiment can substitute. An instrument *Z* is a variable that affects the exposure *X*, affects the outcome *Y* only through *X* (the exclusion restriction), and shares no confounder with *Y*. Given one, the causal effect of *X* on *Y* is the ratio of the *Z*-*Y* association to the *Z*-*X* association.
+When a controlled intervention is impossible — human biology, most of the time — a natural experiment can substitute. An instrument *Z* must satisfy three conditions: **relevance**, *Z* predicts the exposure *X*; **independence**, *Z* shares no confounder with the outcome *Y*; and the **exclusion restriction**, *Z* affects *Y* only through *X*. Given one, the causal effect of *X* on *Y* is the Wald ratio of the two marginal associations,
+
+$$\hat{\beta}_{\text{IV}} = \frac{\hat{\beta}_{Z \to Y}}{\hat{\beta}_{Z \to X}},$$
+
+combined across instruments by inverse-variance weighting. The first two conditions are checkable from data; the third is not, and it is where the design fails.
 
 **Mendelian randomization** uses germline genetic variants as instruments, on the argument that alleles are randomized at meiosis and precede the outcome. It is the best-developed causal-inference method in human genetics and its assumptions fail in identifiable ways.
 
-**Pleiotropy** is the main one: a variant affecting the outcome through a path other than the exposure violates the exclusion restriction. Multiple instruments allow detection — under the null of no pleiotropy, per-instrument effect ratios should agree — and the robust estimators each make a different assumption about the pleiotropy's distribution: MR-Egger allows a directional component and estimates it as an intercept; the weighted median is consistent if over half the weight comes from valid instruments; the mode-based estimator if the largest cluster is valid.
+**Pleiotropy** is the main one: a variant affecting the outcome through a path other than the exposure violates the exclusion restriction. Multiple instruments allow detection — under the null of no pleiotropy, per-instrument effect ratios should agree — and the robust estimators each make a different assumption about the pleiotropy's distribution: MR-Egger allows a directional component and estimates it as an intercept; the weighted median is consistent if over half the weight comes from valid instruments; the mode-based estimator if the largest cluster is valid; MR-PRESSO tests individual instruments for outlying ratios, removes them and re-estimates, which assumes the outliers are the pleiotropic ones and not the informative ones. None of these is a free check — MR-Egger in particular has very low power with few instruments, so a non-significant intercept from five instruments is not evidence that the exclusion restriction holds.
 
-**Population stratification** creates variant-outcome associations through ancestry; **linkage disequilibrium** means the instrument may tag a different causal variant; **winner's curse** inflates instrument-exposure effects estimated in the same sample as the instrument's discovery, biasing the ratio.
+**Population stratification** creates variant-outcome associations through ancestry; **linkage disequilibrium** means the instrument may tag a different causal variant, and correlated instruments also violate the independence that inverse-variance weighting assumes, so the generalized estimator with the LD matrix in the weighting is required or the precision is overstated; **winner's curse** inflates instrument-exposure effects estimated in the same sample as the instrument's discovery, biasing the ratio.
 
 ```python
 import numpy as np

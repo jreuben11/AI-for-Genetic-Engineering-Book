@@ -24,65 +24,9 @@ Two shifts in framing are worth noting. Systematic pathway comparison over the *
 
 ## 2. Thermodynamic feasibility
 
-A proposed pathway is infeasible if no achievable set of metabolite concentrations makes every step proceed forward. This is checked at two levels, and only the second is meaningful.
-
-**Per-reaction**: the standard transformed Gibbs energy $\Delta_r G'^\circ$ at pH, ionic strength, and temperature. Estimated by **group contribution** (decomposing the molecule into groups with fitted energies) or the **component contribution method** (Noor et al. 2013, PLoS Comput. Biol. 9:e1003098), which combines measured reactant formation energies where available with group contribution for the remainder and — importantly — returns a covariance matrix, so every estimate carries uncertainty. eQuilibrator is the standard implementation. For novel metabolites with no measured data the uncertainty is tens of kJ mol⁻¹, large enough to flip a sign, and learned estimators (dGPredictor and GNN-based approaches, bioRxiv 10.1101/2024.01.15.575679) target exactly that regime.
-
-**Per-pathway**: the **max-min driving force** (Noor et al. 2014, PLoS Comput. Biol. 10:e1003483). Choose metabolite concentrations within physiological bounds so as to maximize the smallest thermodynamic driving force across the pathway. The result is a single number: the driving force available to the pathway's worst step. If it is near zero or negative, the pathway has a bottleneck that no amount of enzyme can overcome, because the step is at equilibrium.
-
-```python
-import numpy as np
-from scipy.optimize import linprog
-
-R_KJ = 8.314e-3            # kJ / (mol K)
-
-def max_min_driving_force(S, dG0, T=298.15, c_min=1e-6, c_max=1e-2,
-                          fixed=None):
-    """Max-min driving force. S: stoichiometric matrix [n_metabolites, n_reactions]
-    with reactions oriented in the forward (production) direction; dG0: standard
-    transformed Gibbs energies [n_reactions], kJ/mol. fixed: {metabolite_index:
-    concentration in M} for species held at known values (water, H+, cofactor ratios).
-
-    Variables are x = [ln c_1..ln c_n, B]; maximize B subject to
-        dG0_j + RT * sum_i S_ij ln c_i <= -B   for every reaction j.
-    Returns B in kJ/mol: the driving force of the pathway's worst step.
-    """
-    S = np.asarray(S, float)
-    dG0 = np.asarray(dG0, float)
-    n_met, n_rxn = S.shape
-    RT = R_KJ * T
-
-    # A_ub @ x <= b_ub
-    A_ub = np.hstack([RT * S.T, np.ones((n_rxn, 1))])
-    b_ub = -dG0
-
-    lo = np.full(n_met, np.log(c_min))
-    hi = np.full(n_met, np.log(c_max))
-    for i, c in (fixed or {}).items():
-        lo[i] = hi[i] = np.log(c)
-    bounds = list(zip(lo, hi)) + [(None, None)]
-
-    res = linprog(c=np.concatenate([np.zeros(n_met), [-1.0]]),
-                  A_ub=A_ub, b_ub=b_ub, bounds=bounds, method="highs")
-    if not res.success:
-        return {"feasible": False, "mdf": None, "message": res.message}
-
-    ln_c, B = res.x[:n_met], res.x[-1]
-    dG = dG0 + RT * (S.T @ ln_c)
-    return {
-        "feasible": B > 0,
-        "mdf": float(B),                       # kJ/mol; > ~3 is comfortable
-        "concentrations_M": np.exp(ln_c),
-        "dG_per_reaction": dG,
-        "bottlenecks": np.flatnonzero(np.isclose(dG, -B, atol=1e-6)),
-    }
-```
-
-The bottleneck reactions are the ones at exactly $-B$: every other step has slack, and these are where the pathway must be redesigned rather than the enzyme improved. Because $\Delta_r G'^\circ$ carries uncertainty, the honest output is the MDF distribution over sampled $\Delta_r G'^\circ$ from the component-contribution covariance, not a point value.
+A proposed pathway is infeasible if no achievable set of metabolite concentrations makes every step proceed forward. Per-reaction screening on $\Delta_r G'^\circ$ alone is not that check, because consecutive mildly endergonic steps can each be rescued by a concentration profile that no single profile satisfies simultaneously; the pathway-level criterion is the max-min driving force, and both it and the component-contribution estimation of $\Delta_r G'^\circ$ with its covariance are developed in Ch. 249. A retrobiosynthetic enumeration should run MDF with cofactor ratios pinned before any route is costed or handed to an enzyme-selection step, because it is the cheapest filter available and it removes a large fraction of stoichiometrically valid routes.
 
 Several lines address the problem as combinatorial optimization rather than evaluation of given routes: mixed-integer linear programming over hypergraph flows finds thermodynamically favourable pathways in a reaction network directly (arXiv:2411.15900), and the same machinery extended with kinetic annotation finds pathways guided by energy barriers (arXiv:2504.10609). For a specific case, the systematic free-energy mapping of non-oxidative glycolysis variants (arXiv:2506.19841) shows what the output looks like when it is done exhaustively for one design problem. At the whole-cell level, the accessible Gibbs energy at metabolic activation has been shown to bound long-term growth (bioRxiv 10.64898/2026.04.30.722108) — the same constraint operating on the host rather than the pathway.
-
-Three practical points. Cofactor ratios — NADH/NAD⁺, NADPH/NADP⁺, ATP/ADP — are usually fixed rather than optimized, since the cell holds them; leaving them free lets the optimizer invent a thermodynamically convenient but physiologically impossible redox state. Concentration bounds of 1 µM to 10 mM are conventional and should be stated. And a pathway's MDF depends on which reactions are included, so a route that looks feasible in isolation may not be once it shares cofactor pools with central metabolism.
 
 ## 3. Host constraints beyond thermodynamics
 
@@ -94,7 +38,56 @@ A thermodynamically feasible pathway with available enzymes still fails for reas
 - **Enzyme availability and expression burden.** Every heterologous enzyme is a proteome cost, and some do not fold, localize, or acquire their cofactor in the chosen host.
 - **Spontaneous side reactions.** Reactive intermediates do chemistry without an enzyme, and the products are often the observed major species.
 
-The honest ranking of candidate pathways therefore combines: number of steps, whether each step has a known enzyme (with homology-aware evidence, Ch. 201 §2), MDF with its uncertainty, net cofactor and ATP balance, maximum predicted intermediate concentration against a toxicity threshold, and whether any intermediate is a known reactive class. Multistep frameworks that integrate these rather than treating retrobiosynthesis as a graph search (arXiv:2604.13471) are the current direction, and carbon-fixation pathway design (bioRxiv 10.1101/2025.09.13.671265) is the canonical test case because the thermodynamic constraints are tight enough to dominate.
+The honest ranking of candidate pathways therefore combines: number of steps, whether each step has a known enzyme (with homology-aware evidence, Ch. 201 §2), MDF with its uncertainty, net cofactor and ATP balance, maximum predicted intermediate concentration against a toxicity threshold, and whether any intermediate is a known reactive class.
+
+```python
+from dataclasses import dataclass, field
+
+REACTIVE_CLASSES = {"aldehyde", "epoxide", "quinone", "acyl-phosphate"}
+
+@dataclass
+class Route:
+    name: str
+    steps: int
+    enzyme_evidence: list          # per step: "characterised", "homologous", "rule-only"
+    mdf_samples: list              # kJ/mol, one per sampled dG'0 vector (Ch. 249)
+    atp_balance: float             # mol ATP per mol product, negative = consumes
+    nadph_balance: float
+    max_intermediate_mM: dict      # metabolite -> peak predicted concentration
+    intermediate_classes: dict = field(default_factory=dict)
+
+def screen(route, toxicity_mM, min_mdf=1.0, mdf_quantile=0.1):
+    """Reject-or-rank a candidate pathway. Returns (verdict, reasons, score).
+
+    The MDF enters as a low quantile of its sampled distribution, not as a
+    point value, so a route whose feasibility depends on a favourable draw of
+    dG'0 is not promoted over one that is feasible across the covariance.
+    Toxicity and reactive-class flags do not reject on their own: they are
+    design problems with known fixes (compartmentalisation, downstream pull,
+    enzyme fusion), whereas a non-positive driving force has none.
+    """
+    s = sorted(route.mdf_samples)
+    q = s[max(0, int(mdf_quantile * len(s)) - 1)] if s else float("-inf")
+    reasons = []
+    if q < min_mdf:
+        reasons.append(f"MDF q{int(mdf_quantile * 100)}={q:.2f} kJ/mol below {min_mdf}")
+    for m, c in route.max_intermediate_mM.items():
+        if c > toxicity_mM.get(m, float("inf")):
+            reasons.append(f"{m} predicted at {c:.1f} mM over threshold "
+                           f"{toxicity_mM[m]:.1f} mM")
+        if route.intermediate_classes.get(m) in REACTIVE_CLASSES:
+            reasons.append(f"{m} is a reactive class: {route.intermediate_classes[m]}")
+    rule_only = route.enzyme_evidence.count("rule-only")
+    score = (q
+             - 0.5 * route.steps
+             - 2.0 * rule_only
+             - 1.0 * max(0.0, -route.atp_balance)
+             - 1.0 * max(0.0, -route.nadph_balance))
+    return ("reject" if any(r.startswith("MDF") for r in reasons) else "rank",
+            reasons, score)
+```
+
+The weights are arbitrary and should be fitted to whatever outcome data a group has; what is not arbitrary is which criteria are hard rejections and which are costs, and the common error is to treat a rule-only step as a cost when no enzyme has ever been shown to perform that chemistry on any substrate. Multistep frameworks that integrate these rather than treating retrobiosynthesis as a graph search (arXiv:2604.13471) are the current direction, and carbon-fixation pathway design (bioRxiv 10.1101/2025.09.13.671265) is the canonical test case because the thermodynamic constraints are tight enough to dominate.
 
 ## 4. Non-enzymatic transformation
 

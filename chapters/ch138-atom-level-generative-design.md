@@ -52,7 +52,7 @@ Three directions extend the same machinery.
 
 **Proposal-verification search.** ProteoCraft (arXiv:2611.03963) reframes design as search with explicit proposal and verification steps rather than as single-shot sampling plus filtering, which exposes the compute-versus-quality trade-off as a search budget. This is the same structural insight as Evo 2's epigenome design result (Ch. 119) — design quality improves with inference compute on a measurable curve — and it makes the filtering stack (Ch. 136) part of the generative loop rather than a post-process.
 
-**Reinforcement post-training.** Adapting a pretrained all-atom generator toward biophysical objectives by RL is expensive because every gradient step requires rolling out a long denoising trajectory. Online search-augmented post-training (arXiv:2612.33788) reduces this by reusing search over the trajectory rather than sampling fresh ones, which is the current approach to steering atom-level generators toward measured objectives (Ch. 143).
+**Reinforcement post-training.** Adapting a pretrained all-atom generator toward biophysical objectives by RL is expensive because every gradient step requires rolling out a long denoising trajectory, and the methods that make it affordable — endpoint rewards and supervision on designs found by reward-guided search — are what currently steers atom-level generators toward measured objectives (Ch. 143).
 
 ## Practical pipeline
 

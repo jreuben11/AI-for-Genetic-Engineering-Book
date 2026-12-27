@@ -82,6 +82,27 @@ def mpo_score(smiles, profile=PROFILE, aggregate="geometric"):
     return {"score": score, "desirabilities": dict(zip(profile, ds)), "raw": raw}
 ```
 
+`PROFILE` above is built entirely from computed descriptors, which is the common form and the one with the defect noted below: the properties it omits are weighted zero. A profile that governs real selection has to carry the measured endpoints and the liabilities alongside the descriptors, with inverted ranges where low is good.
+
+```python
+# Measured-endpoint profile for an oral small molecule. Potency and the
+# liabilities carry the weight; descriptors are secondary. Units: pIC50 and
+# pIC50-equivalents, logS in log mol/L, clint in uL/min/mg.
+MEASURED_PROFILE = {
+    "pIC50":      (lambda d: d["pIC50"],      lambda v: min(1.0, max(0.0, (v - 5.0) / 2.0)), 3.0),
+    "logS":       (lambda d: d["logS"],       lambda v: hump(v, -4.5, 0.0, soft=2.0),        1.0),
+    "hERG_pIC50": (lambda d: d["hERG_pIC50"], lambda v: ramp_down(v, 4.5, 5.5),              2.0),
+    "clint":      (lambda d: d["clint"],      lambda v: ramp_down(v, 20.0, 50.0),            1.0),
+}
+
+def measured_mpo(data, profile=MEASURED_PROFILE):
+    """Geometric MPO over measured endpoints; `data` is one compound's results."""
+    ds = np.array([max(desire(extract(data)), 1e-6)
+                   for extract, desire, _ in profile.values()])
+    ws = np.array([w for _, _, w in profile.values()])
+    return float(np.exp(np.sum(ws * np.log(ds)) / ws.sum()))
+```
+
 Three sources of arbitrariness, none removable:
 
 1. **The thresholds.** Why cLogP 3.5 and not 3.2? Derived from retrospective analyses of marketed drugs, which are a survivorship-selected set reflecting the chemistry and targets of their era. Oral oncology drugs and antibacterials sit outside conventional drug-like space routinely.
@@ -92,42 +113,9 @@ The honest framing is that an MPO score is a compact statement of a project's cu
 
 ## 3. Pareto approaches
 
-The alternative to scalarization is to keep the objectives separate and reason about the Pareto front: the set of designs not dominated by any other on all objectives simultaneously.
+The alternative is to keep the objectives separate and reason about the Pareto front, with hypervolume as the campaign's weight-free progress metric and hard thresholds demoted to constraints so that the front stays low-dimensional enough to discriminate (Ch. 459).
 
-```python
-import numpy as np
-
-def pareto_front(objectives: np.ndarray, maximize=None):
-    """objectives: (n_designs, n_objectives). Returns boolean mask of
-    non-dominated designs."""
-    X = np.asarray(objectives, dtype=float).copy()
-    if maximize is not None:
-        X[:, ~np.asarray(maximize)] *= -1.0     # convert all to maximize
-    n = len(X)
-    nd = np.ones(n, dtype=bool)
-    for i in range(n):
-        if not nd[i]:
-            continue
-        dominated = np.all(X >= X[i], axis=1) & np.any(X > X[i], axis=1)
-        nd[dominated] = False
-    return nd
-
-def hypervolume_2d(points, ref):
-    """Dominated hypervolume for two maximized objectives; tracks progress
-    of a campaign better than any single scalarized score."""
-    p = np.asarray(points, dtype=float)
-    p = p[pareto_front(p, maximize=[True, True])]
-    p = p[np.argsort(-p[:, 0])]
-    hv, prev_y = 0.0, ref[1]
-    for x, y in p:
-        hv += (x - ref[0]) * (y - prev_y)
-        prev_y = y
-    return hv
-```
-
-The Pareto framing has two practical advantages. It makes the trade-off explicit, so a project decides between a potent-but-greasy and a balanced-but-weaker compound as a decision rather than having an aggregation function decide silently. And hypervolume gives a progress metric for the campaign that does not depend on weight choices — a series whose Pareto front is advancing is improving, whichever point is eventually selected.
-
-Its disadvantage is dimensionality: with a dozen objectives nearly everything is non-dominated, because a design need excel on only one axis to escape domination. The usable compromise is to scalarize the properties that have hard thresholds (solubility, hERG margin, genotoxicity — these are constraints, not objectives) and keep two to four genuine trade-offs as Pareto axes.
+The reason to do this in a medicinal-chemistry programme specifically is that it relocates one decision. A project choosing between a potent-but-greasy compound and a balanced-but-weaker one is making a portfolio judgement about which risk it would rather carry, and under a scalarized score the aggregation function makes that judgement silently, at whatever exchange rate the weights happen to encode. Keeping both compounds on a front forces the choice to be made by the people accountable for it, and keeps the rejected branch available when the first one fails on a property not yet measured.
 
 ## 4. Prospective performance versus retrospective fit
 

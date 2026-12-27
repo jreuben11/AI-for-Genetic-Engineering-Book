@@ -4,15 +4,7 @@ A microbial community is the one multicellular system where genome-scale metabol
 
 ## Dynamic flux balance analysis in space
 
-The standard construction couples one flux balance problem per species to ordinary differential equations for extracellular metabolite and biomass concentrations. Under the static optimization approach, each integration step solves
-
-$$\max_{\mathbf{v}} \; \mathbf{c}^\top \mathbf{v} \quad \text{s.t.}\quad \mathbf{S}\mathbf{v} = \mathbf{0},\quad \mathbf{l}(t) \le \mathbf{v} \le \mathbf{u}(t)$$
-
-per species, with uptake bounds set from current concentrations through Michaelis-Menten kinetics, and then advances
-
-$$\frac{dC_j}{dt} = \sum_k v^{(k)}_{j,\text{ex}} X_k, \qquad \frac{dX_k}{dt} = \mu_k X_k$$
-
-for metabolite concentrations $C_j$ and biomasses $X_k$. COMETS adds space: the domain is a lattice, metabolites diffuse between voxels, and one LP is solved per species *per voxel* per step. A spatially resolved community simulation of modest size therefore performs $10^6$ to $10^8$ LP solves.
+The community formulations — compartmentalisation, the choice of community objective, SteadyCom, MICOM and the coupling of an outer ODE to an inner LP — are Ch. 264. Space changes the computational object rather than the formulation. COMETS discretizes the domain into a lattice, lets metabolites diffuse between voxels, and solves one LP per species *per voxel* per step, with uptake bounds set from the voxel's current concentrations through Michaelis-Menten kinetics (Dukovski et al., *Nat. Protoc.* 2021, doi:10.1038/s41596-021-00593-3). A spatially resolved community simulation of modest size therefore performs $10^6$ to $10^8$ LP solves, and the properties of that LP family, not the biology, decide whether the simulation is feasible and whether its output is reproducible.
 
 The structure of that LP family is unusual and exploitable. All LPs for one species share the stoichiometric matrix and the objective exactly; they differ only in a narrow subset of exchange-variable bounds, and those bounds change only marginally from one step to the next (temporal coherence) and only slightly across ensemble members (ensemble coherence). Each LP is small — $10^3$ to $10^4$ variables.
 
@@ -84,9 +76,9 @@ The `solve_pfba_unique` call is not an optimization nicety. It is the fix for th
 
 ## Alternative optima are not a numerical detail
 
-Flux balance analysis pins the optimal growth rate but generally does not identify the internal flux vector: the optimum is typically a high-dimensional face of the feasible polytope rather than a unique vertex. In static FBA that is a familiar caveat handled by flux variability analysis. In dFBA it is a different and worse problem, because the *exchange* fluxes extracted from whichever optimal vertex the solver happened to return are what drive the differential equations. The trajectory therefore depends on the solver and its pivoting rules.
+Flux balance analysis pins the optimal growth rate but generally does not identify the internal flux vector, and in static FBA that degeneracy is a familiar caveat handled by flux variability analysis (Ch. 264). In dFBA it is a different and worse problem, because the *exchange* fluxes extracted from whichever optimal vertex the solver happened to return are what drive the differential equations. The arbitrary choice therefore compounds across time steps, and the trajectory depends on the solver and its pivoting rules.
 
-Cumbo quantified this. Exact solvers agreeing on the optimal growth rate for the same LP returned exchange fluxes differing by up to 2.7 mmol gDW⁻¹ h⁻¹. Integrating a 12-species gut community over 48 h under an alternative-optima envelope — 49 distinct flux-selection policies evaluated simultaneously, including the pFBA-unique rule, 32 random directions on the optimal face, and extreme secretion profiles for eight fermentation products, with all 282 828 LPs certified optimal and unique under their respective policies — gives the spread that FBA leaves undetermined:
+Cumbo quantified this (arXiv:2610.14566). Exact solvers agreeing on the optimal growth rate for the same LP returned exchange fluxes differing by up to 2.7 mmol gDW⁻¹ h⁻¹. Integrating a 12-species gut community over 48 h under an alternative-optima envelope — 49 distinct flux-selection policies evaluated simultaneously, including the pFBA-unique rule, 32 random directions on the optimal face, and extreme secretion profiles for eight fermentation products, with all 282 828 LPs certified optimal and unique under their respective policies — gives the spread that FBA leaves undetermined:
 
 | Quantity | Minimum | pFBA-unique | Maximum | Ratio |
 |---|---|---|---|---|

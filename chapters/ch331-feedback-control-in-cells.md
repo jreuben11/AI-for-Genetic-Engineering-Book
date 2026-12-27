@@ -112,6 +112,8 @@ def antithetic_stability_margin(plant_poles, theta_range, eta=100.0, mu=1.0):
                               default=None))
 ```
 
+Gain trades against variance as well as against stability: stochastic analyses of antithetic feedback show that raising the controller gain tightens the mean on the setpoint while increasing output fluctuations, so a circuit validated on population means can have wide single-cell spread at unchanged adaptation quality.
+
 The performance side has its own bounds. Antithetic control's performance depends primarily on the speed of relaxation and recovery of the controller, and information-theoretic analysis establishes bounds and costs (arXiv:2611.40524): a controller that is itself fluctuating cannot suppress the plant's fluctuations below a limit set by how much information it acquires about the plant, and that information costs molecular turnover. The practical reading is that the species counts and turnover rates required for tight regulation are substantial, and that a controller built from few molecules is noisy regardless of its topology. Evaluating controllers on steady-state adaptation alone therefore misses most of what matters; dynamic performance metrics (settling time, overshoot, disturbance-frequency response) are the appropriate measures (bioRxiv 10.64898/2026.09.17.752162).
 
 ## What the controller costs
@@ -124,7 +126,7 @@ Every term in the controller is expressed protein or RNA, so the controller comp
 
 ## Where it works and where it does not
 
-Demonstrated: RPA to step disturbances in bacterial gene expression with sigma/anti-sigma antithetic controllers; set-point regulation of a growth-coupled output; disturbance rejection against changes in plasmid copy number and in inducer level. Reported adaptation is good but not exact, consistent with leaky integration.
+Demonstrated: RPA to step disturbances in bacterial gene expression with a sigma/anti-sigma antithetic controller in *E. coli* (Aoki et al., *Nature* 2019), which is the field's cleanest evidence that a control-theoretic design principle transfers to a living system; set-point regulation of a growth-coupled output; disturbance rejection against changes in plasmid copy number and in inducer level. Reported adaptation is good but not exact, consistent with leaky integration.
 
 Not demonstrated: exact RPA in a fast-growing cell, regulation of a setpoint that must itself be adjustable over orders of magnitude (changing $\mu/\theta$ means changing a promoter, so the setpoint is a build-time rather than run-time parameter), and controllers that hold across a host change without re-tuning — which is the claim RPA appears to make and which the dilution term takes back.
 

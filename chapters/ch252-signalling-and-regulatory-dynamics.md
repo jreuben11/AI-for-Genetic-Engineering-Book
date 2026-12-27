@@ -12,7 +12,7 @@ Network motifs are subgraphs over-represented relative to a degree-preserving ra
 
 **Coherent feedforward loop (C1-FFL) with AND logic.** X activates Y and Z; Y activates Z. Z turns on only after Y accumulates past its threshold, so brief input pulses produce no output — a persistence detector with sign-sensitive delay: delay on the ON transition, none on the OFF transition. With OR logic the delay moves to the OFF transition.
 
-**Incoherent feedforward loop (I1-FFL).** X activates Z and activates a repressor Y of Z. Output rises then falls: a pulse generator. Tuned so that the repressor's effect scales with input, the same circuit becomes a fold-change detector, responding to relative rather than absolute input change, and it also accelerates the response relative to simple regulation.
+**Incoherent feedforward loop (I1-FFL).** X activates Z and activates a repressor Y of Z. Output rises then falls: a pulse generator, which also accelerates the response relative to simple regulation and, in the appropriate parameter regime, responds to the fold change of the input rather than its absolute level. The conditions for that invariance, and the engineered realizations, are Ch. 330.
 
 **Single-input module (SIM) and dense overlapping regulon (DOR).** A SIM with graded activation thresholds produces temporal ordering of the regulon — the mechanism behind flagellar and amino-acid biosynthesis assembly order. A DOR is a multi-input gate; its logic is not reducible to a motif and requires the full regulatory function.
 

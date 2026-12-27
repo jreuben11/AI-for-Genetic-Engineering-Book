@@ -4,13 +4,7 @@ Network medicine rests on one hypothesis: the molecular determinants of a diseas
 
 ## Community detection
 
-**Modularity maximization.** Modularity
-
-$$Q = \frac{1}{2m}\sum_{ij}\left(A_{ij} - \frac{k_i k_j}{2m}\right)\delta(c_i, c_j)$$
-
-compares within-community edge density to the configuration-model expectation. Louvain optimizes it greedily by local moves and aggregation; Leiden (Traag, Waltman and van Eck, *Scientific Reports* 2019) adds a refinement phase that guarantees communities are internally connected — Louvain can and does return communities that are internally disconnected, which is a defect rather than a trade-off, so use Leiden.
-
-Modularity has a **resolution limit** (Fortunato and Barthélemy): communities smaller than roughly $\sqrt{2m}$ edges cannot be resolved, because merging two such communities increases $Q$. On an interactome with $10^5$ edges, this puts the floor near 450 edges, which is larger than most protein complexes. Use the Constant Potts Model objective in Leiden, which has no resolution limit, and scan the resolution parameter, reporting the structure's stability across the scan rather than one partition.
+**Modularity maximization.** Modularity compares within-community edge density to the configuration-model expectation; Leiden optimizes it with a refinement phase that guarantees internally connected communities, which Louvain does not, and the Constant Potts Model objective removes modularity's resolution limit (Ch. 61). Two consequences bite at interactome scale. Modularity cannot resolve communities with fewer than roughly $\sqrt{2m}$ internal edges, which on a network of $10^5$ edges puts the floor near 450 — larger than most protein complexes, so complexes are invisible to a modularity partition of a full interactome. And a single partition is not a result: scan the resolution parameter and report the structure that is stable across the scan.
 
 **Stochastic block models.** Degree-corrected SBMs fit a generative model with group-to-group connection probabilities and select the number of groups by minimum description length, which gives a principled answer to "how many communities" and detects assortative and disassortative structure alike. Modularity methods can only find assortative structure, so a functional group defined by connecting *to the same things* rather than to each other is invisible to them.
 
