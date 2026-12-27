@@ -2,7 +2,19 @@
 
 Reference workflows for the analyses this book runs at scale, and the reproducibility bundle for the models it fits. The division follows the advice in Ch. 18: where nf-core has a released pipeline for a domain, that pipeline is better tested than anything written from scratch, so this appendix gives the configuration and the composition rather than a replacement. Where nf-core has none, it gives the workflow.
 
-Every Nextflow fragment here was run under Nextflow 26.10.9 with `-stub-run` against the shared configuration below, which is how the channel wiring and the staging were checked. Process bodies invoke tools that are not installed in that run; the wiring is what the stub exercises.
+What was executed, and under what:
+
+| Artefact | Status |
+|---|---|
+| `nextflow.config` | Parsed under Nextflow 26.10.9, `standard`, `slurm` and `test` profiles |
+| `awsbatch` profile | Not exercised; it requires the `nf-amazon` plugin, which the run environment could not fetch |
+| Virtual screening workflow | Run under Nextflow 26.10.9 with `-stub-run -profile test`: 16 tasks, no failures |
+| Spatial workflow | Run the same way on both branches: 12 tasks on the imaging branch, 8 on the spot branch |
+| Cost script | Run under Python 3.13 against the trace of the screening run and against a synthetic trace carrying the resource requests the book's own workflows declare |
+| COMBINE archive | Built with libCombine 220, libSBML 5.22.0 and libSEDML 2.0.34; the manifest below is that build's output |
+| PEtab problem | Validated with PEtab 0.11.0 |
+
+`-stub-run` exercises the channel wiring, the staging and the resource resolution. It does not run the process bodies, which invoke tools that are not installed in that environment, so the tool invocations inside each `script:` block were checked against each tool's own documentation rather than executed.
 
 ## Coverage
 
