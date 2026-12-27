@@ -145,7 +145,7 @@ Separating the UCF from the compiler is the design decision that makes the tool 
 
 Placement orders transcription units and parts into a linear sequence subject to rules written in Eugene, a constraint language with primitives for adjacency, orientation, counting and forbidden pairs:
 
-```
+```text
 Rule r1( ON circuit: SOME_AFTER pTac );
 Rule r2( ON circuit: FORBID [pBAD, pBAD] );          // no repeated promoter
 Rule r3( ON circuit: pSrpR BEFORE srpR_cds );

@@ -163,7 +163,7 @@ Tandem terminators are the standard solution to the tension between the first tw
 
 The expression cassette that modern bacterial design flows emit has a fixed grammar:
 
-```
+```text
 [promoter] [ribozyme insulator] [RBS] [CDS] [terminator 1] [terminator 2]
 ```
 

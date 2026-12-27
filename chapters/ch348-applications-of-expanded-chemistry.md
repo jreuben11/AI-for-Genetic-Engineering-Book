@@ -119,4 +119,4 @@ Three distinct uses, with different maturity:
 
 ## The transferable constraint
 
-Every application in this chapter is bounded by the same quantity: per-site incorporation efficiency, and its exponential in the number of sites (Ch. 343). Single-site applications — conjugation, caging, crosslinking, one covalent warhead, one metal site — are mature and in use. Applications needing many sites are not, and no amount of downstream chemistry changes that. The chemistry of Part XXIII is what the handles connect to; the bottleneck is upstream of all of it.
+Every application above is bounded by the same quantity: per-site incorporation efficiency, and its exponential in the number of sites (Ch. 343). Single-site applications — conjugation, caging, crosslinking, one covalent warhead, one metal site — are mature and in use. Applications needing many sites are not, and no amount of downstream chemistry changes that. The chemistry of Part XXIII is what the handles connect to; the bottleneck is upstream of all of it.

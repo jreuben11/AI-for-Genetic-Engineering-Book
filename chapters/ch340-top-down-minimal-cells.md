@@ -18,7 +18,7 @@ The programme's methodological content is in what went wrong. The initial hypoth
 | Non-essential (n-gene) | insertions tolerated throughout | yes |
 | Quasi-essential (i-gene) | insertions tolerated but growth impaired, or tolerated only in part of the gene | individually yes, cumulatively no |
 
-Quasi-essential genes are the trap. Each can be deleted singly with only a growth penalty, so a design that removes all of them simultaneously produces a cell too slow to propagate or outright dead. Global Tn5 mutagenesis classifies genes into these three categories, and crucially the classification must be *redone after each cycle*, because removing one gene changes whether another is essential — the classic case being two genes providing redundant function, each individually non-essential and jointly essential.
+Quasi-essential genes are the trap. Each can be deleted singly with only a growth penalty, so a design that removes all of them simultaneously produces a cell too slow to propagate or outright dead. Global Tn5 mutagenesis classifies genes into these three categories, and the classification must be *redone after each cycle*, because removing one gene changes whether another is essential — the classic case being two genes providing redundant function, each individually non-essential and jointly essential.
 
 This is the top-down version of the synthetic-lethal problem that bounds genome reduction in yeast (Ch. 312), and it is why minimization is iterative rather than a single design.
 
