@@ -1,6 +1,6 @@
 # Chapter 23 - Full-Text Indexes and Read Mapping
 
-Read mapping is the operation that converts raw sequencing output into coordinates. Everything downstream, variant calling (Part V), expression quantification (Part IX), peak calling, and methylation analysis, consumes mapped reads, and every systematic error in mapping propagates as a systematic error in those analyses. The algorithmic content is two separable problems: an index that locates short exact matches in a reference in time independent of reference size, and a seed-chain-extend procedure that assembles those matches into an alignment.
+Read mapping is the operation that converts raw sequencing output into coordinates. Everything downstream, variant calling (Part V), expression quantification (Part VII), peak calling, and methylation analysis, consumes mapped reads, and every systematic error in mapping propagates as a systematic error in those analyses. The algorithmic content is two separable problems: an index that locates short exact matches in a reference in time independent of reference size, and a seed-chain-extend procedure that assembles those matches into an alignment.
 
 Suffix arrays, the Burrows-Wheeler transform, the FM-index, minimizers and syncmers are developed here and cited from later chapters rather than restated.
 

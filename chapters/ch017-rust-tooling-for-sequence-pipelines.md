@@ -363,7 +363,7 @@ impl DeBruijn {
 }
 ```
 
-For pangenome graphs, GFA is the interchange format and `gfa-rs` parses it; the indexed representations (GBZ, GBWT) are the ones that scale to population graphs, and their Rust implementations are the practical access path (Ch. 36).
+For pangenome graphs, GFA is the interchange format and `gfa-rs` parses it; the indexed representations (GBZ, GBWT) are the ones that scale to population graphs, and their Rust implementations are the practical access path (Ch. 34).
 
 ## Parallelism
 

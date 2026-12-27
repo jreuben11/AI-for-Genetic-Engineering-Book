@@ -6,7 +6,7 @@ A germline caller exploits ploidy: on a diploid autosome the alternate allele fr
 
 $$\mathrm{VAF} = \frac{\rho\, m}{\rho\, C_T + 2(1-\rho)}$$
 
-where $\rho$ is tumor purity (the fraction of sequenced cells that are tumor), $C_T$ is the tumor's local total copy number, and $m$ is the mutation's multiplicity (how many of the $C_T$ copies carry it). A clonal heterozygous mutation in a diploid region of a 70%-pure tumor sits at 0.35; the same mutation in a subclone present in a third of tumor cells sits at 0.12; in a region with a copy-number gain it can sit anywhere. VAF is a continuous nuisance parameter, and that single fact invalidates the germline formulation. Estimating $\rho$ and $C_T$ themselves is Ch. 45.
+where $\rho$ is tumor purity (the fraction of sequenced cells that are tumor), $C_T$ is the tumor's local total copy number, and $m$ is the mutation's multiplicity (how many of the $C_T$ copies carry it). A clonal heterozygous mutation in a diploid region of a 70%-pure tumor sits at 0.35; the same mutation in a subclone present in a third of tumor cells sits at 0.12; in a region with a copy-number gain it can sit anywhere. VAF is a continuous nuisance parameter, and that single fact invalidates the germline formulation. Estimating $\rho$ and $C_T$ themselves is Ch. 52.
 
 Four further asymmetries follow:
 

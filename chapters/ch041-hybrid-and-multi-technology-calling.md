@@ -18,7 +18,7 @@ Two architectures answer the encoding question differently.
 
 The simplest approach puts reads from both technologies into the same pileup tensor with no technology indicator at all. DeepVariant's `HYBRID_PACBIO_ILLUMINA` model type is a standard 6-channel model (Ch. 39) trained on merged Illumina and PacBio BAMs. Technology identity is not encoded explicitly; it is inferable from the channel values, because a HiFi read and an Illumina read differ visibly in base quality distribution, mapping quality, and how far they span the 221-base window. The network learns the conditional reliability of each read type from data rather than from a flag.
 
-This is less ad hoc than it sounds. The channels already encode per-read reliability (base quality, mapping quality), which is the property that technology identity is a proxy for. Adding a technology channel would let the network key on the label rather than the evidence, which generalizes worse when a third chemistry arrives. The hybrid model is production software and is used, among other things, to generate the germline calls underpinning DeepSomatic's benchmark construction (Ch. 43).
+This is less ad hoc than it sounds. The channels already encode per-read reliability (base quality, mapping quality), which is the property that technology identity is a proxy for. Adding a technology channel would let the network key on the label rather than the evidence, which generalizes worse when a third chemistry arrives. The hybrid model is production software and is used, among other things, to generate the germline calls underpinning DeepSomatic's benchmark construction.
 
 ### Structured encoding: HELLO
 
@@ -91,7 +91,7 @@ Four considerations weigh against hybrid designs in practice, and none is about 
 
 **Validation burden.** Clinical laboratories validate pipelines, not models. A two-technology pipeline doubles the number of wet-lab processes, instruments, basecaller versions and reference materials that must be validated and revalidated, and a retrained caller is a new analytical device requiring its own validation against reference materials, not a configuration change.
 
-**Version coupling.** A hybrid model is trained for a specific (chemistry, basecaller, aligner) triple on each platform (Ch. 40). An ONT basecaller upgrade invalidates the hybrid model just as it invalidates a nanopore-only one, but now the retraining requires matched data on both platforms.
+**Version coupling.** A hybrid model is trained for a specific (chemistry, basecaller, model tier) triple on each platform (Ch. 40). An ONT basecaller upgrade invalidates the hybrid model just as it invalidates a nanopore-only one, but now the retraining requires matched data on both platforms.
 
 **Fixed costs dominate at low throughput.** Per-genome consumable savings of 20% do not pay for a second instrument, a second library-prep workflow, or the staff time to run both, until sample volume is high.
 

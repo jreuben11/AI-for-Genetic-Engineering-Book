@@ -59,7 +59,7 @@ In eukaryotes the primary transcript is then processed: a 7-methylguanosine cap 
 
 The ribosome reads mRNA in triplets and polymerizes the corresponding amino acids. Transfer RNAs supply the adapter: each tRNA has an anticodon that base-pairs with a codon and carries the amino acid that an aminoacyl-tRNA synthetase has charged onto it. The synthetases are where the code is physically implemented — the correspondence between codon and amino acid is enforced by 20 enzymes that each recognize one amino acid and its cognate tRNAs. Initiation typically begins at an AUG in a favourable sequence context, elongation proceeds until a stop codon enters the ribosome's A site, and release factors hydrolyse the finished chain.
 
-Translation is not uniform in speed. Codons read by abundant tRNAs are decoded faster, and the resulting rhythm affects co-translational folding — so codon optimization for heterologous expression (Ch. 38 in Track F terms; see Ch. 7 for the classical practice) is a real engineering lever and not merely cosmetic.
+Translation is not uniform in speed. Codons read by abundant tRNAs are decoded faster, and the resulting rhythm affects co-translational folding — so codon optimization for heterologous expression (Ch. 133; see Ch. 7 for the classical practice) is a real engineering lever and not merely cosmetic.
 
 ## Where the abstraction leaks
 

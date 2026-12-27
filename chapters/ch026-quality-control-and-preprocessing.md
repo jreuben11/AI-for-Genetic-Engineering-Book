@@ -16,7 +16,7 @@ Quality control is hypothesis testing against a null model of what a correct lib
 | Two-channel dark-cycle artefact | PolyG tails on NextSeq/NovaSeq | polyG trimming diagnostics |
 | Degraded input | Short insert mode; high duplicate rate; 5'-end damage (C→T in aDNA/FFPE) | insert-size distribution, `mapDamage` |
 | Pore or tile failure | Quality collapse localised to a channel or tile | per-tile and per-channel quality |
-| Reference mismatch | High soft-clipping, bimodal MAPQ, elevated NM | alignment-level QC (Ch. 29) |
+| Reference mismatch | High soft-clipping, bimodal MAPQ, elevated NM | alignment-level QC (Ch. 23) |
 | Barcode bleed in multiplexed nanopore | Reads with mixed barcode evidence; chimeric reads | demultiplexer confidence, `--require_barcodes_both_ends` |
 
 ## 26.2 Read-level metrics
@@ -305,7 +305,7 @@ mosdepth --by targets.bed --fast-mode --no-per-base \
 # sample.mosdepth.region.dist.txt gives the cumulative coverage distribution.
 ```
 
-Three shapes of non-uniformity have distinct causes and distinct remedies. PCR GC bias is unimodal in GC and is fixed upstream (PCR-free libraries, or a polymerase and cycling protocol with flatter GC response); it cannot be corrected computationally without assuming the bias model. Capture bias is probe-specific, spatially clustered on the target set, and reproducible across samples prepared with the same panel, which makes it correctable by a panel-of-normals ratio. Mappability-driven dropout is reference-determined, identical across all samples, and fixed only by changing the reference (Ch. 37) or by excluding the region.
+Three shapes of non-uniformity have distinct causes and distinct remedies. PCR GC bias is unimodal in GC and is fixed upstream (PCR-free libraries, or a polymerase and cycling protocol with flatter GC response); it cannot be corrected computationally without assuming the bias model. Capture bias is probe-specific, spatially clustered on the target set, and reproducible across samples prepared with the same panel, which makes it correctable by a panel-of-normals ratio. Mappability-driven dropout is reference-determined, identical across all samples, and fixed only by changing the reference (Ch. 29) or by excluding the region.
 
 ## 26.8 Assembling the pipeline
 
@@ -414,7 +414,7 @@ workflow QC {
     main:
         FASTP(samples)
         KRAKEN2(FASTP.out.reads, kraken_db)
-        aligned = ALIGN(FASTP.out.reads, aligner_index)     // Ch. 29
+        aligned = ALIGN(FASTP.out.reads, aligner_index)     // Ch. 23
         MARKDUP(aligned)
         CONTAMINATION(MARKDUP.out.bam, svd_files, svd_prefix, reference)
         MOSDEPTH(MARKDUP.out.bam, targets)

@@ -49,7 +49,7 @@ G1 → S (DNA replication) → G2 → M (mitosis), with G0 as a reversible exit.
 
 Checkpoints verify completion before the next step: the G1/S restriction point integrates growth and DNA-damage signals through p53 and RB; the intra-S and G2/M checkpoints respond to damage and incomplete replication via ATM/ATR→CHK1/CHK2; the spindle assembly checkpoint delays anaphase until every kinetochore is attached. Checkpoint loss is near-universal in cancer, and the resulting chromosomal instability generates the aneuploidy and complex structural events of Ch. 54. Therapeutically the checkpoints are exploitable: CDK4/6 inhibitors, PARP inhibitors in homologous-recombination-deficient tumours (synthetic lethality), WEE1 and ATR inhibitors.
 
-For data analysis, cell-cycle phase is a dominant and usually unwanted source of variance in single-cell expression data. It is estimated from the expression of S-phase and G2/M marker gene sets and either regressed out or modelled explicitly (Ch. 61); doing neither leaves clusters that are phase, not cell type.
+For data analysis, cell-cycle phase is a dominant and usually unwanted source of variance in single-cell expression data. It is estimated from the expression of S-phase and G2/M marker gene sets and either regressed out or modelled explicitly; doing neither leaves clusters that are phase, not cell type.
 
 ## Differentiation and development
 

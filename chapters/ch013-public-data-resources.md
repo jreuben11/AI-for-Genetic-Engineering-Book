@@ -100,7 +100,7 @@ The `is_primary_data` filter matters: the corpus contains the same cells in mult
 
 **Tahoe-100M** (Tahoe/Vevo Therapeutics, published in *Cell* 2026, and the inaugural contribution to Arc Institute's Virtual Cell Atlas) is the largest single-cell perturbation resource: on the order of 100 million transcriptomic profiles (95,624,334 in the released train split) across 1,100 small-molecule perturbations in 50 cancer cell lines, released CC0. Its scale is what makes supervised perturbation-response modelling tractable (Ch. 6, Track E); its limitation is that it is cell lines and small molecules, so transfer to primary cells and to genetic perturbation is an open question rather than an assumption. Other large perturbation resources: the genome-wide Perturb-seq atlases, LINCS L1000 (about a million profiles using 978 landmark genes with the rest inferred — the inference is a modelling step baked into the data), and DepMap for CRISPR knockout dependency across approximately a thousand cell lines.
 
-**Spatial**: HEST-1k pairs H&E histology with spatial transcriptomics; SpatialData provides a common format; platform-specific repositories hold the rest (Ch. 67).
+**Spatial**: HEST-1k pairs H&E histology with spatial transcriptomics (Ch. 72); SpatialData provides a common format; platform-specific repositories hold the rest.
 
 ## Proteomics, metabolomics, communities
 
