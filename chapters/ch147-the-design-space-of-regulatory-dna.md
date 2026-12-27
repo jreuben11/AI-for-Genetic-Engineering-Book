@@ -1,5 +1,11 @@
 # Chapter 147 - The Design Space of Regulatory DNA
 
+- [The parts](#the-parts)
+- [Combinatorics and sparsity](#combinatorics-and-sparsity)
+- [What makes a sequence cell-type-specific](#what-makes-a-sequence-cell-type-specific)
+- [Context dependence](#context-dependence)
+- [Design objectives](#design-objectives)
+
 ## The parts
 
 Regulatory DNA controls when, where and how much a gene is expressed. The designable parts, with the length scales that matter:

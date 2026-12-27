@@ -1,5 +1,12 @@
 # Chapter 179 - Synthesizability-Aware Generation
 
+- [How to measure synthesizability](#how-to-measure-synthesizability)
+- [Retrosynthesis in the loop](#retrosynthesis-in-the-loop)
+- [Generating the route](#generating-the-route)
+- [LLM-based editing](#llm-based-editing)
+- [The trade-off, measured](#the-trade-off-measured)
+- [Recommendation](#recommendation)
+
 A generated molecule that cannot be made is not a design. Unconstrained generators produce such molecules at high rates, and the heuristic used to detect them — SA score — measures fragment frequency rather than route existence, so optimizing it makes the problem invisible rather than absent. This chapter covers the two families of fix: filter or reward against a real route search, and generate the route rather than the molecule.
 
 ## How to measure synthesizability

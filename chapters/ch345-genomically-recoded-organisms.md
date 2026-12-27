@@ -1,5 +1,11 @@
 # Chapter 345 - Genomically Recoded Organisms
 
+- [What recoding delivers](#what-recoding-delivers)
+- [The reference organisms](#the-reference-organisms)
+- [The fitness cost and what it is made of](#the-fitness-cost-and-what-it-is-made-of)
+- [Recoded hosts as platforms](#recoded-hosts-as-platforms)
+- [Limits](#limits)
+
 ## What recoding delivers
 
 A genomically recoded organism (GRO) has had every instance of one or more codons removed from its genome and, critically, the machinery that decodes those codons deleted. The result is a codon with no meaning and no competing decoder — a *blank* codon.

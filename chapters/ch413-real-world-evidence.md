@@ -1,5 +1,11 @@
 # Chapter 413 - Real-World Evidence
 
+- [The data and what each source omits](#the-data-and-what-each-source-omits)
+- [Confounding and the forms it takes](#confounding-and-the-forms-it-takes)
+- [Target trial emulation](#target-trial-emulation)
+- [External control arms](#external-control-arms)
+- [What RWE is reliably good for](#what-rwe-is-reliably-good-for)
+
 ## The data and what each source omits
 
 Real-world data is health data collected outside a randomized trial. The sources differ in what they capture and, more importantly, in what they systematically miss.

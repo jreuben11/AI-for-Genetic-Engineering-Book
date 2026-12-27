@@ -1,5 +1,12 @@
 # Chapter 253 - Fitting, Identifiability, and Validation
 
+- [Two kinds of non-identifiability](#two-kinds-of-non-identifiability)
+- [Testing structural identifiability](#testing-structural-identifiability)
+- [Profile likelihood](#profile-likelihood)
+- [Prediction, not parameters](#prediction-not-parameters)
+- [Designing experiments that identify](#designing-experiments-that-identify)
+- [The standard of evidence](#the-standard-of-evidence)
+
 A parameter estimate without an identifiability analysis is a number with no error bar and often no meaning. This chapter is the quality standard for everything in Part XXIX and, by extension, for the hybrid models of Part XXXII, where the same pathologies appear in a form that is harder to detect.
 
 ## Two kinds of non-identifiability

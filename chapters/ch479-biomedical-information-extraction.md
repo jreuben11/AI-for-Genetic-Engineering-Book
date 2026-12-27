@@ -1,5 +1,11 @@
 # Chapter 479 - Biomedical Information Extraction
 
+- [The task stack](#the-task-stack)
+- [Methods](#methods)
+- [Annotation scarcity, which shapes the field](#annotation-scarcity-which-shapes-the-field)
+- [Error propagation into downstream use](#error-propagation-into-downstream-use)
+- [What to report](#what-to-report)
+
 The biomedical literature holds the field's accumulated knowledge in prose: tens of millions of abstracts, millions of full texts, and the figures and tables in them. Extracting structured facts from that text is the input to knowledge bases (Ch. 480), hypothesis generation (Ch. 481) and retrieval-augmented reasoning (Ch. 483), and the quality of everything downstream is bounded by it.
 
 ## The task stack

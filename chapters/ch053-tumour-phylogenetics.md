@@ -1,5 +1,14 @@
 # Chapter 53 - Tumour Phylogenetics
 
+- [Constraints that define the tree](#constraints-that-define-the-tree)
+  - [The clonal illusion](#the-clonal-illusion)
+- [Single-cell reconstruction](#single-cell-reconstruction)
+  - [Copy-number phylogenies](#copy-number-phylogenies)
+- [Migration and seeding](#migration-and-seeding)
+- [Timing against whole-genome doubling](#timing-against-whole-genome-doubling)
+  - [What the PCAWG timing analysis established](#what-the-pcawg-timing-analysis-established)
+- [Parallel evolution within one tumour](#parallel-evolution-within-one-tumour)
+
 A tumour phylogeny is a rooted tree whose root is the normal genome, whose internal vertices are ancestral cell populations, and whose edges carry the somatic alterations acquired between one population and the next. Three distinct objects go by the name. A **mutation tree** places each mutation on an edge and says nothing about population frequency. A **clone tree** has one vertex per clone, with each clone defined by the set of mutations on the path from the root, and carries a frequency per clone per sample. A **cell lineage tree** has one leaf per observed cell. Bulk sequencing supports the first two; single-cell sequencing supports the third, and the clone tree is recovered from it by collapsing clades.
 
 Clustering mutations into clones from variant allele frequency and allele-specific copy number, and the identifiability limits of that step, are (Ch. 52). What follows takes a cluster assignment and per-sample cancer cell fractions (CCFs) as given and asks what tree they admit, how the tree is constrained by anatomical sampling, how events are ordered against whole-genome doubling, and what it means when the same gene is hit twice on different branches.

@@ -1,5 +1,11 @@
 # Chapter 127 - Protein Language Models
 
+- [The corpus and the objective](#the-corpus-and-the-objective)
+- [What the objective recovers](#what-the-objective-recovers)
+- [Where the representations fail](#where-the-representations-fail)
+- [Beyond sequence-only modelling](#beyond-sequence-only-modelling)
+- [Choosing a model](#choosing-a-model)
+
 ## The corpus and the objective
 
 A protein language model is trained on amino acid sequences with a masked or autoregressive objective. The corpus is UniProt and its clustered derivatives — UniRef100, UniRef90, UniRef50 — plus metagenome-derived sets (MGnify, BFD, OMG), totalling $10^8$-$10^9$ sequences. Unlike genomic DNA (Ch. 116), the alphabet has 20 letters, the functional unit is unambiguous — the residue — and the sequence length is short enough (median ~350 residues) that quadratic attention is affordable without architectural substitution.

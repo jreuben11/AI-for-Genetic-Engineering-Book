@@ -1,5 +1,12 @@
 # Chapter 264 - Constraint-Based Modelling Revisited
 
+- [The base problem and its degeneracy](#the-base-problem-and-its-degeneracy)
+- [Perturbation: relaxing optimality](#perturbation-relaxing-optimality)
+- [Dynamic FBA](#dynamic-fba)
+- [Adding constraints that are not stoichiometric](#adding-constraints-that-are-not-stoichiometric)
+- [Communities](#communities)
+- [What constraint-based models determine](#what-constraint-based-models-determine)
+
 Reconstruction, the base FBA formulation and model quality control are Ch. 445. This chapter is the modelling-practice view: which variant answers which question, what each one assumes beyond stoichiometry, and where the formalism is used to produce numbers it cannot support.
 
 ## The base problem and its degeneracy

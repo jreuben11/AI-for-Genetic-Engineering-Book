@@ -1,5 +1,18 @@
 # Chapter 54 - Complex Structural Events
 
+- [Why the classes are identifiable only jointly](#why-the-classes-are-identifiable-only-jointly)
+- [Chromothripsis](#chromothripsis)
+  - [Criteria that separate catastrophe from progression](#criteria-that-separate-catastrophe-from-progression)
+- [Chromoplexy](#chromoplexy)
+- [Breakage-fusion-bridge cycles](#breakage-fusion-bridge-cycles)
+- [Extrachromosomal DNA](#extrachromosomal-dna)
+  - [Detection as a cycle in the junction graph](#detection-as-a-cycle-in-the-junction-graph)
+  - [Long reads change the decomposition problem](#long-reads-change-the-decomposition-problem)
+  - [Prevalence and oncogene content](#prevalence-and-oncogene-content)
+  - [Random segregation and the copy-number distribution it produces](#random-segregation-and-the-copy-number-distribution-it-produces)
+- [Whole-genome doubling](#whole-genome-doubling)
+- [Reconstructing the structure](#reconstructing-the-structure)
+
 The structural-variant callers of (Ch. 42) report junctions: pairs of breakpoints joined in the tumour that are not adjacent in the reference. A complex structural event is a hypothesis about how a set of junctions arose, and the hypothesis is never testable from any single junction. A deletion-like junction is a deletion-like junction whether it came from a replication slip, a double-strand break repaired by non-homologous end joining, or one of the two hundred breaks of a shattered chromosome. What distinguishes the classes is a *joint* pattern over junction orientations, junction copy numbers, and the segmental copy-number profile between them. Each class below is defined by that joint pattern, and each requires a different reconstruction algorithm because each leaves a different part of the structure unobserved.
 
 ## Why the classes are identifiable only jointly

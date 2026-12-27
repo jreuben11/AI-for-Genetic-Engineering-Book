@@ -1,5 +1,13 @@
 # Chapter 348 - Applications of Expanded Chemistry
 
+- [Site-specific conjugation](#site-specific-conjugation)
+- [Photo-crosslinking and proximity labelling](#photo-crosslinking-and-proximity-labelling)
+- [Photocaged residues and optical control](#photocaged-residues-and-optical-control)
+- [Covalent protein design](#covalent-protein-design)
+- [Expanded-chemistry enzymes](#expanded-chemistry-enzymes)
+- [Therapeutic proteins](#therapeutic-proteins)
+- [The transferable constraint](#the-transferable-constraint)
+
 ## Site-specific conjugation
 
 The oldest and most used application. A single noncanonical amino acid carrying a bioorthogonal handle at a defined position lets a protein be modified at that position and nowhere else.

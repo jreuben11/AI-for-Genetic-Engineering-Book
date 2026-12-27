@@ -1,5 +1,11 @@
 # Chapter 356 - Evolutionary Instability
 
+- [The mechanism](#the-mechanism)
+- [Where the mutations come from](#where-the-mutations-come-from)
+- [Measuring evolutionary robustness](#measuring-evolutionary-robustness)
+- [Designing for persistence rather than peak performance](#designing-for-persistence-rather-than-peak-performance)
+- [Evolutionary instability as a measurement problem](#evolutionary-instability-as-a-measurement-problem)
+
 ## The mechanism
 
 A synthetic construct imposes a fitness cost: expression consumes resources, slowing growth (Ch. 313). In a growing population, any mutant that reduces or abolishes that cost grows faster and its lineage expands. Given enough generations, the non-functional mutant dominates, and the population stops doing what it was built to do.

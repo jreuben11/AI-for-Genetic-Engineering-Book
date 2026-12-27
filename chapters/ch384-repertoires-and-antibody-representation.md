@@ -1,5 +1,11 @@
 # Chapter 384 - Repertoires and Antibody Representation
 
+- [The Observed Antibody Space](#the-observed-antibody-space)
+- [Antibody-specific language models](#antibody-specific-language-models)
+- [Why general PLMs underperform on CDRs](#why-general-plms-underperform-on-cdrs)
+- [Humanness scoring](#humanness-scoring)
+- [Germline assignment](#germline-assignment)
+
 ## The Observed Antibody Space
 
 OAS (Kovaltsuk et al., *J Immunol* 2018; Olsen et al., 2022) aggregates antibody repertoire sequencing studies into a cleaned, numbered, annotated resource: on the order of 10⁹ unpaired heavy or light chain sequences and, critically, a much smaller paired subset (paired OAS, on the order of 10⁵–10⁶ VH–VL pairs). Entries carry species, B-cell source, disease state, V/D/J assignment, IMGT numbering via ANARCI and redundancy counts.

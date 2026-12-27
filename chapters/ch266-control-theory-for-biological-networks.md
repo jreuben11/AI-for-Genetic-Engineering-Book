@@ -1,5 +1,12 @@
 # Chapter 266 - Control Theory for Biological Networks
 
+- [Controllability and observability](#controllability-and-observability)
+- [Feedback structures and what they buy](#feedback-structures-and-what-they-buy)
+- [Robust perfect adaptation and the internal model principle](#robust-perfect-adaptation-and-the-internal-model-principle)
+- [What integral feedback costs](#what-integral-feedback-costs)
+- [Retroactivity and modularity](#retroactivity-and-modularity)
+- [The design sequence](#the-design-sequence)
+
 Control theory supplies two things to biology: a vocabulary for what a network can be made to do (controllability, observability), and a set of theorems constraining what any controller achieving a specified behaviour must contain. The second is the more useful, because it converts a design requirement — hold an output constant despite disturbances — into a structural requirement on the circuit.
 
 ## Controllability and observability

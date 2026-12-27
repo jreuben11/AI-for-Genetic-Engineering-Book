@@ -1,5 +1,12 @@
 # Chapter 377 - Hit Finding Strategies Compared
 
+- [The strategies](#the-strategies)
+- [Measured hit rates, with their denominators](#measured-hit-rates-with-their-denominators)
+- [The axes that actually differentiate the methods](#the-axes-that-actually-differentiate-the-methods)
+- [The expansion of accessible chemistry](#the-expansion-of-accessible-chemistry)
+- [Choosing](#choosing)
+- [Reading reported hit rates](#reading-reported-hit-rates)
+
 ## The strategies
 
 **High-throughput screening.** Physical testing of a curated compound collection, typically 10⁵–2×10⁶ compounds, in a miniaturized biochemical or cellular assay. Requires the compounds to exist on plates.

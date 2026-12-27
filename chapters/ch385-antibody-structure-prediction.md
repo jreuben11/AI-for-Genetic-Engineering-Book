@@ -1,5 +1,11 @@
 # Chapter 385 - Antibody Structure Prediction
 
+- [The problem decomposes unevenly](#the-problem-decomposes-unevenly)
+- [Antibody-specific predictors](#antibody-specific-predictors)
+- [General structure predictors on antibodies](#general-structure-predictors-on-antibodies)
+- [Antibody–antigen co-folding](#antibodyantigen-co-folding)
+- [The accuracy threshold that separates interpretation from design](#the-accuracy-threshold-that-separates-interpretation-from-design)
+
 ## The problem decomposes unevenly
 
 An Fv has ~230 residues. The framework regions are nearly deterministic given the germline assignment — sequence identity to a solved structure is typically above 80%, and homology modelling alone reaches sub-Ångström accuracy. Five of the six CDRs cluster into canonical conformations determined by length and a few key residues, catalogued in PyIgClassify, and are predicted to 0.4–1.0 Å RMSD.

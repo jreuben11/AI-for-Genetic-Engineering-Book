@@ -1,5 +1,11 @@
 # Chapter 419 - On-Target Activity Prediction
 
+- [Label sources, which determine everything downstream](#label-sources-which-determine-everything-downstream)
+- [From rules to CNNs](#from-rules-to-cnns)
+- [Multi-modal models: sequence plus chromatin](#multi-modal-models-sequence-plus-chromatin)
+- [Interpretability and per-nucleotide attribution](#interpretability-and-per-nucleotide-attribution)
+- [What the ceiling is, and why](#what-the-ceiling-is-and-why)
+
 The task: given a spacer and its genomic context, predict the fraction of alleles that carry an indel after editing. The label is a frequency between 0 and 1 (often rescaled to 0-100), measured by amplicon sequencing or by survival in a library screen, and it confounds the first three factors of the mechanism decomposition in Ch. 418. The field has run this task for a decade; the models have changed and the measured ceiling has not moved much.
 
 ## Label sources, which determine everything downstream

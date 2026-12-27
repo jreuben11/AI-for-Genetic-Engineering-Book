@@ -1,5 +1,11 @@
 # Chapter 293 - Organoid and In-Vitro Model Informatics
 
+- [Image-based phenotyping](#image-based-phenotyping)
+- [Variability, and what explains it](#variability-and-what-explains-it)
+- [Differentiation quality control](#differentiation-quality-control)
+- [Comparison against primary atlases](#comparison-against-primary-atlases)
+- [What the data constrain](#what-the-data-constrain)
+
 Organoids are the experimental counterpart to everything in this part: a self-organizing three-dimensional culture that produces tissue-like architecture without being programmed to. That makes them the natural validation substrate for multicellular models and the natural substrate for perturbation screens. It also makes them a measurement problem of their own, because an organoid differs from the next one in the same plate, and the field's central informatics questions are how much of that difference is biology, how much is technique, and how far any of it is from the tissue being modelled.
 
 ## Image-based phenotyping

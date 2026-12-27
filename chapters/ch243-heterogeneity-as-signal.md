@@ -1,5 +1,12 @@
 # Chapter 243 - Heterogeneity as Signal
 
+- [The statistical antecedents](#the-statistical-antecedents)
+- [cryoDRGN](#cryodrgn)
+  - [The cautions](#the-cautions)
+- [cryoDRGN-AI](#cryodrgn-ai)
+- [Benchmarks](#benchmarks)
+- [Other parameterizations](#other-parameterizations)
+
 Conventional reconstruction averages particles, treating their differences as noise. A cryo-EM dataset of a flexible or compositionally varying complex contains a distribution of states, and the variation is the biology. The methods in this chapter recover that distribution, and they are the experimental counterpart to the generative ensemble models of Part XXIV.
 
 ## The statistical antecedents

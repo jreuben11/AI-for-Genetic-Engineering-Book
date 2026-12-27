@@ -1,5 +1,15 @@
 # Chapter 42 - Structural Variants
 
+- [Classes, and the signatures they leave in reads](#classes-and-the-signatures-they-leave-in-reads)
+- [Signature-based callers](#signature-based-callers)
+  - [Sniffles2](#sniffles2)
+  - [cuteSV, SVIM, and the rest](#cutesv-svim-and-the-rest)
+  - [Severus: somatic SVs and the breakpoint graph](#severus-somatic-svs-and-the-breakpoint-graph)
+- [Assembly-based discovery](#assembly-based-discovery)
+- [Graph-based discovery](#graph-based-discovery)
+- [Why SV benchmarking remains unsettled](#why-sv-benchmarking-remains-unsettled)
+- [What is actually unresolved](#what-is-actually-unresolved)
+
 ## Classes, and the signatures they leave in reads
 
 A structural variant is conventionally a genomic difference of at least 50 bp. The threshold is arbitrary and the convention matters only because it partitions tooling: below it, callers model base-level alignment (Ch. 38-40); above it, they model the *geometry* of how a read aligns, or fails to align, to the reference.

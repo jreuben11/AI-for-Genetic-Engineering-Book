@@ -1,5 +1,23 @@
 # Chapter 100 - Genome-Wide Association and Downstream Genetics
 
+- [The per-variant model](#the-per-variant-model)
+  - [The 5e-8 threshold and what it assumes](#the-5e-8-threshold-and-what-it-assumes)
+  - [Binary traits and case-control imbalance](#binary-traits-and-case-control-imbalance)
+- [Structure and relatedness](#structure-and-relatedness)
+  - [Proximal contamination](#proximal-contamination)
+  - [Correction is not complete](#correction-is-not-complete)
+- [BOLT-LMM and REGENIE](#bolt-lmm-and-regenie)
+- [Heritability and genetic correlation from summary statistics](#heritability-and-genetic-correlation-from-summary-statistics)
+- [Fine-mapping](#fine-mapping)
+  - [LD mismatch](#ld-mismatch)
+- [Colocalization with molecular QTLs](#colocalization-with-molecular-qtls)
+- [Mendelian randomization](#mendelian-randomization)
+- [Polygenic scores](#polygenic-scores)
+- [Portability](#portability)
+  - [Separating the causes](#separating-the-causes)
+  - [Methods for multi-ancestry prediction, and what they recover](#methods-for-multi-ancestry-prediction-and-what-they-recover)
+- [Biobank-scale pipeline engineering](#biobank-scale-pipeline-engineering)
+
 A genome-wide association study measures, for each of several million genetic variants, the statistical dependence between an individual's genotype at that variant and a measured trait. Nothing in the design identifies a causal variant, a gene, a mechanism or a treatment. Everything downstream — fine-mapping, colocalization, Mendelian randomization, polygenic scores — is an attempt to extract one of those from a table of marginal regression coefficients, and each inherits the confounders of the original design while adding its own. Additive variance, narrow- and broad-sense heritability, breeding values and relationship matrices are defined in Ch. 109; genomic prediction as a breeding-value problem is Ch. 110, with machine learning on genotypes in Ch. 111. Phasing and imputation, which determine which variants are testable at all, are Ch. 46.
 
 ## The per-variant model

@@ -1,5 +1,12 @@
 # Chapter 469 - Protocol Generation and Execution
 
+- [Representation languages](#representation-languages)
+- [Generation from natural language](#generation-from-natural-language)
+- [Protocol-understanding benchmarks](#protocol-understanding-benchmarks)
+- [Error detection and recovery](#error-detection-and-recovery)
+- [Provenance capture](#provenance-capture)
+- [Cross-site reproducibility](#cross-site-reproducibility)
+
 A protocol is the interface between an experimental intention and a physical action. Generating one from natural language, representing it so a machine can execute it, detecting errors in it, and reproducing it across sites are four distinct problems, and the field's progress on them is uneven: representation is largely solved, generation is partly solved, error detection is poorly solved, and cross-site reproducibility is a measurement problem that no representation fixes.
 
 ## Representation languages

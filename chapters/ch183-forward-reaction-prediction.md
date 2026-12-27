@@ -1,5 +1,13 @@
 # Chapter 183 - Forward Reaction Prediction
 
+- [The Molecular Transformer](#the-molecular-transformer)
+  - [Uncertainty calibration](#uncertainty-calibration)
+- [Template-based forward prediction](#template-based-forward-prediction)
+- [Regio- and stereoselectivity](#regio--and-stereoselectivity)
+- [Reaction feasibility and the round-trip test](#reaction-feasibility-and-the-round-trip-test)
+- [Chemistry LLMs for forward prediction](#chemistry-llms-for-forward-prediction)
+- [Evaluation](#evaluation)
+
 Given reactants and conditions, predict the product. Forward prediction is the easier direction — a reaction has one major product and many possible precursor sets — and it is the direction that supplies the feasibility signal every retrosynthesis evaluation needs (Ch. 186).
 
 ## The Molecular Transformer

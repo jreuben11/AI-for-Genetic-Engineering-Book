@@ -1,5 +1,13 @@
 # Chapter 280 - 4D Whole-Cell Modelling
 
+- [The spatially resolved minimal cell](#the-spatially-resolved-minimal-cell)
+- [The minimal autotroph](#the-minimal-autotroph)
+  - [The numbers](#the-numbers)
+  - [The architecture](#the-architecture)
+  - [The result](#the-result)
+- [What 4D buys and what it costs](#what-4d-buys-and-what-it-costs)
+- [The requirements this sets](#the-requirements-this-sets)
+
 The models of Ch. 277 and Ch. 279 are well-mixed: a molecule is a count, not a position. A cell is roughly a micron across, diffusion takes milliseconds to cross it, and mRNA copy numbers are often of order one — so where a molecule is determines what it can react with. Spatially resolved whole-cell modelling trades genome coverage for physical geometry, and two models now demonstrate what that buys.
 
 ## The spatially resolved minimal cell

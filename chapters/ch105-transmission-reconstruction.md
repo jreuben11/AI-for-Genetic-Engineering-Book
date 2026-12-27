@@ -1,5 +1,18 @@
 # Chapter 105 - Transmission Reconstruction
 
+- [Transmission divergence and the resolution limit](#transmission-divergence-and-the-resolution-limit)
+  - [The probability of a direct link given a mutation count](#the-probability-of-a-direct-link-given-a-mutation-count)
+  - [Exclusion is what sequence resolves](#exclusion-is-what-sequence-resolves)
+- [Unsampled cases](#unsampled-cases)
+- [Joint genomic and epidemiological models](#joint-genomic-and-epidemiological-models)
+- [Within-host diversity and transmission bottlenecks](#within-host-diversity-and-transmission-bottlenecks)
+  - [Estimators](#estimators)
+  - [The estimates are contested, and the shared-variant signal is the suspect one](#the-estimates-are-contested-and-the-shared-variant-signal-is-the-suspect-one)
+  - [Methods that consume within-host frequencies](#methods-that-consume-within-host-frequencies)
+- [Sampling the space of transmission trees](#sampling-the-space-of-transmission-trees)
+- [What validation shows](#what-validation-shows)
+- [Failure modes](#failure-modes)
+
 Three distinct trees are in play whenever a sequence dataset is used to ask who infected whom, and conflating any two of them is the most common error in the field.
 
 The **phylogeny** relates the sampled sequences: tips are samples, internal nodes are coalescences of pathogen lineages, branch lengths are evolutionary time or substitutions. Reconstructing it is Ch. 93; placing new sequences onto a pandemic-scale one is Ch. 94.

@@ -1,5 +1,15 @@
 # Chapter 175 - 3D and Structure-Based Generation
 
+- [The four paradigms](#the-four-paradigms)
+- [Equivariant diffusion for pockets](#equivariant-diffusion-for-pockets)
+  - [Decomposed priors](#decomposed-priors)
+  - [Other diffusion variants](#other-diffusion-variants)
+- [Flow matching](#flow-matching)
+  - [FLOWR and FLOWR.root](#flowr-and-flowrroot)
+- [Bayesian flow networks](#bayesian-flow-networks)
+- [Evaluation](#evaluation)
+- [Where this belongs in practice](#where-this-belongs-in-practice)
+
 Pocket-conditioned generation produces atoms and coordinates inside a binding site, so the model proposes a molecule and its pose together. The appeal is that the generator reasons about complementarity directly rather than through a docking surrogate. The difficulty is that it must produce physically real geometry, which is a much harder output constraint than chemical validity, and which the first three generations of these models did not satisfy (Ch. 178).
 
 ## The four paradigms

@@ -1,5 +1,12 @@
 # Chapter 128 - Evolutionary Couplings and MSAs
 
+- [Covariation as a structural signal](#covariation-as-a-structural-signal)
+- [From contacts to fitness: EVmutation](#from-contacts-to-fitness-evmutation)
+- [MSA Transformer and learned alignment processing](#msa-transformer-and-learned-alignment-processing)
+- [The shift away from alignments](#the-shift-away-from-alignments)
+- [What dropping alignments costs](#what-dropping-alignments-costs)
+- [Building an alignment that is worth using](#building-an-alignment-that-is-worth-using)
+
 ## Covariation as a structural signal
 
 Two residues in physical contact are under a joint constraint: a mutation at one that disrupts the interaction is tolerated only if compensated at the other. Over evolutionary time this produces correlated substitution patterns in a multiple sequence alignment (Ch. 22), and the inverse problem — recover contacts from covariation — is the foundation of everything in this Part.

@@ -1,5 +1,13 @@
 # Chapter 21 - Database Search and Heuristic Alignment
 
+- [Alignment statistics](#alignment-statistics)
+- [BLAST: seed and extend](#blast-seed-and-extend)
+- [Seed design and the sensitivity-speed frontier](#seed-design-and-the-sensitivity-speed-frontier)
+- [DIAMOND](#diamond)
+- [MMseqs2](#mmseqs2)
+- [Profile methods](#profile-methods)
+- [Iterative search and homology drift](#iterative-search-and-homology-drift)
+
 Exact pairwise alignment (Ch. 20) answers whether two sequences are related and how. Database search asks a different question: given one query and $10^8$ to $10^9$ subjects, which of them are related, and how confident should that answer be after correcting for the number of comparisons made? The two halves of the problem, the search heuristic and the significance model, developed together and remain coupled: a heuristic that misses a class of alignments changes the effective search space, and an E-value computed against the wrong search space is meaningless.
 
 ## Alignment statistics

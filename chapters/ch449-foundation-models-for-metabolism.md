@@ -1,5 +1,11 @@
 # Chapter 449 - Foundation Models for Metabolism
 
+- [Canopy: the heterograph formulation](#canopy-the-heterograph-formulation)
+- [Reaction and pathway embeddings](#reaction-and-pathway-embeddings)
+- [Transfer across hosts and products](#transfer-across-hosts-and-products)
+- [Agentic interfaces to metabolic models](#agentic-interfaces-to-metabolic-models)
+- [What to expect](#what-to-expect)
+
 Metabolic engineering has two kinds of computational asset that do not talk to each other: stoichiometric models, which encode relational structure exactly and cannot learn from experimental data, and tabular machine learning over hand-crafted strain features, which learns from data and discards the relational structure. A foundation model for metabolism attempts to hold both — a pretrained representation over the relational structure, fine-tunable on measured outcomes.
 
 ## Canopy: the heterograph formulation

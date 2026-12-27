@@ -1,5 +1,13 @@
 # Chapter 47 - Benchmarking Variant Calls
 
+- [GIAB truth sets](#giab-truth-sets)
+- [Region stratifications](#region-stratifications)
+- [Comparison semantics for small variants](#comparison-semantics-for-small-variants)
+- [Comparison semantics for structural variants](#comparison-semantics-for-structural-variants)
+- [Difficult regions](#difficult-regions)
+- [Reference bias and what a graph removes](#reference-bias-and-what-a-graph-removes)
+- [Benchmarking as practice](#benchmarking-as-practice)
+
 A reported F1 score is the output of three independent choices: a truth set, a region over which the comparison is restricted, and a semantics for deciding when a called variant matches a true one. Changing any of the three changes the number, often by more than the difference between the callers being compared. A benchmark result without all three stated is not interpretable, and the great majority of published variant-calling comparisons omit at least one.
 
 The quantities themselves are defined asymmetrically on purpose. With TP, FP and FN counted after matching,

@@ -1,5 +1,11 @@
 # Chapter 482 - Domain Language Models
 
+- [The lineage](#the-lineage)
+- [Continued pretraining versus retrieval](#continued-pretraining-versus-retrieval)
+- [Instruction tuning on scientific tasks](#instruction-tuning-on-scientific-tasks)
+- [Benchmark suites and what they measure](#benchmark-suites-and-what-they-measure)
+- [Practical guidance](#practical-guidance)
+
 A domain language model is a general language model adapted to biomedical text. The adaptation question — whether to continue pretraining on domain corpora or to leave the model general and supply domain knowledge at inference through retrieval — has a clear answer that has shifted over the last few years, and the benchmarks used to settle it have their own problems.
 
 ## The lineage

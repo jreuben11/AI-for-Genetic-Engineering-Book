@@ -1,5 +1,16 @@
 # Chapter 96 - Molecular Evolution and Selection
 
+- [dN/dS: counting sites, then modelling them](#dnds-counting-sites-then-modelling-them)
+- [Where dN/dS breaks](#where-dnds-breaks)
+- [Polymorphism against divergence: the MK family](#polymorphism-against-divergence-the-mk-family)
+- [Sweeps: what the signatures are, and how long they last](#sweeps-what-the-signatures-are-and-how-long-they-last)
+- [Neutrality tests](#neutrality-tests)
+- [Balancing selection](#balancing-selection)
+- [Demography is the standing confounder](#demography-is-the-standing-confounder)
+- [Deep learning for sweeps](#deep-learning-for-sweeps)
+- [Introgression detection](#introgression-detection)
+- [Failure modes with no methodological fix](#failure-modes-with-no-methodological-fix)
+
 Two inferences travel under the name "selection detection" and use different data. Comparing orthologous protein-coding genes across species measures substitutions accumulated since divergence, and the ratio of amino-acid-changing to silent substitutions estimates the long-term regime on the protein. Comparing chromosomes within one population measures the shape of the local genealogy, where distortions indicate recent allele-frequency change. The first averages over tens of millions of years, the second over a few thousand generations, and statistics built for one are biased in a known direction when applied to the other. Phylogenetic machinery and substitution models are Ch. 93, where the codon model is introduced as a model class. Constraint from whole-genome alignment — phyloP, phastCons, Zoonomia — is a third inference (Ch. 95) and does not become a within-population measurement by being applied to a human gene. Coalescent theory and demographic inference are Ch. 97, simulators as training-data generators Ch. 98, f-statistics and ancient DNA Ch. 99.
 
 ## dN/dS: counting sites, then modelling them

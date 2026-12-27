@@ -1,5 +1,13 @@
 # Chapter 454 - Bayesian Optimization in Biological Design
 
+- [Surrogates on sequence spaces](#surrogates-on-sequence-spaces)
+- [Acquisition functions](#acquisition-functions)
+- [Batch acquisition, which is the practically binding issue](#batch-acquisition-which-is-the-practically-binding-issue)
+- [Trust regions](#trust-regions)
+- [Noise, replication and the heteroscedastic case](#noise-replication-and-the-heteroscedastic-case)
+- [When Bayesian optimization is the wrong tool](#when-bayesian-optimization-is-the-wrong-tool)
+- [Reporting](#reporting)
+
 Bayesian optimization maintains a probabilistic surrogate of the objective and chooses the next evaluation by maximizing an acquisition function over that surrogate. It is the right machinery when evaluations are expensive, the budget is tens to hundreds, and the objective is smooth in some representation — which describes strain construction, formulation screens, protein variant campaigns with a plate-based assay, and process parameter tuning.
 
 ## Surrogates on sequence spaces

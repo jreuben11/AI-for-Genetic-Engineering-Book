@@ -1,5 +1,11 @@
 # Chapter 376 - The Small-Molecule Campaign
 
+- [Stage gates](#stage-gates)
+- [The target product profile](#the-target-product-profile)
+- [The cascade](#the-cascade)
+- [Where each Track C method enters](#where-each-track-c-method-enters)
+- [Where the stage model breaks](#where-the-stage-model-breaks)
+
 ## Stage gates
 
 A small-molecule programme runs through defined stages, each with an exit criterion that gates the next commitment. The names vary by organization; the structure does not.

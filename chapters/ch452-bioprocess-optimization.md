@@ -1,5 +1,11 @@
 # Chapter 452 - Bioprocess Optimization
 
+- [The variables and the measurement problem](#the-variables-and-the-measurement-problem)
+- [Soft sensors](#soft-sensors)
+- [Reinforcement learning for process control](#reinforcement-learning-for-process-control)
+- [Scale-up and scale-down](#scale-up-and-scale-down)
+- [Techno-economic coupling](#techno-economic-coupling)
+
 A strain is not a product. Between a producing strain and a commodity is a fermentation process: a medium, a feed schedule, controlled temperature, pH and dissolved oxygen, in a vessel that behaves differently at 10 litres and at 100 cubic metres. The process typically contributes as much to final titer and far more to cost than the last round of strain engineering, and it is the stage where techno-economic constraints become binding.
 
 ## The variables and the measurement problem

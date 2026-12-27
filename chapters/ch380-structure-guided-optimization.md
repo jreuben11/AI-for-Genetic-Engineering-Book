@@ -1,5 +1,11 @@
 # Chapter 380 - Structure-Guided Optimization
 
+- [SAR by structure](#sar-by-structure)
+- [Water displacement](#water-displacement)
+- [Selectivity through structural divergence](#selectivity-through-structural-divergence)
+- [Resistance mutation anticipation](#resistance-mutation-anticipation)
+- [Deploying affinity methods in practice](#deploying-affinity-methods-in-practice)
+
 ## SAR by structure
 
 The loop: solve the complex, identify an unexploited feature of the site, design a modification to exploit it, synthesize, measure, re-solve. Its value is that it converts an uninterpretable potency difference into a mechanistic one, and its cost is the structure — days to weeks per complex for a well-behaved crystal system, longer for cryo-EM.

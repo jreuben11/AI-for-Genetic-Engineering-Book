@@ -1,5 +1,19 @@
 # Chapter 27 - File Formats and Interchange
 
+- [FASTA and FASTQ](#fasta-and-fastq)
+- [SAM, BAM, and BGZF](#sam-bam-and-bgzf)
+  - [BGZF](#bgzf)
+  - [Indexes](#indexes)
+- [CRAM](#cram)
+  - [The actual container structure](#the-actual-container-structure)
+  - [What the structure buys and what it costs](#what-the-structure-buys-and-what-it-costs)
+- [VCF and BCF](#vcf-and-bcf)
+- [GFA](#gfa)
+- [Interval formats and the off-by-one](#interval-formats-and-the-off-by-one)
+- [Matrix formats for single-cell and multi-omic data](#matrix-formats-for-single-cell-and-multi-omic-data)
+- [Choosing, and the cost of choosing wrongly](#choosing-and-the-cost-of-choosing-wrongly)
+- [htslib and noodles](#htslib-and-noodles)
+
 A genomics file format is a decision about which access pattern is cheap. FASTQ makes sequential streaming cheap and random access impossible. BAM makes coordinate-range queries cheap and column projection impossible. CRAM makes column projection cheap and requires a reference to exist. Choosing wrongly costs orders of magnitude, and the cost is usually paid years later by someone else.
 
 ## FASTA and FASTQ

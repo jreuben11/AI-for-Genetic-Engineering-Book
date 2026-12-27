@@ -1,5 +1,10 @@
 # Chapter 426 - Prime Editing
 
+- [Mechanism and the design space it creates](#mechanism-and-the-design-space-it-creates)
+- [Predictive models](#predictive-models)
+- [Navigating the search space](#navigating-the-search-space)
+- [Reported performance and its limits](#reported-performance-and-its-limits)
+
 Prime editing writes an arbitrary short sequence at a target site without a double-strand break and without a donor template. It is the most general of the precise editing modalities and the hardest to design, because efficiency depends on a multi-step mechanism with several sequence-dependent steps and a design space that is combinatorial rather than enumerable.
 
 ## Mechanism and the design space it creates

@@ -1,5 +1,12 @@
 # Chapter 485 - Therapeutic Programme Design
 
+- [Target selection and validation](#target-selection-and-validation)
+- [Choosing the editing strategy](#choosing-the-editing-strategy)
+- [Preclinical model selection](#preclinical-model-selection)
+- [IND-enabling studies](#ind-enabling-studies)
+- [The regulatory pathway](#the-regulatory-pathway)
+- [The decision sequence, in order](#the-decision-sequence-in-order)
+
 A therapeutic genome-editing programme is a sequence of decisions, each constraining the next, made years before any patient is treated. The computational contribution is concentrated at the front — target selection, editing strategy, model selection — and the programme's failure modes are concentrated at the back, in delivery and in safety. Getting the order right matters because a target chosen without regard to whether its tissue is reachable is a target that cannot be drugged whatever the editing efficiency.
 
 ## Target selection and validation

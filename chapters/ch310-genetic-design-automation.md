@@ -1,5 +1,14 @@
 # Chapter 310 - Genetic Design Automation
 
+- [The compilation problem](#the-compilation-problem)
+- [Logic synthesis is the easy part](#logic-synthesis-is-the-easy-part)
+- [Technology mapping: graph colouring with a physical objective](#technology-mapping-graph-colouring-with-a-physical-objective)
+- [The user constraints file](#the-user-constraints-file)
+- [Placement and design rule checking](#placement-and-design-rule-checking)
+- [Round-tripping and what gets lost](#round-tripping-and-what-gets-lost)
+- [Beyond combinational logic](#beyond-combinational-logic)
+- [Where the flow stops being predictive](#where-the-flow-stops-being-predictive)
+
 ## The compilation problem
 
 Genetic design automation takes a behavioural specification and emits DNA. For combinational logic the specification is a Boolean function of sensor inputs; the output is a sequence that, transformed into a host, produces the specified truth table. The pipeline mirrors electronic design automation, and Cello (Nielsen et al., *Science* 2016; Cello 2.0, Jones et al., *Nat. Protoc.* 2022) is its reference implementation:

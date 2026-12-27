@@ -1,5 +1,12 @@
 # Chapter 134 - Function Prediction and Annotation
 
+- [The unannotated fraction](#the-unannotated-fraction)
+- [What "function" means, operationally](#what-function-means-operationally)
+- [Sequence-based methods](#sequence-based-methods)
+- [Structure-based methods](#structure-based-methods)
+- [Remote homology detection](#remote-homology-detection)
+- [Annotating designed proteins](#annotating-designed-proteins)
+
 ## The unannotated fraction
 
 UniProtKB contains hundreds of millions of sequences; UniProtKB/Swiss-Prot, the manually reviewed subset, contains roughly 570,000. Everything else carries annotation transferred by automated homology inference, and a substantial fraction — larger in metagenomic data than in genomic — has no informative annotation at all. Metagenomic protein catalogues contain tens of millions of families with no characterised member.

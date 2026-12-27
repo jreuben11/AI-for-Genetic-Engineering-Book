@@ -1,5 +1,12 @@
 # Chapter 210 - Auditing Ensemble Predictors
 
+- [What the audits found](#what-the-audits-found)
+  - [Fluctuation amplitudes transfer; populations do not](#fluctuation-amplitudes-transfer-populations-do-not)
+  - [Backbone heterogeneity is not sufficient](#backbone-heterogeneity-is-not-sufficient)
+  - [Comparative and boundary cases](#comparative-and-boundary-cases)
+- [Designing an audit](#designing-an-audit)
+- [The standing of the class](#the-standing-of-the-class)
+
 The claims made for ensemble generators are population claims, and population claims are falsifiable. This chapter collects the published audits of BioEmu, which is the most thoroughly tested member of the class, and extracts the evaluation design the audits imply.
 
 ## What the audits found

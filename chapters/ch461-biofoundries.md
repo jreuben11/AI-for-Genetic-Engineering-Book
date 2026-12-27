@@ -1,5 +1,12 @@
 # Chapter 461 - Biofoundries
 
+- [The equipment and what each contributes](#the-equipment-and-what-each-contributes)
+- [The throughput envelope](#the-throughput-envelope)
+- [Standardized protocols and why they are hard](#standardized-protocols-and-why-they-are-hard)
+- [LIMS and provenance](#lims-and-provenance)
+- [Cloud labs](#cloud-labs)
+- [Designing a loop around the envelope](#designing-a-loop-around-the-envelope)
+
 A biofoundry is a facility that executes design-build-test-learn cycles with automated equipment under software control. It is the physical substrate for everything in Part LVII: the methods of that Part assume an oracle that returns measurements, and a biofoundry is what that oracle is made of. Its throughput envelope is the hard constraint on every closed loop built on top of it.
 
 ## The equipment and what each contributes

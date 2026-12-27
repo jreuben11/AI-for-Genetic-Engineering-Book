@@ -1,5 +1,11 @@
 # Chapter 442 - Cell Fate and Differentiation
 
+- [The landscape framing and what it buys](#the-landscape-framing-and-what-it-buys)
+- [Reprogramming factor discovery](#reprogramming-factor-discovery)
+- [In-silico design of differentiation protocols](#in-silico-design-of-differentiation-protocols)
+- [Validating a predicted fate transition](#validating-a-predicted-fate-transition)
+- [What would change this](#what-would-change-this)
+
 Reprogramming one cell type into another is the most dramatic demonstrated capability in cellular engineering and one of the least computationally designed. Yamanaka's four factors, Wernig's conversion of fibroblasts to neurons, and the dozens of direct-conversion protocols that followed were found by candidate screening from TF expression data, not predicted. The computational question is whether factor sets can be designed rather than screened, and whether a predicted fate transition can be trusted enough to commit a wet-lab campaign to it.
 
 ## The landscape framing and what it buys

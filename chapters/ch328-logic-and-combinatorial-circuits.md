@@ -1,5 +1,13 @@
 # Chapter 328 - Logic and Combinatorial Circuits
 
+- [Transcriptional gates](#transcriptional-gates)
+- [Signal matching](#signal-matching)
+- [Orthogonal repressor families](#orthogonal-repressor-families)
+- [CRISPR-based logic](#crispr-based-logic)
+- [Layered composition and fan-out](#layered-composition-and-fan-out)
+- [Distributing logic across cells](#distributing-logic-across-cells)
+- [Why combinational logic is the solved part](#why-combinational-logic-is-the-solved-part)
+
 ## Transcriptional gates
 
 A transcriptional logic gate maps input promoter activities to an output promoter activity. The physical realization that dominates bacterial circuit design: a repressor protein whose gene is driven by the input promoter, binding operator sites in the output promoter.

@@ -1,5 +1,12 @@
 # Chapter 251 - Proteome Allocation and Resource Constraints
 
+- [The growth laws](#the-growth-laws)
+- [Enzyme-constrained genome-scale models](#enzyme-constrained-genome-scale-models)
+- [ME-models and resource balance analysis](#me-models-and-resource-balance-analysis)
+- [Turnover numbers as the dominant uncertainty](#turnover-numbers-as-the-dominant-uncertainty)
+- [Quantifying burden](#quantifying-burden)
+- [Allocation as a design variable](#allocation-as-a-design-variable)
+
 A cell has a finite protein budget. Every enzyme expressed to run an engineered pathway is protein not spent on growth, and every pathway's maximum flux is bounded by the mass of catalyst the cell can afford to make. Proteome-allocation models turn this accounting into a constraint on metabolic models, and they are the formalism that connects heterologous expression to measured growth defects.
 
 ## The growth laws

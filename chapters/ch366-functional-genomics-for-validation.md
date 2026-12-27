@@ -1,5 +1,11 @@
 # Chapter 366 - Functional Genomics for Validation
 
+- [The perturbation menu and what each models](#the-perturbation-menu-and-what-each-models)
+- [Screen design and analysis](#screen-design-and-analysis)
+- [Dependency maps](#dependency-maps)
+- [Isogenic models and orthogonal perturbation](#isogenic-models-and-orthogonal-perturbation)
+- [The genetic–pharmacological discordance](#the-geneticpharmacological-discordance)
+
 Functional genomics tests the target hypothesis by perturbing the gene and measuring a phenotype. Its central problem is that the perturbations available at scale — knockout, knockdown, transcriptional repression — are not the perturbation a drug performs, and the discrepancy is large enough to invert conclusions.
 
 ## The perturbation menu and what each models

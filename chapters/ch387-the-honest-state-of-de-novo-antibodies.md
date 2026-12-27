@@ -1,5 +1,12 @@
 # Chapter 387 - The Honest State of De Novo Antibodies
 
+- [Why published hit rates are not comparable](#why-published-hit-rates-are-not-comparable)
+- [The controlled benchmark](#the-controlled-benchmark)
+- [Independent reassessment of published binders](#independent-reassessment-of-published-binders)
+- [Structural accuracy does not imply function](#structural-accuracy-does-not-imply-function)
+- [What a reported success rate must specify](#what-a-reported-success-rate-must-specify)
+- [The defensible summary](#the-defensible-summary)
+
 ## Why published hit rates are not comparable
 
 Reported per-design hit rates in de novo antibody design span roughly 0% to 20%, and the spread is dominated by methodology rather than by method quality. The confounds, as enumerated by the first controlled experimental comparison (Sledzieski et al., Divergence Labs and Benchling, bioRxiv 2026.12.17.774732):

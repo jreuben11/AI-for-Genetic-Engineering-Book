@@ -1,5 +1,11 @@
 # Chapter 481 - Literature-Based Discovery
 
+- [Swanson linking](#swanson-linking)
+- [Modern successors](#modern-successors)
+- [Co-occurrence versus mechanism](#co-occurrence-versus-mechanism)
+- [The base rate](#the-base-rate)
+- [What a useful system looks like](#what-a-useful-system-looks-like)
+
 Literature-based discovery proposes that knowledge already published, but never juxtaposed, implies findings nobody has made. The premise is sound — the literature exceeds any reader's capacity and specialization keeps subfields apart — and the field's history is a long record of generating plausible hypotheses whose base rate of being right is almost never measured.
 
 ## Swanson linking

@@ -1,5 +1,14 @@
 # Chapter 10 - Encoding Biological Sequence
 
+- [One-hot](#one-hot)
+- [k-mer tokenization](#k-mer-tokenization)
+- [Subword tokenization](#subword-tokenization)
+- [Single-nucleotide and byte-level](#single-nucleotide-and-byte-level)
+- [Codon-aware encoding](#codon-aware-encoding)
+- [Reverse-complement equivariance](#reverse-complement-equivariance)
+- [Auxiliary encodings](#auxiliary-encodings)
+- [Choosing](#choosing)
+
 A sequence model's tokenizer fixes three things before any training happens: the resolution at which the model can distinguish sequences, the length in tokens of a given genomic span, and the symmetry group the architecture can respect. Every downstream capability is bounded by these. DNA is not natural language — it has no words, no whitespace, no Zipfian token distribution, and it has a non-trivial symmetry (reverse complementarity) that text does not — so inherited NLP tokenization is a design choice to be justified, not a default.
 
 ## One-hot

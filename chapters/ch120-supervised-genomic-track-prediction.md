@@ -1,5 +1,12 @@
 # Chapter 120 - Supervised Genomic Track Prediction
 
+- [The problem](#the-problem)
+- [The Basenji lineage](#the-basenji-lineage)
+- [AlphaGenome](#alphagenome)
+- [Scoring a variant with a track predictor](#scoring-a-variant-with-a-track-predictor)
+- [Track predictors as design oracles](#track-predictors-as-design-oracles)
+- [What these models do not do](#what-these-models-do-not-do)
+
 ## The problem
 
 Given a window of reference DNA, predict the measured value of functional assays along it: RNA-seq coverage, DNase/ATAC accessibility, CAGE transcription initiation, histone and transcription factor ChIP-seq, Hi-C contact frequency, splice-site usage, polyadenylation site usage. Formally, learn $f: \{A,C,G,T\}^L \to \mathbb{R}^{B \times T}$ where $B$ is the number of output bins and $T$ the number of assay tracks, each track being one (assay, cell type or tissue) pair.

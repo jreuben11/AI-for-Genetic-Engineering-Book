@@ -1,5 +1,12 @@
 # Chapter 7 - Classical Genetic Engineering
 
+- [Cutting and joining](#cutting-and-joining)
+- [Scarless and multipart assembly](#scarless-and-multipart-assembly)
+- [Plasmids and vectors](#plasmids-and-vectors)
+- [Model organisms](#model-organisms)
+- [Directed evolution](#directed-evolution)
+- [What this layer constrains](#what-this-layer-constrains)
+
 Everything in Track F is built on a set of techniques developed between 1972 and roughly 2010. They are still the physical substrate: a designed sequence becomes a molecule through these methods, and their constraints — overhang compatibility, assembly junction count, host toxicity, marker availability — are hard constraints on what a design algorithm may propose.
 
 ## Cutting and joining

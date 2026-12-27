@@ -1,5 +1,12 @@
 # Chapter 318 - Designing Synthetic Genomes
 
+- [Refactoring versus recoding](#refactoring-versus-recoding)
+- [Why synonymous is not neutral](#why-synonymous-is-not-neutral)
+- [A recoder](#a-recoder)
+- [Removing mobile elements, introns and repeats](#removing-mobile-elements-introns-and-repeats)
+- [Codon compression](#codon-compression)
+- [Fidelity to wild type versus programmability](#fidelity-to-wild-type-versus-programmability)
+
 ## Refactoring versus recoding
 
 Two distinct operations, often conflated.

@@ -1,5 +1,11 @@
 # Chapter 511 - AI Scientists in Biology
 
+- [What the systems do](#what-the-systems-do)
+- [What they have found](#what-they-have-found)
+- [Accuracy, and where it fails](#accuracy-and-where-it-fails)
+- [Whether they can choose what to work on](#whether-they-can-choose-what-to-work-on)
+- [The epistemics](#the-epistemics)
+
 An AI scientist is a system that chooses what to investigate, investigates it, and reports a finding. The agentic components exist and have been benchmarked (Ch. 464 to Ch. 468); the question this chapter addresses is narrower and harder to answer than whether the components work: what has such a system actually discovered, how would anyone know, and what kind of knowledge is a machine-generated biological claim.
 
 ## What the systems do

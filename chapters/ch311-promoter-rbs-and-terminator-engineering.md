@@ -1,5 +1,12 @@
 # Chapter 311 - Promoter, RBS, and Terminator Engineering
 
+- [Expression as a product of separable factors, and where that factorization breaks](#expression-as-a-product-of-separable-factors-and-where-that-factorization-breaks)
+- [Promoter engineering](#promoter-engineering)
+- [RBS engineering](#rbs-engineering)
+- [Insulation](#insulation)
+- [Terminators](#terminators)
+- [Composing the three](#composing-the-three)
+
 ## Expression as a product of separable factors, and where that factorization breaks
 
 The working model of bacterial expression treats steady-state protein concentration as a product:

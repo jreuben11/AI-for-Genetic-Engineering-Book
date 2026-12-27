@@ -1,5 +1,14 @@
 # Chapter 5 - Protein Structure and Function
 
+- [Levels of structure](#levels-of-structure)
+- [Folding thermodynamics](#folding-thermodynamics)
+- [Domains and architecture](#domains-and-architecture)
+- [Working with coordinates](#working-with-coordinates)
+- [Catalysis](#catalysis)
+- [Allostery](#allostery)
+- [Post-translational modification](#post-translational-modification)
+- [Why sequence-to-structure became tractable](#why-sequence-to-structure-became-tractable)
+
 ## Levels of structure
 
 **Primary structure** is the amino acid sequence, written N-terminus to C-terminus. The backbone repeats N-Cα-C(=O); each residue contributes one side chain at Cα. The 20 standard residues partition by side-chain chemistry, and the partition is what drives folding:

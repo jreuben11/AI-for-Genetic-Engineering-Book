@@ -1,5 +1,13 @@
 # Chapter 142 - Binder Design
 
+- [The problem and its specification](#the-problem-and-its-specification)
+- [Diffusion-based binder design](#diffusion-based-binder-design)
+- [Hallucination through a structure predictor: BindCraft](#hallucination-through-a-structure-predictor-bindcraft)
+- [Universal binder design: BoltzGen](#universal-binder-design-boltzgen)
+- [Affinity maturation in silico](#affinity-maturation-in-silico)
+- [Closed-loop campaigns](#closed-loop-campaigns)
+- [What is and is not solved](#what-is-and-is-not-solved)
+
 ## The problem and its specification
 
 Design a protein that binds a specified surface of a specified target with high affinity and specificity. Unlike enzyme design, no chemistry is required — only molecular recognition — and the functional threshold is lower, which is why binder design has the highest wet-lab success rates in the field.

@@ -1,5 +1,11 @@
 # Chapter 124 - Epigenome Prediction
 
+- [Base-resolution TF binding and the bias problem](#base-resolution-tf-binding-and-the-bias-problem)
+- [Cell-type-specific accessibility and single-cell models](#cell-type-specific-accessibility-and-single-cell-models)
+- [DART-Eval and the value of pretraining for regulatory DNA](#dart-eval-and-the-value-of-pretraining-for-regulatory-dna)
+- [DNA methylation](#dna-methylation)
+- [Epigenome models as design oracles](#epigenome-models-as-design-oracles)
+
 The epigenome is the set of chemical and structural states layered on DNA that determine which parts of it are available and active in a given cell: nucleosome occupancy, chromatin accessibility, histone modifications, DNA methylation, transcription factor occupancy, and three-dimensional contacts (Ch. 3). Predicting these from sequence is the task on which most regulatory design oracles are built, because a designed element must do its work by altering one of them.
 
 ## Base-resolution TF binding and the bias problem

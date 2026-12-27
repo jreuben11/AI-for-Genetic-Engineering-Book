@@ -1,5 +1,12 @@
 # Chapter 125 - Scaling Laws and Data Regimes in Biology
 
+- [The standard form and what it assumes](#the-standard-form-and-what-it-assumes)
+- [Redundancy and effective dataset size](#redundancy-and-effective-dataset-size)
+- [Protein language model scaling](#protein-language-model-scaling)
+- [Genomic model scaling](#genomic-model-scaling)
+- [Compute-optimal training under redundancy](#compute-optimal-training-under-redundancy)
+- [The entropy floor](#the-entropy-floor)
+
 ## The standard form and what it assumes
 
 Neural scaling laws state that cross-entropy loss falls as a power law in model parameters $N$, dataset size $D$ and compute $C$:

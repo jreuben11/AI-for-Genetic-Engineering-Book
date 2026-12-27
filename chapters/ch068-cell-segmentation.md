@@ -1,5 +1,26 @@
 # Chapter 68 - Cell Segmentation
 
+- [Instance segmentation from stains](#instance-segmentation-from-stains)
+  - [Watershed and its failure mode](#watershed-and-its-failure-mode)
+  - [StarDist](#stardist)
+  - [Cellpose](#cellpose)
+  - [Mesmer](#mesmer)
+- [Foundation-model encoders](#foundation-model-encoders)
+  - [SAM and its adaptation](#sam-and-its-adaptation)
+  - [VISTA2D and VISTA3D](#vista2d-and-vista3d)
+  - [CellViT++ and decoupled classification](#cellvit-and-decoupled-classification)
+  - [Mask2Former-style decoupling](#mask2former-style-decoupling)
+- [Joint staining and transcript models](#joint-staining-and-transcript-models)
+  - [RNA2seg](#rna2seg)
+- [Transcript-first and segmentation-free methods](#transcript-first-and-segmentation-free-methods)
+  - [Baysor](#baysor)
+  - [SSAM](#ssam)
+  - [Segger](#segger)
+- [Segmentation is the dominant error source](#segmentation-is-the-dominant-error-source)
+- [Measuring segmentation quality without ground truth](#measuring-segmentation-quality-without-ground-truth)
+- [Running the tools](#running-the-tools)
+- [Where all of this fails](#where-all-of-this-fails)
+
 Image-based spatial transcriptomics (Ch. 67) returns a point cloud of decoded molecules, each a tuple $(x, y, z, g)$ of position and gene identity, together with one or more stained image channels. Nothing in that output says which molecule belongs to which cell. Producing the cell $\times$ gene matrix that every downstream method consumes requires partitioning the point cloud into cells, and the partition is inferred, not measured.
 
 Two formulations exist. *Image-first* methods segment instance masks from the stains and then assign each molecule to the mask containing it. *Transcript-first* methods model the point cloud directly, treating cell membership as a latent variable, optionally conditioned on an image-derived prior. The distinction matters because the stains and the molecules carry different information: the stains delimit nuclei and membranes but say nothing about transcriptional identity, while the molecules carry identity but are sparse and have no boundary.

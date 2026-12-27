@@ -1,5 +1,11 @@
 # Chapter 381 - Multiparameter Optimization in Practice
 
+- [The objectives conflict structurally, not incidentally](#the-objectives-conflict-structurally-not-incidentally)
+- [Desirability functions and their arbitrariness](#desirability-functions-and-their-arbitrariness)
+- [Pareto approaches](#pareto-approaches)
+- [Prospective performance versus retrospective fit](#prospective-performance-versus-retrospective-fit)
+- [Using MPO defensibly](#using-mpo-defensibly)
+
 ## The objectives conflict structurally, not incidentally
 
 Lipophilicity raises potency against most hydrophobic pockets, raises permeability up to a point, and simultaneously raises metabolic clearance, hERG affinity, promiscuity and plasma protein binding while lowering aqueous solubility. Molecular weight behaves similarly. These are not independent axes that happen to be correlated in a dataset; they are consequences of the same physical property, which is why MPO is unavoidable rather than a matter of better single-objective optimization.

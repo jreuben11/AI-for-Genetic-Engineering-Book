@@ -1,5 +1,21 @@
 # Appendix D - Datasets and Benchmarks Index
 
+- [Reference assemblies and annotation](#reference-assemblies-and-annotation)
+- [Sequence archives and pretraining corpora](#sequence-archives-and-pretraining-corpora)
+- [Human variation and phenotype](#human-variation-and-phenotype)
+- [Functional genomics](#functional-genomics)
+- [Protein sequence, structure and function](#protein-sequence-structure-and-function)
+- [Single-cell and perturbation](#single-cell-and-perturbation)
+- [Spatial](#spatial)
+- [Mass spectrometry and metabolomics](#mass-spectrometry-and-metabolomics)
+- [Chemical, bioactivity and reaction data](#chemical-bioactivity-and-reaction-data)
+- [Pathways, networks and model repositories](#pathways-networks-and-model-repositories)
+- [Immunology and antibody data](#immunology-and-antibody-data)
+- [Pathogen surveillance, typing and resistance](#pathogen-surveillance-typing-and-resistance)
+- [Benchmark suites](#benchmark-suites)
+- [Split protocols by task](#split-protocols-by-task)
+- [The provenance record](#the-provenance-record)
+
 An index of the data resources the book draws on, keyed by the identifier you actually use to retrieve them. Each entry gives the accession grammar or portal, the access tier, the split protocol appropriate to the task, and the chapter where the resource is discussed. Scale figures appear only where a chapter states and sources one; a resource whose scale is not sourced in the book carries no figure here rather than an estimated one.
 
 Licences are named where the resource publishes one and the statement was read rather than recalled. Where it does not, the entry gives the access tier, which is the operational fact: it determines whether a derived model can be released. Licences change between releases and several resources carry different terms for the database, the website and the software, so the licence must be read at the release in use. Ch. 13 covers the access model and the provenance record; Ch. 14 covers why the split column reads as it does.

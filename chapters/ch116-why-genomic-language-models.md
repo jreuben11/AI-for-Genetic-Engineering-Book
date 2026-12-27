@@ -1,5 +1,12 @@
 # Chapter 116 - Why Genomic Language Models
 
+- [The label scarcity that motivates self-supervision](#the-label-scarcity-that-motivates-self-supervision)
+- [Where the NLP analogy holds](#where-the-nlp-analogy-holds)
+- [Where the analogy breaks](#where-the-analogy-breaks)
+- [What multi-species pretraining buys, and what it costs](#what-multi-species-pretraining-buys-and-what-it-costs)
+- [Scoring a variant zero-shot](#scoring-a-variant-zero-shot)
+- [Three model families, three contracts](#three-model-families-three-contracts)
+
 ## The label scarcity that motivates self-supervision
 
 Every supervised task in genomics is bounded by an assay. Deep mutational scanning of a single protein yields $10^4$-$10^5$ labelled variants; a massively parallel reporter assay (MPRA) covering one cell type yields $10^5$-$10^6$ labelled 200-mers; ClinVar, after thirty years of clinical genetics, contains roughly $3 \times 10^6$ submitted variant interpretations of which only a minority are unambiguously classified. Against this, the sequence archives hold $10^{13}$ nucleotides of assembled genomes and considerably more unassembled reads. The ratio is five to eight orders of magnitude, and it does not improve: assays scale with laboratory throughput, sequence accumulates with the cost curve of sequencing.

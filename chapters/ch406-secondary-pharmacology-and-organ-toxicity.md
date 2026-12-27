@@ -1,5 +1,11 @@
 # Chapter 406 - Secondary Pharmacology and Organ Toxicity
 
+- [hERG and the QT prolongation paradigm](#herg-and-the-qt-prolongation-paradigm)
+- [CiPA and the multi-channel in-silico approach](#cipa-and-the-multi-channel-in-silico-approach)
+- [Drug-induced liver injury](#drug-induced-liver-injury)
+- [Nephrotoxicity](#nephrotoxicity)
+- [The predictive ceiling](#the-predictive-ceiling)
+
 ## hERG and the QT prolongation paradigm
 
 The hERG channel (KCNH2, carrying the rapid delayed-rectifier potassium current I_Kr) repolarizes the cardiac action potential. Block prolongs the action potential, which prolongs the QT interval on the surface ECG, which is associated with torsade de pointes — a polymorphic ventricular tachycardia that can degenerate to ventricular fibrillation.

@@ -1,5 +1,18 @@
 # Chapter 167 - The Affinity Prediction Problem
 
+- [The claim](#the-claim)
+- [The counter-evidence](#the-counter-evidence)
+  - [Large-scale comparison against ensemble physics](#large-scale-comparison-against-ensemble-physics)
+  - [Interpolation, not generalization](#interpolation-not-generalization)
+  - [PLABench: the leakage-controlled measurement](#plabench-the-leakage-controlled-measurement)
+  - [Structure-free models match structure-based ones](#structure-free-models-match-structure-based-ones)
+  - [The data are not clean enough](#the-data-are-not-clean-enough)
+- [The prospective evidence](#the-prospective-evidence)
+- [What the evidence supports](#what-the-evidence-supports)
+- [How to evaluate an affinity model](#how-to-evaluate-an-affinity-model)
+- [The alternatives](#the-alternatives)
+- [Hybrid designs](#hybrid-designs)
+
 Predicting binding affinity from structure is the field's central unsolved problem and, in 2025–26, the site of its most contested claim. A co-folding backbone with an affinity head reportedly approaches free-energy-perturbation accuracy at a thousandth of the cost. A sequence of independent evaluations has pushed back hard. This chapter lays out what was claimed, what was measured, and what the evidence supports.
 
 The framing from Ch. 164 governs everything here: a tenfold potency gain is 1.36 kcal mol⁻¹, the useful range of drug discovery is about 12 kcal mol⁻¹, and the errors of every method discussed are 1–3 kcal mol⁻¹. A method that cannot resolve below ~1 kcal mol⁻¹ cannot rank analogues in a series, which is the task lead optimization requires.

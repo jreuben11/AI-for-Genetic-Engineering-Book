@@ -1,5 +1,12 @@
 # Chapter 370 - Epigenetic Clocks
 
+- [The measurement substrate](#the-measurement-substrate)
+- [First-generation clocks: trained on chronological age](#first-generation-clocks-trained-on-chronological-age)
+- [Second generation: trained on phenotype and mortality](#second-generation-trained-on-phenotype-and-mortality)
+- [Reliability: technical and biological](#reliability-technical-and-biological)
+- [The critique: a clock measures its training labels](#the-critique-a-clock-measures-its-training-labels)
+- [Using clocks defensibly](#using-clocks-defensibly)
+
 An epigenetic clock is a regression from DNA methylation β-values at selected CpG sites to a target variable. What the clock measures is determined entirely by that target variable, and the generations of clocks are generations of target variables.
 
 ## The measurement substrate

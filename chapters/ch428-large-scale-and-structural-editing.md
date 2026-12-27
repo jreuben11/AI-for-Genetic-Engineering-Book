@@ -1,5 +1,10 @@
 # Chapter 428 - Large-Scale and Structural Editing
 
+- [The enzyme classes](#the-enzyme-classes)
+- [Computational target-site selection](#computational-target-site-selection)
+- [Verification sequencing: the part that is routinely underdone](#verification-sequencing-the-part-that-is-routinely-underdone)
+- [What limits the modality](#what-limits-the-modality)
+
 Nucleases, base editors and prime editors write between one and a few dozen bases. Inserting a kilobase-scale cargo, replacing an exon, or deleting a megabase requires a different class of machinery: enzymes that perform strand exchange rather than template-directed synthesis. The computational problems are correspondingly different — target-site selection is a search over a genome for a motif the enzyme recognizes, and verification is a structural-variant calling problem rather than an amplicon problem.
 
 ## The enzyme classes

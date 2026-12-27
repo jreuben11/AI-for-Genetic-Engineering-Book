@@ -1,5 +1,12 @@
 # Chapter 129 - AlphaFold2 and the Structure Prediction Revolution
 
+- [The problem and the input](#the-problem-and-the-input)
+- [Evoformer](#evoformer)
+- [Structure module](#structure-module)
+- [Confidence](#confidence)
+- [What "solved" does and does not mean](#what-solved-does-and-does-not-mean)
+- [Interpretability](#interpretability)
+
 ## The problem and the input
 
 AlphaFold2 (Jumper et al., *Nature* 2021) is the reference system for this chapter. Given an amino acid sequence, predict the 3D coordinates of every atom. AlphaFold2's inputs are the sequence, a multiple sequence alignment of its homologs (Ch. 128), and optionally structural templates from the PDB. Its output is all-atom coordinates with per-residue and per-residue-pair confidence estimates.

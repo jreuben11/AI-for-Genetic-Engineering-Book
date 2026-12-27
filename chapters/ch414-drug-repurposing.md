@@ -1,5 +1,13 @@
 # Chapter 414 - Drug Repurposing
 
+- [Where hypotheses come from](#where-hypotheses-come-from)
+- [Signature reversion](#signature-reversion)
+- [Network and knowledge-graph methods](#network-and-knowledge-graph-methods)
+- [The exposure filter](#the-exposure-filter)
+- [Why repurposing stops at the publication](#why-repurposing-stops-at-the-publication)
+- [What has actually been shown](#what-has-actually-been-shown)
+- [What a defensible contribution looks like](#what-a-defensible-contribution-looks-like)
+
 A repurposing hypothesis asserts that a compound already given to humans will treat a disease it was not developed for. The asymmetry is sharp: human pharmacokinetics, formulation, manufacturing and the common toxicities are already established, so the hypothesis cannot fail for those reasons; it can only fail for efficacy, for dose, or for lack of a sponsor. Everything that distinguishes repurposing from de novo discovery follows from that sentence.
 
 The de-risking is real but narrower than usually claimed. Pinzi, Bisi and Rastelli (*Front. Drug Discov.* 4, 2024, doi:10.3389/fddsv.2024.1460100) put repurposing at roughly $300M and 3–12 years against $2–3B and 10–17 years for a new molecular entity, with an approval probability near 30% against roughly 10%; those are the review's figures and they aggregate programmes selected for having a sponsor willing to run them, which is the selection effect this chapter is about. The Phase II transition — 28.9% over 4,933 transitions in the BIO/Informa/QLS 2011–2020 analysis (Ch. 362) — is the gate repurposing does not escape, because Phase II is where efficacy is tested and efficacy is the one thing prior human exposure says nothing about.

@@ -1,5 +1,17 @@
 # Chapter 48 - From Variant to Interpretation
 
+- [Functional annotation](#functional-annotation)
+  - [Ensembl VEP](#ensembl-vep)
+  - [SnpEff](#snpeff)
+  - [The transcript problem](#the-transcript-problem)
+- [Population filtering with gnomAD](#population-filtering-with-gnomad)
+  - [Filtering allele frequency](#filtering-allele-frequency)
+- [ClinVar](#clinvar)
+- [The ACMG/AMP criteria as a rule system](#the-acmgamp-criteria-as-a-rule-system)
+- [Rare-disease prioritization](#rare-disease-prioritization)
+- [Phenotype-driven ranking](#phenotype-driven-ranking)
+- [Diagnostic yield and the reanalysis problem](#diagnostic-yield-and-the-reanalysis-problem)
+
 A human genome differs from the reference at roughly four to five million positions. A rare-disease diagnosis rests on one or two of them. Interpretation is the chain of filters and rankings that reduces the first number to the second, and every link trades recall for tractability in a way that must be stated rather than assumed. The chain has a fixed order, because cheap filters that remove most of the data must run before expensive annotations, and because some filters depend on the output of others.
 
 | Stage | Typical surviving count (genome, one proband) | Primary discriminant |

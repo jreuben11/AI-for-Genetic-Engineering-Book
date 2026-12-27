@@ -1,5 +1,14 @@
 # Chapter 59 - Transcript Assembly and Isoform Analysis
 
+- [Reference-guided assembly from short reads](#reference-guided-assembly-from-short-reads)
+- [Long-read isoform discovery](#long-read-isoform-discovery)
+- [The false-discovery problem in novel-isoform calls](#the-false-discovery-problem-in-novel-isoform-calls)
+- [SQANTI3: structural classification and filtering](#sqanti3-structural-classification-and-filtering)
+- [Splicing quantification](#splicing-quantification)
+  - [rMATS: exon-centric, with a model of replicate variability](#rmats-exon-centric-with-a-model-of-replicate-variability)
+  - [LeafCutter: intron-centric and annotation-free](#leafcutter-intron-centric-and-annotation-free)
+- [Validating a novel isoform](#validating-a-novel-isoform)
+
 Quantification against a fixed annotation (Ch. 57) presupposes that the annotation contains the transcripts actually present. For well-studied tissues of well-studied species that is approximately true; for a tumour, a developmental stage, a non-model organism, or any sample where splicing is itself the phenotype, it is not. Transcript assembly reconstructs the isoform set from the data. The reconstruction is an underdetermined inverse problem for short reads and a nearly direct observation for long reads, and in both regimes the dominant practical difficulty is not sensitivity but false discovery: a pipeline that reports ten thousand novel isoforms cannot distinguish the fraction that are real from the fraction that are reverse-transcription artifacts, degradation products and misalignments, and the data alone do not settle the question.
 
 ## Reference-guided assembly from short reads

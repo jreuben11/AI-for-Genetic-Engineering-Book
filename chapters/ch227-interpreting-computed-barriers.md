@@ -1,5 +1,12 @@
 # Chapter 227 - Interpreting Computed Barriers
 
+- [Conformational sampling dominates](#conformational-sampling-dominates)
+  - [Why the spread is so large](#why-the-spread-is-so-large)
+- [Electronic-structure sensitivity](#electronic-structure-sensitivity)
+- [Semi-empirical methods](#semi-empirical-methods)
+- [The experimental side](#the-experimental-side)
+- [How to judge a published mechanism](#how-to-judge-a-published-mechanism)
+
 A published enzyme mechanism arrives as a barrier in kcal/mol compared against an experimental value derived from $k_{\text{cat}}$. Agreement is reported as support for the mechanism. This chapter establishes what the error bars on both sides actually are, and the conclusion is that conformational sampling, not electronic structure, is the dominant error — which inverts the usual order of methodological concern.
 
 ## Conformational sampling dominates

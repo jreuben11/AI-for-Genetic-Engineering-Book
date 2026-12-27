@@ -1,5 +1,12 @@
 # Chapter 194 - Universal and Foundation Potentials
 
+- [The models](#the-models)
+- [Multiple levels of theory in one model](#multiple-levels-of-theory-in-one-model)
+- [Capacity without inference cost](#capacity-without-inference-cost)
+- [Fine-tuning](#fine-tuning)
+- [Beyond the energy](#beyond-the-energy)
+- [What to check before trusting one](#what-to-check-before-trusting-one)
+
 A system-specific MLIP (Ch. 193) needs a bespoke dataset: hundreds to thousands of reference calculations on configurations resembling the intended simulation. A foundation potential is trained once on a large, chemically broad dataset and applied to arbitrary compositions without new reference data. The change is practical rather than conceptual — the architectures are those of Ch. 193 — but it moves the bottleneck from data generation to knowing when the model is out of its depth (Ch. 195).
 
 ## The models

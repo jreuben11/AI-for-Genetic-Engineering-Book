@@ -1,5 +1,12 @@
 # Chapter 79 - Post-Translational Modifications and Proteoforms
 
+- [Open and mass-offset search](#open-and-mass-offset-search)
+- [Localisation is a different inferential object](#localisation-is-a-different-inferential-object)
+- [Proteoforms, and what bottom-up evidence cannot say](#proteoforms-and-what-bottom-up-evidence-cannot-say)
+- [Crosslinking MS](#crosslinking-ms)
+- [Top-down proteomics](#top-down-proteomics)
+- [Immunopeptidomics and MHC ligand discovery](#immunopeptidomics-and-mhc-ligand-discovery)
+
 A modification enters a mass spectrum as a delta added to one residue mass, which shifts every fragment spanning that residue and leaves the rest unchanged (Ch. 74). Three distinct questions follow, and conflating them is the characteristic error of the field: which peptide produced the spectrum, what the mass difference was, and where on the peptide it sat. Each has its own hypothesis space, its own null, and its own error rate, and a result can be right on the first two and wrong on the third.
 
 ## Open and mass-offset search

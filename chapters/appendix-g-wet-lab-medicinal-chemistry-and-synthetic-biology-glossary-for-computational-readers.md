@@ -1,6 +1,31 @@
 # Appendix G - Wet-Lab, Medicinal-Chemistry, and Synthetic-Biology Glossary for Computational Readers
 
+- [A](#a)
+- [B](#b)
+- [C](#c)
+- [D](#d)
+- [E](#e)
+- [F](#f)
+- [G](#g)
+- [H](#h)
+- [I](#i)
+- [K](#k)
+- [L](#l)
+- [M](#m)
+- [N](#n)
+- [O](#o)
+- [P](#p)
+- [Q](#q)
+- [R](#r)
+- [S](#s)
+- [T](#t)
+- [V](#v)
+- [W](#w)
+- [Z](#z)
+
 Terms that appear unexplained in experimental papers and cannot be reconstructed from first principles. One alphabetical list, because a reader meeting a term rarely knows which field it came from. Where a concept has a canonical chapter, it is cited.
+
+## A
 
 **Activity cliff.** A pair of molecules that are structurally very similar and differ sharply in potency. Cliffs break the smoothness assumption behind most QSAR models and are where a model's error concentrates (Ch. 157, Ch. 162).
 
@@ -18,6 +43,8 @@ Terms that appear unexplained in experimental papers and cannot be reconstructed
 
 **Autoinduction.** A medium formulation in which the inducer is released by the cells' own metabolism as a preferred carbon source runs out, so expression starts without the experimenter adding anything.
 
+## B
+
 **Backbone.** In cloning, the vector into which an insert is placed — origin, marker and regulatory parts, everything but the cargo. In structural biology, the main chain of a protein. The same word, unrelated senses.
 
 **Benchling.** A commercial electronic lab notebook widely used for sequence design and record-keeping; often the system of record a computational pipeline has to read from or write to.
@@ -33,6 +60,8 @@ Terms that appear unexplained in experimental papers and cannot be reconstructed
 **Blunt end, sticky end.** A double-stranded DNA end cut straight across, or one with a single-stranded overhang. Overhangs anneal to their complement, which is what makes directional and multi-part assembly possible (Ch. 317).
 
 **Burden.** The cost an engineered construct imposes on its host by consuming ribosomes, polymerase, precursors and energy. Burden selects for mutants that have lost the construct, and is the usual reason a circuit stops working after a few days of growth (Ch. 313, Ch. 356).
+
+## C
 
 **Caco-2.** A human colorectal line that forms polarized monolayers, used as an in vitro model of intestinal permeability and efflux.
 
@@ -58,6 +87,8 @@ Terms that appear unexplained in experimental papers and cannot be reconstructed
 
 **CYP inhibition.** Inhibition of cytochrome P450 enzymes by a candidate drug, which causes drug-drug interactions by slowing the clearance of co-administered drugs. Screened early because it ends programmes late (Ch. 406).
 
+## D
+
 **DBTL.** Design-build-test-learn, the iteration cycle organizing engineering biology. Which of the four stages is rate-limiting determines what a computational method can usefully accelerate (Ch. 9).
 
 **Degron.** A sequence or chemical handle that targets a protein for degradation, used to make protein levels controllable rather than fixed.
@@ -67,6 +98,8 @@ Terms that appear unexplained in experimental papers and cannot be reconstructed
 **DMSO tolerance.** The concentration of dimethyl sulfoxide — the standard solvent for compound libraries — that an assay withstands without artefact. It caps the top compound concentration testable, and is a frequent hidden constraint on screening design.
 
 **Dose-response.** A series of measurements across compound concentrations, fitted to give EC<sub>50</sub> or IC<sub>50</sub> with a slope and asymptotes. A single-concentration measurement is not a dose-response and cannot yield either value.
+
+## E
 
 **Efflux.** Active transport of a compound out of a cell or tissue, typically by P-glycoprotein and related transporters. High efflux defeats passive permeability, and is the usual reason a permeable molecule fails to reach the brain.
 
@@ -78,6 +111,8 @@ Terms that appear unexplained in experimental papers and cannot be reconstructed
 
 **Expression test.** A small-scale trial of whether a construct produces soluble protein in a given host and condition, before committing to a preparative culture. Expression and solubility fail far more often than cloning does (Ch. 133, Ch. 145).
 
+## F
+
 **FACS, MACS.** Fluorescence-activated and magnetic-activated cell sorting. FACS sorts single cells by fluorescence into populations and underlies most high-throughput selection schemes in mammalian cells; MACS is cheaper, faster and bulk.
 
 **Fold-change, fold-induction.** The ratio of a measurement between two conditions, and specifically between induced and uninduced states of an inducible system. A high fold-induction with a leaky uninduced state and a low absolute output can be worse than a lower ratio with a tight off state.
@@ -85,6 +120,8 @@ Terms that appear unexplained in experimental papers and cannot be reconstructed
 **Fragment.** A small, low-complexity molecule, screened at high concentration to find weak but efficient starting points for growing into a lead (Ch. 171).
 
 **Free fraction (*f*<sub>u</sub>).** The proportion of a drug in plasma or tissue not bound to protein, and so available to act. Potency measured in buffer and exposure measured as total concentration are not comparable without it.
+
+## G
 
 **Gating.** In flow cytometry, the selection of a cell subpopulation by drawing boundaries in the measured parameter space. Gates are analyst choices that determine the result, which is why the gating strategy is part of the method (Ch. 314).
 
@@ -94,6 +131,8 @@ Terms that appear unexplained in experimental papers and cannot be reconstructed
 
 **Growth curve, OD<sub>600</sub>.** Culture density against time, measured as optical density at 600 nm. OD is turbidity, not cell count: it saturates, it differs between strains and morphologies, and its relation to cell number has to be calibrated.
 
+## H
+
 **hERG.** A cardiac potassium channel whose inhibition prolongs the QT interval and can cause fatal arrhythmia. Screened universally; its avoidance constrains medicinal chemistry across whole target classes (Ch. 406).
 
 **Hinge binder.** The part of a kinase inhibitor that hydrogen-bonds to the backbone of the kinase hinge region. Most ATP-competitive inhibitors share a hinge-binding motif, which is why selectivity has to come from elsewhere in the molecule.
@@ -101,6 +140,8 @@ Terms that appear unexplained in experimental papers and cannot be reconstructed
 **Hit, lead, candidate.** Successive stages of a small-molecule programme: a hit is active in a screen, a lead is a validated chemotype worth optimizing, a candidate has met the criteria for development. The words denote a stage gate, not a potency range (Ch. 376).
 
 **Homology arm.** A stretch of sequence matching the target locus, flanking a construct so that homologous recombination inserts it at that site.
+
+## I
 
 **Inclusion bodies.** Dense aggregates of misfolded recombinant protein in bacterial cytoplasm. High expression yielding only inclusion bodies is a common outcome, and refolding from them is a separate problem.
 
@@ -110,9 +151,13 @@ Terms that appear unexplained in experimental papers and cannot be reconstructed
 
 **Integrase.** A recombinase inserting DNA at a specific site, usually derived from a phage. Integrases are the basis of landing-pad systems and of recombinase-based memory and logic (Ch. 329).
 
+## K
+
 **Kill curve.** A titration of a selection agent against untransfected cells, to find the concentration killing all of them in a set time. Selection without a kill curve is selection at an unknown stringency.
 
 **Knockout, knockdown, knock-in.** Removing a gene's function entirely at the DNA level, reducing its expression (typically by RNAi or CRISPRi), or inserting a defined sequence at a locus. Knockouts and knockdowns differ in completeness, timing and compensation, and the three are not interchangeable readouts of a gene's role (Ch. 366).
+
+## L
 
 **Landing pad.** An engineered site in a genome with recombination sequences, so that later constructs integrate at one known locus with reproducible expression rather than at random.
 
@@ -125,6 +170,8 @@ Terms that appear unexplained in experimental papers and cannot be reconstructed
 **LogP, logD.** The octanol-water partition coefficient of the neutral species, and the distribution coefficient at a stated pH including ionized forms. For an ionizable compound at physiological pH, logD is the relevant quantity and logP is not.
 
 **Lysate.** The contents of broken cells. A cell-free reaction run on lysate inherits whatever else the lysate contains, which is why lysate-based results and purified-component results can differ (Ch. 335).
+
+## M
 
 **MAGE.** Multiplex automated genome engineering: repeated cycles of introducing single-stranded oligonucleotides at many loci at once, generating combinatorial genomic diversity in a population rather than one edit in one strain (Ch. 321).
 
@@ -140,7 +187,11 @@ Terms that appear unexplained in experimental papers and cannot be reconstructed
 
 **Mycoplasma.** A bacterial contaminant of cell culture that is invisible by light microscopy, changes cell physiology substantially, and is widespread. Cell-line data without a mycoplasma test is of unknown provenance.
 
+## N
+
 **NCE, NME.** New chemical entity, new molecular entity — regulatory categories for an active substance not previously approved, used as the denominator in approval statistics.
+
+## O
 
 **Operon.** A set of genes transcribed from one promoter as a single mRNA. Polycistronic expression couples the genes' stoichiometry to translation rather than transcription.
 
@@ -149,6 +200,8 @@ Terms that appear unexplained in experimental papers and cannot be reconstructed
 **Orthogonality.** The property of a part or system that it interacts with its intended partners and not with the host's native machinery, in either direction. Orthogonality is what makes composition predictable and is never perfect (Ch. 342).
 
 **Orthosteric.** The binding site of a receptor's natural ligand, as opposed to an allosteric site.
+
+## P
 
 **PAINS.** Pan-assay interference compounds: substructures that appear as hits across unrelated assays through aggregation, redox cycling, reactivity or fluorescence rather than specific binding. A PAINS filter flags chemotypes for scrutiny and does not by itself prove an artefact (Ch. 378).
 
@@ -170,7 +223,11 @@ Terms that appear unexplained in experimental papers and cannot be reconstructed
 
 **Pull-down.** An affinity capture of a protein and whatever is bound to it, used to identify interaction partners. What it shows is co-purification, which is weaker evidence than a direct interaction.
 
+## Q
+
 **qPCR, Ct.** Quantitative PCR and its cycle threshold: the cycle at which signal crosses a threshold, decreasing with starting template. Ct is a logarithmic quantity, and differences in Ct are ratios, not differences, in abundance.
+
+## R
 
 **Rational design, directed evolution.** Designing a change from a mechanistic hypothesis, against selecting it from a diversified library. The distinction matters for what a successful outcome demonstrates: directed evolution needs no correct hypothesis (Ch. 358).
 
@@ -183,6 +240,8 @@ Terms that appear unexplained in experimental papers and cannot be reconstructed
 **Restriction digest.** Cutting DNA with sequence-specific endonucleases, for cloning or for diagnostic verification of a construct's identity.
 
 **Riboswitch.** A structured RNA element that changes conformation on binding a small molecule and thereby regulates expression of its own transcript, without any protein intermediary (Ch. 332).
+
+## S
 
 **Scaffold hop.** Replacing a molecule's core while keeping its pharmacophore, to escape a liability, a patent, or a dead end in optimization.
 
@@ -204,6 +263,8 @@ Terms that appear unexplained in experimental papers and cannot be reconstructed
 
 **Structure-activity relationship (SAR).** The pattern relating structural change to activity change across a series. "Flat SAR" means potency is insensitive to change, which usually indicates the series is binding non-specifically.
 
+## T
+
 **Target engagement.** Direct evidence that a compound binds its intended target in cells or in vivo, by thermal shift, occupancy or a pathway marker. Phenotype without engagement does not establish mechanism (Ch. 368).
 
 **Terminator.** A sequence ending transcription. Weak terminators cause read-through into the next transcriptional unit, which couples parts that were designed to be independent.
@@ -220,6 +281,8 @@ Terms that appear unexplained in experimental papers and cannot be reconstructed
 
 **Transformation, transfection, transduction.** Introducing DNA into bacteria or yeast, into eukaryotic cells by chemical or physical means, and by viral delivery. The words are not interchangeable and signal which system is in use.
 
+## V
+
 **Vector.** A DNA molecule carrying an insert into a host — plasmid, phage, virus or artificial chromosome. In machine learning the same word means something else entirely, which is worth noticing when reading across the two literatures.
 
 **Vehicle.** The formulation a compound is dissolved in for dosing, and the control that receives it without the compound. Vehicle effects are real, which is why the vehicle control and not an untreated animal is the comparator.
@@ -228,6 +291,10 @@ Terms that appear unexplained in experimental papers and cannot be reconstructed
 
 **Volume of distribution (*V*<sub>d</sub>).** The apparent volume relating total drug in the body to plasma concentration. A value far above body volume means extensive tissue distribution, not a physical space.
 
+## W
+
 **Warhead.** The reactive group of a covalent inhibitor. Warhead reactivity is tuned so that selectivity comes from the reversible binding that positions it, not from the chemistry itself.
+
+## Z
 
 **Z-factor.** A measure of assay quality combining signal separation and variability, $Z' = 1 - 3(\sigma_p + \sigma_n)/|\mu_p - \mu_n|$ for positive and negative controls (Zhang, Chung & Oldenburg, *J. Biomol. Screen.* 1999). Values above 0.5 are conventionally taken as suitable for screening; a negative value means the controls overlap.

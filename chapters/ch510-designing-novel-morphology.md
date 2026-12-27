@@ -1,5 +1,11 @@
 # Chapter 510 - Designing Novel Morphology
 
+- [The genome as a generative model, not a blueprint](#the-genome-as-a-generative-model-not-a-blueprint)
+- [Regulatory handles](#regulatory-handles)
+- [Cross-species morphometric variance](#cross-species-morphometric-variance)
+- [Forward models of morphogenesis](#forward-models-of-morphogenesis)
+- [What a CAD system for organisms would require](#what-a-cad-system-for-organisms-would-require)
+
 Protein design has an inverse problem that is solvable because the map from sequence to structure is local, learnable and densely measured. Morphology has the same formal shape — specify a target form, find a genotype that produces it — and none of those three properties. The genome does not encode a form; it encodes a developmental process whose execution produces a form, and the mapping runs through cell division, migration, adhesion, mechanical feedback and signalling over days.
 
 ## The genome as a generative model, not a blueprint

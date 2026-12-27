@@ -1,5 +1,12 @@
 # Chapter 425 - Base Editing
 
+- [The two chemistries](#the-two-chemistries)
+- [The editing window](#the-editing-window)
+- [Bystander editing](#bystander-editing)
+- [Models of efficiency and purity](#models-of-efficiency-and-purity)
+- [Off-target effects, DNA and RNA](#off-target-effects-dna-and-rna)
+- [Design summary](#design-summary)
+
 Base editors install a point mutation without a double-strand break and without a donor template. A catalytically impaired Cas9 (nickase, D10A) is fused to a single-strand deaminase; the R-loop (Ch. 418) exposes the non-target strand as single-stranded DNA, the deaminase acts on it within a window, and the resulting mismatch is resolved by replication or repair toward the edited base. The absence of a DSB removes the indel spectrum, the large-deletion tail, and the HDR dependence — and introduces three new prediction problems: which position in the window gets edited, whether neighbouring bases of the same identity are edited too, and what happens off the DNA entirely.
 
 ## The two chemistries

@@ -1,5 +1,10 @@
 # Chapter 430 - The Delivery Bottleneck
 
+- [Why delivery is the binding constraint](#why-delivery-is-the-binding-constraint)
+- [The modality matrix](#the-modality-matrix)
+- [What is a prediction problem here](#what-is-a-prediction-problem-here)
+- [The measurement that would change the field](#the-measurement-that-would-change-the-field)
+
 The editing chemistry of Part LIII works. In cell culture, with electroporated ribonucleoprotein, 80-95% indel frequency at a well-chosen site is routine, base editing reaches comparable purity-adjusted efficiency, and prime editing reaches tens of percent. The gap between that and a therapy is delivery: getting the editor into the right cells, in enough copies, in enough cells, without an immune response, at a manufacturable dose. Almost every *in-vivo* genetic-medicine programme that has failed has failed here.
 
 ## Why delivery is the binding constraint

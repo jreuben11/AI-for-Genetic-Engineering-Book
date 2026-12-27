@@ -1,5 +1,13 @@
 # Chapter 15 - Label Noise and Assay Heterogeneity
 
+- [What differs between assays](#what-differs-between-assays)
+- [Censoring and qualified values](#censoring-and-qualified-values)
+- [Hierarchical formulation](#hierarchical-formulation)
+- [Multi-task formulation](#multi-task-formulation)
+- [Label noise in classification](#label-noise-in-classification)
+- [Calibration across sources](#calibration-across-sources)
+- [What to record](#what-to-record)
+
 Ch. 14 governs how data is split. This chapter governs what happens when the labels come from more than one source, which is the normal case: a useful training set for almost any biological property is an aggregation of measurements made in different labs, on different instruments, with different readouts, at different times.
 
 ## What differs between assays

@@ -1,5 +1,21 @@
 # Chapter 91 - Natural Product Discovery
 
+- [Why spectral similarity is the dereplication substrate](#why-spectral-similarity-is-the-dereplication-substrate)
+  - [The modified cosine](#the-modified-cosine)
+  - [Learned alternatives](#learned-alternatives)
+- [The molecular network](#the-molecular-network)
+  - [Feature-based molecular networking](#feature-based-molecular-networking)
+  - [Substructure discovery by topic modelling](#substructure-discovery-by-topic-modelling)
+  - [Annotation propagation and how it goes wrong](#annotation-propagation-and-how-it-goes-wrong)
+- [From gene cluster to structure](#from-gene-cluster-to-structure)
+  - [NRPS monomer prediction](#nrps-monomer-prediction)
+  - [PKS oxidation state and tailoring](#pks-oxidation-state-and-tailoring)
+  - [RiPPs: the genetics predict the core, not the product](#ripps-the-genetics-predict-the-core-not-the-product)
+- [Strain prioritisation](#strain-prioritisation)
+- [Linking gene clusters to detected metabolites](#linking-gene-clusters-to-detected-metabolites)
+  - [The co-occurrence statistic](#the-co-occurrence-statistic)
+- [Metagenomic clusters and the unculturable producer](#metagenomic-clusters-and-the-unculturable-producer)
+
 A crude microbial extract analysed by LC-MS/MS yields thousands of features, and almost every one that can be identified is a compound somebody has already published. The cost of a discovery programme is therefore set not by detection but by *dereplication*: deciding, as early and as cheaply as possible, that a signal corresponds to a known molecule so that the strain, the fraction and the purification effort can be abandoned. The methods below all exist to move that decision earlier in the pipeline, ideally to the point where only genome sequence and an MS/MS file are in hand, before a litre of culture has been extracted.
 
 A *natural product* (equivalently, specialised or secondary metabolite) is a small molecule an organism makes that is not required for growth: antibiotics, siderophores, pigments, toxins. Most bacterial and fungal natural products are assembled by enzymes encoded contiguously in the genome, a *biosynthetic gene cluster* (BGC). Detection of BGCs from sequence, with antiSMASH and the learned detectors, is Ch. 89; what follows starts from a cluster that has already been called. Untargeted LC-MS feature detection, retention-time alignment, spectral library matching, SIRIUS/CSI:FingerID and the MSI reporting levels are Ch. 80; what follows uses them as primitives.

@@ -1,5 +1,13 @@
 # Chapter 361 - Open Problems in Synthetic Biology
 
+- [The composition problem](#the-composition-problem)
+- [Context dependence](#context-dependence)
+- [The predictability gap](#the-predictability-gap)
+- [Scale: from circuit to organism](#scale-from-circuit-to-organism)
+- [What would have to change for this to be engineering](#what-would-have-to-change-for-this-to-be-engineering)
+- [The three that may not yield](#the-three-that-may-not-yield)
+- [What has been settled](#what-has-been-settled)
+
 ## The composition problem
 
 The field's defining unsolved problem, stated precisely in Ch. 308: given measured transfer functions $f_A$ and $f_B$, the composite is not $f_B \circ f_A$. The deviation decomposes into sequence context, resource competition, retroactivity, growth feedback and host context (Ch. 334), each with a known mechanism and an isolating experiment.

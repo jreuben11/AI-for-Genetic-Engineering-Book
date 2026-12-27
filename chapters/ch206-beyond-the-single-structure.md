@@ -1,5 +1,15 @@
 # Chapter 206 - Beyond the Single Structure
 
+- [The ensemble, formally](#the-ensemble-formally)
+  - [Macrostates and free energy](#macrostates-and-free-energy)
+  - [Ensemble averages and what a simulation estimates](#ensemble-averages-and-what-a-simulation-estimates)
+  - [Reweighting](#reweighting)
+- [Why a single structure fails, concretely](#why-a-single-structure-fails-concretely)
+- [The post-AlphaFold problem](#the-post-alphafold-problem)
+- [What experiments actually report](#what-experiments-actually-report)
+  - [Multiconformer models as the structural ensemble readout](#multiconformer-models-as-the-structural-ensemble-readout)
+- [Reading the literature in this area](#reading-the-literature-in-this-area)
+
 A deposited structure is a model fitted to data averaged over roughly 10^15 copies of a molecule and, in crystallography, over the seconds-to-hours of an exposure. What it reports is the mean of a distribution, plus whatever heterogeneity the refinement model was allowed to express. Function, however, is a property of the distribution: an allosteric effector shifts populations, a cryptic pocket exists in a few percent of configurations, a transporter alternates between inward- and outward-facing states, and an enzyme's rate depends on the free-energy difference between a ground state and a transition state that no structure contains.
 
 This Part treats the conformational ensemble as the object of prediction. Doing so requires statistical mechanics, which the rest of the book does not assume, so the machinery is built here and used from Part XXV onward without re-derivation.

@@ -1,5 +1,10 @@
 # Chapter 235 - Chromatin Biophysics
 
+- [The nucleosome](#the-nucleosome)
+- [Polymer models](#polymer-models)
+- [Open questions with 2026 evidence](#open-questions-with-2026-evidence)
+- [Physical models against accessibility predictors](#physical-models-against-accessibility-predictors)
+
 Two metres of DNA fits in a 10 µm nucleus and remains accessible to transcription. The organizing physics operates at two scales: the nucleosome, where DNA mechanics meets a protein octamer, and the polymer, where loop extrusion and compartmentalization produce the contact patterns Hi-C measures. Both connect to the accessibility predictors of Part XIV, and the connection is the subject of the last section.
 
 ## The nucleosome

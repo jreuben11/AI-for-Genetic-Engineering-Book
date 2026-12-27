@@ -1,5 +1,16 @@
 # Chapter 50 - Mutational Signatures
 
+- [The count matrix](#the-count-matrix)
+- [Non-negative matrix factorisation](#non-negative-matrix-factorisation)
+- [Choosing the number of signatures](#choosing-the-number-of-signatures)
+- [DBS and ID channels](#dbs-and-id-channels)
+- [Reference and de novo signatures](#reference-and-de-novo-signatures)
+- [Single-sample assignment and why it is unstable](#single-sample-assignment-and-why-it-is-unstable)
+- [Aetiology attribution](#aetiology-attribution)
+- [Homologous recombination deficiency](#homologous-recombination-deficiency)
+- [Mismatch-repair deficiency](#mismatch-repair-deficiency)
+- [Commands](#commands)
+
 A mutational signature is a probability distribution over mutation types, interpreted as the footprint of one mutational process: a DNA damage source, a repair or replication defect, or an enzymatic activity. The inferential claim is that a tumour's mutation catalogue is a non-negative mixture of a small number of such distributions, and that the mixture weights quantify how much each process contributed. Signature analysis is the main route from a passenger catalogue (Ch. 49) to mechanism, and two of its outputs, homologous recombination deficiency and mismatch-repair deficiency, are prescribing decisions.
 
 ## The count matrix

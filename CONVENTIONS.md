@@ -29,6 +29,8 @@ H1 once per file, as the first line:
 
 The number is unpadded, the separator is a hyphen with single spaces, and the title matches the outline. H2 for sections, H3 for subsections. H4 and deeper are not used. No numbered section headings; cross-reference by chapter, not by section.
 
+Every file carries a table of contents directly after the H1: a nested list linking each of its own H2 and H3 headings to its GitHub anchor, updated whenever a heading changes.
+
 ## Code
 
 Fenced, with a language tag: `python`, `rust`, `bash`, `nextflow`, `r`, `sql`, `toml`, `yaml`, `json`, `text`. Use `text` for file-format excerpts, tool output and pseudocode.

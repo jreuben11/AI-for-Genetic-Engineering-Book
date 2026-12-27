@@ -1,5 +1,12 @@
 # Chapter 220 - Protein-Nucleic Acid Recognition
 
+- [Direct and indirect readout](#direct-and-indirect-readout)
+- [DNA shape](#dna-shape)
+- [Energy models against PWMs](#energy-models-against-pwms)
+  - [The measurement platforms](#the-measurement-platforms)
+- [Energetics of transcription-factor binding in vivo](#energetics-of-transcription-factor-binding-in-vivo)
+- [RNA-binding specificity](#rna-binding-specificity)
+
 A transcription factor locates a site tens of base pairs long in a genome of $10^9$, and does so with an affinity difference of a few kcal/mol between the consensus and a one-mismatch variant. The energetics of that discrimination connect directly to the regulatory predictors of Part XIV: a position weight matrix is an additive energy model, and the ways it departs from the measured binding landscape are the subject of this chapter.
 
 ## Direct and indirect readout

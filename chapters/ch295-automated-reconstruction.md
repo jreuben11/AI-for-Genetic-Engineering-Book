@@ -1,5 +1,12 @@
 # Chapter 295 - Automated Reconstruction
 
+- [Affinity prediction and agglomeration](#affinity-prediction-and-agglomeration)
+- [Flood-filling networks](#flood-filling-networks)
+- [Measuring split and merge error](#measuring-split-and-merge-error)
+- [Proofreading workflows and their cost](#proofreading-workflows-and-their-cost)
+- [What has been reconstructed](#what-has-been-reconstructed)
+- [Stated accuracy and biological reliability are different claims](#stated-accuracy-and-biological-reliability-are-different-claims)
+
 Reconstruction turns an aligned EM volume (Ch. 294) into labelled objects: one integer per voxel, such that voxels of the same neuron share a label and voxels of different neurons do not. Two failure modes follow. A **split** assigns one neuron several labels, losing its connections. A **merge** assigns two neurons one label, fusing their connections into a chimera. The costs are not symmetric. A split removes edges from the graph and is locally repairable by joining two fragments. A merge invents edges between neurons that never touched, propagates along the merged arbor, and cannot be localized without re-examining the whole object. Every production pipeline is therefore tuned to oversegment, accepting many splits to suppress merges, and the proofreading effort that follows is largely the cost of undoing that choice.
 
 ## Affinity prediction and agglomeration

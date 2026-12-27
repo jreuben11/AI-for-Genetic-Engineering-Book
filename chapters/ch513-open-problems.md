@@ -1,5 +1,12 @@
 # Chapter 513 - Open Problems
 
+- [The labeled-data ceiling](#the-labeled-data-ceiling)
+- [The oracle-circularity problem](#the-oracle-circularity-problem)
+- [Wet-lab validation throughput](#wet-lab-validation-throughput)
+- [Segmentation and measurement error as hidden limits](#segmentation-and-measurement-error-as-hidden-limits)
+- [Generalization beyond evolution's sampled manifold](#generalization-beyond-evolutions-sampled-manifold)
+- [Which measurements would change this most](#which-measurements-would-change-this-most)
+
 The problems in this chapter are not gaps in coverage. Each is a measured constraint on what the methods in this book can achieve, and each binds independently of model capacity, compute and architecture.
 
 ## The labeled-data ceiling

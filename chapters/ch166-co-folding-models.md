@@ -1,5 +1,12 @@
 # Chapter 166 - Co-Folding Models
 
+- [Architecture](#architecture)
+- [What co-folding changes](#what-co-folding-changes)
+- [The generalization audit: Runs N' Poses](#the-generalization-audit-runs-n-poses)
+- [Confidence, and why structural agreement beats it](#confidence-and-why-structural-agreement-beats-it)
+- [Known failure modes](#known-failure-modes)
+- [Where co-folding belongs in a workflow](#where-co-folding-belongs-in-a-workflow)
+
 Docking (Ch. 164) places a ligand into a fixed receptor. Co-folding predicts the protein and the ligand together from sequence and SMILES, so both reorganize. The architecture is AlphaFold's, extended to arbitrary chemical components; the open question is whether the resulting predictions carry information about *this* complex or reproduce complexes seen in training.
 
 ## Architecture

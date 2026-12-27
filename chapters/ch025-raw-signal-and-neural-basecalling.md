@@ -1,5 +1,19 @@
 # Chapter 25 - Raw Signal and Neural Basecalling
 
+- [The measurement](#the-measurement)
+- [Basecalling as sequence transduction](#basecalling-as-sequence-transduction)
+  - [Connectionist temporal classification](#connectionist-temporal-classification)
+  - [Conditional random field decoding](#conditional-random-field-decoding)
+- [Model tiers](#model-tiers)
+  - [Effect on genotyping](#effect-on-genotyping)
+  - [Where tiers fail together](#where-tiers-fail-together)
+- [Modified-base calling](#modified-base-calling)
+- [Open GPU decoding](#open-gpu-decoding)
+- [Raw-signal mapping](#raw-signal-mapping)
+  - [RawHash2](#rawhash2)
+  - [Sigmoni](#sigmoni)
+- [Adaptive sampling](#adaptive-sampling)
+
 Nanopore sequencing does not read bases. It reads an electrical current, and a neural network infers bases from it. Every error mode downstream of a nanopore run (Ch. 26, Ch. 31) traces back to properties of that current and to the inductive biases of the network that transduces it. The signal is the primary datum; the base sequence is a lossy, model-dependent projection of it, and recalling the same signal with a better model changes the answer.
 
 ## The measurement

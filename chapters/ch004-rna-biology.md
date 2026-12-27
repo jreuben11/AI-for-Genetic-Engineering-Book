@@ -1,5 +1,14 @@
 # Chapter 4 - RNA Biology
 
+- [Splicing](#splicing)
+  - [Alternative splicing](#alternative-splicing)
+- [3′ end formation](#3-end-formation)
+- [Structure and stability](#structure-and-stability)
+- [Small RNAs](#small-rnas)
+- [Long non-coding RNAs](#long-non-coding-rnas)
+- [RNA modification](#rna-modification)
+- [Engineering handles](#engineering-handles)
+
 ## Splicing
 
 The spliceosome excises introns and ligates exons. It is a ribonucleoprotein machine built from five small nuclear RNAs (U1, U2, U4, U5, U6) plus over a hundred proteins, and it recognizes its substrate through short, degenerate signals:

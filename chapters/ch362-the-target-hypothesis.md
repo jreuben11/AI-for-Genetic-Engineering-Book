@@ -1,5 +1,12 @@
 # Chapter 362 - The Target Hypothesis
 
+- [What a target is, and what it is not](#what-a-target-is-and-what-it-is-not)
+- [Mechanism of action and the direction problem](#mechanism-of-action-and-the-direction-problem)
+- [Modality fit](#modality-fit)
+- [The historical record of confident target calls that failed](#the-historical-record-of-confident-target-calls-that-failed)
+- [Why target choice dominates programme risk](#why-target-choice-dominates-programme-risk)
+- [What a target hypothesis document should contain](#what-a-target-hypothesis-document-should-contain)
+
 A drug programme begins with a claim of the form: *modulating protein X in direction Y, in tissue Z, in patients selected by criterion W, will change clinical outcome E*. That claim is the target hypothesis. Every computational method in this track either sharpens it, tests it, or builds a molecule that acts on it. Nothing downstream repairs a false one.
 
 ## What a target is, and what it is not

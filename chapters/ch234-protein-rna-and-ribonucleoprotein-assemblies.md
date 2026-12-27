@@ -1,5 +1,11 @@
 # Chapter 234 - Protein-RNA and Ribonucleoprotein Assemblies
 
+- [Recognition modules](#recognition-modules)
+- [Ribosome and spliceosome](#ribosome-and-spliceosome)
+- [Assembly pathways](#assembly-pathways)
+- [CRISPR effector conformational dynamics](#crispr-effector-conformational-dynamics)
+- [What generalizes](#what-generalizes)
+
 RNA-binding proteins recognize single-stranded RNA by stacking and hydrogen bonding to exposed base edges, and double-stranded RNA by its backbone. Individual domains bind weakly — micromolar is typical — and specificity in vivo comes from multivalency and from the structural context the RNA presents. The assemblies built this way include the ribosome, the spliceosome and the CRISPR effectors, and in each the functional question is conformational rather than static.
 
 ## Recognition modules

@@ -1,5 +1,12 @@
 # Chapter 270 - The Hybrid Modelling Case
 
+- [Two failure modes](#two-failure-modes)
+- [Grey-box lineage](#grey-box-lineage)
+- [What the structure buys, quantified](#what-the-structure-buys-quantified)
+- [When the prior hurts](#when-the-prior-hurts)
+- [Where the learned component goes](#where-the-learned-component-goes)
+- [The case, stated honestly](#the-case-stated-honestly)
+
 Mechanistic models encode what is known and fail where knowledge is wrong or missing. Machine-learning models encode nothing and need data that biology does not supply. Hybrid models retain the mechanistic skeleton and learn the uncertain parts, which is the right structure in principle and carries specific, measured costs in practice.
 
 ## Two failure modes

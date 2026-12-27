@@ -1,5 +1,10 @@
 # Chapter 422 - Experimental Ground Truth
 
+- [The assays](#the-assays)
+- [How assay choice shapes the label distribution](#how-assay-choice-shapes-the-label-distribution)
+- [Aggregating assays honestly](#aggregating-assays-honestly)
+- [Cross-assay transfer is where the claim is tested](#cross-assay-transfer-is-where-the-claim-is-tested)
+
 Every model in Part LIII is a fit to one of about six assays. The assays disagree, their label distributions differ by orders of magnitude in sensitivity and by construction in what they can detect at all, and the choice of assay therefore fixes what the model learns. Treating "validated off-target" as a single category across assays is the second-largest source of inflated performance in this field, after the split (Ch. 423).
 
 ## The assays

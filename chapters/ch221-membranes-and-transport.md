@@ -1,5 +1,11 @@
 # Chapter 221 - Membranes and Transport
 
+- [Simulating a bilayer](#simulating-a-bilayer)
+- [Permeation free energies](#permeation-free-energies)
+- [Ion channels and selectivity](#ion-channels-and-selectivity)
+- [Insertion and orientation](#insertion-and-orientation)
+- [What to use for which question](#what-to-use-for-which-question)
+
 A lipid bilayer is a two-dimensional fluid about 4 nm thick with a dielectric profile running from about 80 in bulk water to 2 in the hydrocarbon core over roughly 1 nm. That profile governs everything in this chapter: what crosses, how a protein inserts, and why electrostatic approximations that work in water fail at an interface.
 
 ## Simulating a bilayer

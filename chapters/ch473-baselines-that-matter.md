@@ -1,5 +1,10 @@
 # Chapter 473 - Baselines That Matter
 
+- [The catalogue](#the-catalogue)
+- [The measured cases](#the-measured-cases)
+- [Why baselines win](#why-baselines-win)
+- [The obligation](#the-obligation)
+
 The most reproducible empirical finding in computational biology is that trivial baselines are competitive with published deep-learning models, in domain after domain, whenever someone implements the baselines carefully. This chapter catalogues the baselines, states the measured cases, and argues that reporting them is an obligation rather than a courtesy.
 
 ## The catalogue

@@ -1,5 +1,10 @@
 # Chapter 298 - Neural Foundation Models
 
+- [Making sessions commensurable](#making-sessions-commensurable)
+- [Pretraining objectives](#pretraining-objectives)
+- [Encoding models as foundation models](#encoding-models-as-foundation-models)
+- [Brain-wide prediction and the benchmark question](#brain-wide-prediction-and-the-benchmark-question)
+
 A neural recording has no fixed input schema. Every session samples a different set of neurons, in different numbers, at different depths, in a different animal, with no correspondence between a unit in one session and any unit in another. A model trained on one session has therefore learned a mapping whose input dimension is meaningless elsewhere. Pooling data across sessions, animals and species is the central architectural problem, and it is upstream of every claim about pretraining.
 
 ## Making sessions commensurable

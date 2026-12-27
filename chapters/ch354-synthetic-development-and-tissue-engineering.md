@@ -1,5 +1,13 @@
 # Chapter 354 - Synthetic Development and Tissue Engineering
 
+- [The objective](#the-objective)
+- [The primitives](#the-primitives)
+- [Designing a developmental programme](#designing-a-developmental-programme)
+- [Material-to-cell signalling](#material-to-cell-signalling)
+- [Synthetic morphogen systems](#synthetic-morphogen-systems)
+- [Organoid patterning](#organoid-patterning)
+- [The honest assessment](#the-honest-assessment)
+
 ## The objective
 
 Natural development builds structure from a single cell through local rules: cells signal to neighbours, interpret gradients, differentiate, move, and change their adhesion. Synthetic development asks whether those rules can be written rather than inherited — whether a designed circuit in a starting cell population produces a specified multicellular structure.

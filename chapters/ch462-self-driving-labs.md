@@ -1,5 +1,11 @@
 # Chapter 462 - Self-Driving Labs
 
+- [Architecture](#architecture)
+- [Orchestration frameworks](#orchestration-frameworks)
+- [What has been demonstrated](#what-has-been-demonstrated)
+- [The gap between demonstration and generalization](#the-gap-between-demonstration-and-generalization)
+- [What to build](#what-to-build)
+
 A self-driving lab closes the loop in software: a planner proposes experiments, an orchestrator executes them on instruments, results return to the planner, and the cycle repeats without a human in the loop. The components exist and the integration is the hard part. The honest state of the field is that demonstrations work on the problems they were built for and generalize poorly, and the literature has begun to say so.
 
 ## Architecture

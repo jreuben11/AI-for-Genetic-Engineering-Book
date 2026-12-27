@@ -1,5 +1,9 @@
 # Chapter 507 - Multimodal Biological Foundation Models
 
+- [What is being joined](#what-is-being-joined)
+- [When the biological input is actually used](#when-the-biological-input-is-actually-used)
+- [What unification would require](#what-unification-would-require)
+
 A cell's behaviour is determined jointly by its genome, its transcriptional state, the structures its proteins adopt and the perturbations applied to it. Single-modality foundation models each see one projection of that system. The programme of this chapter is to train one model over several modalities so that the representation captures the couplings a single-modality model cannot, and the current evidence is that the architectures work, the benchmarks improve, and the improvement frequently does not come from the biological modality.
 
 ## What is being joined

@@ -1,5 +1,12 @@
 # Chapter 480 - Automated Knowledge Base Construction
 
+- [What exists](#what-exists)
+- [Evidence attribution and confidence](#evidence-attribution-and-confidence)
+- [Deduplication: the study, not the sentence](#deduplication-the-study-not-the-sentence)
+- [Contradiction detection](#contradiction-detection)
+- [Keeping a graph current](#keeping-a-graph-current)
+- [Using a knowledge graph responsibly](#using-a-knowledge-graph-responsibly)
+
 A biomedical knowledge graph asserts typed relationships between normalized entities at a scale no curator can reach. It is the substrate for target identification (Ch. 485), literature-based discovery (Ch. 481) and retrieval-augmented reasoning (Ch. 483), and its usefulness depends entirely on whether a consumer can tell which of its edges to believe.
 
 ## What exists

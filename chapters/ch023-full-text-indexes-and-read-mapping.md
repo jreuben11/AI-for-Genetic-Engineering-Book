@@ -1,5 +1,16 @@
 # Chapter 23 - Full-Text Indexes and Read Mapping
 
+- [Suffix arrays](#suffix-arrays)
+- [The Burrows-Wheeler transform](#the-burrows-wheeler-transform)
+- [The FM-index](#the-fm-index)
+- [Compressed indexes for pangenomes](#compressed-indexes-for-pangenomes)
+- [Minimizers](#minimizers)
+- [Syncmers](#syncmers)
+- [Short-read mapping](#short-read-mapping)
+- [Long-read mapping](#long-read-mapping)
+- [Graph-aware mapping](#graph-aware-mapping)
+- [Mapping quality and where mapping fails](#mapping-quality-and-where-mapping-fails)
+
 Read mapping is the operation that converts raw sequencing output into coordinates. Everything downstream, variant calling (Part V), expression quantification (Part VII), peak calling, and methylation analysis, consumes mapped reads, and every systematic error in mapping propagates as a systematic error in those analyses. The algorithmic content is two separable problems: an index that locates short exact matches in a reference in time independent of reference size, and a seed-chain-extend procedure that assembles those matches into an alignment.
 
 Suffix arrays, the Burrows-Wheeler transform, the FM-index, minimizers and syncmers are developed here and cited from later chapters rather than restated.

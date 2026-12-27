@@ -1,5 +1,12 @@
 # Chapter 491 - Industrial Biotechnology
 
+- [The cost equation](#the-cost-equation)
+- [TEA as the objective function](#tea-as-the-objective-function)
+- [Process optimization and transfer across scale](#process-optimization-and-transfer-across-scale)
+- [Products and their ceilings](#products-and-their-ceilings)
+- [Cultivated meat as a worked TEA](#cultivated-meat-as-a-worked-tea)
+- [Where these models mislead](#where-these-models-mislead)
+
 A therapeutic programme (Ch. 485) is valued on efficacy; an industrial programme is valued on cost per kilogram against an incumbent petrochemical or agricultural route. The incumbent is usually cheap, and the margin for a biological route is set by three fermentation numbers — titer, rate and yield — plus scale. Those numbers are the design objective, not a downstream consequence of it.
 
 ## The cost equation

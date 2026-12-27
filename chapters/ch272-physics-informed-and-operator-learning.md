@@ -1,5 +1,12 @@
 # Chapter 272 - Physics-Informed and Operator Learning
 
+- [Physics-informed neural networks](#physics-informed-neural-networks)
+  - [Where PINNs break](#where-pinns-break)
+  - [What PINNs are for in this track](#what-pinns-are-for-in-this-track)
+- [Operator learning](#operator-learning)
+  - [Where operator surrogates pay](#where-operator-surrogates-pay)
+  - [Limits to state](#limits-to-state)
+
 Two approaches that look adjacent to the universal differential equations of Ch. 271 and solve different problems. A physics-informed neural network learns the *solution* and penalizes violation of the equations. An operator network learns the *solution map* from inputs to solutions, so that a family of problems can be solved by a forward pass.
 
 ## Physics-informed neural networks

@@ -1,5 +1,14 @@
 # Chapter 337 - Cell-Free Biosensors and Diagnostics
 
+- [The freeze-dried paper format](#the-freeze-dried-paper-format)
+- [Sensor modalities](#sensor-modalities)
+- [Amplification](#amplification)
+- [Designing the sensor](#designing-the-sensor)
+- [Small-molecule sensing](#small-molecule-sensing)
+- [What limits deployment](#what-limits-deployment)
+- [Regulatory status](#regulatory-status)
+- [Environmental and biomanufacturing monitoring](#environmental-and-biomanufacturing-monitoring)
+
 ## The freeze-dried paper format
 
 The construction that made cell-free sensing a field technology: a cell-free expression reaction plus a sensor template is pipetted onto a cellulose or other porous membrane disc and lyophilized. The disc is stable at ambient temperature, ships without a cold chain, and is activated by rehydration with the sample. Output is colorimetric (LacZ cleaving chlorophenol red-β-D-galactopyranoside, visible as yellow-to-purple) or fluorescent.

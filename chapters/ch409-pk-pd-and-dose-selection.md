@@ -1,5 +1,11 @@
 # Chapter 409 - PK/PD and Dose Selection
 
+- [The exposure–response chain](#the-exposureresponse-chain)
+- [Receptor occupancy](#receptor-occupancy)
+- [PK/PD model structures](#pkpd-model-structures)
+- [Therapeutic index](#therapeutic-index)
+- [Model-informed drug development as practised](#model-informed-drug-development-as-practised)
+
 ## The exposure–response chain
 
 Dose selection connects four quantities, and each link is a separate model:

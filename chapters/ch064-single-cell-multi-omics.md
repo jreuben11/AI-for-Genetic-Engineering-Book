@@ -1,5 +1,18 @@
 # Chapter 64 - Single-Cell Multi-Omics
 
+- [scATAC-seq: data structure and sparsity](#scatac-seq-data-structure-and-sparsity)
+- [Defining features: peak calling on pseudobulk](#defining-features-peak-calling-on-pseudobulk)
+- [Binarization, and the case against it](#binarization-and-the-case-against-it)
+- [TF-IDF and latent semantic indexing](#tf-idf-and-latent-semantic-indexing)
+- [Paired assays](#paired-assays)
+- [Modality integration](#modality-integration)
+  - [MOFA+](#mofa)
+  - [totalVI](#totalvi)
+  - [MultiVI](#multivi)
+- [Cross-modality imputation and when it fabricates signal](#cross-modality-imputation-and-when-it-fabricates-signal)
+- [Single-cell methylation](#single-cell-methylation)
+- [Single-cell Hi-C](#single-cell-hi-c)
+
 Transcription is one readout of cell state. Chromatin accessibility reports which regulatory elements are available, surface protein reports what the cell presents to its environment, DNA methylation reports a comparatively stable epigenetic record, and chromosome conformation reports the physical organization that constrains all of them. Measuring more than one in the same cell removes the inference step that aligns separate experiments, and replaces it with the problem of modelling modalities whose noise structures have nothing in common.
 
 The unifying statistical difficulty is that these assays differ by orders of magnitude in the number of molecules observed per cell. A transcriptome at standard depth gives tens of thousands of UMIs over thousands of detected genes. An accessibility profile gives tens of thousands of fragments over a feature space of hundreds of thousands of regions, so each region is observed at most once or twice. A single-cell Hi-C experiment gives around $10^5$ contacts against a possible contact space of $10^{10}$ bin pairs. Methods that work on RNA do not transfer.

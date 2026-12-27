@@ -1,5 +1,19 @@
 # Chapter 28 - Compression, Sketching, and Storage at Scale
 
+- [Where the bits are](#where-the-bits-are)
+- [Reference-based compression](#reference-based-compression)
+  - [Alternatives and the lossy question](#alternatives-and-the-lossy-question)
+- [Succinct data structures](#succinct-data-structures)
+  - [The r-index and the move structure](#the-r-index-and-the-move-structure)
+  - [Building a run-length index](#building-a-run-length-index)
+  - [k-mer dictionaries](#k-mer-dictionaries)
+- [MinHash and FracMinHash](#minhash-and-fracminhash)
+  - [Bottom-*k* MinHash](#bottom-k-minhash)
+  - [FracMinHash](#fracminhash)
+  - [Where sketching fails](#where-sketching-fails)
+- [k-mer databases](#k-mer-databases)
+- [Tiered storage and cost models](#tiered-storage-and-cost-models)
+
 Sequencing produces more data than it produces information. A 30x human genome is roughly 100 Gbase of reads describing a 3 Gbase genome that differs from the reference at about 5 million positions. The redundancy is enormous and structured, and four families of technique exploit it differently: exact compression removes it, sketching discards it deliberately, succinct structures index it in space proportional to its compressed size, and storage tiering prices it.
 
 ## Where the bits are

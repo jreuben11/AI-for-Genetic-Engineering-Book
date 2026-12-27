@@ -1,5 +1,13 @@
 # Chapter 334 - Circuit Characterization and Model-Guided Tuning
 
+- [The problem stated precisely](#the-problem-stated-precisely)
+- [Parameterizing a circuit model from part data](#parameterizing-a-circuit-model-from-part-data)
+- [Fitting the composition error](#fitting-the-composition-error)
+- [Model-guided tuning](#model-guided-tuning)
+- [Combinatorial screening as the alternative](#combinatorial-screening-as-the-alternative)
+- [Massively parallel dynamic measurement](#massively-parallel-dynamic-measurement)
+- [The honest statement of the residual](#the-honest-statement-of-the-residual)
+
 ## The problem stated precisely
 
 A part library gives, for each gate $i$, a measured transfer function $f_i$ with parameters fitted in isolation. A compiler predicts a circuit's behaviour as the composition of those functions (Ch. 310). The measured circuit differs. The question this chapter addresses is what is measurable that would close the gap, and what the residual gap is after everything measurable has been measured.

@@ -1,5 +1,16 @@
 # Chapter 189 - Automated Synthesis
 
+- [Hardware](#hardware)
+  - [Flow chemistry](#flow-chemistry)
+  - [Modular batch platforms](#modular-batch-platforms)
+  - [Cloud laboratories](#cloud-laboratories)
+- [Literature to protocol](#literature-to-protocol)
+- [Agentic laboratory control](#agentic-laboratory-control)
+  - [What the survey data show](#what-the-survey-data-show)
+- [Self-correction and quality control](#self-correction-and-quality-control)
+- [What is verifiably automated](#what-is-verifiably-automated)
+- [Reading a claim](#reading-a-claim)
+
 Automated synthesis closes the design–make–test loop (Ch. 9) on the make side. The hardware works, the optimization loop works, and the claims made for the language-model layer on top run well ahead of what the papers demonstrate. This chapter separates the three.
 
 ## Hardware

@@ -1,5 +1,12 @@
 # Chapter 336 - Prototyping and Rapid Iteration
 
+- [The economic case](#the-economic-case)
+- [What transfers and what does not](#what-transfers-and-what-does-not)
+- [Circuit prototyping](#circuit-prototyping)
+- [Pathway prototyping](#pathway-prototyping)
+- [Bulk versus liposome](#bulk-versus-liposome)
+- [A prototyping workflow that respects the limits](#a-prototyping-workflow-that-respects-the-limits)
+
 ## The economic case
 
 The design–build–test–learn cycle in a cell is bounded below by transformation, outgrowth, colony picking and overnight culture: two to four days per iteration, and per-variant cost dominated by cloning labour. In cell-free expression the template can be a linear PCR product or a plasmid added directly to the reaction, so build time collapses to the PCR and test time to hours. Reactions are a few microlitres, so acoustic dispensing puts hundreds of variants on a plate.

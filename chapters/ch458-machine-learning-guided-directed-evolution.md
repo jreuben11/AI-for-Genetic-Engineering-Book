@@ -1,5 +1,12 @@
 # Chapter 458 - Machine-Learning-Guided Directed Evolution
 
+- [The loop](#the-loop)
+- [Representations](#representations)
+- [Library design: the actual decision](#library-design-the-actual-decision)
+- [Round-over-round gains](#round-over-round-gains)
+- [Comparison with classical directed evolution](#comparison-with-classical-directed-evolution)
+- [Where the advantage is real, summarized](#where-the-advantage-is-real-summarized)
+
 Directed evolution improves a protein by iterated mutagenesis and selection. Machine-learning-guided directed evolution replaces random mutagenesis with model-designed libraries: measure a library, fit a sequence-to-fitness model, design the next library where the model predicts improvement. It is the best-validated model-guided design loop in biology, with measured results across protein engineering, capsid engineering (Ch. 431) and enzyme engineering (Ch. 450), and its advantage over classical directed evolution is real, bounded, and specific to identifiable regimes.
 
 ## The loop

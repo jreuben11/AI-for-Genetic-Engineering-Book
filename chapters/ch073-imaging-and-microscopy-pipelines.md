@@ -1,5 +1,13 @@
 # Chapter 73 - Imaging and Microscopy Pipelines
 
+- [High-content screening as a measurement](#high-content-screening-as-a-measurement)
+- [Cell Painting as a perturbation readout](#cell-painting-as-a-perturbation-readout)
+- [Normalizing a profile](#normalizing-a-profile)
+- [Cryo-EM single-particle processing](#cryo-em-single-particle-processing)
+- [Cryo-electron tomography](#cryo-electron-tomography)
+- [Light-sheet and lattice data at scale](#light-sheet-and-lattice-data-at-scale)
+- [Agentic microscopy tooling](#agentic-microscopy-tooling)
+
 Microscopy produces the largest raw data volumes in biology and the least standardized processing. A high-content screen, a cryo-electron tomogram and a light-sheet time series share almost nothing except that each generates more pixels than can be inspected and each requires a pipeline whose intermediate products, not whose images, are the actual measurement. This chapter treats four such pipelines and the error modes specific to each: what a morphological profile does and does not resolve, what a reconstruction can and cannot be trusted to contain, what breaks when a dataset no longer fits in memory, and what happens when a language model is given control of an instrument.
 
 ## High-content screening as a measurement

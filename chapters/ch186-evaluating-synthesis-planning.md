@@ -1,5 +1,14 @@
 # Chapter 186 - Evaluating Synthesis Planning
 
+- [Syntheseus](#syntheseus)
+  - [What it standardizes](#what-it-standardizes)
+  - [What the re-evaluation found](#what-the-re-evaluation-found)
+  - [The best practices it codifies](#the-best-practices-it-codifies)
+- [Other evaluation infrastructure](#other-evaluation-infrastructure)
+- [Route quality versus solve rate](#route-quality-versus-solve-rate)
+- [Expert assessment](#expert-assessment)
+- [The gap between solved and workable](#the-gap-between-solved-and-workable)
+
 Computer-aided synthesis planning has a well-documented evaluation problem, and unlike several of the cases in Part XVIII and XIX, the community response has been to build the shared infrastructure rather than only to publish the critique. This chapter covers what the re-evaluations found, what the frameworks enforce, and what route quality means once solve rate is no longer the metric.
 
 ## Syntheseus

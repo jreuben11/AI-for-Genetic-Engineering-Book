@@ -1,5 +1,12 @@
 # Chapter 346 - Noncanonical Monomer Chemistry
 
+- [Beyond α-L-amino acids](#beyond-α-l-amino-acids)
+- [Decoupling synthetase engineering from ribosomal incorporation](#decoupling-synthetase-engineering-from-ribosomal-incorporation)
+- [Flexizymes](#flexizymes)
+- [Autonomous monomer biosynthesis](#autonomous-monomer-biosynthesis)
+- [What the ribosome will and will not do](#what-the-ribosome-will-and-will-not-do)
+- [Design considerations for a monomer campaign](#design-considerations-for-a-monomer-campaign)
+
 ## Beyond α-L-amino acids
 
 Genetic code expansion as described in Ch. 343 and Ch. 344 substitutes side chains while keeping the backbone: the monomer is still an α-L-amino acid, and the ribosome forms the same amide bond. Changing the *backbone* is a different problem, because the ribosomal peptidyl transferase centre, EF-Tu, and the synthetases all evolved for one backbone geometry.

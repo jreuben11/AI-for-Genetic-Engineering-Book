@@ -1,5 +1,17 @@
 # Chapter 94 - Phylogenomics at Scale
 
+- [Why loci disagree](#why-loci-disagree)
+- [Concatenation is not a species tree estimator](#concatenation-is-not-a-species-tree-estimator)
+- [Summary coalescent methods](#summary-coalescent-methods)
+  - [Paralogy](#paralogy)
+  - [Bypassing gene trees](#bypassing-gene-trees)
+- [Full-likelihood MSC](#full-likelihood-msc)
+- [Discordance that is not ILS](#discordance-that-is-not-ils)
+- [Pandemic-scale placement](#pandemic-scale-placement)
+  - [Where placement stops being identifiable](#where-placement-stops-being-identifiable)
+  - [Likelihood and support in the low-divergence regime](#likelihood-and-support-in-the-low-divergence-regime)
+- [Neural approximations](#neural-approximations)
+
 A single-locus phylogeny (Ch. 93) estimates the history of one stretch of DNA. Genome-scale data supplies thousands of such histories, and they disagree. The disagreement is not noise to be averaged away: under the standard population-genetic model of lineage divergence, loci are *expected* to have different topologies, and the most frequent gene tree topology can be the wrong species tree. Phylogenomics is the set of methods that infer a species history from many locus histories while respecting that fact, plus the separate engineering problem of inference on millions of near-identical sequences, where the obstacle is not model adequacy but the size of the tree.
 
 ## Why loci disagree

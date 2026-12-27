@@ -1,5 +1,12 @@
 # Chapter 357 - Continuous Directed Evolution
 
+- [What makes evolution continuous](#what-makes-evolution-continuous)
+- [PACE](#pace)
+- [OrthoRep](#orthorep)
+- [Automation and feedback-controlled evolution](#automation-and-feedback-controlled-evolution)
+- [Continuous evolution of translation machinery and monomer biosynthesis](#continuous-evolution-of-translation-machinery-and-monomer-biosynthesis)
+- [When continuous evolution is the wrong tool](#when-continuous-evolution-is-the-wrong-tool)
+
 ## What makes evolution continuous
 
 Classical directed evolution is a batch cycle: build a library, screen or select, isolate winners, rebuild. Each round takes days to weeks and the diversification step is a separate laboratory operation.

@@ -1,5 +1,12 @@
 # Chapter 117 - First-Generation Encoders
 
+- [DNABERT and the k-mer trap](#dnabert-and-the-k-mer-trap)
+- [DNABERT-2: byte-pair encoding and the efficiency argument](#dnabert-2-byte-pair-encoding-and-the-efficiency-argument)
+- [Nucleotide Transformer: scale and multi-species breadth](#nucleotide-transformer-scale-and-multi-species-breadth)
+- [Layer selection in practice](#layer-selection-in-practice)
+- [DNABERT-S: making the embedding space species-aware](#dnabert-s-making-the-embedding-space-species-aware)
+- [Alignment-based encoders: GPN and GPN-MSA](#alignment-based-encoders-gpn-and-gpn-msa)
+
 ## DNABERT and the k-mer trap
 
 DNABERT (Ji et al., *Bioinformatics* 2021) took BERT-base unchanged — 12 layers, 768 hidden, 12 heads — and applied it to the human reference genome tokenized into overlapping $k$-mers for $k \in \{3,4,5,6\}$, each $k$ giving a separate model. A 512-token context covers 512 bases with $k=6$ overlapping. Pretraining masked contiguous spans of 1-10 tokens rather than isolated tokens, because masking one token out of an overlapping $k$-mer sequence is trivial: the neighbours of position $i$ share $k-1$ of its characters, so the masked token is almost fully determined by its immediate context. The authors of DNABERT-2 later quantified this as "significant information leakage" and it remains the clearest illustration of why tokenization is not a detail in this field (Ch. 10).

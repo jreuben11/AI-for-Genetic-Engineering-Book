@@ -1,5 +1,12 @@
 # Chapter 333 - Protein-Level Circuits
 
+- [The speed argument](#the-speed-argument)
+- [Protease-based circuits](#protease-based-circuits)
+- [Degron and stability circuits](#degron-and-stability-circuits)
+- [Phosphorylation circuits](#phosphorylation-circuits)
+- [Protein switches and allosteric sensors](#protein-switches-and-allosteric-sensors)
+- [Where post-translational circuits are used](#where-post-translational-circuits-are-used)
+
 ## The speed argument
 
 A transcriptional circuit's response time is bounded below by transcription, translation, and the dilution or degradation of the output protein. For a stable protein in a cell doubling every 30 minutes, the output's time constant is ~30 minutes; with a degradation tag, a few minutes. A transcriptional cascade's layer delay is therefore minutes at best and tens of minutes typically.

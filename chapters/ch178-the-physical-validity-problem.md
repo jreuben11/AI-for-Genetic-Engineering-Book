@@ -1,5 +1,16 @@
 # Chapter 178 - The Physical Validity Problem
 
+- [What PoseCheck measured](#what-posecheck-measured)
+  - [Agreement with docking](#agreement-with-docking)
+  - [Hydrogen bonds](#hydrogen-bonds)
+  - [Steric clashes](#steric-clashes)
+  - [Strain energy](#strain-energy)
+- [Why diffusion models produce bad geometry](#why-diffusion-models-produce-bad-geometry)
+- [The fixes, and whether they worked](#the-fixes-and-whether-they-worked)
+- [Physics-based refinement as mandatory post-processing](#physics-based-refinement-as-mandatory-post-processing)
+- [The evaluation protocol for 3D generation](#the-evaluation-protocol-for-3d-generation)
+- [The general lesson](#the-general-lesson)
+
 A generated 3D molecule must be a molecule that can exist in that geometry. The first three generations of structure-based generative models produced geometries that could not, and the field did not notice for several years because the standard evaluation discarded the generated pose and redocked it before measuring anything. PoseCheck removed that cover, and its findings reorganized the subfield.
 
 ## What PoseCheck measured

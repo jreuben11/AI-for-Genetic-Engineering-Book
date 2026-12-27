@@ -1,5 +1,13 @@
 # Chapter 319 - Building Synthetic Chromosomes
 
+- [The Sc2.0 programme](#the-sc20-programme)
+- [Assembly strategy](#assembly-strategy)
+- [The debugging cycle](#the-debugging-cycle)
+- [Debugging with combinatorial genetic interactions](#debugging-with-combinatorial-genetic-interactions)
+- [Neochromosomes](#neochromosomes)
+- [Assembly limits the consortium documented](#assembly-limits-the-consortium-documented)
+- [Mammalian and human synthetic chromosomes](#mammalian-and-human-synthetic-chromosomes)
+
 ## The Sc2.0 programme
 
 Sc2.0 is the international consortium rewriting the *Saccharomyces cerevisiae* genome. Its design scheme, applied uniformly across chromosomes, is: remove repetitive DNA including subtelomeric repeats and transposons, streamline intergenic regions, relocate all tRNA genes to a dedicated neochromosome, reassign the `TAG` stop codon to `TAA`, insert loxPsym recombination sites downstream of non-essential genes to enable SCRaMbLE (Ch. 320), and embed PCRtags — synonymous recodings that let a PCR distinguish synthetic from wild-type sequence — as tracking markers during stepwise replacement.

@@ -1,5 +1,10 @@
 # Chapter 505 - Justice, Access, and Consent
 
+- [Cost and access](#cost-and-access)
+- [Representation and its measurable cost](#representation-and-its-measurable-cost)
+- [Benefit sharing and data sovereignty](#benefit-sharing-and-data-sovereignty)
+- [Consent for reuse](#consent-for-reuse)
+
 The distributional questions in this field are not separable from the technical ones. Who appears in a training set determines for whom a model works; who can afford a therapy determines who the therapy is for; and who controls a dataset determines whether a community that contributed to a discovery sees any return from it. Each of these has a measurable component, and the measurements are the substance of the argument.
 
 ## Cost and access

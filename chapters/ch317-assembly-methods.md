@@ -1,5 +1,13 @@
 # Chapter 317 - Assembly Methods
 
+- [Choosing a hierarchy](#choosing-a-hierarchy)
+- [Overhang selection is the controlling variable in Golden Gate](#overhang-selection-is-the-controlling-variable-in-golden-gate)
+- [Junction design for homology-based assembly](#junction-design-for-homology-based-assembly)
+- [Error correction](#error-correction)
+- [Verification sequencing](#verification-sequencing)
+- [Assembly of sequences that resist it](#assembly-of-sequences-that-resist-it)
+- [Automation](#automation)
+
 The chemistry of restriction cloning, PCR, Gibson and Golden Gate is Ch. 7. This chapter is about assembly as a *design problem*: choosing a hierarchy, selecting junctions that will not misassemble, correcting errors introduced by synthesis, and verifying the result at a cost that scales.
 
 ## Choosing a hierarchy

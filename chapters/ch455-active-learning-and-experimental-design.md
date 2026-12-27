@@ -1,5 +1,12 @@
 # Chapter 455 - Active Learning and Experimental Design
 
+- [Acquisition for learning](#acquisition-for-learning)
+- [Uncertainty versus diversity, resolved](#uncertainty-versus-diversity-resolved)
+- [Cost-aware design](#cost-aware-design)
+- [Multi-fidelity](#multi-fidelity)
+- [Measuring sample efficiency honestly](#measuring-sample-efficiency-honestly)
+- [Stopping](#stopping)
+
 Bayesian optimization finds the maximum. Active learning learns the function. The distinction is not pedantic: it changes the acquisition function, the stopping criterion, and what counts as success. A campaign whose deliverable is a model — a predictive oracle for later design, a dataset for a benchmark, a characterized part library — is an active-learning problem, and treating it as optimization produces a dataset concentrated near one optimum that trains a model useless everywhere else.
 
 ## Acquisition for learning

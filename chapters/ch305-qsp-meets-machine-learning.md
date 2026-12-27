@@ -1,5 +1,11 @@
 # Chapter 305 - QSP Meets Machine Learning
 
+- [Surrogates](#surrogates)
+- [Learned generation of virtual populations](#learned-generation-of-virtual-populations)
+- [Hybrid models](#hybrid-models)
+- [Differentiability as the enabling change](#differentiability-as-the-enabling-change)
+- [Why the two communities have not merged](#why-the-two-communities-have-not-merged)
+
 Three distinct couplings get called "QSP plus ML" and they have different purposes, different failure modes and different evidentiary standing. A **surrogate** replaces the ODE solver with a function approximator and changes nothing about the model. A **learned generator** replaces the sampling-and-selection machinery of virtual-population construction with amortized inference. A **hybrid model** puts a learned term inside the mechanistic equations, which changes the model itself. Only the third alters what the model claims.
 
 ## Surrogates

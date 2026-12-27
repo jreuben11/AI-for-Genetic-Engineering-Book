@@ -1,5 +1,11 @@
 # Chapter 405 - In-Silico Toxicology
 
+- [Where computational toxicology is regulatorily accepted](#where-computational-toxicology-is-regulatorily-accepted)
+- [ICH M7: the worked case of accepted (Q)SAR](#ich-m7-the-worked-case-of-accepted-qsar)
+- [Structural alerts beyond mutagenicity](#structural-alerts-beyond-mutagenicity)
+- [Read-across](#read-across)
+- [The boundary of regulatory acceptance](#the-boundary-of-regulatory-acceptance)
+
 ## Where computational toxicology is regulatorily accepted
 
 Computational toxicology occupies a narrow band of regulatory acceptance, and the boundary is sharp. For one application — mutagenic impurities in pharmaceuticals — a (Q)SAR prediction can **replace** a test. Everywhere else it informs internal decisions and supports but does not substitute for an animal or in vitro study.

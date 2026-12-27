@@ -1,5 +1,16 @@
 # Chapter 76 - Predicted Spectral Libraries and DIA
 
+- [The library as a function](#the-library-as-a-function)
+- [What a fragment-intensity model conditions on](#what-a-fragment-intensity-model-conditions-on)
+- [The spectral angle, and why cosine on raw intensities is not it](#the-spectral-angle-and-why-cosine-on-raw-intensities-is-not-it)
+- [A sequence-to-intensity model](#a-sequence-to-intensity-model)
+- [Retention time: predicting an index, not a time](#retention-time-predicting-an-index-not-a-time)
+- [Collision cross section](#collision-cross-section)
+- [Library-free DIA](#library-free-dia)
+- [Why FDR is harder in DIA than in DDA](#why-fdr-is-harder-in-dia-than-in-dda)
+- [diaPASEF: placing windows on the mobility-m/z line](#diapasef-placing-windows-on-the-mobility-mz-line)
+- [Where predicted libraries fail](#where-predicted-libraries-fail)
+
 A peptide-centric DIA analysis asks, for each candidate peptide, whether the chromatographic traces of its expected fragments co-elute at the expected retention time with the expected relative intensities (Ch. 74). Every clause of that question requires a quantity the raw data does not supply. The spectral library is the data structure that supplies it, and the question is whether it has to be measured.
 
 ## The library as a function

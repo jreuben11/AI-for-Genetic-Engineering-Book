@@ -1,5 +1,19 @@
 # Chapter 26 - Quality Control and Preprocessing
 
+- [The failure catalogue](#the-failure-catalogue)
+- [Read-level metrics](#read-level-metrics)
+  - [Quality scores and how to average them](#quality-scores-and-how-to-average-them)
+  - [Length and yield](#length-and-yield)
+  - [Duplication and overrepresentation](#duplication-and-overrepresentation)
+- [Trimming](#trimming)
+- [Duplicate marking](#duplicate-marking)
+  - [Where duplicate marking fails](#where-duplicate-marking-fails)
+- [UMI handling](#umi-handling)
+  - [UMI failure modes](#umi-failure-modes)
+- [Contamination screening](#contamination-screening)
+- [Coverage uniformity](#coverage-uniformity)
+- [Assembling the pipeline](#assembling-the-pipeline)
+
 Quality control is hypothesis testing against a null model of what a correct library looks like. Every metric worth computing exists because some specific failure leaves a specific signature, and a metric that corresponds to no failure mode is decoration. The organising question is therefore not "what should I measure" but "what breaks, and what does it look like".
 
 ## The failure catalogue

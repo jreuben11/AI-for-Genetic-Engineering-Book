@@ -1,5 +1,12 @@
 # Chapter 151 - Synthetic Promoter Engineering
 
+- [Expert knowledge plus a learned model](#expert-knowledge-plus-a-learned-model)
+- [Measured results](#measured-results)
+- [Prokaryotic versus eukaryotic design](#prokaryotic-versus-eukaryotic-design)
+- [Dynamic range and leakiness](#dynamic-range-and-leakiness)
+- [Host portability](#host-portability)
+- [Alternative generative formulations](#alternative-generative-formulations)
+
 ## Expert knowledge plus a learned model
 
 A promoter has a part whose function is understood and a part that is not. The understood part is the core: in *E. coli*, the $\sigma^{70}$ -35 and -10 hexamers and the spacer length between them; in an inducible system, the operator sites that the regulator binds; in mammalian systems, a minimal core promoter plus response elements. The rest — the flanking sequence around and between these elements — measurably changes output by an order of magnitude or more, and no rule describes how.

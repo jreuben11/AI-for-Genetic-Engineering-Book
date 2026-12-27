@@ -1,5 +1,16 @@
 # Chapter 95 - Comparative Genomics
 
+- [Whole-genome alignment is not multiple sequence alignment](#whole-genome-alignment-is-not-multiple-sequence-alignment)
+- [Progressive Cactus](#progressive-cactus)
+  - [What the guide tree does](#what-the-guide-tree-does)
+- [Synteny and rearrangement](#synteny-and-rearrangement)
+- [Conserved-element detection](#conserved-element-detection)
+  - [The neutral model is the result](#the-neutral-model-is-the-result)
+- [Zoonomia-scale constraint](#zoonomia-scale-constraint)
+- [Alignment-dependent failure modes](#alignment-dependent-failure-modes)
+- [Ortholog inference](#ortholog-inference)
+- [Constraint as a prior for variant interpretation](#constraint-as-a-prior-for-variant-interpretation)
+
 Comparative genomics converts a set of genomes into a statement about which positions matter. The machinery is a chain of inferences — align the genomes, decide which columns are homologous in which sense, fit a model of neutral change, score each column against it — and every claim about constraint inherits the error of every link. The scores that emerge (phastCons, phyloP, GERP) are among the most heavily used features in variant interpretation, yet they are properties of an alignment and a model, not of a genome.
 
 ## Whole-genome alignment is not multiple sequence alignment

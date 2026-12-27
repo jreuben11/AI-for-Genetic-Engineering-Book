@@ -1,5 +1,15 @@
 # Chapter 72 - Histology and Expression
 
+- [HEST-1k](#hest-1k)
+- [Pathology foundation models as frozen encoders](#pathology-foundation-models-as-frozen-encoders)
+- [The regression head, and what the aggregate metric hides](#the-regression-head-and-what-the-aggregate-metric-hides)
+- [Which genes are predictable](#which-genes-are-predictable)
+- [Single-cell prediction from spot supervision: sCellST](#single-cell-prediction-from-spot-supervision-scellst)
+- [Single-cell prediction from single-cell supervision](#single-cell-prediction-from-single-cell-supervision)
+- [Visual-omics foundation models](#visual-omics-foundation-models)
+- [Efficient large-panel inference](#efficient-large-panel-inference)
+- [The ceiling](#the-ceiling)
+
 Haematoxylin and eosin staining costs a few dollars a slide and has been clinical routine for over a century; spatial transcriptomics costs hundreds to thousands of dollars a section and exists for a few thousand published samples. If morphology encoded expression, every archival slide would become a spatial transcriptome. The literature on predicting expression from H&E is driven by that arbitrage, and the central question is not which architecture wins but how much of the transcriptional variation morphology can carry at all. The answer, established by several independent evaluations, is: a substantial fraction of between-gene variation, a small fraction of within-slide spatial variation, and almost none of it for sparse genes at single-cell resolution.
 
 ## HEST-1k

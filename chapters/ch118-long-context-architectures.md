@@ -1,5 +1,14 @@
 # Chapter 118 - Long-Context Architectures
 
+- [The quadratic barrier and what sets the target length](#the-quadratic-barrier-and-what-sets-the-target-length)
+- [Long convolutions and the Hyena operator](#long-convolutions-and-the-hyena-operator)
+- [Selective state-space models](#selective-state-space-models)
+- [Reverse-complement equivariance as architecture](#reverse-complement-equivariance-as-architecture)
+- [Hybrid stacks and StripedHyena 2](#hybrid-stacks-and-stripedhyena-2)
+- [Length extrapolation](#length-extrapolation)
+- [Retrieval instead of context](#retrieval-instead-of-context)
+- [Choosing](#choosing)
+
 ## The quadratic barrier and what sets the target length
 
 Self-attention computes $\mathrm{softmax}(QK^\top/\sqrt{d})V$ with $Q, K, V \in \mathbb{R}^{L \times d}$. The $QK^\top$ product is $O(L^2 d)$ in time and, materialised, $O(L^2)$ in memory. FlashAttention removes the memory term by tiling and recomputation (Ch. 16) but not the time term. At $L = 2^{20}$ the attention matrix has $1.1 \times 10^{12}$ entries per head per layer; a 32-layer, 32-head model performs $\sim 10^{15}$ attention-related multiply-accumulates per forward pass per sequence. This is not a constant-factor problem.

@@ -1,5 +1,16 @@
 # Chapter 86 - MAG Quality and the Recovered Genome
 
+- [Why single-copy genes estimate completeness](#why-single-copy-genes-estimate-completeness)
+- [What the proxy cannot see](#what-the-proxy-cannot-see)
+- [CheckM2: learning the estimator instead of selecting a marker set](#checkm2-learning-the-estimator-instead-of-selecting-a-marker-set)
+- [Strain heterogeneity, and the chimera that no metric sees](#strain-heterogeneity-and-the-chimera-that-no-metric-sees)
+- [An orthogonal estimator: taxonomic consistency across contigs](#an-orthogonal-estimator-taxonomic-consistency-across-contigs)
+- [MIMAG, and the requirement short reads cannot meet](#mimag-and-the-requirement-short-reads-cannot-meet)
+- [Long reads, circular contigs, and what circularity proves](#long-reads-circular-contigs-and-what-circularity-proves)
+- [Hi-C as physical evidence of co-genomicity](#hi-c-as-physical-evidence-of-co-genomicity)
+- [What a MAG cannot support](#what-a-mag-cannot-support)
+- [Reporting](#reporting)
+
 A metagenome-assembled genome is a set of contigs that a binner grouped together (Ch. 85), annotated with two numbers: completeness and contamination. Neither number is measured. Both are estimated from a few hundred marker genes standing proxy for a genome of several thousand, and the estimator has a determinate failure mode for every category of genome that matters most: reduced symbiont genomes, lineages with no cultured relative, and populations containing more than one strain. The object is a hypothesis about a genome, assembled from a population, and the quality metrics are hypotheses about the hypothesis.
 
 ## Why single-copy genes estimate completeness

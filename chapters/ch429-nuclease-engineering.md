@@ -1,5 +1,12 @@
 # Chapter 429 - Nuclease Engineering
 
+- [Discovery from metagenomes](#discovery-from-metagenomes)
+- [Compaction for delivery](#compaction-for-delivery)
+- [PAM engineering](#pam-engineering)
+- [Specificity engineering](#specificity-engineering)
+- [Protein-language-model-guided variant design](#protein-language-model-guided-variant-design)
+- [Closed-loop campaigns](#closed-loop-campaigns)
+
 The effectors in use are natural proteins with engineered modifications. Nuclease engineering addresses four constraints simultaneously: PAM availability restricts which sites are targetable; size restricts delivery; specificity sets the safety margin; and activity in the relevant cell type sets efficacy. These objectives conflict, and the engineering campaigns of the last decade are a record of which trades are available.
 
 ## Discovery from metagenomes

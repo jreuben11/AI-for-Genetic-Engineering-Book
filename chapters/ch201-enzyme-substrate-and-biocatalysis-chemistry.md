@@ -1,5 +1,14 @@
 # Chapter 201 - Enzyme-Substrate and Biocatalysis Chemistry
 
+- [Three different substrate questions](#three-different-substrate-questions)
+- [The evaluation problem, measured](#the-evaluation-problem-measured)
+- [Promiscuity](#promiscuity)
+- [Kinetics](#kinetics)
+- [Transition states and theozymes](#transition-states-and-theozymes)
+- [Cofactor chemistry](#cofactor-chemistry)
+- [Mechanism](#mechanism)
+- [What to require](#what-to-require)
+
 Enzyme design (Part XVI) produces sequences; biocatalysis (Part LVI) runs reactions. Between them sits the chemistry: which substrates an enzyme accepts, what transition state it stabilizes, which cofactor it needs, and why a designed active site is typically orders of magnitude slower than a natural one.
 
 ## Three different substrate questions

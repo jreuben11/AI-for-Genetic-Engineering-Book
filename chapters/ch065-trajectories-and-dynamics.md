@@ -1,5 +1,16 @@
 # Chapter 65 - Trajectories and Dynamics
 
+- [Pseudotime](#pseudotime)
+  - [Monocle 3](#monocle-3)
+  - [PAGA](#paga)
+  - [Palantir](#palantir)
+- [RNA velocity and what breaks](#rna-velocity-and-what-breaks)
+  - [Which assumption fails where](#which-assumption-fails-where)
+  - [Identifiability, and the statistical critique](#identifiability-and-the-statistical-critique)
+  - [What to do about it](#what-to-do-about-it)
+- [Heritable barcode lineage tracing](#heritable-barcode-lineage-tracing)
+- [Metabolic labelling](#metabolic-labelling)
+
 A single-cell experiment is a snapshot. Dynamics must therefore be inferred from the geometry of the snapshot, supplied by a second measurement that carries time, or recovered from a heritable mark that records ancestry. The three strategies differ in what they can establish, and conflating them is the commonest error in this part of the field.
 
 Pseudotime orders cells along a manifold and says nothing about direction or rate. RNA velocity attempts to recover direction from the ratio of unspliced to spliced transcripts under a kinetic model whose assumptions are frequently violated in ways documented below. Metabolic labelling measures new versus old RNA directly, converting the inference into an estimation problem. Lineage tracing records which cells shared an ancestor and is the only approach that observes relatedness rather than inferring it.

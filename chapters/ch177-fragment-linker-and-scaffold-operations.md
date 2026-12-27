@@ -1,5 +1,13 @@
 # Chapter 177 - Fragment, Linker, and Scaffold Operations
 
+- [The operations](#the-operations)
+- [Fragment growing](#fragment-growing)
+- [Linker design](#linker-design)
+- [Scaffold hopping](#scaffold-hopping)
+- [Motif and geometry conditioning](#motif-and-geometry-conditioning)
+- [Evaluation for constrained operations](#evaluation-for-constrained-operations)
+- [Practical recommendation](#practical-recommendation)
+
 Unconstrained de novo generation is the least useful and most studied configuration of generative chemistry. The constrained operations — grow this fragment, link these two, replace this core, keep this pharmacophore — are where generation delivers, because the constraint supplies the chemistry the model lacks, keeps the output near the training distribution, and matches how medicinal chemistry actually proceeds.
 
 ## The operations

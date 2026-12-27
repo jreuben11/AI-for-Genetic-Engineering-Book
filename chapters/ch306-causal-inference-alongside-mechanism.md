@@ -1,5 +1,11 @@
 # Chapter 306 - Causal Inference Alongside Mechanism
 
+- [The target trial](#the-target-trial)
+- [How well emulation works](#how-well-emulation-works)
+- [What each method estimates](#what-each-method-estimates)
+- [When they should agree](#when-they-should-agree)
+- [The asymmetry in standing](#the-asymmetry-in-standing)
+
 Two methods claim to answer what would happen under an intervention without running the trial, and they do it in opposite directions. A QSP model encodes mechanisms as equations and reads the intervention's effect off the solution; Klabunde, Hernandez, van der Graaf and Andreani (*Clin. Pharmacol. Ther.*, 2026, doi:10.1002/cpt.70486) call this **causality by construction**. Target trial emulation starts from what happened to real patients and removes the biases that separate an observational contrast from a randomized one; they call it **causality by inference**. The first is only as good as its mechanisms, the second only as good as its measured confounders, and they do not estimate the same quantity unless they are deliberately made to.
 
 ## The target trial

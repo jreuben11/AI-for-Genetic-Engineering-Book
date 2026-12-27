@@ -1,5 +1,18 @@
 # Chapter 157 - Classical QSAR and Molecular ML
 
+- [The regression and classification setup](#the-regression-and-classification-setup)
+- [Baselines that work](#baselines-that-work)
+  - [Random forest](#random-forest)
+  - [Gradient-boosted trees](#gradient-boosted-trees)
+  - [Support vector regression with a Tanimoto kernel](#support-vector-regression-with-a-tanimoto-kernel)
+  - [Multiple linear regression and the historical form](#multiple-linear-regression-and-the-historical-form)
+- [Applicability domain](#applicability-domain)
+- [Activity cliffs](#activity-cliffs)
+- [Why scaffold splits are mandatory](#why-scaffold-splits-are-mandatory)
+- [Data curation specifics for bioactivity](#data-curation-specifics-for-bioactivity)
+- [Interpretation](#interpretation)
+- [When to reach past the baseline](#when-to-reach-past-the-baseline)
+
 Quantitative structure–activity relationship modelling predicts a measured property from a structural representation. The modern form is supervised learning on fingerprints or descriptors (Ch. 155), and its defining empirical fact is that the simple version is hard to beat: a count ECFP4 fingerprint with a gradient-boosted tree or random forest remains the baseline that learned representations are measured against, and frequently fail to beat.
 
 ## The regression and classification setup

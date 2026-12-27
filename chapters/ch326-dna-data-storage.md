@@ -1,5 +1,12 @@
 # Chapter 326 - DNA Data Storage
 
+- [The channel](#the-channel)
+- [Codec architecture](#codec-architecture)
+- [Random access](#random-access)
+- [Consensus reconstruction](#consensus-reconstruction)
+- [Scaling economics](#scaling-economics)
+- [Where DNA storage actually stands](#where-dna-storage-actually-stands)
+
 ## The channel
 
 DNA storage is a communication channel with an unusual error profile, and every design decision follows from characterizing it correctly.

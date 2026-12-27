@@ -1,5 +1,11 @@
 # Chapter 433 - Lipid Nanoparticles
 
+- [What the design variables are](#what-the-design-variables-are)
+- [High-throughput barcoded screens](#high-throughput-barcoded-screens)
+- [Models](#models)
+- [Safety and the cytotoxicity axis](#safety-and-the-cytotoxicity-axis)
+- [What is not modelled](#what-is-not-modelled)
+
 An LNP is a four-component formulation that encapsulates nucleic acid, is taken up by endocytosis, and releases its cargo into the cytosol when the endosome acidifies. It delivered the COVID-19 mRNA vaccines and the first systemic *in-vivo* CRISPR therapy, and it is the default modality for liver editing. Its design problem is unlike capsid engineering: the search space is chemistry × composition × process rather than sequence, the structure-activity relationship is non-additive across those axes, and the key functional step — endosomal escape — is both rate-limiting and almost never measured directly.
 
 ## What the design variables are

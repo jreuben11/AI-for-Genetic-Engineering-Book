@@ -1,5 +1,11 @@
 # Chapter 404 - Cancer Immunotherapy Targets
 
+- [Neoantigens and the prediction pipeline](#neoantigens-and-the-prediction-pipeline)
+- [The measured validation rate](#the-measured-validation-rate)
+- [Tumour antigen classes beyond neoantigens](#tumour-antigen-classes-beyond-neoantigens)
+- [TCR engineering and cross-reactivity safety](#tcr-engineering-and-cross-reactivity-safety)
+- [The link to engineered cell circuits](#the-link-to-engineered-cell-circuits)
+
 ## Neoantigens and the prediction pipeline
 
 A neoantigen is a peptide arising from a tumour-specific alteration — a non-synonymous SNV, an indel, a frameshift, a gene fusion, an aberrant splice junction, a retained intron, or an endogenous retroelement — that is presented on MHC and recognized by T cells. Because the sequence is absent from the normal proteome, the T-cell repertoire against it has not been deleted by central tolerance, which is the mechanistic basis of the whole approach.

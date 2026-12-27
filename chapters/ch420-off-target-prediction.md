@@ -1,5 +1,11 @@
 # Chapter 420 - Off-Target Prediction
 
+- [Candidate generation comes first](#candidate-generation-comes-first)
+- [Site-level models](#site-level-models)
+- [Aggregate and site-level risk: the Elevation formulation](#aggregate-and-site-level-risk-the-elevation-formulation)
+- [Class imbalance and the metric that matters](#class-imbalance-and-the-metric-that-matters)
+- [Genome-wide search as the limiting step for therapeutic review](#genome-wide-search-as-the-limiting-step-for-therapeutic-review)
+
 Off-target prediction has two distinct outputs, and conflating them is the field's dominant error. *Site-level* prediction ranks candidate genomic sites for one guide: given (spacer, protospacer) with mismatches and possibly bulges, how likely is cleavage. *Guide-level* (aggregate) prediction ranks guides against each other by total off-target burden. They consume different features, are evaluated differently, and — as Ch. 423 shows — the second is supplied almost entirely by an alignment statistic.
 
 ## Candidate generation comes first

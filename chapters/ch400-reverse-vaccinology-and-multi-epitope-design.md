@@ -1,5 +1,11 @@
 # Chapter 400 - Reverse Vaccinology and Multi-Epitope Design
 
+- [Reverse vaccinology](#reverse-vaccinology)
+- [Multi-epitope construct design](#multi-epitope-construct-design)
+- [Population coverage analysis](#population-coverage-analysis)
+- [Structural and immune-simulation evaluation](#structural-and-immune-simulation-evaluation)
+- [What a construct design establishes](#what-a-construct-design-establishes)
+
 ## Reverse vaccinology
 
 Classical vaccinology cultures the pathogen, fractionates it, and tests fractions for protection. Reverse vaccinology starts from the genome: predict the proteome, filter for surface-exposed and conserved proteins, express the candidates, and test them. Rappuoli's group established it against serogroup B *Neisseria meningitidis*, where the capsule is a self-antigen and classical approaches had failed for decades; the approach yielded the antigens in 4CMenB (Bexsero), the first vaccine developed this way and an approved product.

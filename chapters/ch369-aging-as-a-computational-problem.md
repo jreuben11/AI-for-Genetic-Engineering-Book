@@ -1,5 +1,12 @@
 # Chapter 369 - Aging as a Computational Problem
 
+- [The endpoint problem](#the-endpoint-problem)
+- [The hallmarks framework and its testability](#the-hallmarks-framework-and-its-testability)
+- [Aging as a rate, not a state](#aging-as-a-rate-not-a-state)
+- [Study designs and what each can support](#study-designs-and-what-each-can-support)
+- [The mortality-model baseline](#the-mortality-model-baseline)
+- [What the computational problem actually is](#what-the-computational-problem-actually-is)
+
 ## The endpoint problem
 
 Every methodological difficulty in geroscience follows from one fact: the endpoint of interest is lifespan or healthspan, and measuring it in humans takes a human lifetime. Everything else in this Part — clocks, multi-omic measures, trial designs — is an attempt to construct a surrogate that can be measured in years rather than decades.

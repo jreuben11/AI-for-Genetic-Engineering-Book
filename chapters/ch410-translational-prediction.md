@@ -1,5 +1,11 @@
 # Chapter 410 - Translational Prediction
 
+- [Allometric scaling and its documented failures](#allometric-scaling-and-its-documented-failures)
+- [Animal-to-human translation of efficacy](#animal-to-human-translation-of-efficacy)
+- [Humanized models](#humanized-models)
+- [Quantifying translational confidence](#quantifying-translational-confidence)
+- [What the record shows](#what-the-record-shows)
+
 ## Allometric scaling and its documented failures
 
 Allometry predicts a physiological parameter across species from body weight by a power law:

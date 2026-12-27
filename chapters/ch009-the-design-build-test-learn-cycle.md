@@ -1,5 +1,11 @@
 # Chapter 9 - The Design-Build-Test-Learn Cycle
 
+- [The loop](#the-loop)
+- [What binds each stage](#what-binds-each-stage)
+- [The formalism](#the-formalism)
+- [Model-guided campaigns in practice](#model-guided-campaigns-in-practice)
+- [Where the rest of the book attacks the loop](#where-the-rest-of-the-book-attacks-the-loop)
+
 ## The loop
 
 Genetic engineering is an iterative search over sequence space under an expensive, noisy oracle. The loop has four stages:

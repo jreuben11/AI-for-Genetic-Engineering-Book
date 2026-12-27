@@ -1,5 +1,19 @@
 # Chapter 172 - Selectivity and Polypharmacology
 
+- [What selectivity means, quantitatively](#what-selectivity-means-quantitatively)
+- [Measurement](#measurement)
+  - [Kinase panels](#kinase-panels)
+  - [Proteome-wide profiling](#proteome-wide-profiling)
+  - [Safety panels](#safety-panels)
+- [Prediction](#prediction)
+  - [Proteochemometrics](#proteochemometrics)
+  - [Matrix factorization and completion](#matrix-factorization-and-completion)
+  - [Chemical similarity and target inference](#chemical-similarity-and-target-inference)
+  - [Structure-based selectivity](#structure-based-selectivity)
+- [Designing for selectivity](#designing-for-selectivity)
+- [Intentional polypharmacology](#intentional-polypharmacology)
+- [Protocol](#protocol)
+
 Potency against one target is the easy half. Most clinical failures that are not efficacy failures are selectivity failures, and most approved drugs hit more than one target. Those two facts set two opposite design problems — engineering selectivity out of a promiscuous chemotype, and engineering a specific combination of activities on purpose — and both depend on measuring and predicting off-target activity first.
 
 ## What selectivity means, quantitatively

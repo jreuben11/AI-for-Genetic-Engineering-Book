@@ -1,5 +1,12 @@
 # Chapter 260 - Module Detection and Network Medicine
 
+- [Community detection](#community-detection)
+- [Disease modules, measured](#disease-modules-measured)
+- [Proximity-based repurposing](#proximity-based-repurposing)
+- [Network propagation](#network-propagation)
+- [Failure modes](#failure-modes)
+- [What to use when](#what-to-use-when)
+
 Network medicine rests on one hypothesis: the molecular determinants of a disease are not scattered at random over the interactome but cluster in a connected neighbourhood, the disease module. If true, the module is a target set, proximity to it predicts drug efficacy, and overlap between two modules predicts comorbidity. The hypothesis has measurable support, bounded by interactome incompleteness and by study bias in a way that most applications do not control.
 
 ## Community detection

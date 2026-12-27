@@ -1,5 +1,13 @@
 # Chapter 342 - Principles of Orthogonality
 
+- [Definition and the quantity it names](#definition-and-the-quantity-it-names)
+- [Layers at which orthogonality is engineered](#layers-at-which-orthogonality-is-engineered)
+- [Orthogonal polymerases](#orthogonal-polymerases)
+- [Orthogonal ribosomes](#orthogonal-ribosomes)
+- [Measuring orthogonality against the host](#measuring-orthogonality-against-the-host)
+- [Parallel information channels](#parallel-information-channels)
+- [Orthogonality as containment](#orthogonality-as-containment)
+
 ## Definition and the quantity it names
 
 An engineered component is orthogonal to a host when the component and the host do not interact: the component is not regulated by host factors, and host processes are not perturbed by the component. Orthogonality is therefore two claims, measured separately, and a component can satisfy one and fail the other.

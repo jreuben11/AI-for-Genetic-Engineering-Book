@@ -1,5 +1,12 @@
 # Chapter 173 - The Generative Chemistry Problem
 
+- [Problem formulations](#problem-formulations)
+- [The metrics that do not work](#the-metrics-that-do-not-work)
+- [The benchmark suites](#the-benchmark-suites)
+- [The reward-hacking problem](#the-reward-hacking-problem)
+- [What to measure instead](#what-to-measure-instead)
+- [Where generative chemistry earns its place](#where-generative-chemistry-earns-its-place)
+
 Generative chemistry proposes molecules rather than selecting them. The shift from screening a library to sampling a distribution changes what the computational problem is, and it changes the evaluation problem completely: a screening method can be measured by whether its hits are active, while a generative method can produce $10^6$ molecules that satisfy every published metric and none that anyone can make.
 
 ## Problem formulations

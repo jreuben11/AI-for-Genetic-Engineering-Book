@@ -1,5 +1,12 @@
 # Chapter 349 - Mammalian Gene Expression Control
 
+- [What is different about mammalian cells](#what-is-different-about-mammalian-cells)
+- [Mitigating silencing](#mitigating-silencing)
+- [CRISPR-based synthetic transcription](#crispr-based-synthetic-transcription)
+- [Dosage-invariant control](#dosage-invariant-control)
+- [Inducible systems and circuit architecture](#inducible-systems-and-circuit-architecture)
+- [What to measure](#what-to-measure)
+
 ## What is different about mammalian cells
 
 Bacterial circuit engineering contends with resource competition and growth feedback (Ch. 313). Mammalian circuit engineering contends with those plus four mechanisms that have no bacterial counterpart:

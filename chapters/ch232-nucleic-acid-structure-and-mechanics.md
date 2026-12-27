@@ -1,5 +1,11 @@
 # Chapter 232 - Nucleic Acid Structure and Mechanics
 
+- [Duplex mechanics](#duplex-mechanics)
+- [Supercoiling](#supercoiling)
+- [Non-canonical structures](#non-canonical-structures)
+- [Force-field deficiencies](#force-field-deficiencies)
+- [Coarse-grained alternatives](#coarse-grained-alternatives)
+
 DNA is a charged semiflexible polymer, and most of what it does mechanically follows from that description plus sequence-dependent corrections. The corrections matter: nucleosome positioning, protein-induced bending and supercoiling response all depend on them, and the force fields that should supply them are the least reliable in biomolecular simulation.
 
 ## Duplex mechanics

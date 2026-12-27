@@ -1,5 +1,12 @@
 # Chapter 119 - Evo and Evo 2
 
+- [Evo: prokaryotic genomes at single-nucleotide resolution](#evo-prokaryotic-genomes-at-single-nucleotide-resolution)
+- [Evo 2: all domains of life, 1 Mb context](#evo-2-all-domains-of-life-1-mb-context)
+- [What Evo 2 predicts](#what-evo-2-predicts)
+- [Mechanistic interpretability](#mechanistic-interpretability)
+- [Generation](#generation)
+- [Running Evo 2](#running-evo-2)
+
 ## Evo: prokaryotic genomes at single-nucleotide resolution
 
 Evo (Nguyen et al., *Science* 2024, doi:10.1126/science.ado9336) is a 7B-parameter autoregressive model over raw nucleotides built on StripedHyena: 29 data-controlled convolution layers interleaved with 3 rotary multi-head attention layers, attention therefore about 10% of the stack. Tokenization is byte-level, one token per nucleotide, with no $k$-merisation and no annotation of any kind in the training signal — the objective is next-token prediction on raw sequence.

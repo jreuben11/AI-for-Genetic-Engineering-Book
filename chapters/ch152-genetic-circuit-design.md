@@ -1,5 +1,10 @@
 # Chapter 152 - Genetic Circuit Design
 
+- [Circuits as composed parts](#circuits-as-composed-parts)
+- [Part characterisation and its limits](#part-characterisation-and-its-limits)
+- [Where machine learning contributes](#where-machine-learning-contributes)
+- [The design-build-test-learn loop for circuits](#the-design-build-test-learn-loop-for-circuits)
+
 ## Circuits as composed parts
 
 A genetic circuit implements a computation or a dynamic behaviour from regulatory parts. The canonical devices:

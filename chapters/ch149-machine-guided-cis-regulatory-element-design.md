@@ -1,5 +1,12 @@
 # Chapter 149 - Machine-Guided Cis-Regulatory Element Design
 
+- [Optimisation against an oracle](#optimisation-against-an-oracle)
+- [Mammalian cell-type-targeting CREs](#mammalian-cell-type-targeting-cres)
+- [Condensed grammar: the fly and melanoma campaigns](#condensed-grammar-the-fly-and-melanoma-campaigns)
+- [Designing for cell types without an MPRA](#designing-for-cell-types-without-an-mpra)
+- [Out-of-distribution control](#out-of-distribution-control)
+- [Benchmarking](#benchmarking)
+
 ## Optimisation against an oracle
 
 Given a differentiable or queryable oracle (Ch. 148) and an objective combining on-target activity with off-target repression, designing a CRE is an optimisation over a 200-500 bp discrete sequence. Three optimiser classes are used, and the choice has consequences for interpretability as much as for performance.

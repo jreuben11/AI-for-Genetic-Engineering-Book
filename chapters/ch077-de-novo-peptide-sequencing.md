@@ -1,5 +1,17 @@
 # Chapter 77 - De Novo Peptide Sequencing
 
+- [Reading prefix masses off a spectrum](#reading-prefix-masses-off-a-spectrum)
+- [Autoregressive transformers](#autoregressive-transformers)
+- [Mass-constrained beam search](#mass-constrained-beam-search)
+- [Graph and lattice formulations](#graph-and-lattice-formulations)
+- [Non-autoregressive decoding and global mass control](#non-autoregressive-decoding-and-global-mass-control)
+- [Diffusion with mass conditioning](#diffusion-with-mass-conditioning)
+- [Retrieval and semi-supervised training](#retrieval-and-semi-supervised-training)
+- [Scale](#scale)
+- [Evaluation, and why cross-paper numbers are not comparable](#evaluation-and-why-cross-paper-numbers-are-not-comparable)
+- [Where the methods fail, and why the failures are shared](#where-the-methods-fail-and-why-the-failures-are-shared)
+- [Practical selection](#practical-selection)
+
 A tandem mass spectrum fixes one number exactly and everything else approximately. The precursor measurement gives the peptide's neutral mass to a few parts per million; the fragment peaks give partial, noisy, often incomplete evidence about where the backbone broke. De novo sequencing is therefore not free-form sequence generation but *constrained* generation: the residue masses of the output must sum to the measured precursor mass, within instrument tolerance, and every architecture in the field is a different answer to the question of where that constraint is imposed — in the input features, in the loss, in the decoder's state space, or as a filter applied after the fact.
 
 Write the constraint explicitly. For a precursor of observed mass-to-charge `m_pre` and charge `z`, the residue-sum mass is

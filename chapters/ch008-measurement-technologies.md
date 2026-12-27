@@ -1,5 +1,15 @@
 # Chapter 8 - Measurement Technologies
 
+- [Sequencing by chain termination](#sequencing-by-chain-termination)
+- [Short-read sequencing](#short-read-sequencing)
+- [Long-read sequencing](#long-read-sequencing)
+- [RNA-seq](#rna-seq)
+- [Chromatin assays](#chromatin-assays)
+- [Single-cell and perturbation assays](#single-cell-and-perturbation-assays)
+- [Mass spectrometry](#mass-spectrometry)
+- [Structural methods](#structural-methods)
+- [Choosing and reading an assay](#choosing-and-reading-an-assay)
+
 Every dataset in this book is the output of an instrument, and every instrument has a characteristic noise structure. A model trained on a measurement learns that measurement's artefacts alongside its biology, and the difference between a result and an artefact is usually a question about the assay rather than about the model. This chapter is the reference for what each assay physically reports.
 
 ## Sequencing by chain termination

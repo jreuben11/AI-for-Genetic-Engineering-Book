@@ -1,5 +1,15 @@
 # Chapter 20 - Pairwise Sequence Alignment
 
+- [The problem and its cost model](#the-problem-and-its-cost-model)
+- [Gap models](#gap-models)
+- [Substitution scores as log-odds](#substitution-scores-as-log-odds)
+- [Linear space and banding](#linear-space-and-banding)
+- [The wavefront algorithm](#the-wavefront-algorithm)
+- [Bit-parallel edit distance](#bit-parallel-edit-distance)
+- [SIMD on the CPU](#simd-on-the-cpu)
+- [GPU implementations](#gpu-implementations)
+- [Where pairwise alignment fails](#where-pairwise-alignment-fails)
+
 Pairwise alignment is the operation on which almost every other sequence method in this book depends. Read mapping (Ch. 23), assembly consensus (Ch. 24), variant calling (Ch. 38), and homology-based annotation (Ch. 37) all reduce, somewhere in their inner loop, to the question: given two strings, what is the cheapest sequence of substitutions and indels that converts one into the other, and what does that edit script look like?
 
 The question is only well posed relative to a cost model. Alignment algorithms are exact solvers for a cost model that is itself an approximation of molecular evolution. Most alignment errors in practice are not algorithmic errors but model errors.

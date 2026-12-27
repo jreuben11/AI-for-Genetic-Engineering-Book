@@ -1,5 +1,14 @@
 # Chapter 12 - Representing Expression and Multi-omics
 
+- [The count matrix](#the-count-matrix)
+- [Normalization](#normalization)
+- [Batch effects](#batch-effects)
+- [Pseudobulk versus single-cell](#pseudobulk-versus-single-cell)
+- [Feature selection and dimensionality](#feature-selection-and-dimensionality)
+- [Multi-omics and modality alignment](#multi-omics-and-modality-alignment)
+- [Representations for models](#representations-for-models)
+- [The traps, condensed](#the-traps-condensed)
+
 ## The count matrix
 
 Expression data is a matrix of integer counts: genes (or peaks, or proteins) × samples (or cells). It looks like a feature matrix and behaves like something else, because three properties hold simultaneously and each breaks a standard assumption.

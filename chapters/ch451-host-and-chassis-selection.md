@@ -1,5 +1,12 @@
 # Chapter 451 - Host and Chassis Selection
 
+- [What distinguishes a host](#what-distinguishes-a-host)
+- [Model versus non-model hosts](#model-versus-non-model-hosts)
+- [Yeast biodiversity](#yeast-biodiversity)
+- [Learned host-pathway compatibility](#learned-host-pathway-compatibility)
+- [Non-conventional organisms](#non-conventional-organisms)
+- [Decision procedure](#decision-procedure)
+
 The host is the first design decision and the one most often made by default. *E. coli* and *S. cerevisiae* account for most published metabolic engineering because their tooling is mature, not because they are the best producers; the cost of that default appears later, as a pathway that does not work in the chosen host for reasons intrinsic to it.
 
 ## What distinguishes a host

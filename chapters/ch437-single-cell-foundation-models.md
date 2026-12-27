@@ -1,5 +1,11 @@
 # Chapter 437 - Single-Cell Foundation Models
 
+- [Tokenization: the design decision that distinguishes the models](#tokenization-the-design-decision-that-distinguishes-the-models)
+- [Pretraining objectives](#pretraining-objectives)
+- [Parameter scaling](#parameter-scaling)
+- [What the representations are good for](#what-the-representations-are-good-for)
+- [Practical guidance](#practical-guidance)
+
 A single-cell foundation model is a transformer pretrained on tens of millions of unlabelled single-cell transcriptomes, intended to supply a general-purpose cell and gene representation that downstream tasks fine-tune. The architectural question is how to turn a sparse count vector over ~20,000 genes into a token sequence; the empirical question, addressed in Ch. 439, is whether the pretraining buys anything.
 
 ## Tokenization: the design decision that distinguishes the models

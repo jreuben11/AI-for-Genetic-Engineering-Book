@@ -1,5 +1,11 @@
 # Chapter 277 - The Whole-Cell Programme
 
+- [What a whole-cell model claims to be](#what-a-whole-cell-model-claims-to-be)
+- [The 2012 *Mycoplasma genitalium* model](#the-2012-mycoplasma-genitalium-model)
+- [The four things a whole-cell model is actually for](#the-four-things-a-whole-cell-model-is-actually-for)
+- [What it is not for](#what-it-is-not-for)
+- [The scope problem](#the-scope-problem)
+
 Crick proposed in 1973 that a single organism be solved completely — every molecule, every process, accounted for — as a deliberate concentration of effort on one system rather than a survey of many. The programme has one unambiguous realization, one mature bacterial instance, and a set of claims about what the resulting artefact is good for that deserve separate examination from the artefact itself.
 
 ## What a whole-cell model claims to be

@@ -1,5 +1,12 @@
 # Chapter 294 - Connectomics as a Data Problem
 
+- [What exists](#what-exists)
+- [Alignment and segmentation](#alignment-and-segmentation)
+- [Proofreading is the rate-limiting step](#proofreading-is-the-rate-limiting-step)
+- [Degree-preserving nulls](#degree-preserving-nulls)
+- [What a wiring diagram does and does not explain](#what-a-wiring-diagram-does-and-does-not-explain)
+- [What the data constrain](#what-the-data-constrain)
+
 A connectome is a wiring diagram at the resolution of individual neurons and synapses, reconstructed from electron microscopy of densely stained tissue by tracing every neuron and detecting every synapse. It is the largest single-specimen dataset in biology and the clearest case in this book of a measurement whose difficulty is entirely in the processing. The imaging is a solved problem in the sense that it runs; the volume that comes out of it is not a connectome until it has been aligned, segmented, proofread and annotated, and each of those steps is where the real cost and the real uncertainty live.
 
 ## What exists

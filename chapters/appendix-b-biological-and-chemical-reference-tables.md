@@ -1,5 +1,24 @@
 # Appendix B - Biological and Chemical Reference Tables
 
+- [Genetic code and recoding schemes](#genetic-code-and-recoding-schemes)
+  - [Recoded *E. coli* strains](#recoded-e-coli-strains)
+- [Amino acid properties](#amino-acid-properties)
+- [Noncanonical monomers](#noncanonical-monomers)
+  - [Orthogonal pairs](#orthogonal-pairs)
+  - [Noncanonical amino acids in routine use](#noncanonical-amino-acids-in-routine-use)
+  - [Backbone-altered monomers, in vitro against in vivo](#backbone-altered-monomers-in-vitro-against-in-vivo)
+- [Common vectors, promoters and part collections](#common-vectors-promoters-and-part-collections)
+  - [Promoters](#promoters)
+  - [The Anderson collection](#the-anderson-collection)
+- [Cas ortholog properties](#cas-ortholog-properties)
+- [Sequencing platform error profiles](#sequencing-platform-error-profiles)
+- [Reference assemblies](#reference-assemblies)
+- [Common reagents and protecting groups](#common-reagents-and-protecting-groups)
+  - [Phosphoramidite oligonucleotide synthesis](#phosphoramidite-oligonucleotide-synthesis)
+  - [Solid-phase peptide synthesis](#solid-phase-peptide-synthesis)
+  - [Buffers, selection and induction](#buffers-selection-and-induction)
+- [E3 ligase ligands](#e3-ligase-ligands)
+
 Every value carries its source in the same row. Cells that could not be sourced are absent rather than estimated; where a figure is a manufacturer claim it is marked vendor-stated, and where two authorities disagree both are given.
 
 ## Genetic code and recoding schemes

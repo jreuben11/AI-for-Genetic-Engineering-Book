@@ -1,5 +1,16 @@
 # Chapter 98 - Simulation-Based Inference in Population Genetics
 
+- [The simulator is the prior](#the-simulator-is-the-prior)
+- [ABC and the summary-statistic bottleneck](#abc-and-the-summary-statistic-bottleneck)
+- [Neural posterior, likelihood and ratio estimation](#neural-posterior-likelihood-and-ratio-estimation)
+- [Architectures encode assumptions about what is informative](#architectures-encode-assumptions-about-what-is-informative)
+- [Amortisation and its cost model](#amortisation-and-its-cost-model)
+- [Coalescence time as translation](#coalescence-time-as-translation)
+- [Calibration is the only check that is cheap, and it is not enough](#calibration-is-the-only-check-that-is-cheap-and-it-is-not-enough)
+- [Model misspecification](#model-misspecification)
+- [The reality gap in population genomics, enumerated](#the-reality-gap-in-population-genomics-enumerated)
+- [GHIST, and what a tournament can measure](#ghist-and-what-a-tournament-can-measure)
+
 The likelihood of a whole-genome sample under a demographic model is an integral over every ancestral recombination graph compatible with the data, and that integral has no tractable form. Every classical method named in Ch. 97 escapes this by restricting what it looks at: PSMC and its descendants impose the sequentially Markovian approximation on the genealogy, which buys an HMM likelihood at the cost of a model class that stops extending once structure, selection or many samples enter; dadi, moments, fastsimcoal2 and momi2 compress to the site-frequency spectrum, which is a sufficient statistic for nothing involving linkage. Simulating from the same model is cheap and exact. Simulation-based inference (SBI) is the family of methods that treat the simulator as an implicit likelihood — one that can be sampled but not evaluated — and recover a posterior from samples alone.
 
 The asymmetry is the whole story. `p(x | θ)` cannot be computed; `x ∼ p(· | θ)` costs seconds. Everything downstream is a question of how to convert a stream of `(θ, x)` pairs into an answer about one observed `x_obs`, and how to know when that answer is wrong.

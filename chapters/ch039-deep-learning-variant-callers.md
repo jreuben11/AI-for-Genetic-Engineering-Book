@@ -1,5 +1,14 @@
 # Chapter 39 - Deep Learning Variant Callers
 
+- [The reframing](#the-reframing)
+- [What each channel encodes](#what-each-channel-encodes)
+  - [Why image classification transfers](#why-image-classification-transfers)
+- [Reported generalization](#reported-generalization)
+- [Encoding and classifying, concretely](#encoding-and-classifying-concretely)
+- [Building the tensor from a BAM](#building-the-tensor-from-a-bam)
+- [The Clair lineage](#the-clair-lineage)
+- [Where learned callers fail](#where-learned-callers-fail)
+
 ## The reframing
 
 DeepVariant replaces the likelihood model of Ch. 38 with a classifier. The pipeline has three stages, and the division of labour between them is the design:

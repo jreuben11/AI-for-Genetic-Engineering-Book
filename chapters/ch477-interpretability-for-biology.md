@@ -1,5 +1,12 @@
 # Chapter 477 - Interpretability for Biology
 
+- [Attribution on sequence](#attribution-on-sequence)
+- [From attribution to motifs](#from-attribution-to-motifs)
+- [Sparse autoencoders and feature dictionaries](#sparse-autoencoders-and-feature-dictionaries)
+- [Probing representations for known biology](#probing-representations-for-known-biology)
+- [Interpretability as validation versus discovery](#interpretability-as-validation-versus-discovery)
+- [What to report](#what-to-report)
+
 Interpretability in this field has a sharper purpose than in most: biology has a pre-existing vocabulary of mechanisms — motifs, domains, pathways, complexes — so a model's internal structure can be compared against known biology rather than merely described. That comparison is the field's distinctive interpretability method, and it serves two separable goals: *validating* that a model learned signal rather than artefact, and *discovering* mechanism the model found and nobody had catalogued. The first is routine and achievable; the second is rare and requires experimental confirmation.
 
 ## Attribution on sequence

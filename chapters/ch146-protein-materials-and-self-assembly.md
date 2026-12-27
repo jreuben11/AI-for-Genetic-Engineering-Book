@@ -1,5 +1,12 @@
 # Chapter 146 - Protein Materials and Self-Assembly
 
+- [Proteins as structural components](#proteins-as-structural-components)
+- [Symmetry as the design primitive](#symmetry-as-the-design-primitive)
+- [Beyond strict symmetry](#beyond-strict-symmetry)
+- [Nucleating and templating inorganic materials](#nucleating-and-templating-inorganic-materials)
+- [Applications](#applications)
+- [What limits this field](#what-limits-this-field)
+
 ## Proteins as structural components
 
 The designs of Ch. 137-144 are catalysts and binders — proteins whose function is a chemical or recognition event at one site. A designed protein material is different: its function is its architecture. A nanocage encapsulates cargo because it is a closed shell; a filament transmits force because it is a polymer; a crystal is a porous framework because of its lattice. The design objective is geometry at a scale two to four orders of magnitude above a single domain.

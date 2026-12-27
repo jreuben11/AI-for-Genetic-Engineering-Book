@@ -1,5 +1,32 @@
 # Chapter 115 - Beyond Additive Prediction
 
+- [Haplotypes as predictors](#haplotypes-as-predictors)
+  - [What a haplotype adds](#what-a-haplotype-adds)
+  - [Published comparisons](#published-comparisons)
+  - [Haplotype libraries](#haplotype-libraries)
+- [Structural variants and pangenomes](#structural-variants-and-pangenomes)
+  - [Why they could matter](#why-they-could-matter)
+  - [Measured gains](#measured-gains)
+  - [Practice](#practice)
+- [Models informed by causal variants](#models-informed-by-causal-variants)
+  - [From sequence to causal variant](#from-sequence-to-causal-variant)
+  - [Annotation as a prior](#annotation-as-a-prior)
+  - [Selected variants on a panel](#selected-variants-on-a-panel)
+  - [Constraint and sequence models as annotation](#constraint-and-sequence-models-as-annotation)
+- [Transfer between populations](#transfer-between-populations)
+  - [Three terms](#three-terms)
+  - [What causal variants recover](#what-causal-variants-recover)
+  - [Adding data from the target](#adding-data-from-the-target)
+  - [Breeds, farmed strains and wild populations](#breeds-farmed-strains-and-wild-populations)
+  - [Human ancestries](#human-ancestries)
+  - [The next generation is another population](#the-next-generation-is-another-population)
+- [Transfer between species](#transfer-between-species)
+  - [What is shared](#what-is-shared)
+  - [Evidence](#evidence)
+  - [How it goes wrong](#how-it-goes-wrong)
+- [Diagnosing failed transfer](#diagnosing-failed-transfer)
+- [From prediction to editing](#from-prediction-to-editing)
+
 Genomic prediction as set out in Ch. 110 sums the effects of single markers. The markers are mostly not causal. Each one stands in for causal variants through linkage disequilibrium (LD), the correlation between nearby alleles that persists because short chromosome segments are inherited intact. Within one population this works, since training and target individuals share segments and the correlations along them. It leaves three openings for improvement. Several markers together identify a segment better than one does. Variants that single-nucleotide markers tag poorly, mainly structural ones, can be genotyped directly. And if the causal variants were known, prediction would no longer depend on LD and could move to other populations. Models of interaction between loci are covered in Ch. 111.
 
 ## Haplotypes as predictors

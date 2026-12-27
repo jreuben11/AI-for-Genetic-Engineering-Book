@@ -1,5 +1,12 @@
 # Chapter 289 - Tumour and Immune Systems Modelling
 
+- [Spheroid growth and nutrient gradients](#spheroid-growth-and-nutrient-gradients)
+- [Immune infiltration](#immune-infiltration)
+- [What a static image can identify](#what-a-static-image-can-identify)
+- [Four errors that recur](#four-errors-that-recur)
+- [Building models from images](#building-models-from-images)
+- [What the data constrain](#what-the-data-constrain)
+
 Tumour modelling is the largest application of the machinery in this part, and the one where the gap between a model that fits and a model that identifies a mechanism is widest. The reason is structural: the data are overwhelmingly static. A tissue section records where every cell was at one moment, and almost every mechanistic question — how T cells got there, whether hypoxia excluded them, which barrier limits a therapy — is a question about dynamics. This chapter treats the modelling and the inference problem together, because treating them separately is how the field's recurring errors happen.
 
 ## Spheroid growth and nutrient gradients

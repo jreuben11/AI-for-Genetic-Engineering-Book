@@ -1,5 +1,12 @@
 # Chapter 365 - Druggability and Tractability
 
+- [The ligandability question](#the-ligandability-question)
+- [Pocket detection](#pocket-detection)
+- [The undrugged proteome](#the-undrugged-proteome)
+- [Cryptic pockets](#cryptic-pockets)
+- [Ensemble tractability prediction](#ensemble-tractability-prediction)
+- [The assessment, written down](#the-assessment-written-down)
+
 Druggability is a property of a binding site: can a drug-like ligand bind it with sufficient affinity and selectivity? Tractability is a property of a target–modality pair in an organizational context: is there a credible path from this target to a molecule, given available chemistry, assays and precedent? The two are routinely conflated, and the conflation produces both false negatives (declaring a target undruggable when the required modality was never considered) and false positives (declaring a pocket druggable when no chemistry reaches it in a cell).
 
 ## The ligandability question

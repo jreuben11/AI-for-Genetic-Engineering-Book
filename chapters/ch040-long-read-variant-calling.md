@@ -1,5 +1,15 @@
 # Chapter 40 - Long-Read Variant Calling
 
+- [What breaks when reads get longer and worse](#what-breaks-when-reads-get-longer-and-worse)
+- [PEPPER-Margin-DeepVariant](#pepper-margin-deepvariant)
+  - [Reported accuracy](#reported-accuracy)
+  - [Where it fails](#where-it-fails)
+- [Phasing-aware calling as a statistical device](#phasing-aware-calling-as-a-statistical-device)
+- [Chemistry and basecaller as part of the model identity](#chemistry-and-basecaller-as-part-of-the-model-identity)
+- [Simplex versus duplex](#simplex-versus-duplex)
+- [Dorado smallvar: the vendor ships the caller](#dorado-smallvar-the-vendor-ships-the-caller)
+- [The residual problem](#the-residual-problem)
+
 ## What breaks when reads get longer and worse
 
 Long reads change two things at once. They map unambiguously in segmental duplications and low-mappability regions where short reads cannot be placed, and they span enough heterozygous sites to be assigned to a haplotype directly from the data rather than from a population reference panel. Against that, nanopore reads carry base error rates one to two orders of magnitude above Illumina's, and the errors are systematic rather than random.

@@ -1,5 +1,12 @@
 # Chapter 229 - Mechanism-Informed Enzyme Engineering
 
+- [Mutational effects on computed barriers](#mutational-effects-on-computed-barriers)
+- [Electrostatic preorganization as a design target](#electrostatic-preorganization-as-a-design-target)
+- [The de novo design record](#the-de-novo-design-record)
+- [The Kemp eliminase history](#the-kemp-eliminase-history)
+- [Ancestral sequence reconstruction](#ancestral-sequence-reconstruction)
+- [Reconciling computed mechanism with measured activity](#reconciling-computed-mechanism-with-measured-activity)
+
 The design logic of Ch. 223 — optimize electrostatic preorganization and transition-state complementarity — meets measured outcomes here. The central fact of the field is that computational design produces activity orders of magnitude below natural enzymes, and that directed evolution supplies most of the remaining gain. Understanding why is the content of this chapter.
 
 ## Mutational effects on computed barriers

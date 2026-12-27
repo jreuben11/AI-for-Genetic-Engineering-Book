@@ -1,5 +1,12 @@
 # Chapter 284 - Toward Whole-Cell Eukaryotes
 
+- [What changes](#what-changes)
+- [The data gap](#the-data-gap)
+- [The compute gap](#the-compute-gap)
+- [What has been attempted](#what-has-been-attempted)
+- [The contest with learned virtual cells](#the-contest-with-learned-virtual-cells)
+- [What would have to be true](#what-would-have-to-be-true)
+
 Every completed whole-cell model is a bacterium with a small genome, and the gap to a eukaryote is not one of degree. A yeast cell has roughly ten times the genome, a thousand times the volume, a nucleus, a dozen membrane-bounded compartments, a cytoskeleton that reorganizes, chromatin that regulates by structure, and organelles that fuse and divide. Each of those is a modelling problem the bacterial models do not have.
 
 ## What changes

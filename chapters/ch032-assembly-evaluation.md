@@ -1,5 +1,18 @@
 # Chapter 32 - Assembly Evaluation
 
+- [Contiguity says nothing about correctness](#contiguity-says-nothing-about-correctness)
+  - [Structural error definitions](#structural-error-definitions)
+- [Merqury: reference-free base accuracy and completeness](#merqury-reference-free-base-accuracy-and-completeness)
+  - [The consensus QV estimator](#the-consensus-qv-estimator)
+  - [k-mer completeness](#k-mer-completeness)
+  - [Hap-mers, phase blocks and switch error](#hap-mers-phase-blocks-and-switch-error)
+  - [Running it](#running-it)
+  - [The inner loop](#the-inner-loop)
+- [Gene-space completeness: BUSCO and compleasm](#gene-space-completeness-busco-and-compleasm)
+- [Reference-free structural validation](#reference-free-structural-validation)
+- [What a stated accuracy figure actually measures](#what-a-stated-accuracy-figure-actually-measures)
+- [The minimum reportable set](#the-minimum-reportable-set)
+
 Assembly metrics divide into two kinds that are routinely reported together and routinely confused: how long the pieces are, and whether they are right. The first is cheap, monotone, and gameable. The second is expensive, requires orthogonal evidence, and is the only one that constrains downstream conclusions.
 
 ## Contiguity says nothing about correctness

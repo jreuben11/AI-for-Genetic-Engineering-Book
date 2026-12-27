@@ -1,5 +1,18 @@
 # Chapter 37 - Annotation and Non-Human Genomes
 
+- [Structural annotation pipelines](#structural-annotation-pipelines)
+  - [Repeat annotation comes first](#repeat-annotation-comes-first)
+  - [Evidence-combining pipelines](#evidence-combining-pipelines)
+  - [Neural de novo prediction](#neural-de-novo-prediction)
+  - [Where structural annotation fails](#where-structural-annotation-fails)
+- [Protein-to-genome alignment: miniprot](#protein-to-genome-alignment-miniprot)
+- [Gene-content graphs: pangene](#gene-content-graphs-pangene)
+- [Annotation liftover](#annotation-liftover)
+- [Polyploid and highly heterozygous assembly](#polyploid-and-highly-heterozygous-assembly)
+- [Reference production at scale](#reference-production-at-scale)
+- [Crop pangenomes](#crop-pangenomes)
+- [An annotation pipeline](#an-annotation-pipeline)
+
 An assembly is a string. An annotation asserts which substrings are genes, which parts of them are exons, which reading frame each exon is in, and what the resulting proteins are. Everything downstream of an assembly, expression quantification, variant consequence prediction, comparative genomics, depends on annotation, and annotation quality is the binding constraint for almost every genome outside the handful of model organisms. The Earth BioGenome Project is producing assemblies at a rate that annotation cannot match, and the core annotation tools in production pipelines were, until recently, over a decade old.
 
 ## Structural annotation pipelines

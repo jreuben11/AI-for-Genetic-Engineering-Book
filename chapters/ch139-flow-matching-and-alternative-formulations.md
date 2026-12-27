@@ -1,5 +1,11 @@
 # Chapter 139 - Flow Matching and Alternative Formulations
 
+- [Flow matching as a reformulation of diffusion](#flow-matching-as-a-reformulation-of-diffusion)
+- [Riemannian flow matching on SE(3)](#riemannian-flow-matching-on-se3)
+- [Scaling: Proteina](#scaling-proteina)
+- [Discrete generative models over sequence](#discrete-generative-models-over-sequence)
+- [Choosing a formulation](#choosing-a-formulation)
+
 ## Flow matching as a reformulation of diffusion
 
 Diffusion learns to reverse a fixed noising process by score matching. Flow matching learns a velocity field that transports a simple prior to the data distribution along a prescribed probability path. Given a conditional path $p_t(x \mid x_1)$ interpolating from noise at $t=0$ to a data point $x_1$ at $t=1$, the training objective regresses the model's velocity onto the conditional velocity:

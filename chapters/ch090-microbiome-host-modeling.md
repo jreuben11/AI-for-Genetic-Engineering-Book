@@ -1,5 +1,17 @@
 # Chapter 90 - Microbiome–Host Modeling
 
+- [Sequencing measures a composition](#sequencing-measures-a-composition)
+  - [Log-ratio transforms](#log-ratio-transforms)
+  - [Zeros](#zeros)
+  - [What rarefying does and does not do](#what-rarefying-does-and-does-not-do)
+  - [Absolute scale and reference frames](#absolute-scale-and-reference-frames)
+- [Differential abundance](#differential-abundance)
+- [Disease signatures and whether they transfer](#disease-signatures-and-whether-they-transfer)
+- [Causal inference](#causal-inference)
+- [Community-scale metabolic modelling](#community-scale-metabolic-modelling)
+- [Engineered consortia and containment](#engineered-consortia-and-containment)
+  - [Containment and escape frequency](#containment-and-escape-frequency)
+
 A sequencing run returns a fixed number of reads, so what it measures is the composition of a sample, never the abundance of anything in it. The second constraint is the size of the effect being sought: in the largest careful meta-analysis of a disease signature, the study a sample came from explained 5.0% of the variance in overall microbiome composition and the disease explained 0.9% (Wirbel et al., *Nat. Med.* 2019, doi:10.1038/s41591-019-0406-6, figures from Fig. 1 and p. 680). Every method below is asked to recover a small, confounded effect from data that carry no absolute scale.
 
 ## Sequencing measures a composition

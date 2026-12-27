@@ -1,5 +1,13 @@
 # Chapter 195 - The Generalization Audit for Potentials
 
+- [Error is not one number](#error-is-not-one-number)
+- [The reference database is not ground truth](#the-reference-database-is-not-ground-truth)
+- [Where foundation potentials fail](#where-foundation-potentials-fail)
+- [Fine-tuning can make things worse](#fine-tuning-can-make-things-worse)
+- [Scaling laws](#scaling-laws)
+- [Uncertainty and active rejection](#uncertainty-and-active-rejection)
+- [The audit](#the-audit)
+
 A foundation potential is sold on transferability, and the claim is tested by held-out energy and force errors on data drawn from the same distribution as training. That measurement answers a question nobody has: whether the model is accurate where it has already been. The question that matters is whether it is accurate on the geometries, compositions, and temperatures of the intended simulation, and whether it will say so when it is not.
 
 ## Error is not one number

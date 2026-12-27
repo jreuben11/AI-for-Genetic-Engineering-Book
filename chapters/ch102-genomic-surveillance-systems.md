@@ -1,5 +1,14 @@
 # Chapter 102 - Genomic Surveillance Systems
 
+- [Sampling designs and what each can estimate](#sampling-designs-and-what-each-can-estimate)
+- [Mechanisms of bias](#mechanisms-of-bias)
+- [Detection power](#detection-power)
+- [The detection floor and what cannot be observed](#the-detection-floor-and-what-cannot-be-observed)
+- [Library preparation and the quality of a surveillance genome](#library-preparation-and-the-quality-of-a-surveillance-genome)
+- [Turnaround as a hard constraint](#turnaround-as-a-hard-constraint)
+- [Metadata standards](#metadata-standards)
+- [What a surveillance database is and is not](#what-a-surveillance-database-is-and-is-not)
+
 A genomic surveillance system is an estimator. It takes a population of infections, passes them through a chain of conditional filters — who gets symptoms, who seeks care, who gets tested, which positive specimens reach a sequencing laboratory, which of those yield a usable genome, which genomes are submitted with usable metadata — and returns a set of sequences from which someone computes a lineage frequency, a growth rate, a date of introduction or a transmission link. The estimator's sampling design is the composition of those filters. Almost every published surveillance inference treats the resulting convenience sample as if it were a probability sample, and the design metadata needed to do otherwise is routinely absent from the database.
 
 The filters are mostly necessary and sometimes deliberately chosen: targeting travellers, outbreaks or severe cases is correct practice for detection and wrong practice for frequency estimation, and the damage comes from merging both into one database with no field recording which was which. The quantities a surveillance system can recover, and the prevalence floor below which it recovers nothing, follow from the design and the number of genomes, and both can be computed before a specimen is collected.

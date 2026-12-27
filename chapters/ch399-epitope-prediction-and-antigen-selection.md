@@ -1,5 +1,12 @@
 # Chapter 399 - Epitope Prediction and Antigen Selection
 
+- [B-cell epitopes: linear and conformational](#b-cell-epitopes-linear-and-conformational)
+- [T-cell epitopes](#t-cell-epitopes)
+- [Conservancy](#conservancy)
+- [Antigenicity and allergenicity scoring](#antigenicity-and-allergenicity-scoring)
+- [Selecting an antigen](#selecting-an-antigen)
+- [Reading an epitope-prediction result](#reading-an-epitope-prediction-result)
+
 ## B-cell epitopes: linear and conformational
 
 A B-cell epitope is the surface an antibody contacts. Two classes, with very different predictability.

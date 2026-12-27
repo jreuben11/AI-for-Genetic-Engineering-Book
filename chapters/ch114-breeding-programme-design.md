@@ -1,5 +1,29 @@
 # Chapter 114 - Breeding Programme Design
 
+- [The breeder's equation](#the-breeders-equation)
+  - [Terms](#terms)
+  - [Variance is consumed](#variance-is-consumed)
+- [Selection on several traits](#selection-on-several-traits)
+  - [The index](#the-index)
+- [Diversity and optimal contributions](#diversity-and-optimal-contributions)
+  - [Inbreeding as a rate](#inbreeding-as-a-rate)
+  - [Which relationship matrix](#which-relationship-matrix)
+  - [From contributions to matings](#from-contributions-to-matings)
+  - [Choosing crosses](#choosing-crosses)
+- [Cycle time against accuracy](#cycle-time-against-accuracy)
+  - [Decoupling improvement from product development](#decoupling-improvement-from-product-development)
+  - [Why speed alone fails](#why-speed-alone-fails)
+- [Stochastic simulation](#stochastic-simulation)
+  - [Why simulate](#why-simulate)
+  - [Running a useful study](#running-a-useful-study)
+  - [Optimising the design](#optimising-the-design)
+- [Realised gain in practice](#realised-gain-in-practice)
+  - [Dairy cattle](#dairy-cattle)
+  - [Pigs, poultry and beef](#pigs-poultry-and-beef)
+  - [Aquaculture](#aquaculture)
+  - [Crops](#crops)
+- [Allocating the budget](#allocating-the-budget)
+
 A breeding programme is a closed-loop controller. Each cycle it measures candidates, estimates breeding values, selects parents, makes crosses, and passes the offspring to the next cycle, while a second output stream delivers varieties or commercial animals. Prediction accuracy is one gain in that loop. Cycle time, the number of candidates, the diversity retained and the budget split determine whether better prediction becomes faster improvement. This chapter uses breeding values and relationship matrices from Ch. 109 and genomic prediction from Ch. 110.
 
 ## The breeder's equation

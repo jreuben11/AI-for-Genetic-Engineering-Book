@@ -1,5 +1,12 @@
 # Chapter 402 - Reading the In-Silico Vaccine Literature
 
+- [The genre](#the-genre)
+- [What in-silico immune simulation does and does not evidence](#what-in-silico-immune-simulation-does-and-does-not-evidence)
+- [A representative instance](#a-representative-instance)
+- [What the computation does establish](#what-the-computation-does-establish)
+- [The experimental steps that must follow](#the-experimental-steps-that-must-follow)
+- [How to read, and how to write, in this area](#how-to-read-and-how-to-write-in-this-area)
+
 ## The genre
 
 A large and fast-growing body of papers follows one template. Select a pathogen or a tumour antigen; predict B-cell, CTL and HTL epitopes with IEDB-hosted tools; filter on antigenicity (VaxiJen), allergenicity (AllerTOP) and toxicity (ToxinPred); concatenate the epitopes with AAY, GPGPG and KK linkers; fuse an adjuvant domain; predict the construct's structure; dock it to TLR4; run molecular dynamics; run C-ImmSim; codon-optimize and clone in silico into pET-28a; report predicted antibody titres and conclude that the construct is a promising vaccine candidate.

@@ -1,5 +1,15 @@
 # Chapter 187 - Reaction Conditions and Yield
 
+- [Condition recommendation](#condition-recommendation)
+- [Yield prediction and its ceiling](#yield-prediction-and-its-ceiling)
+  - [Why it is hard](#why-it-is-hard)
+  - [What works, and where](#what-works-and-where)
+  - [Route-level yield](#route-level-yield)
+- [Reaction optimization as Bayesian optimization](#reaction-optimization-as-bayesian-optimization)
+- [Self-optimizing flow chemistry](#self-optimizing-flow-chemistry)
+- [Extracting the data](#extracting-the-data)
+- [What to report](#what-to-report)
+
 A retrosynthesis gives a transformation; running it needs a catalyst, ligand, base, solvent, temperature, time and atmosphere. Condition selection is where synthesis planning meets the bench, where the data are worst, and where the one genuinely closed computational loop in chemistry exists — Bayesian optimization driving automated experiments.
 
 ## Condition recommendation

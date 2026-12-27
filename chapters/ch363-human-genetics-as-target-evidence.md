@@ -1,5 +1,16 @@
 # Chapter 363 - Human Genetics as Target Evidence
 
+- [The study designs and their inferential content](#the-study-designs-and-their-inferential-content)
+  - [Common-variant GWAS](#common-variant-gwas)
+  - [Rare-variant burden testing](#rare-variant-burden-testing)
+  - [Mendelian randomization](#mendelian-randomization)
+  - [Allelic series](#allelic-series)
+  - [Human knockouts](#human-knockouts)
+- [The 2.6-fold statistic, read precisely](#the-26-fold-statistic-read-precisely)
+- [Ancestry coverage and its consequences](#ancestry-coverage-and-its-consequences)
+- [Working with the data](#working-with-the-data)
+- [What human genetics cannot supply](#what-human-genetics-cannot-supply)
+
 Human genetics is the only source of target evidence in which the organism is the right species, the perturbation is lifelong, the sample size is large, and the endpoint is the disease rather than a model of it. It is also noisy, direction-agnostic, concentrated in a handful of ancestries, and systematically biased toward targets that were already obvious. This chapter covers what each study design actually establishes.
 
 ## The study designs and their inferential content

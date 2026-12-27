@@ -1,5 +1,13 @@
 # Chapter 224 - QM/MM Methods
 
+- [Partitioning schemes](#partitioning-schemes)
+- [Embedding tiers](#embedding-tiers)
+- [Boundary treatments](#boundary-treatments)
+- [QM region convergence](#qm-region-convergence)
+- [Free energies from QM/MM](#free-energies-from-qmmm)
+- [Level of theory and its cost](#level-of-theory-and-its-cost)
+- [The setup burden](#the-setup-burden)
+
 Bond making and breaking requires a quantum treatment; a solvated enzyme requires $10^5$ atoms. QM/MM partitions the system so that the reacting region is quantum and the rest is molecular mechanics. The partition is the method's strength and the source of every one of its errors.
 
 ## Partitioning schemes

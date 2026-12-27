@@ -1,5 +1,18 @@
 # Chapter 97 - Coalescent Theory and Demographic Inference
 
+- [Kingman's coalescent as a limit](#kingmans-coalescent-as-a-limit)
+- [Variable population size is a time change](#variable-population-size-is-a-time-change)
+- [Recombination, the ARG, and the SMC family](#recombination-the-arg-and-the-smc-family)
+- [PSMC: one diploid genome as a hidden Markov model](#psmc-one-diploid-genome-as-a-hidden-markov-model)
+- [MSMC, MSMC2, and what a cross-coalescence rate is not](#msmc-msmc2-and-what-a-cross-coalescence-rate-is-not)
+- [SMC++: the spectrum where linkage is uninformative](#smc-the-spectrum-where-linkage-is-uninformative)
+- [Site-frequency-spectrum methods](#site-frequency-spectrum-methods)
+- [What the spectrum cannot determine](#what-the-spectrum-cannot-determine)
+- [The SFS–SMC discordance](#the-sfssmc-discordance)
+- [Inferring the ARG](#inferring-the-arg)
+- [The tree sequence, and statistics that read branches](#the-tree-sequence-and-statistics-that-read-branches)
+- [Failure modes](#failure-modes)
+
 Demographic inference asks what sequence of population sizes, splits and migration rates makes the observed pattern of genetic variation most probable. It is answered through genealogies: a history of population size acts not on DNA but on the rate at which ancestral lineages find common ancestors, and the resulting genealogy is what mutation decorates. Every method below compromises over the same intractable object — the joint genealogy of a recombining genome — and the compromise determines where the method is informative and where its output is an artefact. Selection as a confounder of demography belongs here; demography as a confounder of selection is Ch. 96. Simulators as training-data generators are Ch. 98, ancient DNA and f-statistics Ch. 99, ARG-based association testing Ch. 100, phasing Ch. 46.
 
 ## Kingman's coalescent as a limit

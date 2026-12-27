@@ -1,5 +1,12 @@
 # Chapter 347 - Xenobiology
 
+- [Scope](#scope)
+- [Xeno nucleic acids](#xeno-nucleic-acids)
+- [Alternative base pairs](#alternative-base-pairs)
+- [Non-canonical backbones in cells](#non-canonical-backbones-in-cells)
+- [Orthogonal genetic systems as containment](#orthogonal-genetic-systems-as-containment)
+- [What xenobiology is actually used for](#what-xenobiology-is-actually-used-for)
+
 ## Scope
 
 Xenobiology replaces the chemical substrate of heredity rather than its content. Where genetic code expansion changes what codons mean (Ch. 343) and recoding changes which codons exist (Ch. 345), xenobiology changes the molecules: alternative backbones, alternative base pairs, alternative sugars. The resulting systems are orthogonal to natural biology at the level of chemistry, which makes them simultaneously a capability — new polymer properties, new catalytic scaffolds — and a containment strategy (Ch. 359).

@@ -1,5 +1,11 @@
 # Chapter 193 - Machine-Learned Interatomic Potentials
 
+- [The decomposition and its constraints](#the-decomposition-and-its-constraints)
+- [Descriptor-based potentials](#descriptor-based-potentials)
+- [Message passing and equivariance](#message-passing-and-equivariance)
+- [Training](#training)
+- [Validating a fit](#validating-a-fit)
+
 A machine-learned interatomic potential (MLIP) fits the Born–Oppenheimer potential-energy surface directly, replacing a quantum calculation costing $O(N^3)$–$O(N^7)$ (Ch. 192) with a function evaluation that is linear in the number of atoms. The target accuracy — roughly 1 meV atom⁻¹ in energy and 50 meV Å⁻¹ in force against the reference — is now routinely met in-distribution, and the interesting questions are about transferability (Ch. 195) rather than about fitting.
 
 ## The decomposition and its constraints

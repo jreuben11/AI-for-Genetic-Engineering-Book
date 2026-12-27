@@ -1,5 +1,10 @@
 # Chapter 209 - Biomolecular Emulators
 
+- [BioEmu](#bioemu)
+- [BioEmu2](#bioemu2)
+- [Gibbs](#gibbs)
+- [What an emulator is for](#what-an-emulator-is-for)
+
 An *emulator* is trained to reproduce the output distribution of molecular dynamics without integrating equations of motion. It emits structures in seconds that MD would take GPU-months to produce. What it does not emit is a likelihood, so its samples cannot be reweighted toward the Boltzmann distribution; whether they already approximate it is an empirical question, and Ch. 210 answers it unfavourably in specific cases.
 
 ## BioEmu

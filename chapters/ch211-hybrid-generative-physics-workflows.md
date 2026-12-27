@@ -1,5 +1,10 @@
 # Chapter 211 - Hybrid Generative-Physics Workflows
 
+- [The seeding pattern](#the-seeding-pattern)
+- [Reweighting generated ensembles](#reweighting-generated-ensembles)
+- [Conditioning physics on structure prediction](#conditioning-physics-on-structure-prediction)
+- [When the hybrid is worth it](#when-the-hybrid-is-worth-it)
+
 A generative model supplies configurations cheaply and weights unreliably. Physics supplies weights rigorously and configurations expensively. The productive composition uses each for what it does: generate to discover the state space, simulate to measure it.
 
 ## The seeding pattern

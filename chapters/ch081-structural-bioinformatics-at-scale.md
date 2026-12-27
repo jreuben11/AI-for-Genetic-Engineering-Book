@@ -1,5 +1,15 @@
 # Chapter 81 - Structural Bioinformatics at Scale
 
+- [What a deposited structure is](#what-a-deposited-structure-is)
+- [Structural alignment](#structural-alignment)
+  - [TM-score](#tm-score)
+  - [DALI](#dali)
+- [Foldseek: structure search as sequence search](#foldseek-structure-search-as-sequence-search)
+- [Clustering the predicted universe](#clustering-the-predicted-universe)
+- [Quality assessment of predicted models](#quality-assessment-of-predicted-models)
+- [Function transfer](#function-transfer)
+- [Structure-aware clustering of sequence space](#structure-aware-clustering-of-sequence-space)
+
 The AlphaFold Protein Structure Database holds 214,684,311 predicted models (AlphaFold UniProt v3; Barrio-Hernandez et al., *Nature* 2023, 622, doi:10.1038/s41586-023-06510-w) and the ESM Metagenomic Atlas 617 million more, covering 99% of MGnify90 (Lin et al., *Science* 2023, doi:10.1126/science.ade2574). Every classical structural-bioinformatics operation was designed against a PDB of order 10⁵ entries, and the cost model inverted. Holm notes that the FSSP and DDD precomputed all-against-all resources were discontinued around 2000 because quadratically growing data stopped being cost-effective, and that even PDB25 at 21,125 chains implies over 400 million pairwise comparisons (*Protein Sci.* 2020, 29:128-140). A search that takes DALI ten days on one query is not a search.
 
 Structure representations (coordinates, distance maps, frames) are defined in Ch. 11; the PDB and AlphaFold DB as resources, with licensing and provenance, in Ch. 13; the prediction methods that produced the predicted entries in Ch. 129 and Ch. 130, including the definitions of pLDDT and PAE as the predictors' own uncertainty heads.

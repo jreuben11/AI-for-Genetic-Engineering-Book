@@ -1,5 +1,17 @@
 # Chapter 92 - Phage Biology and Therapy Design
 
+- [Host range is two problems, not one](#host-range-is-two-problems-not-one)
+- [Sequence-based host prediction](#sequence-based-host-prediction)
+  - [Why strain-level host range is not a sequence problem](#why-strain-level-host-range-is-not-a-sequence-problem)
+  - [CRISPR spacer matching at genome scale](#crispr-spacer-matching-at-genome-scale)
+- [Receptor-binding proteins](#receptor-binding-proteins)
+- [Resistance and cocktail composition](#resistance-and-cocktail-composition)
+  - [Cocktail selection as a covering problem](#cocktail-selection-as-a-covering-problem)
+- [Annotation](#annotation)
+  - [Lifestyle prediction as a release criterion](#lifestyle-prediction-as-a-release-criterion)
+- [Engineering](#engineering)
+- [What is validated, and what is not](#what-is-validated-and-what-is-not)
+
 A phage preparation that cannot infect the patient's isolate is worthless, and resistance to a single phage emerges within one growth experiment, so the design problem is to predict, before any culturing, which phages kill which bacterial strains and which combinations keep killing them after the bacteria respond. Sequence-based host prediction answers a weaker question than that, namely which *genus* a phage infects, and the gap between the two is still closed by a plate assay against the patient's own isolate.
 
 A bacteriophage is a virus of bacteria: a protein capsid holding a DNA or RNA genome, usually with a tail that recognises the host surface and delivers the genome. Infection proceeds by *adsorption* (reversible contact, then irreversible binding of a receptor-binding protein to a surface receptor), genome injection, takeover of host transcription and translation, assembly, and lysis. A *virulent* (lytic) phage always does this. A *temperate* phage can instead integrate into the host chromosome as a *prophage* and replicate passively until induced, which makes it unsuitable as a therapeutic: it does not kill reliably, and it can move genes between strains. The quantitative readout of infection is the *efficiency of plating* (EOP), the titre on a test strain divided by the titre on the propagating strain, measured by counting plaques in a soft-agar overlay.

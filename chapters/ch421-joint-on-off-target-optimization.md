@@ -1,5 +1,11 @@
 # Chapter 421 - Joint On/Off-Target Optimization
 
+- [The objectives are not independent](#the-objectives-are-not-independent)
+- [Multi-task models](#multi-task-models)
+- [Generative design: searching rather than filtering](#generative-design-searching-rather-than-filtering)
+- [Reward hacking of learned oracles](#reward-hacking-of-learned-oracles)
+- [What to report](#what-to-report)
+
 Designing a guide requires maximizing cleavage at the intended site and minimizing it everywhere else. Treating these as two independent filters — rank by activity, then discard anything whose off-target score exceeds a threshold — is the standard practice and is defensible, but it discards two things: the correlation between the objectives, and the ability to search the space of spacers rather than only filter a fixed candidate list.
 
 ## The objectives are not independent

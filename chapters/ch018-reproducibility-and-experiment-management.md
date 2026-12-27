@@ -1,5 +1,13 @@
 # Chapter 18 - Reproducibility and Experiment Management
 
+- [Environments](#environments)
+- [Workflow engines](#workflow-engines)
+- [Determinism](#determinism)
+- [Tracking runs](#tracking-runs)
+- [Model and dataset cards](#model-and-dataset-cards)
+- [Wet-lab metadata](#wet-lab-metadata)
+- [A workable baseline](#a-workable-baseline)
+
 A result in this field is a function of code, data, reference assembly, annotation release, tool versions, random seeds, hardware arithmetic (Ch. 16) and wet-lab provenance. Pinning a subset of these and calling the result reproducible is the normal failure, and it is why reanalysis of published genomics frequently fails to recover the published numbers.
 
 ## Environments

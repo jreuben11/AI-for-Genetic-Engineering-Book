@@ -1,5 +1,14 @@
 # Chapter 60 - Single-Cell RNA-seq Preprocessing
 
+- [Protocols and what they constrain](#protocols-and-what-they-constrain)
+- [From reads to a count matrix](#from-reads-to-a-count-matrix)
+  - [The alevin UMI-resolution graph](#the-alevin-umi-resolution-graph)
+  - [Cell Ranger and alevin-fry in practice](#cell-ranger-and-alevin-fry-in-practice)
+- [Empty-droplet calling](#empty-droplet-calling)
+- [Ambient RNA correction](#ambient-rna-correction)
+- [Doublet detection](#doublet-detection)
+- [QC thresholds and their downstream effect](#qc-thresholds-and-their-downstream-effect)
+
 A single-cell RNA-seq count matrix is not an observation. It is the output of a pipeline that decided which barcodes correspond to cells, which reads correspond to original molecules, how much of each cell's signal came from free-floating RNA in the suspension, and which barcodes contain two cells rather than one. Each decision has a default, each default is wrong for some samples, and the errors propagate into every downstream conclusion in a direction that is predictable once the mechanism is understood. Preprocessing is where most published single-cell artifacts are created.
 
 ## Protocols and what they constrain

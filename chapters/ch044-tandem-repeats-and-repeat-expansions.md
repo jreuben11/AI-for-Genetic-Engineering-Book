@@ -1,5 +1,12 @@
 # Chapter 44 - Tandem Repeats and Repeat Expansions
 
+- [The genotyping problem](#the-genotyping-problem)
+- [Short-read genotypers](#short-read-genotypers)
+- [Long-read repeat callers](#long-read-repeat-callers)
+- [Basecalling-model dependence](#basecalling-model-dependence)
+- [Repeat expansions as a disease class](#repeat-expansions-as-a-disease-class)
+- [Low-complexity regions as a general error source](#low-complexity-regions-as-a-general-error-source)
+
 A tandem repeat (TR) is a genomic interval composed of head-to-tail copies of a short sequence motif. Convention splits them by motif length: short tandem repeats (STRs, or microsatellites) have motifs of 1-6 bp, variable-number tandem repeats (VNTRs, or minisatellites) have motifs of 7 bp upward, and satellite arrays occupy the megabase-scale pericentromeric and acrocentric regions covered in (Ch. 29). The distinction matters operationally rather than biologically: motif length relative to read length determines which algorithm can see the locus at all.
 
 TRs mutate by replication slippage, in which the nascent strand dissociates and reanneals out of register, inserting or deleting whole motif copies. The resulting per-locus mutation rate exceeds the point-substitution rate by orders of magnitude, which makes TRs simultaneously the most polymorphic class of common variation and the class that every short-read variant caller handles worst. Project Adotto's human TR catalogue, the reference set used in both of the long-read genotyping assessments discussed below, contains 937,122 loci (Dolzhenko et al., 2024; Ziaei Jam et al., 2024), and the Genome in a Bottle (GIAB) stratification resource treats low-complexity sequence as one of ten established difficulty categories (Dwarshuis et al., 2024).

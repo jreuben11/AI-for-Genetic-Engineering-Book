@@ -1,5 +1,10 @@
 # Chapter 395 - Targeted Degradation and Induced Proximity
 
+- [The modalities](#the-modalities)
+- [What the mechanism imposes on a programme](#what-the-mechanism-imposes-on-a-programme)
+- [Degrader-specific developability](#degrader-specific-developability)
+- [Molecular glues against targets without pockets](#molecular-glues-against-targets-without-pockets)
+
 Occupancy-driven pharmacology requires a functional site and sustained exposure. Induced-proximity pharmacology requires only a ligandable surface, acts catalytically, and removes the protein rather than inhibiting one of its functions. The chemistry and the structural biology are Part XXIII; this chapter covers the design problems that arise when such a molecule enters a drug programme.
 
 ## The modalities

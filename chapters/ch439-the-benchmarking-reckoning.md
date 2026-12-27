@@ -1,5 +1,14 @@
 # Chapter 439 - The Benchmarking Reckoning
 
+- [The delta gap](#the-delta-gap)
+- [Linear baselines and single-PCA controls](#linear-baselines-and-single-pca-controls)
+- [Zero-shot evaluations of foundation models](#zero-shot-evaluations-of-foundation-models)
+- [VCBench](#vcbench)
+- [Immune-aware and primary-cell generalization](#immune-aware-and-primary-cell-generalization)
+- [Systema and evaluation beyond systematic variation](#systema-and-evaluation-beyond-systematic-variation)
+- [What reliable means, per prediction](#what-reliable-means-per-prediction)
+- [How to evaluate, operationally](#how-to-evaluate-operationally)
+
 Between 2023 and 2026 a sequence of independent evaluations established that single-cell foundation models and deep perturbation-response models do not outperform simple baselines on the tasks they were built for, and that the metrics which had reported otherwise were measuring something else. The results are reproducible, the diagnoses are specific, and several are now addressed by changed objectives. This chapter states what was measured.
 
 ## The delta gap

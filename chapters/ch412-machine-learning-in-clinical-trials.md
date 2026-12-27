@@ -1,5 +1,12 @@
 # Chapter 412 - Machine Learning in Clinical Trials
 
+- [Where models enter a trial](#where-models-enter-a-trial)
+- [Site and patient selection](#site-and-patient-selection)
+- [Endpoint and dropout prediction](#endpoint-and-dropout-prediction)
+- [Digital endpoints](#digital-endpoints)
+- [Adaptive designs](#adaptive-designs)
+- [Regulatory expectations, by application](#regulatory-expectations-by-application)
+
 ## Where models enter a trial
 
 Six distinct applications, with very different regulatory status. The distinction that governs is whether the model's output affects a regulatory conclusion about safety, effectiveness or quality — if it does, the credibility framework of Ch. 417 applies; if it affects only operations, it does not.

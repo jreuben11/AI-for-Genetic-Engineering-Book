@@ -1,5 +1,10 @@
 # Chapter 417 - Regulatory Science for AI Itself
 
+- [The credibility assessment framework](#the-credibility-assessment-framework)
+- [Lifecycle and change control](#lifecycle-and-change-control)
+- [A qualified tool versus an accepted result](#a-qualified-tool-versus-an-accepted-result)
+- [What acceptance would require, by method](#what-acceptance-would-require-by-method)
+
 Three regimes govern machine learning in drug development and they are frequently conflated. Which one applies is determined by what the model's output is used for, not by what the model is.
 
 | Regime | What is regulated | Mechanism | Change control |

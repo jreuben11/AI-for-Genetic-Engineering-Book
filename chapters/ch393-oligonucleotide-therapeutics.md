@@ -1,5 +1,12 @@
 # Chapter 393 - Oligonucleotide Therapeutics
 
+- [Mechanisms](#mechanisms)
+- [Target-site selection](#target-site-selection)
+- [Off-target hybridization prediction](#off-target-hybridization-prediction)
+- [Chemistry and its functional consequences](#chemistry-and-its-functional-consequences)
+- [Delivery determines the addressable target space](#delivery-determines-the-addressable-target-space)
+- [Prediction quality, summarized](#prediction-quality-summarized)
+
 ## Mechanisms
 
 **Antisense oligonucleotides (ASOs)**, 16–25 nt single strands, act by three distinct mechanisms, and the mechanism determines the chemistry:

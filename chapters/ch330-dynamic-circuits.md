@@ -1,5 +1,11 @@
 # Chapter 330 - Dynamic Circuits
 
+- [Oscillators](#oscillators)
+- [Pulse generators and incoherent feedforward loops](#pulse-generators-and-incoherent-feedforward-loops)
+- [Band-pass detectors](#band-pass-detectors)
+- [Population-level synchronization](#population-level-synchronization)
+- [Why dynamics are harder than logic](#why-dynamics-are-harder-than-logic)
+
 Circuit dynamics formalism — rate equations, stability, bifurcation, stochastic description — is Part XXIX (Ch. 247 onward). This chapter is about the genetic implementations, what they achieve, and which of their properties survive contact with a host.
 
 ## Oscillators

@@ -1,5 +1,9 @@
 # Chapter 484 - Automated Synthesis and Review
 
+- [The pipeline and where automation stands](#the-pipeline-and-where-automation-stands)
+- [Reproducibility auditing](#reproducibility-auditing)
+- [The limits of what text can establish](#the-limits-of-what-text-can-establish)
+
 A systematic review is the most structured form of scientific reading: a pre-registered protocol, an exhaustive search, screening against explicit criteria, data extraction, risk-of-bias assessment, and synthesis. Each step is a candidate for automation, they differ sharply in how well automation works, and the step where automation is most tempting is the one where it is least sound.
 
 ## The pipeline and where automation stands

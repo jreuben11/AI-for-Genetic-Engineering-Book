@@ -1,5 +1,11 @@
 # Chapter 441 - Gene Regulatory Network Inference
 
+- [What the task is, precisely](#what-the-task-is-precisely)
+- [Method families](#method-families)
+- [Benchmark pitfalls](#benchmark-pitfalls)
+- [The gap between inferred and mechanistic networks](#the-gap-between-inferred-and-mechanistic-networks)
+- [What to use it for](#what-to-use-it-for)
+
 A gene regulatory network is a directed graph whose edges assert that one gene's product controls another's transcription. Inferring it from expression data is one of the oldest problems in computational biology and one of the least resolved: methods have improved, benchmarks have improved faster, and the gap between an inferred network and a mechanistic one has remained.
 
 ## What the task is, precisely

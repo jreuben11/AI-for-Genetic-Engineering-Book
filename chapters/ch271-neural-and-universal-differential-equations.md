@@ -1,5 +1,12 @@
 # Chapter 271 - Neural and Universal Differential Equations
 
+- [Neural ODEs](#neural-odes)
+- [Universal differential equations](#universal-differential-equations)
+- [Structure preservation](#structure-preservation)
+- [A reaction-network UDE with a monotone learned rate](#a-reaction-network-ude-with-a-monotone-learned-rate)
+- [Sizing the network](#sizing-the-network)
+- [Where UDEs sit relative to the alternatives](#where-udes-sit-relative-to-the-alternatives)
+
 Two points on a spectrum. A neural ODE parameterizes the entire vector field with a network. A universal differential equation retains the known terms of the vector field and learns only the uncertain ones. The difference is not a matter of degree: the retained terms carry conservation, thermodynamic direction and dimensional structure that the learned terms cannot reconstruct.
 
 ## Neural ODEs

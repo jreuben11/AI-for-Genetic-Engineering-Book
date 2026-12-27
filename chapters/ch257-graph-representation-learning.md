@@ -1,5 +1,13 @@
 # Chapter 257 - Graph Representation Learning
 
+- [Shallow embeddings](#shallow-embeddings)
+- [Message passing](#message-passing)
+- [Knowledge-graph embedding](#knowledge-graph-embedding)
+- [Sign, and why it needs its own machinery](#sign-and-why-it-needs-its-own-machinery)
+- [Graph foundation models](#graph-foundation-models)
+- [A signed heterogeneous layer](#a-signed-heterogeneous-layer)
+- [Evaluating honestly](#evaluating-honestly)
+
 Given the graphs of Ch. 254 and Ch. 256, the task is to learn vector representations of nodes, edges or whole graphs that support prediction. The architectures are shared with the wider GNN literature; what is specific to biology is the structure of the graphs — heterogeneous, signed, directed, incomplete, and biased — and the fact that ignoring any of those properties produces a model that scores well and reasons wrongly.
 
 ## Shallow embeddings

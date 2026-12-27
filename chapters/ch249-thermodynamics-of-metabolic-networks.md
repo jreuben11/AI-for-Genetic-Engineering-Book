@@ -1,5 +1,11 @@
 # Chapter 249 - Thermodynamics of Metabolic Networks
 
+- [Transformed Gibbs energies](#transformed-gibbs-energies)
+- [Estimating Δ<sub>r</sub>*G*′°](#estimating-delta_r-gcirc)
+- [Feasibility constraints in network models](#feasibility-constraints-in-network-models)
+- [Max-min driving force](#max-min-driving-force)
+- [Routes that pass stoichiometry and fail thermodynamics](#routes-that-pass-stoichiometry-and-fail-thermodynamics)
+
 Stoichiometry says a pathway balances. Thermodynamics says whether it can run. A route that is stoichiometrically perfect and thermodynamically marginal will require enzyme concentrations that the cell cannot afford, or will not carry net flux at all. Thermodynamic screening is the cheapest filter in pathway design, and it is applied before any kinetic parameter is assigned.
 
 ## Transformed Gibbs energies

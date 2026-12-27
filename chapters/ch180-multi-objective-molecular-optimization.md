@@ -1,5 +1,15 @@
 # Chapter 180 - Multi-Objective Molecular Optimization
 
+- [Scalarization and its failure](#scalarization-and-its-failure)
+- [Pareto methods](#pareto-methods)
+- [Steering generative models](#steering-generative-models)
+  - [Guidance in diffusion and flow models](#guidance-in-diffusion-and-flow-models)
+  - [Exact energy-optimization alignment](#exact-energy-optimization-alignment)
+  - [RL and preference optimization](#rl-and-preference-optimization)
+- [The objectives, and which are trustworthy](#the-objectives-and-which-are-trustworthy)
+- [Protocol](#protocol)
+- [Dual-target and selectivity objectives](#dual-target-and-selectivity-objectives)
+
 A drug candidate must be potent, selective, soluble, permeable, metabolically stable, non-cardiotoxic and makeable. These objectives conflict: lipophilicity buys potency and costs solubility and promiscuity; size buys contacts and costs permeability; a basic amine buys solubility and costs hERG margin. Single-objective optimization against potency produces compounds that fail for the other reasons, which is the mechanism behind most of the attrition that computational design is supposed to reduce.
 
 ## Scalarization and its failure

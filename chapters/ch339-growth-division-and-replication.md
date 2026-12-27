@@ -1,5 +1,13 @@
 # Chapter 339 - Growth, Division, and Replication
 
+- [What a cell cycle requires](#what-a-cell-cycle-requires)
+- [The reference result](#the-reference-result)
+- [Segregation is the binding constraint](#segregation-is-the-binding-constraint)
+- [Division mechanisms](#division-mechanisms)
+- [Replication](#replication)
+- [Selection and population dynamics](#selection-and-population-dynamics)
+- [The distance remaining](#the-distance-remaining)
+
 ## What a cell cycle requires
 
 A complete cycle needs four things to happen in a coordinated way: the compartment grows, the genome is copied, the compartment divides, and each daughter receives a functional copy of the genome. The fourth is the one most often omitted from claims of a synthetic cell cycle, and it is the one that determines whether the cycle can be iterated.

@@ -1,5 +1,10 @@
 # Chapter 240 - Integrative Structural Biology
 
+- [The Bayesian formulation](#the-bayesian-formulation)
+- [The archive](#the-archive)
+- [Sampling exhaustiveness](#sampling-exhaustiveness)
+- [Reporting](#reporting)
+
 No single experiment determines the structure of a large assembly. Crystallography gives atomic detail on fragments, cryo-EM gives the envelope and increasingly the detail, SAXS gives overall shape, crosslinking gives distance bounds between specific residues, and FRET gives distance distributions. Integrative modelling combines them into models with stated precision, and the methodological content is almost entirely about how that precision is established.
 
 ## The Bayesian formulation

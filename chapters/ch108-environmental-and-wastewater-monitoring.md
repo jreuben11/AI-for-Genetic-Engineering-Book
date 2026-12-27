@@ -1,5 +1,19 @@
 # Chapter 108 - Environmental and Wastewater Monitoring
 
+- [What a wastewater measurement actually is](#what-a-wastewater-measurement-actually-is)
+- [Normalisation, and what it does not fix](#normalisation-and-what-it-does-not-fix)
+- [From concentration to incidence](#from-concentration-to-incidence)
+- [Lineage deconvolution as constrained regression](#lineage-deconvolution-as-constrained-regression)
+- [Identifiability: why the point estimate is not the answer](#identifiability-why-the-point-estimate-is-not-the-answer)
+- [What the solver does with a lineage it has never seen](#what-the-solver-does-with-a-lineage-it-has-never-seen)
+- [Tools, benchmarks, and the moving barcode](#tools-benchmarks-and-the-moving-barcode)
+- [Poliovirus: the programme that works](#poliovirus-the-programme-that-works)
+- [Agnostic detection: the depth arithmetic](#agnostic-detection-the-depth-arithmetic)
+- [What a read that matches nothing is](#what-a-read-that-matches-nothing-is)
+- [Learned representations, assessed on what they were trained to do](#learned-representations-assessed-on-what-they-were-trained-to-do)
+- [Designing for the unknown](#designing-for-the-unknown)
+- [Where these systems fail](#where-these-systems-fail)
+
 Clinical genomic surveillance measures the people who present for testing (Ch. 102), and whether someone presents depends on symptom severity, insurance, trust, test availability and whether testing is mandated that month — all varying over exactly the timescales an epidemic signal varies on. Wastewater measures a catchment's plumbing. Nobody decides to be sampled, so that ascertainment process does not operate and asymptomatic shedding enters on the same terms as symptomatic. One 24-hour composite from a plant inlet covers everyone connected to it, and the marginal cost of adding a person to the denominator is zero.
 
 That property is why wastewater surveillance survived the collapse of clinical testing after 2022, and why the CDC National Wastewater Surveillance System and WastewaterSCAN now run dozens of assays across hundreds of US sites. Its cost is that the measurement sits several transformations away from the quantity of interest.

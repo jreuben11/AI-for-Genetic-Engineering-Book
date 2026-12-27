@@ -1,5 +1,12 @@
 # Chapter 312 - Chassis and Host Engineering
 
+- [What a chassis has to provide](#what-a-chassis-has-to-provide)
+- [Genome reduction](#genome-reduction)
+- [Integration versus plasmids](#integration-versus-plasmids)
+- [Landing pads and serine integrases](#landing-pads-and-serine-integrases)
+- [Measuring portability](#measuring-portability)
+- [Orthogonal machinery as a chassis property](#orthogonal-machinery-as-a-chassis-property)
+
 ## What a chassis has to provide
 
 A chassis is the host whose metabolism, transcription and translation machinery the construct borrows. The design-relevant properties are: available transcription and translation machinery and their orthogonality to the construct's parts, plasmid or integration options and their copy number, growth rate and its sensitivity to load, endogenous regulators that cross-react with construct parts, protease and RNase complement, genetic stability, and transformation efficiency.

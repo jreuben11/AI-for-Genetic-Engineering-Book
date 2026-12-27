@@ -1,5 +1,12 @@
 # Chapter 415 - The Clinical Record of AI-Derived Drugs
 
+- [The three cohorts](#the-three-cohorts)
+- [How much the Phase I number depends on bookkeeping](#how-much-the-phase-i-number-depends-on-bookkeeping)
+- [Where the Phase I advantage comes from](#where-the-phase-i-advantage-comes-from)
+- [Phase II and beyond](#phase-ii-and-beyond)
+- [What "AI-discovered" denotes](#what-ai-discovered-denotes)
+- [Reading any new figure in this literature](#reading-any-new-figure-in-this-literature)
+
 Three cohort analyses published between 2024 and 2026 attempt the same measurement: of the molecules a company has described as discovered or designed with AI, how many have cleared each clinical phase, and how does that compare with the industry base rate. They reach broadly compatible numbers and diverge on what the numbers mean. Their figures are given here as each study reports them, with its cohort definition and cutoff, because the figures are quoted loosely elsewhere and the cohort definitions are not interchangeable.
 
 ## The three cohorts

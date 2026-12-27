@@ -1,5 +1,17 @@
 # Chapter 182 - Reaction Representation and Data
 
+- [Reaction SMILES](#reaction-smiles)
+- [Atom mapping](#atom-mapping)
+- [Templates](#templates)
+- [Root-aligned SMILES](#root-aligned-smiles)
+- [The datasets](#the-datasets)
+  - [USPTO](#uspto)
+  - [ORDerly and the Open Reaction Database](#orderly-and-the-open-reaction-database)
+  - [Proprietary corpora](#proprietary-corpora)
+  - [High-throughput experimentation](#high-throughput-experimentation)
+- [Data quality as the binding constraint](#data-quality-as-the-binding-constraint)
+- [A curation protocol](#a-curation-protocol)
+
 A reaction is a transformation of one molecular graph into another, and almost every difficulty in computational synthesis traces back to how that transformation is recorded. The data are extracted from patents and papers, atom correspondences are inferred rather than measured, failed experiments are absent, and conditions are recorded as free text. Data quality, not model architecture, is this field's binding constraint.
 
 ## Reaction SMILES

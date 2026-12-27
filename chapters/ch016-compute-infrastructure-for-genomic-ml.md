@@ -1,5 +1,15 @@
 # Chapter 16 - Compute Infrastructure for Genomic ML
 
+- [The memory budget](#the-memory-budget)
+- [Subquadratic architectures](#subquadratic-architectures)
+- [Sharding](#sharding)
+- [Mixed precision, and a cautionary case](#mixed-precision-and-a-cautionary-case)
+- [Activation checkpointing](#activation-checkpointing)
+- [Attention kernels](#attention-kernels)
+- [Streaming genome-scale data](#streaming-genome-scale-data)
+- [Inference](#inference)
+- [Practical sizing](#practical-sizing)
+
 Genomic models differ from language models in one respect that drives every infrastructure decision: the sequences are much longer. A regulatory model needs hundreds of kilobases of receptive field to see enhancer-promoter contacts (Ch. 3), and a whole-genome model needs more. At single-nucleotide resolution (Ch. 10) that is 10⁵-10⁶ tokens per example, against 10³-10⁴ for typical text. Memory, not parameter count, is the binding constraint.
 
 ## The memory budget

@@ -1,5 +1,13 @@
 # Chapter 148 - Predictive Oracles for Regulatory Activity
 
+- [What an oracle must do for design](#what-an-oracle-must-do-for-design)
+- [Regulatory logic from random sequence](#regulatory-logic-from-random-sequence)
+- [Malinois and mammalian MPRA oracles](#malinois-and-mammalian-mpra-oracles)
+- [Accessibility oracles and single-cell resolution](#accessibility-oracles-and-single-cell-resolution)
+- [Improving oracles with synthetic perturbation supervision](#improving-oracles-with-synthetic-perturbation-supervision)
+- [Building and using an oracle](#building-and-using-an-oracle)
+- [The multi-scale cis-regulatory code](#the-multi-scale-cis-regulatory-code)
+
 ## What an oracle must do for design
 
 A design loop needs a function from sequence to activity that is accurate, cheap, differentiable or at least queryable at scale, and valid off the natural distribution. The epigenome and track models of Ch. 120 and Ch. 124 satisfy the first three and fail the fourth: they are trained on reference genomic sequence, and designed sequences are not reference genomic sequence.

@@ -1,5 +1,11 @@
 # Chapter 133 - Stability, Solubility, and Expression Prediction
 
+- [Folding stability and ΔΔ*G*](#folding-stability-and-deltadelta-g)
+- [Models](#models)
+- [Solubility and aggregation](#solubility-and-aggregation)
+- [Expression](#expression)
+- [Developability](#developability)
+
 A design that folds correctly in silico fails in the laboratory if it does not express, does not stay soluble, or unfolds at the assay temperature. These are separate properties with separate measurements and separate models, and they are the properties that determine attrition between a design and a testable protein (Ch. 145).
 
 ## Folding stability and $\Delta\Delta G$

@@ -1,5 +1,22 @@
 # Chapter 69 - Deconvolution and Resolution Enhancement
 
+- [The platform effect](#the-platform-effect)
+  - [RCTD](#rctd)
+  - [cell2location](#cell2location)
+  - [Implementation](#implementation)
+- [Other model families](#other-model-families)
+  - [CARD: spatial smoothing of proportions](#card-spatial-smoothing-of-proportions)
+  - [Tangram: mapping rather than regression](#tangram-mapping-rather-than-regression)
+  - [SPOTlight and SPACEL](#spotlight-and-spacel)
+- [Single-cell-resolution deconvolution](#single-cell-resolution-deconvolution)
+  - [Redeconve](#redeconve)
+  - [scResolve](#scresolve)
+  - [Resolution enhancement by subspot modelling](#resolution-enhancement-by-subspot-modelling)
+- [Foundation-model deconvolution](#foundation-model-deconvolution)
+- [The benchmark](#the-benchmark)
+- [Running the tools](#running-the-tools)
+- [Where deconvolution fails](#where-deconvolution-fails)
+
 A sequencing-based capture feature (Ch. 67) measures the pooled transcriptome of whatever tissue overlapped it. A 55 µm Visium spot covers roughly 1-10 cells in human cortex and tens in denser tissue, so its count vector is a mixture. Deconvolution recovers the composition of that mixture from the count vector plus a single-cell reference of the same tissue (Ch. 60-63).
 
 Two distinct quantities are called the answer, and conflating them is the most common error in applied work. *Proportions* $\beta_{sk} \ge 0$ with $\sum_k \beta_{sk} = 1$ say what fraction of the spot's expression each cell type accounts for. *Absolute abundances* $w_{sf} \ge 0$ say how many cells of type $f$ are at location $s$. The two differ because cell types differ in total RNA content by an order of magnitude: a proportion of 0.5 for a neuron and 0.5 for a microglial cell at the same spot does not mean one of each. Methods that estimate proportions (RCTD, CARD, SPOTlight, SPACEL) and methods that estimate abundances (cell2location) are not interchangeable, and converting between them requires per-type RNA content, which is itself estimated from the reference and inherits its biases.

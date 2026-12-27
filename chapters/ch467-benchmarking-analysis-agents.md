@@ -1,5 +1,11 @@
 # Chapter 467 - Benchmarking Analysis Agents
 
+- [OmicsBench](#omicsbench)
+- [PromptBio-Bench and end-to-end analysis](#promptbio-bench-and-end-to-end-analysis)
+- [The wider benchmark set](#the-wider-benchmark-set)
+- [What a benchmark must get right](#what-a-benchmark-must-get-right)
+- [Autonomy, measured](#autonomy-measured)
+
 The claims made for bioinformatics agents outrun the evidence by more than in any other area of this book, and the correction has come from benchmarks built specifically to measure long-horizon, multi-turn, research-scale work rather than single questions. The numbers are unflattering and precise.
 
 ## OmicsBench

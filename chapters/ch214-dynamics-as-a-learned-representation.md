@@ -1,5 +1,12 @@
 # Chapter 214 - Dynamics as a Learned Representation
 
+- [Tokenizing an ensemble](#tokenizing-an-ensemble)
+- [World models for biomolecular dynamics](#world-models-for-biomolecular-dynamics)
+- [Learned coarse-grained dynamics](#learned-coarse-grained-dynamics)
+- [Long-timescale surrogates](#long-timescale-surrogates)
+- [Causal inference of protein dynamics](#causal-inference-of-protein-dynamics)
+- [What this buys](#what-this-buys)
+
 The preceding chapters treat an ensemble as the output. A different use treats it as an *input representation*: compress the dynamics into features that downstream models consume, so that a predictor of function, stability or binding sees motion rather than a single structure. The appeal is that one static structure plus a learned dynamics embedding may carry most of what an expensive ensemble carries, at inference cost close to zero.
 
 ## Tokenizing an ensemble

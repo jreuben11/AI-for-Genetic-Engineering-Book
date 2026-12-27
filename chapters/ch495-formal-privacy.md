@@ -1,5 +1,11 @@
 # Chapter 495 - Formal Privacy
 
+- [The definition and what it buys](#the-definition-and-what-it-buys)
+- [Sensitivity for genomic statistics](#sensitivity-for-genomic-statistics)
+- [What DP costs at biobank scale](#what-dp-costs-at-biobank-scale)
+- [DP in model training](#dp-in-model-training)
+- [Choosing and reporting a budget](#choosing-and-reporting-a-budget)
+
 The attacks of Ch. 494 all exploit the same structure: an aggregate statistic shifts by a small, predictable amount when one person is added to the cohort, and an adversary sums those shifts over many statistics. Differential privacy (DP) bounds that shift directly, which is why it is the only defence in this area with a guarantee that does not depend on what the adversary knows.
 
 ## The definition and what it buys

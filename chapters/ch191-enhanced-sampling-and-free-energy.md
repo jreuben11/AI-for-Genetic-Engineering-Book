@@ -1,5 +1,14 @@
 # Chapter 191 - Enhanced Sampling and Free Energy
 
+- [Collective variables](#collective-variables)
+- [Umbrella sampling](#umbrella-sampling)
+- [Metadynamics](#metadynamics)
+- [Replica exchange](#replica-exchange)
+- [Markov state models](#markov-state-models)
+- [Adaptive sampling and weighted ensemble](#adaptive-sampling-and-weighted-ensemble)
+- [Reweighting](#reweighting)
+- [Choosing a method](#choosing-a-method)
+
 Unbiased molecular dynamics samples the Boltzmann distribution, and that is the problem: the events of interest — binding, unbinding, conformational switching, folding — are separated by free-energy barriers, so the system spends almost all its time in one basin. A barrier of $\Delta G^\ddagger$ costs a factor $e^{\Delta G^\ddagger / k_BT}$ in waiting time, which for 10 kcal mol⁻¹ at 298 K is $10^7$. Enhanced sampling buys that factor back by biasing the dynamics and correcting for the bias.
 
 ## Collective variables

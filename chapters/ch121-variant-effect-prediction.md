@@ -1,5 +1,12 @@
 # Chapter 121 - Variant Effect Prediction
 
+- [The task and its three regimes](#the-task-and-its-three-regimes)
+- [Coding versus non-coding](#coding-versus-non-coding)
+- [Zero-shot likelihood scoring](#zero-shot-likelihood-scoring)
+- [Supervised probes on foundation-model embeddings](#supervised-probes-on-foundation-model-embeddings)
+- [Calibration for clinical use](#calibration-for-clinical-use)
+- [Integration](#integration)
+
 ## The task and its three regimes
 
 A variant is a difference between an observed genome and a reference: a substitution, small insertion or deletion, or larger structural change (Ch. 38-45). Variant effect prediction asks what that difference does. "Does" has at least three distinct meanings, and conflating them is the most common error in reading this literature.

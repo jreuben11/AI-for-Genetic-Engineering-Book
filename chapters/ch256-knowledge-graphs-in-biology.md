@@ -1,5 +1,12 @@
 # Chapter 256 - Knowledge Graphs in Biology
 
+- [Ontologies as the node vocabulary](#ontologies-as-the-node-vocabulary)
+- [Pathway and interaction resources](#pathway-and-interaction-resources)
+- [Integrative graphs](#integrative-graphs)
+- [Sign and direction](#sign-and-direction)
+- [Provenance and curation debt](#provenance-and-curation-debt)
+- [Using a knowledge graph honestly](#using-a-knowledge-graph-honestly)
+
 A biomedical knowledge graph is a typed, directed multigraph whose nodes are biological entities and whose edges are assertions drawn from curated resources. Unlike the inferred networks of Ch. 255, its edges carry provenance. That provenance is what makes the graph a usable substrate for representation learning (Ch. 257) and agentic interpretation (Ch. 261), and it is also where the graph's liabilities are recorded.
 
 ## Ontologies as the node vocabulary

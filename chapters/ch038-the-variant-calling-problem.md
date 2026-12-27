@@ -1,5 +1,18 @@
 # Chapter 38 - The Variant Calling Problem
 
+- [Calling as inference, not as counting](#calling-as-inference-not-as-counting)
+- [The per-site genotype likelihood model](#the-per-site-genotype-likelihood-model)
+  - [Where this model fails](#where-this-model-fails)
+- [Local de novo reassembly in HaplotypeCaller](#local-de-novo-reassembly-in-haplotypecaller)
+  - [Failure modes of reassembly](#failure-modes-of-reassembly)
+- [The pair hidden Markov model](#the-pair-hidden-markov-model)
+  - [From haplotype likelihoods to genotype likelihoods](#from-haplotype-likelihoods-to-genotype-likelihoods)
+  - [Site-level filtering](#site-level-filtering)
+- [GVCFs and joint calling](#gvcfs-and-joint-calling)
+  - [Where joint calling breaks](#where-joint-calling-breaks)
+- [The practitioner's command lines](#the-practitioners-command-lines)
+- [The limit of hand-built likelihoods](#the-limit-of-hand-built-likelihoods)
+
 ## Calling as inference, not as counting
 
 A variant caller receives reads aligned to a reference genome and must report, for every position, which alleles the sample carries. An *allele* is a specific sequence at a locus; a *genotype* is the unordered multiset of alleles on the sample's chromosome copies (two, for a diploid autosome); a *haplotype* is the sequence of a contiguous stretch of one chromosome copy. The reads are an indirect, noisy, and spatially correlated observation of two haplotypes, and the calling problem is the posterior inference

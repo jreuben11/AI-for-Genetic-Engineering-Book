@@ -1,5 +1,12 @@
 # Chapter 327 - Hybrid Nano-Bio Systems
 
+- [Nanostructures as spatial organizers](#nanostructures-as-spatial-organizers)
+- [Templated enzyme assembly](#templated-enzyme-assembly)
+- [Nanodevices and sensors](#nanodevices-and-sensors)
+- [Delivery vehicles](#delivery-vehicles)
+- [Interfaces to membranes and synthetic cells](#interfaces-to-membranes-and-synthetic-cells)
+- [What hybrid systems are good for](#what-hybrid-systems-are-good-for)
+
 ## Nanostructures as spatial organizers
 
 A DNA origami (Ch. 322) is an addressable breadboard with ~6 nm site pitch and ~1–2 nm positional precision. Its use in hybrid systems is to impose a defined spatial arrangement on components that have no inherent spatial relationship — proteins, nanoparticles, fluorophores, membrane channels — and to use that arrangement as the experimental variable.

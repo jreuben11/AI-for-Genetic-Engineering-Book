@@ -1,5 +1,11 @@
 # Chapter 218 - Protein Stability and Folding
 
+- [The measurement](#the-measurement)
+- [Predicting ΔΔ*G*](#predicting-deltadelta-g)
+  - [The antisymmetry constraint](#the-antisymmetry-constraint)
+- [Cold and heat denaturation](#cold-and-heat-denaturation)
+- [Stability against function](#stability-against-function)
+
 Folding stability is the same free energy as binding, with the unfolded ensemble as the reference state: $\Delta G_{\text{fold}} = G_{\text{folded}} - G_{\text{unfolded}}$, conventionally reported so that a positive $\Delta G$ means the folded state is favoured. Typical small domains sit at 3-10 kcal/mol, which is the free energy of a few hydrogen bonds — marginal stability is the normal condition, and it is why a single substitution can unfold a protein.
 
 For engineering, stability is both a constraint and a proxy. A designed protein must fold to work, and most computational designs that fail do so by not folding. But stability is not activity, and the relation between them is the main subject at the end of this chapter.

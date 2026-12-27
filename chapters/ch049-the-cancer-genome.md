@@ -1,5 +1,15 @@
 # Chapter 49 - The Cancer Genome
 
+- [Classes of somatic alteration](#classes-of-somatic-alteration)
+- [Driver and passenger](#driver-and-passenger)
+- [Tumour mutational burden](#tumour-mutational-burden)
+- [The catalogues](#the-catalogues)
+  - [COSMIC](#cosmic)
+  - [TCGA](#tcga)
+  - [PCAWG](#pcawg)
+  - [GENIE](#genie)
+  - [Choosing among them](#choosing-among-them)
+
 A cancer genome is the germline genome of one individual plus the accumulated somatic alterations of a single cell lineage, filtered through selection. Interpreting it requires a taxonomy of those alterations, an operational definition of which ones were selected, and an account of what each public cohort was built to answer. Somatic point-mutation calling is (Ch. 43), structural-variant calling (Ch. 42) and copy number (Ch. 45); what follows takes a callset as given.
 
 ## Classes of somatic alteration

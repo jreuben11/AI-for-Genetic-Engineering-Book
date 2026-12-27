@@ -1,5 +1,14 @@
 # Chapter 174 - String and Graph Generative Models
 
+- [Autoregressive SMILES models](#autoregressive-smiles-models)
+  - [Conditioning](#conditioning)
+  - [Transfer learning and the REINVENT recipe](#transfer-learning-and-the-reinvent-recipe)
+- [Variational autoencoders and latent-space optimization](#variational-autoencoders-and-latent-space-optimization)
+- [Autoregressive graph generation](#autoregressive-graph-generation)
+- [GFlowNets](#gflownets)
+- [Genetic algorithms, and why they are the baseline](#genetic-algorithms-and-why-they-are-the-baseline)
+- [Choosing among them](#choosing-among-them)
+
 Two-dimensional generative models operate on SMILES strings or molecular graphs and produce a connectivity, leaving conformation to a separate step (Ch. 160). They are older than the 3D methods of Ch. 175, simpler, faster by orders of magnitude, and — on the oracle-budget benchmarks that matter — not clearly worse.
 
 ## Autoregressive SMILES models

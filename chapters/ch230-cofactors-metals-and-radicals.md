@@ -1,5 +1,11 @@
 # Chapter 230 - Cofactors, Metals, and Radicals
 
+- [Spin states and multireference character](#spin-states-and-multireference-character)
+- [Cofactor parameterization](#cofactor-parameterization)
+- [Radical chemistry](#radical-chemistry)
+- [Excited states and photoenzymes](#excited-states-and-photoenzymes)
+- [What this means for the rest of Track D](#what-this-means-for-the-rest-of-track-d)
+
 Roughly a third of enzymes use a metal or an organic cofactor, and these are the systems where the methods of Ch. 224-227 are least reliable. The reason is electronic: a 3d transition metal in an enzyme has near-degenerate spin states and genuine multireference character, so single-reference DFT — the entire basis of practical QM/MM — is operating outside its domain of validity.
 
 ## Spin states and multireference character

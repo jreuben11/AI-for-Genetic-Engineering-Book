@@ -1,5 +1,13 @@
 # Chapter 475 - Uncertainty Quantification
 
+- [The decomposition](#the-decomposition)
+- [Ensembles, implemented correctly](#ensembles-implemented-correctly)
+- [Conformal prediction](#conformal-prediction)
+- [Calibration under shift, and the remedy](#calibration-under-shift-and-the-remedy)
+- [Measuring calibration](#measuring-calibration)
+- [Communicating uncertainty to experimentalists](#communicating-uncertainty-to-experimentalists)
+- [The standard to hold](#the-standard-to-hold)
+
 A prediction without an uncertainty is not usable for a decision. The design loops of Part LVII consume uncertainty directly — as an exploration bonus, a conservatism penalty, or a stopping criterion — and an experimentalist deciding whether to build a design needs to know whether the prediction is worth acting on. The methods are standard; their correct implementation and their calibration on biological data are where the failures are.
 
 ## The decomposition

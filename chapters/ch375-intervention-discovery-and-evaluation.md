@@ -1,5 +1,10 @@
 # Chapter 375 - Intervention Discovery and Evaluation
 
+- [Signature-based discovery of geroprotectors](#signature-based-discovery-of-geroprotectors)
+- [What the mouse intervention record actually shows](#what-the-mouse-intervention-record-actually-shows)
+- [Trial design for aging endpoints](#trial-design-for-aging-endpoints)
+- [The evidentiary standard a geroprotective claim must meet](#the-evidentiary-standard-a-geroprotective-claim-must-meet)
+
 ## Signature-based discovery of geroprotectors
 
 The repurposing logic (Ch. 414 for the general method): define a transcriptional signature of aging, then search a compound-perturbation database for compounds whose signature is anti-correlated with it. The resources are LINCS L1000 (~1.3 million profiles, 978 landmark genes with the rest inferred) and the Connectivity Map.

@@ -1,5 +1,10 @@
 # Chapter 297 - Neural Activity Analysis
 
+- [Extracting sources from calcium movies](#extracting-sources-from-calcium-movies)
+- [Spike inference and its ceiling](#spike-inference-and-its-ceiling)
+- [Spike sorting](#spike-sorting)
+- [Population geometry and latent dynamics](#population-geometry-and-latent-dynamics)
+
 Wiring (Ch. 295, Ch. 296) constrains function but does not determine it. Activity measurements supply the other half, and each modality imposes its own inference problem before any neuroscience can be done: calcium imaging gives a slow, nonlinear, spatially mixed proxy for spiking, and extracellular electrophysiology gives a superposition of waveforms from unknown numbers of unknown cells. Both are solved by pipelines whose errors are systematic rather than random, and both pass their errors to the population analyses downstream.
 
 ## Extracting sources from calcium movies

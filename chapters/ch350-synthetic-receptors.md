@@ -1,5 +1,13 @@
 # Chapter 350 - Synthetic Receptors
 
+- [The design problem](#the-design-problem)
+- [synNotch](#synnotch)
+- [Soluble-ligand platforms](#soluble-ligand-platforms)
+- [Phosphorylation-driven receptors](#phosphorylation-driven-receptors)
+- [Protease-activity receptors](#protease-activity-receptors)
+- [Comparing the platforms](#comparing-the-platforms)
+- [Choosing a platform](#choosing-a-platform)
+
 ## The design problem
 
 A synthetic receptor converts an extracellular binding event into an intracellular output, with specificity set by a swappable recognition domain and output set by a swappable effector. The requirements that make this hard: the resting state must be silent (low ligand-independent activity), activation must be ligand-dependent rather than overexpression-dependent, the mechanism must not depend on an endogenous pathway that varies between cell types, and the receptor must tolerate recognition-domain swapping without re-engineering.

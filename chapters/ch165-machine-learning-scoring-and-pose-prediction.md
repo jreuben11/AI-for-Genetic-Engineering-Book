@@ -1,5 +1,20 @@
 # Chapter 165 - Machine-Learning Scoring and Pose Prediction
 
+- [Learned scoring functions](#learned-scoring-functions)
+  - [Formulations](#formulations)
+  - [The training-data problem](#the-training-data-problem)
+- [Geometric deep learning for binding structure](#geometric-deep-learning-for-binding-structure)
+  - [EquiBind](#equibind)
+  - [DiffDock](#diffdock)
+  - [Subsequent variants](#subsequent-variants)
+- [The audits](#the-audits)
+  - [PoseBusters](#posebusters)
+  - [Fair-comparison studies](#fair-comparison-studies)
+  - [Memorization](#memorization)
+  - [Where AI genuinely wins](#where-ai-genuinely-wins)
+- [What to use](#what-to-use)
+- [Reading a pose-prediction claim](#reading-a-pose-prediction-claim)
+
 Learned models replaced the hand-fitted terms of Ch. 164's scoring functions, and then replaced the search algorithm too. The reported results were large; the subsequent audits were larger. This chapter covers the architectures, the benchmarks that exposed their failure modes, and what survives.
 
 ## Learned scoring functions

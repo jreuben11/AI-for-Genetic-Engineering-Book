@@ -1,5 +1,12 @@
 # Chapter 435 - Immunogenicity Prediction
 
+- [What has to be predicted](#what-has-to-be-predicted)
+- [Mapping epitopes on a therapeutic protein](#mapping-epitopes-on-a-therapeutic-protein)
+- [Class II and CD4 help](#class-ii-and-cd4-help)
+- [Deimmunization as protein design](#deimmunization-as-protein-design)
+- [Pre-existing immunity to capsids and editors](#pre-existing-immunity-to-capsids-and-editors)
+- [What the predictions are good for](#what-the-predictions-are-good-for)
+
 Every component of a genetic medicine is foreign: the capsid is viral, the editor is bacterial, the guide RNA is a pathogen-associated molecular pattern, and a designed protein is novel by construction. Immunogenicity prediction asks which of these will provoke a response that matters, and it is the one delivery problem where the computational tools are genuinely mature — for one step of the pathway, and markedly less so for the rest.
 
 ## What has to be predicted

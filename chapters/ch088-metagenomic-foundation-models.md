@@ -1,5 +1,13 @@
 # Chapter 88 - Metagenomic Foundation Models
 
+- [The OMG corpus](#the-omg-corpus)
+- [gLM2: tokens for two modalities](#glm2-tokens-for-two-modalities)
+- [Nammu: state space in place of attention](#nammu-state-space-in-place-of-attention)
+  - [What Nammu reports](#what-nammu-reports)
+- [TaxDistill: the foundation model as regulariser](#taxdistill-the-foundation-model-as-regulariser)
+- [Evaluating these models](#evaluating-these-models)
+- [What these models have not displaced](#what-these-models-have-not-displaced)
+
 Protein language models see one open reading frame at a time, and nucleotide language models see bases without knowing which stretches code. A metagenomic contig carries information that neither representation exposes: which genes sit next to which, on which strand, separated by how much intergenic DNA. Operonic structure, synteny and regulatory syntax live in that arrangement, and they are the signals that let a model say something about a protein beyond what the protein's own sequence says. Mixed-modality pretraining is the attempt to put the arrangement in the input.
 
 The scale argument is separate and weaker than it looks. Metagenomes are the largest and most diverse sequence corpus available, but they are also the least curated, the most assembly-error-laden, and the most redundant in uncontrolled ways; the preprocessing that makes them usable is a substantial part of what the corpus papers contribute.

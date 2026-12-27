@@ -1,5 +1,12 @@
 # Chapter 445 - Genome-Scale Metabolic Models
 
+- [The model object](#the-model-object)
+- [FBA and its variants](#fba-and-its-variants)
+- [Automated reconstruction](#automated-reconstruction)
+- [Quality control](#quality-control)
+- [What a GEM can and cannot predict](#what-a-gem-can-and-cannot-predict)
+- [Where to get models](#where-to-get-models)
+
 A genome-scale metabolic model (GEM) is a stoichiometric accounting of every metabolic reaction an organism's annotated genome can catalyse. It predicts flux distributions — not concentrations, not dynamics — from mass balance and a small number of measured bounds, and it does so for organisms with no kinetic parameters whatsoever. That combination of broad applicability and weak data requirement is why GEMs are the substrate for most computational strain design.
 
 Track E covers constraint-based modelling as a modelling discipline; this chapter covers GEMs as the engineering artefact that Part LVI's design algorithms operate on.

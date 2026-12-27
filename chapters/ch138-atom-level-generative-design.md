@@ -1,5 +1,11 @@
 # Chapter 138 - Atom-Level Generative Design
 
+- [What the frame representation cannot say](#what-the-frame-representation-cannot-say)
+- [RFdiffusion2: atomized, unindexed motifs](#rfdiffusion2-atomized-unindexed-motifs)
+- [RFdiffusion3: free-atom diffusion](#rfdiffusion3-free-atom-diffusion)
+- [Latent and search-based extensions](#latent-and-search-based-extensions)
+- [Practical pipeline](#practical-pipeline)
+
 ## What the frame representation cannot say
 
 A catalytic site is a statement about atoms: this histidine's N$\epsilon$2 is 3.0 Å from that serine's O$\gamma$, which is 2.7 Å from the substrate's carbonyl carbon. A backbone-frame generator (Ch. 137) represents residues, not atoms, so such a specification must be converted into a backbone specification before it can be used — which requires choosing a rotamer for each catalytic residue (so that a backbone position implies the desired side-chain atom position) and choosing which sequence index each catalytic residue occupies in the designed protein. Both choices are combinatorial, both are made outside the model, and both are usually wrong.

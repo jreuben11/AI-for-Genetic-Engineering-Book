@@ -1,5 +1,11 @@
 # Chapter 205 - Chemical Probes and Screening Biology
 
+- [What makes a probe](#what-makes-a-probe)
+- [Target deconvolution](#target-deconvolution)
+- [Chemical genetics](#chemical-genetics)
+- [AI-driven antimicrobial discovery](#ai-driven-antimicrobial-discovery)
+- [What to require](#what-to-require)
+
 A chemical probe is a small molecule used to test what a protein does. Its output is a biological conclusion, which makes a bad probe worse than no probe: a promiscuous compound used as a selective inhibitor produces a phenotype attributed to the wrong target, and that conclusion propagates into the literature and into target selection for everything downstream. The standards in this chapter exist because that has happened repeatedly and at scale.
 
 ## What makes a probe

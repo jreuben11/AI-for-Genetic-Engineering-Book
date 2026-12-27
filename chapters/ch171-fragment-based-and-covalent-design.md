@@ -1,5 +1,20 @@
 # Chapter 171 - Fragment-Based and Covalent Design
 
+- [Fragment-based drug discovery](#fragment-based-drug-discovery)
+  - [The thermodynamic argument](#the-thermodynamic-argument)
+  - [Detection](#detection)
+  - [Crystallographic campaigns and their analysis](#crystallographic-campaigns-and-their-analysis)
+  - [Growing, linking, merging](#growing-linking-merging)
+  - [Why scoring functions fail on fragments](#why-scoring-functions-fail-on-fragments)
+- [Covalent inhibitors](#covalent-inhibitors)
+  - [Mechanism and the quantity to predict](#mechanism-and-the-quantity-to-predict)
+  - [Warheads](#warheads)
+  - [Reactivity prediction](#reactivity-prediction)
+  - [Covalent docking](#covalent-docking)
+  - [Chemoproteomics](#chemoproteomics)
+- [Binding kinetics and residence time](#binding-kinetics-and-residence-time)
+- [Protocol notes](#protocol-notes)
+
 Two strategies that start from weak binding and engineer it into potency by different means: fragments start small and grow; covalent inhibitors start reversible and add a bond. Both change what the modelling problem is — fragments because affinity is below the detection limit of most assays and below the resolution of any scoring function, covalent inhibitors because the quantity to predict is a rate rather than an equilibrium constant.
 
 ## Fragment-based drug discovery

@@ -1,5 +1,12 @@
 # Chapter 265 - Dynamical Systems Analysis
 
+- [Fixed points and local stability](#fixed-points-and-local-stability)
+- [Codimension-one bifurcations](#codimension-one-bifurcations)
+- [Routes to oscillation and excitability](#routes-to-oscillation-and-excitability)
+- [Doing the analysis](#doing-the-analysis)
+- [Two-parameter structure](#two-parameter-structure)
+- [What each analysis establishes](#what-each-analysis-establishes)
+
 A time course shows one trajectory from one initial condition at one parameter value. A bifurcation diagram shows how the set of all long-term behaviours depends on a parameter. The second is a statement about the system; the first is a sample from it. Most claims in the modelling literature that a circuit "is bistable" or "oscillates" are made from time courses and are not supported by them.
 
 ## Fixed points and local stability

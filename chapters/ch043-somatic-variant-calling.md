@@ -1,5 +1,20 @@
 # Chapter 43 - Somatic Variant Calling
 
+- [Why the germline model does not transfer](#why-the-germline-model-does-not-transfer)
+- [Tumour-normal design](#tumour-normal-design)
+- [Mutect2 and Strelka2 as baselines](#mutect2-and-strelka2-as-baselines)
+  - [Mutect2](#mutect2)
+  - [Strelka2](#strelka2)
+- [DeepSomatic](#deepsomatic)
+  - [Reported accuracy](#reported-accuracy)
+  - [Three benchmarks, none adequate](#three-benchmarks-none-adequate)
+  - [CASTLE](#castle)
+  - [Assembly-based truth: HG008 and DeepSomatic v1.11](#assembly-based-truth-hg008-and-deepsomatic-v111)
+- [ClairS](#clairs)
+- [SomatiX](#somatix)
+- [The open problem: robust low-VAF detection](#the-open-problem-robust-low-vaf-detection)
+- [Commands](#commands)
+
 ## Why the germline model does not transfer
 
 A germline caller exploits ploidy: on a diploid autosome the alternate allele fraction must be near 0, 0.5 or 1, and the entire inference of Ch. 38 and Ch. 39 is a three-way classification over that discrete set. A somatic variant has no such constraint. Its expected allele fraction is

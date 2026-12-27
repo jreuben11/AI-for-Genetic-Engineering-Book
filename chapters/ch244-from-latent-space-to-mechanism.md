@@ -1,5 +1,10 @@
 # Chapter 244 - From Latent Space to Mechanism
 
+- [What a latent density is](#what-a-latent-density-is)
+- [The four gaps](#the-four-gaps)
+- [Combining density with generated ensembles](#combining-density-with-generated-ensembles)
+- [What a latent analysis can support](#what-a-latent-analysis-can-support)
+
 A heterogeneity method returns a cloud of points in a learned latent space and a decoder that turns any point into a density. The temptation is to read the cloud as a free-energy landscape and a path through it as a reaction pathway. This chapter establishes what that reading can and cannot support, because the inferential gap is where most over-claiming in this area occurs.
 
 ## What a latent density is

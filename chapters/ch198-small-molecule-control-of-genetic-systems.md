@@ -1,5 +1,11 @@
 # Chapter 198 - Small-Molecule Control of Genetic Systems
 
+- [What a chemical input has to satisfy](#what-a-chemical-input-has-to-satisfy)
+- [Transcriptional control](#transcriptional-control)
+- [Post-translational control: dimerization and degradation](#post-translational-control-dimerization-and-degradation)
+- [RNA-level control](#rna-level-control)
+- [Designing the chemistry and the part together](#designing-the-chemistry-and-the-part-together)
+
 A genetic circuit (Part XL) becomes an instrument only when something external can set its state. Small molecules are the usual input: they diffuse, they are dosable, they act on timescales from seconds to hours, and they can be withdrawn. The engineering problem is that the inducer and the genetic part are one system — the chemistry determines the kinetics, the toxicity, and the orthogonality, and the protein or RNA determines the dynamic range.
 
 ## What a chemical input has to satisfy

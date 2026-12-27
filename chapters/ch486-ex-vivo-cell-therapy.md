@@ -1,5 +1,12 @@
 # Chapter 486 - Ex-Vivo Cell Therapy
 
+- [Why *ex vivo* works where *in vivo* is hard](#why-ex-vivo-works-where-in-vivo-is-hard)
+- [CAR-T and engineered immune cells](#car-t-and-engineered-immune-cells)
+- [What gene editing adds to cell therapy](#what-gene-editing-adds-to-cell-therapy)
+- [Synthetic cis-regulatory elements for immune cell states](#synthetic-cis-regulatory-elements-for-immune-cell-states)
+- [Manufacturing variability and release testing](#manufacturing-variability-and-release-testing)
+- [Where the computational leverage is](#where-the-computational-leverage-is)
+
 *Ex-vivo* editing removes the delivery problem: cells are taken from the patient or a donor, edited in a dish by electroporation at 80-95% efficiency, characterized, and returned. What it substitutes is a manufacturing problem, and the computational contributions are concentrated in construct design and in the statistics of release testing.
 
 ## Why *ex vivo* works where *in vivo* is hard

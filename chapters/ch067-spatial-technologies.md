@@ -1,5 +1,16 @@
 # Chapter 67 - Spatial Technologies
 
+- [Combinatorial barcoded FISH](#combinatorial-barcoded-fish)
+  - [The error-correcting codebook](#the-error-correcting-codebook)
+  - [Pseudocolour expansion and optical crowding](#pseudocolour-expansion-and-optical-crowding)
+  - [Commercial image-based platforms](#commercial-image-based-platforms)
+- [Spatially barcoded capture](#spatially-barcoded-capture)
+  - [Printed and patterned arrays](#printed-and-patterned-arrays)
+  - [Bead arrays](#bead-arrays)
+  - [DNA nanoball patterned arrays](#dna-nanoball-patterned-arrays)
+- [The trade-off, stated precisely](#the-trade-off-stated-precisely)
+- [Reading the outputs](#reading-the-outputs)
+
 Spatially resolved transcriptomics measures RNA abundance while retaining the coordinates at which each measurement was taken. Two physically distinct readouts dominate, and the choice between them fixes what every downstream algorithm (Ch. 68, Ch. 69, Ch. 70, Ch. 71, Ch. 72) is required to do.
 
 Image-based platforms detect individual RNA molecules in situ by repeated fluorescence hybridization, resolving transcripts to a diffraction-limited spot inside an intact cell. Sequencing-based platforms capture RNA onto a spatially barcoded surface and read it out by next-generation sequencing, resolving transcripts to the capture feature they landed on. The first gives subcellular spatial precision over a predefined panel; the second gives unbiased transcriptome coverage over a capture area that usually contains more than one cell. Neither currently gives both.

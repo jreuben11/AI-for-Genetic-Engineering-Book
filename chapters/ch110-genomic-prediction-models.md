@@ -1,5 +1,23 @@
 # Chapter 110 - Genomic Prediction Models
 
+- [Ridge regression and GBLUP](#ridge-regression-and-gblup)
+  - [One model, two parameterisations](#one-model-two-parameterisations)
+  - [Data that enter the regression](#data-that-enter-the-regression)
+- [Single-step GBLUP](#single-step-gblup)
+- [The Bayesian alphabet](#the-bayesian-alphabet)
+  - [Priors](#priors)
+  - [A BayesR sampler and what it buys](#a-bayesr-sampler-and-what-it-buys)
+  - [Software](#software)
+- [Kernels and Gaussian processes](#kernels-and-gaussian-processes)
+- [What bounds accuracy](#what-bounds-accuracy)
+  - [The deterministic formula](#the-deterministic-formula)
+  - [The three regimes](#the-three-regimes)
+  - [Ceilings in reporting](#ceilings-in-reporting)
+- [Human polygenic scores](#human-polygenic-scores)
+  - [From summary statistics](#from-summary-statistics)
+  - [Different population, different limits](#different-population-different-limits)
+- [Validation](#validation)
+
 Genomic prediction regresses a phenotype on genome-wide marker genotypes and uses the fit to rank individuals that have genotypes and no records. Meuwissen, Hayes and Goddard (2001, Genetics 157:1819) proposed it for livestock when dense marker panels did not yet exist. The regression has more covariates than observations, $m\gg n$, and strongly correlated covariates, so the model is defined by its prior. Every method below is a choice of prior on marker effects or, equivalently, of covariance between individuals.
 
 The notation follows Ch. 109: $\mathbf y$ is a vector of $n$ adjusted phenotypes, $\mathbf Z$ the centred genotype matrix with $m$ SNPs, $\mathbf A$ and $\mathbf G$ the pedigree and marker relationship matrices. Accuracy is $r=\mathrm{cor}(\hat g,g)$ with the true genetic value. Predictive ability is $\mathrm{cor}(\hat g,y)$ with a phenotype. For genomic predictions of additive value on independent records, $r \approx \mathrm{cor}(\hat g,y)/h$, with $h$ the square root of the heritability of the validation phenotype on the same basis.

@@ -1,5 +1,10 @@
 # Chapter 242 - Cryo-EM Reconstruction
 
+- [Particle picking](#particle-picking)
+- [Particle sorting](#particle-sorting)
+- [Resolution estimation](#resolution-estimation)
+- [De novo model building](#de-novo-model-building)
+
 Single-particle cryo-EM reconstructs a three-dimensional density from tens to hundreds of thousands of noisy two-dimensional projections of individual molecules in random orientations. Every step is an inference problem: which image regions contain particles, what orientation each particle had, what contrast transfer function applied, and which particles are of the same object. This chapter covers the homogeneous pipeline and model building; heterogeneity is Ch. 243.
 
 ## Particle picking

@@ -1,5 +1,13 @@
 # Chapter 261 - Agentic Multi-Omics Interpretation
 
+- [The problem being solved](#the-problem-being-solved)
+- [The BiOmics architecture](#the-biomics-architecture)
+- [Reported results](#reported-results)
+- [What grounding fixes](#what-grounding-fixes)
+- [What grounding does not fix](#what-grounding-does-not-fix)
+- [Evaluating an interpretation agent](#evaluating-an-interpretation-agent)
+- [Where this sits](#where-this-sits)
+
 The analysis of an omics dataset is largely automated; the interpretation is not. An LLM agent with tool access can run the pipeline, and the open question is whether it can produce interpretations that are traceable to evidence rather than fluent and ungrounded. The current architectural answer couples a continuously updated knowledge graph to a modular toolchain and a multi-agent planner. This chapter covers what that design fixes, what it does not, and how to evaluate it.
 
 ## The problem being solved

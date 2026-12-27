@@ -1,5 +1,13 @@
 # Chapter 56 - Tumour Immunogenomics and Clinical Interpretation
 
+- [Neoantigen calling pipelines](#neoantigen-calling-pipelines)
+  - [What fraction of predicted neoantigens is real](#what-fraction-of-predicted-neoantigens-is-real)
+- [HLA typing](#hla-typing)
+- [HLA loss of heterozygosity](#hla-loss-of-heterozygosity)
+- [Immune escape signatures](#immune-escape-signatures)
+- [Microenvironment deconvolution](#microenvironment-deconvolution)
+- [Evidence tiers for molecular tumour boards](#evidence-tiers-for-molecular-tumour-boards)
+
 A neoantigen is a peptide, presented on the cell surface by a major histocompatibility complex (MHC) molecule, whose sequence differs from anything encoded in the germline because a somatic mutation changed it. Predicting which of a tumour's mutations yield neoantigens that a T cell will actually recognize is the central problem of tumour immunogenomics, and the measured success rate of the prediction is low enough that the pipeline's failure modes are more informative than its architecture.
 
 The class I MHC molecules in humans are encoded by *HLA-A*, *HLA-B* and *HLA-C*, the most polymorphic loci in the genome, and each presents a distinct peptide repertoire. Every step below therefore depends on knowing which six alleles a patient carries and whether the tumour still expresses all of them.

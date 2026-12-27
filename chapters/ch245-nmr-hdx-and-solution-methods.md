@@ -1,5 +1,12 @@
 # Chapter 245 - NMR, HDX, and Solution Methods
 
+- [Chemical shift prediction](#chemical-shift-prediction)
+- [Relaxation and order parameters](#relaxation-and-order-parameters)
+- [Automated assignment](#automated-assignment)
+- [Hydrogen-deuterium exchange](#hydrogen-deuterium-exchange)
+- [Small-angle scattering](#small-angle-scattering)
+- [Which measurement for which claim](#which-measurement-for-which-claim)
+
 Solution methods report on molecules in solution at equilibrium, without a lattice or a vitrification step, and each reports a specific average over a specific timescale window (Ch. 206). Their value to the ensemble methods of this Part is as restraints and as validation, and using them correctly means knowing what each average contains.
 
 ## Chemical shift prediction

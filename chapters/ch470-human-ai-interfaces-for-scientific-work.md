@@ -1,5 +1,12 @@
 # Chapter 470 - Human-AI Interfaces for Scientific Work
 
+- [What has to be shown](#what-has-to-be-shown)
+- [Visual analytics over model output](#visual-analytics-over-model-output)
+- [Trust calibration and automation bias](#trust-calibration-and-automation-bias)
+- [Interactive constraint specification](#interactive-constraint-specification)
+- [Design patterns for research settings](#design-patterns-for-research-settings)
+- [What this Part amounts to](#what-this-part-amounts-to)
+
 Every result in Part LVIII reaches a scientist through an interface, and the interface determines whether its limitations are visible. A system whose measured accuracy is 0.5 on long-horizon analysis (Ch. 467) is useful to someone who can see which half is wrong and harmful to someone who cannot. Interface design is therefore not presentation; it is the mechanism by which a fallible system becomes usable.
 
 ## What has to be shown

@@ -1,5 +1,17 @@
 # Chapter 75 - Database Search and Rescoring
 
+- [The candidate set and how large it is](#the-candidate-set-and-how-large-it-is)
+- [Scoring functions](#scoring-functions)
+- [Fragment-ion indexing](#fragment-ion-indexing)
+- [Target-decoy false discovery rate](#target-decoy-false-discovery-rate)
+  - [Decoy construction](#decoy-construction)
+  - [Competition and separate search](#competition-and-separate-search)
+  - [Where target-decoy breaks](#where-target-decoy-breaks)
+  - [Protein-level FDR, inference and razor peptides](#protein-level-fdr-inference-and-razor-peptides)
+- [Percolator: semi-supervised rescoring and why the cross-validation is mandatory](#percolator-semi-supervised-rescoring-and-why-the-cross-validation-is-mandatory)
+- [Deep-learning rescoring](#deep-learning-rescoring)
+- [End-to-end trained DDA identification](#end-to-end-trained-dda-identification)
+
 Given an observed MS2 spectrum and a protein sequence database, the search problem is to find the peptide whose theoretical fragment spectrum best explains the observed peaks, and then to decide whether "best" is good enough to report. The first half is a similarity computation over a candidate set defined by precursor mass; the second is a statistical problem that is harder than it looks and that fails in specific, documented ways. Both halves are the subject of this chapter; the measurement that produced the spectrum is Ch. 74.
 
 ## The candidate set and how large it is

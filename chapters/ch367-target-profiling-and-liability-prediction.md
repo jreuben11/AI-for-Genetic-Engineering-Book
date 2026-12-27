@@ -1,5 +1,11 @@
 # Chapter 367 - Target Profiling and Liability Prediction
 
+- [Two distinct problems](#two-distinct-problems)
+- [Proteome-scale activity prediction](#proteome-scale-activity-prediction)
+- [Experimental off-target panels](#experimental-off-target-panels)
+- [Anti-target avoidance in practice](#anti-target-avoidance-in-practice)
+- [Building the safety hypothesis alongside the efficacy hypothesis](#building-the-safety-hypothesis-alongside-the-efficacy-hypothesis)
+
 The safety hypothesis is built from the same evidence as the efficacy hypothesis and is usually built later, which is why safety-driven attrition keeps appearing after large sums have been committed. This chapter covers predicting what else a molecule will hit, and what the consequences of hitting it are.
 
 ## Two distinct problems

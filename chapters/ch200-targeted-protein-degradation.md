@@ -1,5 +1,12 @@
 # Chapter 200 - Targeted Protein Degradation
 
+- [Mechanism and what it implies](#mechanism-and-what-it-implies)
+- [Predicting the ternary complex](#predicting-the-ternary-complex)
+- [Degradability and activity prediction](#degradability-and-activity-prediction)
+- [Generative degrader design](#generative-degrader-design)
+- [Degrader ADMET](#degrader-admet)
+- [What to require of a reported result](#what-to-require-of-a-reported-result)
+
 An inhibitor must occupy its target continuously; a degrader destroys it. A PROTAC or molecular glue brings a target protein into proximity with an E3 ubiquitin ligase, the target is polyubiquitinated and degraded by the proteasome, and the degrader is released to act again. This is catalytic rather than stoichiometric, it removes scaffolding functions that occupancy cannot touch, and it does not require a functional active site — which is why it reaches targets that defeated conventional medicinal chemistry.
 
 It also breaks almost every assumption behind the methods of Parts XIX and XX. The relevant affinity is not binary but ternary, potency is not monotonic in affinity, the molecules sit far outside rule-of-five space, and the measured endpoint is a cellular event rather than a binding constant.

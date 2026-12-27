@@ -1,5 +1,12 @@
 # Chapter 1 - The Central Dogma as an Information System
 
+- [The three polymers](#the-three-polymers)
+- [Encoding](#encoding)
+- [Transcription](#transcription)
+- [Translation](#translation)
+- [Where the abstraction leaks](#where-the-abstraction-leaks)
+- [Why this matters for modelling](#why-this-matters-for-modelling)
+
 ## The three polymers
 
 Biology runs on three linear heteropolymers. Each is a string over a small alphabet, and each string is read by machinery that is itself built from one of the three.
