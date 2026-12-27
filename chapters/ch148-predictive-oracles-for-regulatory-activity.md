@@ -8,7 +8,7 @@ Massively parallel reporter assays fix that failure by measuring activity for se
 
 ## Regulatory logic from random sequence
 
-The strongest demonstration that sequence-to-expression is learnable comes from training on random sequence at scale. Expression was measured for over 30 million random 80 bp promoters in complex medium and over 20 million in defined medium by a Sort-seq "gigantic parallel reporter assay" in *S. cerevisiae* — each sequence upstream of a YFP reporter on a low-copy plasmid, cells sorted into 18 expression bins, promoters in each bin sequenced. Convolutional networks trained per medium reached Pearson $r = 0.960$ on *native* yeast promoter test sequences, about a 45% error reduction against the authors' earlier biochemical model.
+The strongest demonstration that sequence-to-expression is learnable comes from training on random sequence at scale. Expression was measured for over 30 million random 80 bp promoters in complex medium and over 20 million in defined medium by a Sort-seq "gigantic parallel reporter assay" in *S. cerevisiae* (Vaishnav et al., *Nature* 2022) — each sequence upstream of a YFP reporter on a low-copy plasmid, cells sorted into 18 expression bins, promoters in each bin sequenced. Convolutional networks trained per medium reached Pearson $r = 0.960$ on *native* yeast promoter test sequences, about a 45% error reduction against the authors' earlier biochemical model.
 
 Training on random sequence and testing on native sequence is the correct generalisation direction and the reason this result matters: a model trained on $10^7$ random sequences predicts natural promoters it has never seen, so it has learned the regulatory code rather than the identity of yeast promoters. The converse — training on natural sequence and testing on designs — is the direction every genomic track model is asked to generalise in, and it is the harder one.
 
@@ -16,7 +16,7 @@ The design experiment on the same model: a genetic algorithm from 100,000 random
 
 ## Malinois and mammalian MPRA oracles
 
-For mammalian cells the reference oracle is Malinois, a deep convolutional network adapted from Basset: three convolutional layers with batch normalisation and max pooling, a fully connected layer, and branched linear output heads, with hyperparameters tuned by Bayesian optimisation. It was trained on 776,474 200-nucleotide sequences from one laboratory's MPRA pipeline across K562, HepG2 and SK-N-SH cells, reaching Pearson $r = 0.88$-$0.89$ against measured activity on held-out chromosomes 7 and 13.
+For mammalian cells the reference oracle is Malinois (Gosai et al., *Nature* 2024), a deep convolutional network adapted from Basset: three convolutional layers with batch normalisation and max pooling, a fully connected layer, and branched linear output heads, with hyperparameters tuned by Bayesian optimisation. It was trained on 776,474 200-nucleotide sequences from one laboratory's MPRA pipeline across K562, HepG2 and SK-N-SH cells, reaching Pearson $r = 0.88$-$0.89$ against measured activity on held-out chromosomes 7 and 13.
 
 Three design decisions in that model are worth transferring. The branched output head gives one head per cell type over a shared trunk, so the trunk learns general regulatory features and the heads learn cell-type-specific readout — which is what makes a differential specificity objective computable in one forward pass. Training on a single laboratory's pipeline avoids the inter-assay calibration problem (Ch. 15) at the cost of inheriting that pipeline's biases. And held-out *chromosomes* rather than held-out random sequences is the minimum defensible split, since MPRA libraries are tiled and neighbouring tiles overlap (Ch. 14).
 
@@ -24,7 +24,7 @@ $r = 0.88$-$0.89$ is high for this field and still means substantial per-sequenc
 
 ## Accessibility oracles and single-cell resolution
 
-Where no MPRA exists for the target cell type — which is most cell types — accessibility models substitute. ChromBPNet gives base-resolution, bias-corrected accessibility with motif-level attributions (Ch. 124); CREsted provides end-to-end enhancer modelling, explanation and design across tissues and species from scATAC data; fine-tuned Borzoi extends track prediction to rare cell states (Ch. 149). Single-cell atlases are what make this possible: a cell type with a few thousand cells in an scATAC atlas can have an oracle, whereas MPRA in that cell type would require isolating and transfecting it.
+Where no MPRA exists for the target cell type — which is most cell types — accessibility models substitute. ChromBPNet gives base-resolution, bias-corrected accessibility with motif-level attributions (Ch. 124); CREsted (Kempynck et al., *Nat. Methods* 2026) provides end-to-end enhancer modelling, explanation and design across tissues and species from scATAC data; fine-tuned Borzoi extends track prediction to rare cell states (Ch. 149). Single-cell atlases are what make this possible: a cell type with a few thousand cells in an scATAC atlas can have an oracle, whereas MPRA in that cell type would require isolating and transfecting it.
 
 The substitution is imperfect in a specific way. Accessibility is necessary but not sufficient for activity: an accessible region may be poised and inactive, and a designed sequence predicted to be accessible may not drive transcription. MPRA and accessibility oracles therefore disagree, and the disagreement is informative rather than noise — a design that both predict favourably is a better bet than one favoured by either alone (Ch. 154).
 
@@ -32,7 +32,7 @@ A further measured limitation: strong prediction of average effects conceals wea
 
 ## Improving oracles with synthetic perturbation supervision
 
-Sequence-to-function models are trained predominantly on reference-genome sequence, so they see few examples of what a mutation does. Supervising with synthetic MPRA perturbation data — measured effects of designed variants rather than natural sequence alone — improves variant-effect prediction. This closes the loop from the design side: the data a design campaign generates are exactly the data the oracle needs, and a campaign that does not feed its measurements back is discarding its most valuable product.
+Sequence-to-function models are trained predominantly on reference-genome sequence, so they see few examples of what a mutation does. Supervising with synthetic MPRA perturbation data — measured effects of designed variants rather than natural sequence alone — improves variant-effect prediction (bioRxiv 10.64898/2026.11.02.763699). This closes the loop from the design side: the data a design campaign generates are exactly the data the oracle needs, and a campaign that does not feed its measurements back is discarding its most valuable product.
 
 ## Building and using an oracle
 

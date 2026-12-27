@@ -24,7 +24,7 @@ $$\epsilon_{ij} = s_{ij} - (s_i + s_j)$$
 
 Two mechanisms produce it. **Specific epistasis** is a physical interaction — two residues in contact, a salt bridge, a disulfide, coupled catalytic residues. **Global** or **nonspecific epistasis** is a nonlinearity between an underlying additive trait and the measured one; the commonest case is a stability threshold, where a protein with stability above the folding threshold is fully functional and one below it is dead, so mutations appear neutral in a stable background and lethal in a marginal one.
 
-The distinction is operationally decisive because the second kind is removable. Fitting a monotone nonlinearity from a latent additive phenotype to the measurement — a global epistasis or LANTERN-style model — absorbs most apparent epistasis and leaves the specific component, which is the part that encodes structure.
+The distinction is operationally decisive because the second kind is removable. Fitting a monotone nonlinearity from a latent additive phenotype to the measurement — a global epistasis (Otwinowski et al., *PNAS* 2018) or LANTERN-style model (Tonner et al., *Nat. Commun.* 2022) — absorbs most apparent epistasis and leaves the specific component, which is the part that encodes structure.
 
 ```python
 import numpy as np
@@ -73,12 +73,12 @@ Zero-shot methods predict fitness with no measurement of the target protein, usi
 | Independent-site conservation | Per-column frequencies from an MSA |
 | EVmutation | Potts model including pairwise couplings |
 | DeepSequence | VAE over the MSA, higher-order dependencies |
-| GEMME | Explicit phylogenetic/epistatic model over the MSA |
+| GEMME (Laine et al., *Mol. Biol. Evol.* 2019) | Explicit phylogenetic/epistatic model over the MSA |
 | ESM-1b/ESM-2 masked marginals | pLM likelihood, no alignment |
 | Evo 2 likelihood | Nucleotide-level likelihood, works on ncRNA too (Ch. 119) |
 | MSA Transformer | Learned alignment processing |
 
-ProteinGym is the standard evaluation: about 2.7M missense variants across 217 DMS assays plus 2,525 clinical proteins in the substitution benchmark, and about 300k mutants across 74 DMS assays plus 1,555 clinical proteins in the indel benchmark, scored by Spearman, NDCG, AUC, MCC and top-$K$ recall for zero-shot, Spearman and MSE for supervised, AUC for clinical, with results averaged across functional categories and cross-validation folds provided for substitution singles, substitution multiples and indels.
+ProteinGym (Notin et al., NeurIPS 2023) is the standard evaluation: about 2.7M missense variants across 217 DMS assays plus 2,525 clinical proteins in the substitution benchmark, and about 300k mutants across 74 DMS assays plus 1,555 clinical proteins in the indel benchmark, scored by Spearman, NDCG, AUC, MCC and top-$K$ recall for zero-shot, Spearman and MSE for supervised, AUC for clinical, with results averaged across functional categories and cross-validation folds provided for substitution singles, substitution multiples and indels.
 
 Three durable conclusions from the leaderboard's history rather than from any single number. Alignment-based and alignment-free methods are close in aggregate and differ by protein, with alignment-based methods winning where the family is deep and pLMs winning on shallow families and non-standard proteins (Ch. 128). Ensembling heterogeneous methods beats any single one. And aggregate Spearman conceals the stratification that matters: performance varies widely across functional categories, and a method that is best on stability assays need not be best on binding assays.
 
@@ -90,7 +90,7 @@ Once any measurements of the target exist, supervised methods dominate. The stan
 
 **Augmented models.** Concatenate the zero-shot score as an additional input feature to the supervised model. With few labels the zero-shot term carries the prediction; as labels accumulate the learned term takes over. This dominates both pure zero-shot and pure supervised in the low-data regime and costs nothing.
 
-**Non-parametric attention over labelled neighbours.** ProteinNPT-style models attend over the labelled training variants at inference rather than compressing them into weights, which suits the regime of a few hundred labels and allows the model to update as a campaign generates data without retraining.
+**Non-parametric attention over labelled neighbours.** ProteinNPT-style models (Notin et al., NeurIPS 2023) attend over the labelled training variants at inference rather than compressing them into weights, which suits the regime of a few hundred labels and allows the model to update as a campaign generates data without retraining.
 
 **Split design.** This is where most published few-shot numbers go wrong. A random split over variants puts single mutants from the same position on both sides, and the model interpolates. The informative protocols are contiguous splits (hold out a contiguous sequence region), modulo splits (hold out every $k$-th position), and extrapolation splits (train on singles, test on multiples; or train on low-order, test on high-order). ProteinGym supplies fold definitions for exactly this reason, and a reported Spearman without a named split protocol is uninterpretable.
 

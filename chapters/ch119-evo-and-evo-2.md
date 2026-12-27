@@ -2,7 +2,7 @@
 
 ## Evo: prokaryotic genomes at single-nucleotide resolution
 
-Evo is a 7B-parameter autoregressive model over raw nucleotides built on StripedHyena: 29 data-controlled convolution layers interleaved with 3 rotary multi-head attention layers, attention therefore about 10% of the stack. Tokenization is byte-level, one token per nucleotide, with no $k$-merisation and no annotation of any kind in the training signal — the objective is next-token prediction on raw sequence.
+Evo (Nguyen et al., *Science* 2024, doi:10.1126/science.ado9336) is a 7B-parameter autoregressive model over raw nucleotides built on StripedHyena: 29 data-controlled convolution layers interleaved with 3 rotary multi-head attention layers, attention therefore about 10% of the stack. Tokenization is byte-level, one token per nucleotide, with no $k$-merisation and no annotation of any kind in the training signal — the objective is next-token prediction on raw sequence.
 
 The corpus, OpenGenome, is ~300 billion nucleotide tokens: over 80,000 bacterial and archaeal genomes from GTDB plus millions of predicted prokaryotic phage and plasmid sequences from IMG/PR and IMG/VR. Viruses infecting eukaryotic hosts were excluded on biosecurity grounds (Ch. 285). Eukaryotic genomes were excluded entirely, which the authors identify as the reason Evo does not predict human protein fitness well. Training ran at 8k tokens, then a context-extension stage to 131k.
 
@@ -18,7 +18,7 @@ Unconditional genome-scale generation is the honest negative result. Twenty ~650
 
 ## Evo 2: all domains of life, 1 Mb context
 
-Evo 2 scales the corpus to eukaryotes and the context to a megabase.
+Evo 2 (Brixi et al., 2025, bioRxiv 2025.02.18.638918) scales the corpus to eukaryotes and the context to a megabase.
 
 **Data.** OpenGenome2 holds ~8.8 trillion nucleotides: ~357 Gnt of prokaryotic sequence from 113,379 genomes, ~6.98 Tnt of eukaryotic sequence, ~854 Gnt metagenomic, ~2.82 Gnt organellar, and ~602 Gnt of eukaryotic genic windows — the last a deliberate oversampling of gene-proximal sequence to counteract the fact that eukaryotic genomes are mostly repeat and a perplexity-minimising model would otherwise spend its capacity there (Ch. 116).
 

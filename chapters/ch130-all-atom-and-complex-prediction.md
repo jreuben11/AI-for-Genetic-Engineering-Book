@@ -8,7 +8,7 @@ The second-generation co-folding models replace the frame-based structure module
 
 ## AlphaFold3
 
-Three changes from AlphaFold2.
+AlphaFold3 (Abramson et al., *Nature* 2024) makes three changes to AlphaFold2.
 
 **Reduced MSA processing.** The 48-block Evoformer is replaced by a shallower MSA module feeding a **Pairformer** stack that operates on the pair and single representations only. The MSA is still used but no longer dominates the computation, which reflects the empirical finding that most of the alignment's value is extracted early and the remainder of the work is geometric reasoning in the pair representation. The triangle operations (Ch. 129) are retained — metric consistency on the pair representation remains the architectural core.
 
@@ -18,7 +18,7 @@ Three changes from AlphaFold2.
 
 ## The open ecosystem
 
-AlphaFold3's weights were not initially released under terms permitting general use, which produced a set of open reimplementations and extensions: Boltz-1 and Boltz-2, Chai-1, Protenix, OpenFold3, ESMFold2. These are not merely clones — Boltz-2 in particular adds a capability AlphaFold3 does not have.
+AlphaFold3's weights were not initially released under terms permitting general use, which produced a set of open reimplementations and extensions: Boltz-1 and Boltz-2 (bioRxiv 2025.06.14.659707), Chai-1, Protenix, OpenFold3, ESMFold2. These are not merely clones — Boltz-2 in particular adds a capability AlphaFold3 does not have.
 
 **Boltz-2** has four components: a trunk, a denoising module with steering, a confidence module, and an affinity module. Engineering choices in the trunk address the $O(N^3)$ triangle cost directly: bfloat16 mixed precision, the `trifast` triangle-attention kernel, and training crops scaled to 768 tokens.
 
@@ -38,9 +38,9 @@ Constraint conditioning is what makes these models usable for engineering rather
 
 ## Model disagreement
 
-No single co-folding model is best across all complex types. Combining representations from several (AlphaFold3, Protenix, ESMFold2, OpenDDE) outperforms any one of them, which is the standard signature of models with different, partially independent error modes.
+No single co-folding model is best across all complex types. Combining representations from several (AlphaFold3, Protenix, ESMFold2, OpenDDE; arXiv:2609.15552) outperforms any one of them, which is the standard signature of models with different, partially independent error modes.
 
-Failures are also chemistry-specific in ways that averages conceal. On a benchmark of kinase-rich phosphoprotein crystal structures, Boltz-2's top-ranked sample contained a distorted phosphate group at 60 of 93 phosphosites, against 2 for Chai-1, 2 for Protenix-v1, 0 for OpenFold3, and 3 among the crystal structures themselves. A model with competitive aggregate accuracy can be systematically wrong about one chemical group, and if that group is the one a project cares about, the aggregate number is worthless.
+Failures are also chemistry-specific in ways that averages conceal. On a benchmark of kinase-rich phosphoprotein crystal structures (bioRxiv 10.64898/2026.11.30.770179), Boltz-2's top-ranked sample contained a distorted phosphate group at 60 of 93 phosphosites, against 2 for Chai-1, 2 for Protenix-v1, 0 for OpenFold3, and 3 among the crystal structures themselves. A model with competitive aggregate accuracy can be systematically wrong about one chemical group, and if that group is the one a project cares about, the aggregate number is worthless.
 
 ```python
 # Multi-model consensus with per-entity confidence. Run several co-folding models and
@@ -71,7 +71,7 @@ def consensus_report(predictions: dict[str, dict]):
 
 ## Cost
 
-Diffusion structure heads run ~200 denoising steps, which dominates inference. Few-step distilled samplers (Blitz for the AlphaFold3 and Boltz-2 diffusion modules) compress this substantially, and the distinction matters for screening: ranking $10^5$ ligands with a 200-step diffusion model is infeasible, which is why practical pipelines use docking to generate poses and reserve co-folding for rescoring a shortlist (BoltzDock; Ch. 384).
+Diffusion structure heads run ~200 denoising steps, which dominates inference. Few-step distilled samplers (Blitz, arXiv:2610.23703, for the AlphaFold3 and Boltz-2 diffusion modules) compress this substantially, and the distinction matters for screening: ranking $10^5$ ligands with a 200-step diffusion model is infeasible, which is why practical pipelines use docking to generate poses and reserve co-folding for rescoring a shortlist (BoltzDock, bioRxiv 10.64898/2026.12.18.775133; Ch. 384).
 
 ## Consequences for engineering protein-nucleic acid interfaces
 

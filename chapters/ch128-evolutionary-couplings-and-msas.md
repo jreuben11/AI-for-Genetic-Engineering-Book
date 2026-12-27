@@ -12,7 +12,7 @@ $$P(\sigma_1, \ldots, \sigma_L) = \frac{1}{Z} \exp\left(\sum_i h_i(\sigma_i) + \
 
 The fields $h_i$ capture per-column conservation; the couplings $J_{ij}$ capture pairwise constraint with indirect effects explained away by the other couplings. Contact prediction uses a scalar summary of each $J_{ij}$ matrix — the Frobenius norm after average-product correction, which removes the residual phylogenetic and entropic background.
 
-Exact inference is intractable because $Z$ sums over $21^L$ states. Three approximations are standard: mean-field inversion of the empirical covariance (fast, used by the original EVcouplings), pseudolikelihood maximisation (plmDCA, GREMLIN — more accurate, the practical default), and Boltzmann-machine learning by MCMC (most accurate, expensive, used where the generative model itself is wanted rather than just the contacts).
+Exact inference is intractable because $Z$ sums over $21^L$ states. Three approximations are standard: mean-field inversion of the empirical covariance (fast, used by the original EVcouplings; Marks et al., *PLoS ONE* 2011), pseudolikelihood maximisation (plmDCA, GREMLIN; Ekeberg et al., *Phys. Rev. E* 2013 — more accurate, the practical default), and Boltzmann-machine learning by MCMC (most accurate, expensive, used where the generative model itself is wanted rather than just the contacts).
 
 ```python
 import numpy as np
@@ -55,13 +55,13 @@ The same Potts model scores variants. Because it is a generative model over sequ
 
 $$\Delta E = \sum_i \left[h_i(\sigma_i') - h_i(\sigma_i)\right] + \sum_{i<j} \left[J_{ij}(\sigma_i', \sigma_j') - J_{ij}(\sigma_i, \sigma_j)\right]$$
 
-EVmutation showed that including the couplings substantially improves DMS correlation over an independent-site model — which is the same claim as "epistasis matters" (Ch. 135). DeepSequence replaced the Potts model with a VAE over the alignment, capturing higher-order dependencies the pairwise model cannot, and improved correlations again; EVE applied the approach to human disease variants and produced the lineage that leads to AlphaMissense (Ch. 121).
+EVmutation (Hopf et al., *Nat. Biotechnol.* 2017) showed that including the couplings substantially improves DMS correlation over an independent-site model — which is the same claim as "epistasis matters" (Ch. 135). DeepSequence (Riesselman et al., *Nat. Methods* 2018) replaced the Potts model with a VAE over the alignment, capturing higher-order dependencies the pairwise model cannot, and improved correlations again; EVE (Frazer et al., *Nature* 2021) applied the approach to human disease variants and produced the lineage that leads to AlphaMissense (Ch. 121).
 
 The whole family shares one requirement: a deep, well-constructed alignment of the target's family. Alignment construction — the search tool, the E-value cutoff, the coverage filter, the number of iterations — changes the result more than the choice of model does, and is the most common source of irreproducibility in this literature.
 
 ## MSA Transformer and learned alignment processing
 
-MSA Transformer takes the alignment as input rather than summarising it with a fitted Potts model. Its axial attention factorises over an $N \times L$ alignment into row attention (across positions within a sequence) and column attention (across sequences at a position), reducing cost from $O((NL)^2)$ to $O(N L^2 + N^2 L)$. Column attention is where the covariation signal enters; row attention carries sequence context. Trained with masked LM over alignments, it produces contact predictions better than DCA at equal alignment depth and markedly better at shallow depth, because it has learned a prior over what protein alignments look like from the whole training set — prior knowledge DCA fits per-family from scratch.
+MSA Transformer (Rao et al., ICML 2021) takes the alignment as input rather than summarising it with a fitted Potts model. Its axial attention factorises over an $N \times L$ alignment into row attention (across positions within a sequence) and column attention (across sequences at a position), reducing cost from $O((NL)^2)$ to $O(N L^2 + N^2 L)$. Column attention is where the covariation signal enters; row attention carries sequence context. Trained with masked LM over alignments, it produces contact predictions better than DCA at equal alignment depth and markedly better at shallow depth, because it has learned a prior over what protein alignments look like from the whole training set — prior knowledge DCA fits per-family from scratch.
 
 This is the key advantage of amortisation. A per-family Potts model knows only that family. A model trained across families knows what couplings typically look like and can regularise a shallow alignment toward that.
 
@@ -69,7 +69,7 @@ This is the key advantage of amortisation. A per-family Potts model knows only t
 
 Three developments moved the field off alignments for many purposes.
 
-**Single-sequence folding.** ESMFold and OmegaFold fold from one sequence using a pLM trunk, with no search and no alignment. The accuracy cost is real — AlphaFold2 with a deep MSA remains better on most targets (Ch. 129) — but the latency cost of an MSA is eliminated, which is what made the 617M-structure ESM Metagenomic Atlas feasible.
+**Single-sequence folding.** ESMFold (Lin et al., *Science* 2023) and OmegaFold fold from one sequence using a pLM trunk, with no search and no alignment. The accuracy cost is real — AlphaFold2 with a deep MSA remains better on most targets (Ch. 129) — but the latency cost of an MSA is eliminated, which is what made the 617M-structure ESM Metagenomic Atlas feasible.
 
 **Fitness without alignments.** pLM masked marginals correlate with DMS data competitively with alignment-based methods on ProteinGym (Ch. 135), without building anything per-target.
 
@@ -79,7 +79,7 @@ Three developments moved the field off alignments for many purposes.
 
 The loss is concentrated and identifiable.
 
-**Shallow or absent families.** For a protein with a deep alignment, the alignment contains target-specific evidence that no amount of general pretraining replaces. The pattern is the same as the genomic case in Ch. 117: RAGenome at 168M parameters with a 100-vertebrate alignment reaches variant-effect AUROC 0.87 against Evo 2 7B's 0.80 and NT-MS 2.5B's 0.57. Supplying the evolutionary evidence beats making a model infer it.
+**Shallow or absent families.** For a protein with a deep alignment, the alignment contains target-specific evidence that no amount of general pretraining replaces. The pattern is the same as the genomic case in Ch. 117: RAGenome at 168M parameters with a 100-vertebrate alignment (arXiv:2610.11761) reaches variant-effect AUROC 0.87 against Evo 2 7B's 0.80 and NT-MS 2.5B's 0.57. Supplying the evolutionary evidence beats making a model infer it.
 
 **Specific constraints versus typical constraints.** A pLM's prediction for a position reflects what is typical at structurally similar positions across its training set. An alignment reflects what is tolerated at *that* position in *that* family. Where the family is unusual — an enzyme with a non-canonical catalytic residue, a protein with a family-specific disulfide — the pLM regresses toward the typical and is wrong in a biologically meaningful way.
 

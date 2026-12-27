@@ -18,7 +18,7 @@ Three measurement classes exist, and no two of them agree closely.
 
 The RNA004 chemistry and Dorado's modified-base models are the current standard, and a controlled comparison against conversion-based ground truth gives a clear picture of the regime they operate in.
 
-Benchmarked on HEK293T against GLORI and HeLa against eTAM-seq (exonic DRACH sites, $\geq$10% modification ratio, $\geq$10$\times$ coverage), with in-vitro-transcribed RNA as a modification-free negative control:
+Benchmarked on HEK293T against GLORI and HeLa against eTAM-seq (PMC11838592) (exonic DRACH sites, $\geq$10% modification ratio, $\geq$10$\times$ coverage), with in-vitro-transcribed RNA as a modification-free negative control:
 
 | Metric (m6A, default thresholds) | Dorado | m6Anet v2.1.0 |
 |---|---|---|
@@ -33,7 +33,7 @@ Three readings follow.
 
 Recall and stoichiometry are good. Dorado recovers ~92% of conversion-validated sites and its stoichiometry estimates correlate at $\rho \approx 0.89$ with the chemical reference, which is enough for quantitative comparisons between conditions at known sites.
 
-False discovery is high. At default thresholds the estimated per-site FDR is ~40%, meaning roughly two in five called sites are not real. For discovery of novel modification sites this is disqualifying without orthogonal validation; for quantifying known sites it is irrelevant, because the site list comes from elsewhere. The distinction between these two use cases is the single most important operational point in this chapter.
+False discovery is high. At default thresholds the estimated per-site FDR is ~40%, meaning roughly two in five called sites are not real. For discovery of novel modification sites this is disqualifying without orthogonal validation; for quantifying known sites it is irrelevant, because the site list comes from elsewhere. The distinction between these two use cases decides whether the method is usable.
 
 The IVT-WT correlation column identifies the failure mechanism. Dorado's calls on in-vitro-transcribed RNA correlate only 0.18-0.24 with its calls on wild-type RNA, so its false positives are largely random with respect to real modification. m6Anet's IVT calls correlate 0.79-0.80 with its WT calls — its false positives occur at the same sites as its true positives, which means it is responding to sequence context rather than to modification, and that its WT calls are substantially explained by motif preference. The same pattern appears in m6Anet's cross-cell-line correlation (0.87 against Dorado's 0.63): high consistency that reflects a model reading the same motifs in both cell lines rather than measuring cell-specific biology. A model whose false positives are reproducible is more dangerous than one whose false positives are noisy, because reproducibility reads as reliability.
 
@@ -76,7 +76,7 @@ The IVT control must be sequenced in the same run chemistry and ideally the same
 
 ## Sequence-based prediction
 
-Predicting modification sites from sequence alone — SRAMP, DeepM6ASeq, and more recently RNA language model heads and multi-task models such as RNA Zoo and RNAProfile-Q — is a different claim from measurement, and its ceiling is set by how much of modification placement sequence determines.
+Predicting modification sites from sequence alone — SRAMP, DeepM6ASeq, and more recently RNA language model heads and multi-task models such as RNA Zoo (bioRxiv 10.64898/2026.12.13.773717) and RNAProfile-Q (bioRxiv 10.64898/2026.12.09.772736) — is a different claim from measurement, and its ceiling is set by how much of modification placement sequence determines.
 
 m6A deposition requires a DRACH consensus (D = A/G/U, R = A/G, H = A/C/U), but DRACH occurs roughly every 50 nt in the transcriptome while m6A sites number in the tens of thousands. The motif is necessary and massively insufficient. The additional determinants are secondary structure, binding of the METTL3/METTL14 complex and its cofactors, proximity to stop codons and long internal exons, transcription rate, and cell state — several of which are not inferable from the local sequence. A sequence-only model therefore predicts the *propensity* of a site to be modified in some cell type, not whether it is modified in a given sample, and its measured performance depends heavily on how the negative set was constructed: DRACH-matched negatives give far lower and far more honest numbers than random-position negatives (Ch. 122).
 

@@ -2,7 +2,7 @@
 
 ## Diffusing frames
 
-RFdiffusion is a denoising diffusion probabilistic model over protein backbones, where a backbone is a set of rigid residue frames: a C$\alpha$ coordinate plus an N-C$\alpha$-C orientation (Ch. 11, Ch. 129).
+RFdiffusion (Watson et al., *Nature* 2023) is a denoising diffusion probabilistic model over protein backbones, where a backbone is a set of rigid residue frames: a C$\alpha$ coordinate plus an N-C$\alpha$-C orientation (Ch. 11, Ch. 129).
 
 The forward process noises both components in their natural geometry. Translations receive isotropic 3D Gaussian noise. Orientations undergo Brownian motion on SO(3), the manifold of rotation matrices — adding Gaussian noise to the nine entries of a rotation matrix would leave the manifold and require projection at every step, whereas Brownian motion on SO(3) stays on it by construction. Training noises PDB structures for up to 200 steps and learns to reverse the process.
 

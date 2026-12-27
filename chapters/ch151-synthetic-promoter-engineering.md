@@ -4,7 +4,7 @@
 
 A promoter has a part whose function is understood and a part that is not. The understood part is the core: in *E. coli*, the $\sigma^{70}$ -35 and -10 hexamers and the spacer length between them; in an inducible system, the operator sites that the regulator binds; in mammalian systems, a minimal core promoter plus response elements. The rest — the flanking sequence around and between these elements — measurably changes output by an order of magnitude or more, and no rule describes how.
 
-DeepSEED exploits that split directly. The expert-defined elements are fixed as a *seed*, and a learned model designs everything around them.
+DeepSEED (*Nat. Commun.* 2023, s41467-023-41899-y) exploits that split directly. The expert-defined elements are fixed as a *seed*, and a learned model designs everything around them.
 
 **Architecture.** A conditional GAN with attention layers and residual convolution blocks takes the fixed seed motifs plus a latent vector and generates the flanking sequence, trained as a WGAN-GP with an added L1 loss. A separate DenseNet-LSTM predictor — a 1D convolution first layer, four dense blocks, a fully connected head — predicts promoter activity. A genetic algorithm then optimises the generator's latent input $z$ to maximise the predicted property.
 
@@ -77,4 +77,4 @@ Design strategies for portability: restrict to the consensus core elements of th
 
 ## Alternative generative formulations
 
-Multinomial diffusion over discrete nucleotides has been applied to synthetic *E. coli* promoter design, replacing the GAN with a discrete diffusion generator (Ch. 139) and removing the adversarial training instabilities that make GAN-based sequence generators difficult to tune. The seeded-flank formulation is orthogonal to the choice of generator: any conditional generative model that accepts a fixed subsequence as a constraint can occupy the generator's role, including a masked gLM (Ch. 119) prompted with the seed in place.
+Multinomial diffusion over discrete nucleotides has been applied to synthetic *E. coli* promoter design (PMC11550136), replacing the GAN with a discrete diffusion generator (Ch. 139) and removing the adversarial training instabilities that make GAN-based sequence generators difficult to tune. The seeded-flank formulation is orthogonal to the choice of generator: any conditional generative model that accepts a fixed subsequence as a constraint can occupy the generator's role, including a masked gLM (Ch. 119) prompted with the seed in place.

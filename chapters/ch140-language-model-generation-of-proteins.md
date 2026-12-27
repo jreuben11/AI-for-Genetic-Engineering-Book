@@ -8,7 +8,7 @@ This is the right tool when the objective is "another member of this family, dif
 
 ## ProGen
 
-ProGen is a 1.2B-parameter decoder transformer, 36 layers with 8 self-attention heads per layer, trained on ~280 million sequences from over 19,000 Pfam families drawn from UniParc, UniProtKB, Pfam and NCBI taxonomy. Conditioning is by control tags prepended to the sequence: ~1,100 keyword terms largely derived from Gene Ontology, ~100,000 NCBI taxonomic terms, and Pfam family identifiers.
+ProGen (Madani et al., *Nat. Biotechnol.* 2023) is a 1.2B-parameter decoder transformer, 36 layers with 8 self-attention heads per layer, trained on ~280 million sequences from over 19,000 Pfam families drawn from UniParc, UniProtKB, Pfam and NCBI taxonomy. Conditioning is by control tags prepended to the sequence: ~1,100 keyword terms largely derived from Gene Ontology, ~100,000 NCBI taxonomic terms, and Pfam family identifiers.
 
 Prepending tags rather than fine-tuning per family is the architectural choice that matters. Conditioning becomes a prompt, multiple tags compose — a Pfam family plus a taxon plus a function keyword — and new conditioning combinations require no retraining. The cost is that the model can only be conditioned on vocabulary it saw in training, and the vocabulary is family- and keyword-level, not reaction-level (Ch. 131).
 
@@ -27,9 +27,9 @@ The shape of this result generalises. At 40-90% identity, generated sequences ma
 
 ## ProtGPT2 and ProGen2
 
-ProtGPT2 applies the GPT-2 architecture at 738M parameters to UniRef50, generating sequences with amino-acid propensities, disorder content and predicted structural properties resembling natural proteins, and occupying regions of sequence space distinct from known families. Its validation is computational rather than experimental, which is the main distinction from ProGen.
+ProtGPT2 (Ferruz et al., *Nat. Commun.* 2022) applies the GPT-2 architecture at 738M parameters to UniRef50, generating sequences with amino-acid propensities, disorder content and predicted structural properties resembling natural proteins, and occupying regions of sequence space distinct from known families. Its validation is computational rather than experimental, which is the main distinction from ProGen.
 
-ProGen2 scales the ProGen recipe to 6.4B parameters and reports that model likelihood alone is a weaker fitness predictor than expected, with calibration against measured fitness improving when the training distribution is matched to the application — the protein-side version of Ch. 125's finding that perplexity and downstream capability diverge.
+ProGen2 (Nijkamp et al., *Cell Syst.* 2023) scales the ProGen recipe to 6.4B parameters and reports that model likelihood alone is a weaker fitness predictor than expected, with calibration against measured fitness improving when the training distribution is matched to the application — the protein-side version of Ch. 125's finding that perplexity and downstream capability diverge.
 
 ## Sampling
 

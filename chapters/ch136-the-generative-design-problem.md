@@ -12,7 +12,7 @@ Protein function is not a property a generative model can be asked for directly.
 
 **Oracle objective.** A differentiable or queryable model whose output is to be maximised: predicted binding affinity, predicted activity, predicted accessibility. Flexible and the most prone to reward hacking (Ch. 143).
 
-**Natural-language.** A prose description of the desired structure or function, with the model mapping text to design constraints. This removes the need for a task-specific input representation per design problem, at the cost of a specification whose precision is bounded by the text.
+**Natural-language.** A prose description of the desired structure or function (arXiv:2610.13917), with the model mapping text to design constraints. This removes the need for a task-specific input representation per design problem, at the cost of a specification whose precision is bounded by the text.
 
 The practical hierarchy is that geometric specifications produce the highest wet-lab success rates and require the most prior knowledge, since someone must know which atoms in which arrangement produce the chemistry. Oracle objectives require the least prior knowledge and produce the most failures.
 
@@ -26,7 +26,7 @@ Essentially every current pipeline has the same three-stage shape.
 
 The filter is doing most of the work. Generators produce backbones that are frequently not designable — no sequence folds to them — and inverse folding produces sequences that frequently do not fold to the intended backbone. The filter's pass rate is typically a few percent, so the pipeline is a rejection sampler whose acceptance probability sets the compute cost.
 
-The standard in-silico success criterion, established by RFdiffusion and used with minor variations throughout, is: a single-sequence AlphaFold2 prediction with predicted aligned error below 5, within 2 Å backbone RMSD of the design model globally, and within 1 Å on any scaffolded motif. For active-site scaffolding the criterion is tightened to catalytic-residue heavy-atom RMSD below 1.5 Å after backbone alignment, plus absence of ligand clashes under 1.5 Å.
+The standard in-silico success criterion, established by RFdiffusion (Watson et al., *Nature* 2023) and used with minor variations throughout, is: a single-sequence AlphaFold2 prediction with predicted aligned error below 5, within 2 Å backbone RMSD of the design model globally, and within 1 Å on any scaffolded motif. For active-site scaffolding the criterion is tightened to catalytic-residue heavy-atom RMSD below 1.5 Å after backbone alignment, plus absence of ligand clashes under 1.5 Å (RFdiffusion2, bioRxiv 2025.04.09.648075).
 
 ```python
 # The self-consistency filter. scRMSD and pLDDT/pAE thresholds are the entire
@@ -80,7 +80,7 @@ A full campaign applies filters in increasing order of cost:
 1. Self-consistency refolding (ESMFold for throughput, AlphaFold2 for the shortlist).
 2. Confidence metrics: pLDDT, pAE, ipTM for interfaces (Ch. 129).
 3. Interface metrics: buried surface area, shape complementarity, hydrogen-bond satisfaction, unsatisfied buried polars.
-4. Predicted binding affinity (Boltz-2's affinity module, Ch. 130).
+4. Predicted binding affinity (Boltz-2's affinity module, bioRxiv 2025.06.14.659707; Ch. 130).
 5. Developability and liability screens (Ch. 133).
 6. Novelty and hazard screening against sequence and structure databases (Ch. 134).
 7. Physics: minimisation, MD stability, free-energy calculation on the final few.
@@ -89,7 +89,7 @@ The circularity problem is that stages 1-4 are models trained on the PDB, and so
 
 Three mitigations are available and all are partial.
 
-**Architectural independence.** Filter with a predictor whose architecture and training differ from the generator's — ESMFold (single-sequence pLM trunk) against RFdiffusion (RoseTTAFold-derived), or a co-folding model from a different lineage (Ch. 130). Model-disagreement estimates across co-folding models show these error modes are genuinely partially independent.
+**Architectural independence.** Filter with a predictor whose architecture and training differ from the generator's — ESMFold (single-sequence pLM trunk) against RFdiffusion (RoseTTAFold-derived), or a co-folding model from a different lineage (Ch. 130). Model-disagreement estimates across co-folding models (arXiv:2609.15552) show these error modes are genuinely partially independent.
 
 **Physics.** Molecular dynamics stability and free-energy calculations (Ch. 206, Ch. 231) share no training data with any of the learned models. They are expensive and apply only to the shortlist, which is the right place for them.
 
@@ -97,12 +97,12 @@ Three mitigations are available and all are partial.
 
 ## Diversity
 
-A set of designs that all pass the filter and are all near-identical is one design tested many times. Campaign design therefore requires an explicit diversity objective, measured by pairwise TM-score or RMSD within the set, by clustering at a structural threshold, or by the Vendi score, which BoltzGen uses to compare design diversity against RFdiffusion and RFdiffusionAA across 110 targets at matched refolding quality.
+A set of designs that all pass the filter and are all near-identical is one design tested many times. Campaign design therefore requires an explicit diversity objective, measured by pairwise TM-score or RMSD within the set, by clustering at a structural threshold, or by the Vendi score, which BoltzGen (bioRxiv 2025.11.20.689494) uses to compare design diversity against RFdiffusion and RFdiffusionAA across 110 targets at matched refolding quality.
 
 Diversity matters because the filters are correlated with each other and partially wrong. If the failure mode is shared across a structurally homogeneous design set, all of them fail together; a diverse set hedges against a filter being wrong in one region of design space. In practice this means generating from many distinct backbones at low sampling temperature rather than many sequences from one backbone at high temperature (Ch. 132).
 
 ## Cost
 
-A pipeline's cost is dominated by whichever stage has the lowest pass rate upstream of the most expensive stage. For a 200-residue BoltzGen design the reported per-design times are ~6 s generation, ~1 s inverse folding, ~36 s refolding, ~17 s affinity prediction, ~2 s analysis — so refolding dominates, and any filter applied before refolding that removes candidates cheaply pays for itself. RFdiffusion's 200-step default can be cut to ~50-75 steps with retained success rates, and reducing injected noise raises success at the cost of diversity; RFdiffusion3 reports one-tenth the computational cost of its predecessors. Reinforcement post-training of all-atom generators is expensive precisely because long denoising trajectories must be rolled out, which is what search-augmented post-training methods attack.
+A pipeline's cost is dominated by whichever stage has the lowest pass rate upstream of the most expensive stage. For a 200-residue BoltzGen design the reported per-design times are ~6 s generation, ~1 s inverse folding, ~36 s refolding, ~17 s affinity prediction, ~2 s analysis — so refolding dominates, and any filter applied before refolding that removes candidates cheaply pays for itself. RFdiffusion's 200-step default can be cut to ~50-75 steps with retained success rates, and reducing injected noise raises success at the cost of diversity; RFdiffusion3 (Butcher et al., bioRxiv 2025.09.18.676967) reports one-tenth the computational cost of its predecessors. Reinforcement post-training of all-atom generators is expensive precisely because long denoising trajectories must be rolled out, which is what search-augmented post-training methods attack (arXiv:2612.33788).
 
 The structural consequence is that campaign design is a compute-allocation problem: generate broadly and filter cheaply first, or generate narrowly with a better-conditioned model and filter expensively. The second is currently winning, because conditioning has improved faster than filtering.

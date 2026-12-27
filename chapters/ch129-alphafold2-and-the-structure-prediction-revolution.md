@@ -2,7 +2,7 @@
 
 ## The problem and the input
 
-Given an amino acid sequence, predict the 3D coordinates of every atom. AlphaFold2's inputs are the sequence, a multiple sequence alignment of its homologs (Ch. 128), and optionally structural templates from the PDB. Its output is all-atom coordinates with per-residue and per-residue-pair confidence estimates.
+AlphaFold2 (Jumper et al., *Nature* 2021) is the reference system for this chapter. Given an amino acid sequence, predict the 3D coordinates of every atom. AlphaFold2's inputs are the sequence, a multiple sequence alignment of its homologs (Ch. 128), and optionally structural templates from the PDB. Its output is all-atom coordinates with per-residue and per-residue-pair confidence estimates.
 
 Two representations are maintained throughout and exchange information at every layer. The **MSA representation** is $(N_{\mathrm{seq}}, N_{\mathrm{res}}, c_m)$ — one embedding per sequence per position. The **pair representation** is $(N_{\mathrm{res}}, N_{\mathrm{res}}, c_z)$ — one embedding per residue pair, which is where geometry lives. Every architectural element exists to move information between them or to enforce geometric consistency within the pair representation.
 
@@ -95,4 +95,4 @@ AlphaFold2 reached experimental accuracy for the median single-domain protein at
 
 ## Interpretability
 
-Sparse autoencoders applied to ESMFold's trunk track the internal progression from sequence to structure and find features corresponding to folding-relevant intermediates, validated by intervention. This line of work matters for a practical reason beyond mechanism: a structure predictor used as a design oracle can be reward-hacked (Ch. 143), and understanding which internal features drive a confidence score is the route to detecting when a design has exploited them rather than satisfied the physics.
+Sparse autoencoders applied to ESMFold's trunk (arXiv:2610.36226) track the internal progression from sequence to structure and find features corresponding to folding-relevant intermediates, validated by intervention. This line of work matters for a practical reason beyond mechanism: a structure predictor used as a design oracle can be reward-hacked (Ch. 143), and understanding which internal features drive a confidence score is the route to detecting when a design has exploited them rather than satisfied the physics.

@@ -16,7 +16,7 @@ The p53-MDM2 result from the same work illustrates the easier sub-problem: scaff
 
 ## Hallucination through a structure predictor: BindCraft
 
-BindCraft takes the other route. Instead of a generative model trained on complexes, it backpropagates through AlphaFold2-multimer (all five weight sets) to optimise a binder sequence directly, with losses on AF2 confidence, intra- and intermolecular contacts, helical content and radius of gyration. A negative-helicity loss option reduces purely helical designs and can produce $\beta$-sheet binders at lower in-silico success. The complex is re-predicted at every iteration, so target and binder both move — unlike fixed-backbone diffusion conditioning, which holds the target rigid. MPNN_sol then redesigns the binder's core and surface while preserving the interface, improving expression, and designs are re-predicted with AF2 monomer and filtered on AF2 confidence plus Rosetta physics scores.
+BindCraft (Pacesa et al., *Nature* 2025, bioRxiv 2024.09.30.615802) takes the other route. Instead of a generative model trained on complexes, it backpropagates through AlphaFold2-multimer (all five weight sets) to optimise a binder sequence directly, with losses on AF2 confidence, intra- and intermolecular contacts, helical content and radius of gyration. A negative-helicity loss option reduces purely helical designs and can produce $\beta$-sheet binders at lower in-silico success. The complex is re-predicted at every iteration, so target and binder both move — unlike fixed-backbone diffusion conditioning, which holds the target rigid. MPNN_sol then redesigns the binder's core and surface while preserving the interface, improving expression, and designs are re-predicted with AF2 monomer and filtered on AF2 confidence plus Rosetta physics scores.
 
 Reported experimental results across 12 targets:
 
@@ -41,7 +41,7 @@ The authors' own caveats are the important part: current in-silico metrics do no
 
 ## Universal binder design: BoltzGen
 
-BoltzGen is an all-atom generative model unifying design and structure prediction in one network, which also reaches state-of-the-art folding performance. Each designed residue is represented with 14 atoms, with auxiliary-atom geometry encoding amino-acid identity, so residue identity and all-atom structure are generated together in a continuous representation. A design specification language sets binding-site labels, structural constraints, secondary structure and covalent bonds.
+BoltzGen (bioRxiv 2025.11.20.689494) is an all-atom generative model unifying design and structure prediction in one network, which also reaches state-of-the-art folding performance. Each designed residue is represented with 14 atoms, with auxiliary-atom geometry encoding amino-acid identity, so residue identity and all-atom structure are generated together in a continuous representation. A design specification language sets binding-site labels, structural constraints, secondary structure and covalent bonds.
 
 Target modalities span nanobodies, mini-proteins, disulfide-bonded peptides, disordered protein regions and small molecules. Per-design times for a 200-residue case: ~6 s design, ~1 s inverse folding, ~36 s refolding, ~17 s affinity prediction, ~2 s analysis — the post-generation pipeline (redesign, refolding, affinity prediction, analysis, ranking, filtering, diversity selection) dominating cost.
 
@@ -104,7 +104,7 @@ Combining individually-favourable mutations is where this fails, for the reason 
 
 Nanomolar-to-picomolar binders now come from iterating design, measurement and retraining rather than from a single generative pass. One round yields binders in the 10 nM-1 µM range; measuring a few hundred of them gives a target-specific dataset; a fitness model fitted to that data (Ch. 135) proposes the next library; two or three rounds reach picomolar. This is the esmGFP pattern (Ch. 131) and the ProGen pattern (Ch. 140) applied to affinity, and Ch. 442 covers the automation.
 
-The seeding problem for hard targets — polar, solvent-exposed epitopes and small flexible ligands, where surface-complementarity design fails because the surface is hydrated and mobile — is addressed by latent generative search and by reusable molecular-surface seed platforms. For these targets the limitation is not the generator but the premise that a rigid complementary surface exists to design against.
+The seeding problem for hard targets — polar, solvent-exposed epitopes and small flexible ligands, where surface-complementarity design fails because the surface is hydrated and mobile — is addressed by latent generative search (bioRxiv 10.64898/2026.09.12.751118) and by reusable molecular-surface seed platforms (BindSeed, arXiv:2612.31412). For these targets the limitation is not the generator but the premise that a rigid complementary surface exists to design against.
 
 ## What is and is not solved
 

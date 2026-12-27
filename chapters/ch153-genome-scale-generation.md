@@ -16,7 +16,7 @@ A 70% Pfam-hit rate measures whether generated genes resemble known families. It
 
 The first generated genome shown to be functional is a bacteriophage, and the details of how it was constrained are as important as the outcome.
 
-**Models and fine-tuning.** Both Evo 1 (7B, 131K context) and Evo 2 (7B, 8K context) were supervised-fine-tuned on about 15,000 *Microviridae* genome sequences. Generation was prompted with the first 4-9 nucleotides of the $\Phi$X174 consensus start at sampling temperatures 0.7-0.9. The base models did not recall $\Phi$X174 at any prompt length, which is the memorisation control this claim requires (Ch. 122).
+**Models and fine-tuning** (bioRxiv 2025.09.12.675911). Both Evo 1 (7B, 131K context) and Evo 2 (7B, 8K context) were supervised-fine-tuned on about 15,000 *Microviridae* genome sequences. Generation was prompted with the first 4-9 nucleotides of the $\Phi$X174 consensus start at sampling temperatures 0.7-0.9. The base models did not recall $\Phi$X174 at any prompt length, which is the memorisation control this claim requires (Ch. 122).
 
 **Target.** $\Phi$X174, a lytic *Microviridae* phage of ~5.4 kb and 11 genes infecting *E. coli* C. The choice is deliberate: small enough to synthesise as one construct, well characterised, with a host restricted to a laboratory strain, and with overlapping reading frames that make the sequence constraint unusually tight.
 
@@ -43,11 +43,11 @@ After tropism filtering, 100% of Evo 1 and 53.8% of Evo 2 generations remained; 
 
 The other route to writing genomes is reduction and resynthesis rather than generation.
 
-**Minimal genomes.** JCVI-syn3.0, at 531 kb and 473 genes, is the smallest autonomously replicating genome, reached by iterative design-build-test reduction of *M. mycoides*. Of its 473 genes, 149 were of unknown function at publication — which is the point for this chapter: a genome was reduced to near-minimal without the reducers knowing what a third of the retained genes do, so a generative model trained on genomes cannot be expected to represent essentiality either.
+**Minimal genomes.** JCVI-syn3.0 (Hutchison et al., *Science* 2016), at 531 kb and 473 genes, is the smallest autonomously replicating genome, reached by iterative design-build-test reduction of *M. mycoides*. Of its 473 genes, 149 were of unknown function at publication — which is the point for this chapter: a genome was reduced to near-minimal without the reducers knowing what a third of the retained genes do, so a generative model trained on genomes cannot be expected to represent essentiality either.
 
-**Yeast Sc2.0** resynthesised all 16 *S. cerevisiae* chromosomes with designed changes: removal of transposons and introns, relocation of tRNA genes to a separate neochromosome, PCRTags for distinguishing synthetic from native DNA, and loxPsym sites enabling SCRaMbLE-induced rearrangement. The scale is $\sim$12 Mb and the work took over a decade, which bounds how quickly any generated eukaryotic genome could be tested.
+**Yeast Sc2.0** (Zhao et al., *Cell* 2023, and companion papers) resynthesised all 16 *S. cerevisiae* chromosomes with designed changes: removal of transposons and introns, relocation of tRNA genes to a separate neochromosome, PCRTags for distinguishing synthetic from native DNA, and loxPsym sites enabling SCRaMbLE-induced rearrangement. The scale is $\sim$12 Mb and the work took over a decade, which bounds how quickly any generated eukaryotic genome could be tested.
 
-**Recoded genomes.** *E. coli* Syn61 compresses the genetic code by removing codons genome-wide, freeing codons for non-canonical amino acids and conferring resistance to phages that depend on the removed tRNAs — a case where the design objective was achieved by systematic substitution rather than by generation (Ch. 340).
+**Recoded genomes.** *E. coli* Syn61 (Fredens et al., *Nature* 2019; Robertson et al., *Science* 2021) compresses the genetic code by removing codons genome-wide, freeing codons for non-canonical amino acids and conferring resistance to phages that depend on the removed tRNAs — a case where the design objective was achieved by systematic substitution rather than by generation (Ch. 340).
 
 The synthesis constraint is binding in all of these. Assembling $10^5$-$10^7$ bp requires hierarchical assembly of synthesised fragments, and every fragment is subject to the constraints of Ch. 145: repeats defeat assembly, extreme GC windows fail synthesis, and 17 of 285 phage genomes failed high-complexity synthesis outright at only 5.4 kb. A generated genome with the statistical properties of a natural genome will contain repeats, because natural genomes do.
 

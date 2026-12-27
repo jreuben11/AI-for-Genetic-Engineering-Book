@@ -18,7 +18,7 @@ The last is the one most often failed, and it is the subject of most of this cha
 
 **Likelihood.** The probability of the sequence under a generative model not used in the design. Reported as per-nucleotide log-likelihood or perplexity, compared against the distribution for natural sequence of the same class. A generated element whose likelihood is far below the natural range is unlikely to behave as a natural element does; one far *above* the natural range is typically a low-complexity or repetitive sequence that the model finds easy, not a better element.
 
-**Motif distribution divergence.** Scan with a motif database (JASPAR, HOCOMOCO) and compare the motif-frequency distribution to held-out natural sequence by Jensen-Shannon divergence. The essential control is the natural train-versus-test divergence as the floor: DNA-Diffusion reports 0.101 for generated-versus-test against 0.048 for train-versus-test (Ch. 150), which makes the number interpretable in a way that 0.101 alone would not.
+**Motif distribution divergence.** Scan with a motif database (JASPAR, HOCOMOCO) and compare the motif-frequency distribution to held-out natural sequence by Jensen-Shannon divergence. The essential control is the natural train-versus-test divergence as the floor: DNA-Diffusion reports 0.101 for generated-versus-test against 0.048 for train-versus-test (bioRxiv 2024.02.01.578352; Ch. 150), which makes the number interpretable in a way that 0.101 alone would not.
 
 **$k$-mer statistics.** Given that $k$-mer composition alone is competitive with foundation models on most genomic classification tasks (Ch. 122), $k$-mer divergence against natural sequence is both a cheap plausibility check and a check on whether an oracle's favourable prediction is explained by composition.
 
@@ -63,7 +63,7 @@ def complexity(seq: str):
 
 ## Novelty
 
-**Novelty must be measured by alignment, not by likelihood.** A memorised training sequence has high likelihood by construction, so any likelihood-based novelty metric scores memorisation as excellent. Training-data extraction from genomic language models has been demonstrated directly through the generation interface (Ch. 122), so this is a live failure mode rather than a theoretical one.
+**Novelty must be measured by alignment, not by likelihood.** A memorised training sequence has high likelihood by construction, so any likelihood-based novelty metric scores memorisation as excellent. Training-data extraction from genomic language models has been demonstrated directly through the generation interface (arXiv:2610.15396; Ch. 122), so this is a live failure mode rather than a theoretical one.
 
 The procedure: align every generated sequence against the training corpus and report the identity and alignment-length distribution, with natural held-out sequence as the comparator. DNA-Diffusion's numbers are the model — mean alignment length 23.4 bp for generated against 48.8 bp for endogenous test sequences, with only 111 of 300,000 generated sequences exceeding 40 bp of overlap. The phage campaign's equivalent control was showing that the base models did not recall $\Phi$X174 at any prompt length, and reporting that mutations in 13 of 16 functional genomes could not be traced to any known natural sequence (Ch. 153).
 

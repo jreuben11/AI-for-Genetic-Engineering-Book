@@ -8,7 +8,7 @@ The problem is better posed than folding. Many sequences fold to the same backbo
 
 ## ProteinMPNN
 
-A message-passing neural network with 3 encoder layers, 3 decoder layers and 128 hidden dimensions, operating on a graph of residues connected to their 32-48 nearest C$\alpha$ neighbours — performance saturates in that range.
+ProteinMPNN (Dauparas et al., *Science* 2022) is a message-passing neural network with 3 encoder layers, 3 decoder layers and 128 hidden dimensions, operating on a graph of residues connected to their 32-48 nearest C$\alpha$ neighbours — performance saturates in that range.
 
 **Features.** Interatomic distances between N, C$\alpha$, C, O and a **virtual C$\beta$** placed from the other backbone atoms by ideal geometry. The virtual C$\beta$ is the single most consequential feature choice: it points in the direction the side chain will go, so the network reasons about where a residue's bulk must fit without needing a side chain to exist. Replacing earlier C$\alpha$-only distances, frame orientations and dihedrals with this distance set raised native sequence recovery from 41.2% to 49.0% in the published ablation. Multi-chain inputs add relative positional encoding capped at $\pm$32 residues plus a binary same-chain/different-chain indicator.
 
@@ -26,7 +26,7 @@ The 27-fold yield improvement is the number that matters. The backbones were unc
 
 ## LigandMPNN
 
-ProteinMPNN sees only protein backbone atoms, so a residue lining a binding pocket is designed as though the pocket were empty — which produces a well-packed protein core where a ligand should be. LigandMPNN adds non-protein context: small molecules, nucleotides, metals and other non-protein atoms.
+ProteinMPNN sees only protein backbone atoms, so a residue lining a binding pocket is designed as though the pocket were empty — which produces a well-packed protein core where a ligand should be. LigandMPNN (Dauparas et al., *Nat. Methods* 2025) adds non-protein context: small molecules, nucleotides, metals and other non-protein atoms.
 
 **Encoding.** Ligand atoms are graph nodes initialised with one-hot chemical element types, with edges carrying interatomic distances. Each residue attends to its 25 closest ligand atoms measured from the virtual C$\beta$. Protein-ligand edges encode distances between backbone atoms (N, C$\alpha$, C, O, C$\beta$) and ligand atoms. Two protein-ligand encoder blocks first update the ligand graph, then pass information into the protein graph, with ligand influence limited to roughly 10 Å. Element identity alone, without bond topology or partial charges, is a deliberately thin chemical representation — enough to distinguish a metal from a carbon, not enough to reason about hydrogen-bond donors and acceptors, which is where its accuracy limit sits.
 
@@ -52,7 +52,7 @@ The authors' stated caution — be careful with ligands containing elements rare
 
 ## ESM-IF
 
-ESM-IF takes the data-scarcity problem head on. The PDB holds ~$10^5$ structures; ESM-IF trains on ~12 million AlphaFold2-predicted structures for UniRef50 sequences, a hundredfold larger structural corpus obtained by accepting predicted rather than experimental geometry. The architecture is a geometric vector perceptron GNN encoder feeding a sequence-to-sequence transformer, with native recovery around 51%, comparable to ProteinMPNN's 52.4% on a different evaluation set.
+ESM-IF (Hsu et al., ICML 2022) takes the data-scarcity problem head on. The PDB holds ~$10^5$ structures; ESM-IF trains on ~12 million AlphaFold2-predicted structures for UniRef50 sequences, a hundredfold larger structural corpus obtained by accepting predicted rather than experimental geometry. The architecture is a geometric vector perceptron GNN encoder feeding a sequence-to-sequence transformer, with native recovery around 51%, comparable to ProteinMPNN's 52.4% on a different evaluation set.
 
 The lesson is the same as AlphaFold2's self-distillation and Boltz-2's distillation (Ch. 129, Ch. 130): where structural data are the bottleneck, high-confidence predicted structures are a usable substitute, and the resulting model is robust to the kind of imperfect geometry that designed backbones have — for the straightforward reason that its training set consisted of imperfect geometry.
 
@@ -93,4 +93,4 @@ Sampling temperature sets the quality-diversity trade-off. Temperature 0.1 gives
 
 ## Current directions
 
-Several limitations of the MPNN formulation are under active attack. Autoregressive decoding over $L$ positions takes $O(L)$ sequential steps, which assignment flow matching and Dirichlet flow matching (Ch. 139) replace with a fixed number of parallel refinement steps. The sparse $k$-nearest-neighbour ligand graph discards geometry that a dense pair encoder retains, which is UMA-Inverse's argument for distogram-supervised dense pair encoding. Complexes need joint reasoning over all components, which ComplexMPNN targets. Designing for a conformational *population* rather than a single structure — necessary for antibodies and GPCRs — is Ensemble-IF's objective. And evolutionary priors can be combined with structural ones, which is SymFold's approach and the inverse-folding analogue of Ch. 128's conclusion that alignments and learned priors are complements rather than substitutes.
+Several limitations of the MPNN formulation are under active attack. Autoregressive decoding over $L$ positions takes $O(L)$ sequential steps, which assignment flow matching (arXiv:2612.22708) and Dirichlet flow matching (Ch. 139) replace with a fixed number of parallel refinement steps. The sparse $k$-nearest-neighbour ligand graph discards geometry that a dense pair encoder retains, which is UMA-Inverse's argument for distogram-supervised dense pair encoding (arXiv:2607.07866). Complexes need joint reasoning over all components, which ComplexMPNN targets (arXiv:2612.27676). Designing for a conformational *population* rather than a single structure — necessary for antibodies and GPCRs — is Ensemble-IF's objective (arXiv:2612.08313). And evolutionary priors can be combined with structural ones, which is SymFold's approach (arXiv:2609.01353) and the inverse-folding analogue of Ch. 128's conclusion that alignments and learned priors are complements rather than substitutes.

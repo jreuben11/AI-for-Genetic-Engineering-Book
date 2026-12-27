@@ -12,7 +12,7 @@ A convolution with a filter as long as the sequence has the same receptive field
 
 $$(h * u)[t] = \sum_{\tau} h[\tau] u[t - \tau] = \mathcal{F}^{-1}\left(\mathcal{F}(h) \odot \mathcal{F}(u)\right)[t]$$
 
-The difficulty is parameterising a filter of length $10^6$ without $10^6$ parameters per channel. Hyena generates the filter implicitly from a small feedforward network evaluated on positional encodings, $h[\tau] = \mathrm{FFN}(\gamma(\tau)) \cdot \mathrm{decay}(\tau)$, with an explicit exponential decay window that makes the filter smooth and localises it. Expressivity lost to the fixed filter is recovered by multiplicative gating: the Hyena operator interleaves implicit long convolutions with element-wise products of input-dependent projections, giving a data-controlled operator that, stacked, approximates the content-based routing attention performs.
+The difficulty is parameterising a filter of length $10^6$ without $10^6$ parameters per channel. Hyena (Poli et al., ICML 2023) generates the filter implicitly from a small feedforward network evaluated on positional encodings, $h[\tau] = \mathrm{FFN}(\gamma(\tau)) \cdot \mathrm{decay}(\tau)$, with an explicit exponential decay window that makes the filter smooth and localises it. Expressivity lost to the fixed filter is recovered by multiplicative gating: the Hyena operator interleaves implicit long convolutions with element-wise products of input-dependent projections, giving a data-controlled operator that, stacked, approximates the content-based routing attention performs.
 
 ```python
 import jax, jax.numpy as jnp
@@ -42,7 +42,7 @@ def hyena_operator(params, u, order=2):
     return x @ params["out"]
 ```
 
-HyenaDNA applied this to the human reference at single-nucleotide resolution with contexts to 1 Mb, $500\times$ longer than the then-standard transformer gLM, at a fraction of the cost per token. Its weakness is the mirror of its strength: a fixed smooth filter is poorly suited to sharp, position-specific motifs, and HyenaDNA's comparative advantage is largest on long-range tasks and smallest on short-range ones such as splice-site detection.
+HyenaDNA (Nguyen et al., NeurIPS 2023) applied this to the human reference at single-nucleotide resolution with contexts to 1 Mb, $500\times$ longer than the then-standard transformer gLM, at a fraction of the cost per token. Its weakness is the mirror of its strength: a fixed smooth filter is poorly suited to sharp, position-specific motifs, and HyenaDNA's comparative advantage is largest on long-range tasks and smallest on short-range ones such as splice-site detection.
 
 ## Selective state-space models
 
@@ -52,7 +52,7 @@ $$h_t = \bar{A} h_{t-1} + \bar{B} x_t, \qquad y_t = C h_t + D x_t$$
 
 with $\bar{A}, \bar{B}$ obtained by discretising a continuous system at step size $\Delta$. With $A$ time-invariant, the recurrence is a convolution and trains in $O(L \log L)$ through the FFT; this is S4, whose HiPPO initialisation of $A$ gives the state a principled memory of the input's history.
 
-Mamba makes $\Delta$, $B$ and $C$ functions of the input. Selectivity lets the model decide, per position, whether to write a token into state or ignore it — the functional equivalent of attention deciding what to attend to. The cost is that the recurrence is no longer a convolution, so Mamba uses a hardware-aware parallel scan that keeps the state in SRAM and never materialises $h$ in HBM, recovering $O(L)$ training with high arithmetic intensity.
+Mamba (Gu & Dao, COLM 2024) makes $\Delta$, $B$ and $C$ functions of the input. Selectivity lets the model decide, per position, whether to write a token into state or ignore it — the functional equivalent of attention deciding what to attend to. The cost is that the recurrence is no longer a convolution, so Mamba uses a hardware-aware parallel scan that keeps the state in SRAM and never materialises $h$ in HBM, recovering $O(L)$ training with high arithmetic intensity.
 
 For genomics selectivity is the right inductive bias. Most of a megabase is repeat and spacer that a model should pass through without consuming state; a handful of positions — a motif, a splice junction, a start codon — should be written and retained. A time-invariant filter cannot make that distinction and a selective one can.
 
@@ -64,7 +64,7 @@ Both strands of DNA carry the same information, so a model's output should trans
 2. **Post-hoc conjoining.** Run the model on $x$ and $\bar{x}$ and average the outputs. Exactly invariant for sequence-level scores, still $2\times$ inference.
 3. **Equivariant parameterisation.** Build the symmetry into the weights, so one forward pass is exactly equivariant.
 
-Caduceus implements the third. Its MambaDNA block splits the channel dimension in half, reverse-complements one half, passes both halves through *the same* Mamba parameters, reverse-complements the second branch's output back, and concatenates along channels. Because the shared parameters see each strand's representation, the composed operator is provably RC-equivariant (the paper's Theorem 4.1) without doubling the channel dimension. Bi-directionality comes from BiMamba, which runs Mamba forward and on a length-reversed copy, flips the reversed output back and adds the two, sharing in- and out-projection weights so the parameter count does not double and the saving can be spent on depth.
+Caduceus (Schiff et al., ICML 2024, arXiv:2403.03234) implements the third. Its MambaDNA block splits the channel dimension in half, reverse-complements one half, passes both halves through *the same* Mamba parameters, reverse-complements the second branch's output back, and concatenates along channels. Because the shared parameters see each strand's representation, the composed operator is provably RC-equivariant (the paper's Theorem 4.1) without doubling the channel dimension. Bi-directionality comes from BiMamba, which runs Mamba forward and on a length-reversed copy, flips the reversed output back and adds the two, sharing in- and out-projection weights so the parameter count does not double and the saving can be spent on depth.
 
 Two variants result. **Caduceus-PS** (parameter sharing) stacks MambaDNA blocks with an RC-equivariant embedding and LM head and is pretrained with masked LM and no RC augmentation; downstream, the split hidden states are averaged for RC invariance. **Caduceus-Ph** (post-hoc conjoining) stacks BiMamba blocks, pretrains with masked LM plus RC augmentation, and averages the outputs over $x$ and $\bar{x}$ at inference.
 
@@ -76,7 +76,7 @@ Equivariance is therefore not a tidiness argument. Halving the function class th
 
 No single operator is best at every range. Attention performs exact content-based retrieval but is quadratic. Long convolutions and SSMs are subquadratic but compress history into fixed-size state, so exact recall of a specific distant token degrades. The resolution is to stripe them: most layers subquadratic, a minority attention.
 
-StripedHyena interleaved Hyena operators with a minority of rotary attention layers. StripedHyena 2, the backbone of Evo 2 (Ch. 119), is a convolutional multi-hybrid combining three input-dependent convolution operators with self-attention in a striped layout:
+StripedHyena interleaved Hyena operators with a minority of rotary attention layers. StripedHyena 2, the backbone of Evo 2 (Brixi et al., 2025, bioRxiv 2025.02.18.638918; Ch. 119), is a convolutional multi-hybrid combining three input-dependent convolution operators with self-attention in a striped layout:
 
 - **Hyena-SE** (short explicit), inner filter length 7 — motif-scale, parameterised explicitly;
 - **Hyena-MR** (medium regularised), inner filter length 128 — nucleosome- and exon-scale;
@@ -87,7 +87,7 @@ GELU appears only in the first layer. The design maps operator receptive field o
 
 ## Length extrapolation
 
-A property of SSM and long-convolution stacks with no attention analogue: they generalise to sequences far longer than those seen in training. Benchmarking Caduceus and Hawk against a 50M-parameter transformer on long-range genomics tasks, state-space models handled contexts 10-100$\times$ longer than their training length without further training and processed 1M-token sequences on a single GPU, while the transformer baseline could not extrapolate past its training length at all. The mechanism is that a recurrence has no position-indexed parameters to run out of — the state update is the same at $t = 10^3$ and $t = 10^6$ — whereas attention with learned or interpolated positional embeddings is calibrated to a specific range. ALiBi and rotary with base-frequency scaling mitigate this for transformers but do not eliminate it; Evo 2's context extension still required an explicit midtraining stage with rotary base-frequency increases and positional interpolation at each context doubling (Ch. 119).
+A property of SSM and long-convolution stacks with no attention analogue: they generalise to sequences far longer than those seen in training. Benchmarking Caduceus and Hawk against a 50M-parameter transformer on long-range genomics tasks (arXiv:2504.06304), state-space models handled contexts 10-100$\times$ longer than their training length without further training and processed 1M-token sequences on a single GPU, while the transformer baseline could not extrapolate past its training length at all. The mechanism is that a recurrence has no position-indexed parameters to run out of — the state update is the same at $t = 10^3$ and $t = 10^6$ — whereas attention with learned or interpolated positional embeddings is calibrated to a specific range. ALiBi and rotary with base-frequency scaling mitigate this for transformers but do not eliminate it; Evo 2's context extension still required an explicit midtraining stage with rotary base-frequency increases and positional interpolation at each context doubling (Ch. 119).
 
 For practice: an SSM-based gLM pretrained at 131K can be applied to a 1 Mb locus with a quality penalty but without retraining, which is operationally useful when the alternative is training a new model.
 

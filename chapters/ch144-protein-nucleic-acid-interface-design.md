@@ -1,4 +1,4 @@
-# Chapter 144 - Protein-Nucleic Acid Interface Design
+# Chapter 144 - Protein–Nucleic Acid Interface Design
 
 ## Why this interface is harder
 
@@ -10,7 +10,7 @@ Affinity and specificity also come from different sources: most of the affinity 
 
 ## Designed sequence-specific DNA-binding proteins
 
-The reference result designs small, sequence-specific DNA-binding proteins of about 50-65 residues — deliberately small, because the stated goal is readily deliverable DNA-binding domains for gene regulation and editing (Ch. 318, Ch. 420).
+The reference result (*Nat. Struct. Mol. Biol.* 2025, s41594-025-01669-4) designs small, sequence-specific DNA-binding proteins of about 50-65 residues — deliberately small, because the stated goal is readily deliverable DNA-binding domains for gene regulation and editing (Ch. 318, Ch. 420).
 
 **Method.** A library of ~26,000 small (<65 aa) helix-turn-helix scaffolds was assembled from metagenomic sequences with structures predicted by AlphaFold2. RIFdock, extended to protein-DNA interactions, docked these scaffolds onto target DNA so that side chains could contact major-groove bases while main-chain groups hydrogen-bonded to phosphates. Interfaces were designed with Rosetta or with LigandMPNN, whose DNA-atom context raises median sequence recovery near nucleotides from ~34% to 50.5% (Ch. 132), and loops were resampled by motif grafting and RoseTTAFold inpainting. DNA was modelled as ideal B-DNA of the target sequence, or taken from cocrystal structures. RFdiffusion was not used for the primary design — it built the linkers, homodimers and heterodimers that position multiple binding modules along DNA.
 
@@ -44,7 +44,7 @@ Designed compact DBPs are therefore competing in a solved-by-other-means space, 
 
 ## RNA-binding protein design
 
-Designing proteins that bind specific RNA sequences is harder still. RNA structure rather than sequence is often the recognition determinant, structures are poorly predicted (Ch. 123), RNA is conformationally heterogeneous, and the structural training data are sparse. All-atom co-folding models improve most on RNA and protein-DNA complexes (Boltz-2, Ch. 130), and RFdiffusion3's explicit all-atom representation handles nucleic acids directly (Ch. 138), but no campaign comparable to the DNA-binding work above has been reported.
+Designing proteins that bind specific RNA sequences is harder still. RNA structure rather than sequence is often the recognition determinant, structures are poorly predicted (Ch. 123), RNA is conformationally heterogeneous, and the structural training data are sparse. All-atom co-folding models improve most on RNA and protein-DNA complexes (Boltz-2, bioRxiv 2025.06.14.659707; Ch. 130), and RFdiffusion3's explicit all-atom representation handles nucleic acids directly (Ch. 138), but no campaign comparable to the DNA-binding work above has been reported.
 
 ## Evaluating a designed interface
 

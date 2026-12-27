@@ -10,7 +10,7 @@ A genetic circuit implements a computation or a dynamic behaviour from regulator
 
 **Oscillator.** The repressilator is three repressors in a cycle; the relaxation oscillator couples a positive and a negative feedback loop. Oscillation requires delay around the loop and sufficient nonlinearity, and period is set by protein degradation rates — which is why degradation tags are a primary design variable in oscillators.
 
-**Feedback controller.** Negative feedback reduces sensitivity to parameter variation and to resource competition. Integral feedback, realised by an antithetic motif in which two species annihilate each other, gives robust perfect adaptation — the output returns exactly to setpoint after a step disturbance, independent of parameter values, which is the strongest robustness guarantee available in this field.
+**Feedback controller.** Negative feedback reduces sensitivity to parameter variation and to resource competition. Integral feedback, realised by an antithetic motif (Briat et al., *Cell Syst.* 2016) in which two species annihilate each other, gives robust perfect adaptation — the output returns exactly to setpoint after a step disturbance, independent of parameter values, which is the strongest robustness guarantee available in this field.
 
 ```python
 import numpy as np
@@ -76,7 +76,7 @@ The engineering responses are insulation (ribozyme-based 5' UTR cleavage to a de
 
 Circuit design is a composition problem rather than a sequence-generation problem, so the methods differ from those in Ch. 149 and Ch. 150.
 
-**Part selection and property prediction.** Choosing from a library of characterised parts to meet a specification is combinatorial search over a discrete catalogue, with learned models supplying the part properties — promoter strength, RBS strength, repressor $K_d$ and Hill coefficient, terminator efficiency. The RBS Calculator's thermodynamic model is the longstanding example and remains competitive with learned alternatives because its mechanism is computable (Ch. 310).
+**Part selection and property prediction.** Choosing from a library of characterised parts to meet a specification is combinatorial search over a discrete catalogue, with learned models supplying the part properties — promoter strength, RBS strength, repressor $K_d$ and Hill coefficient, terminator efficiency. The RBS Calculator's thermodynamic model (Salis et al., *Nat. Biotechnol.* 2009) is the longstanding example and remains competitive with learned alternatives because its mechanism is computable (Ch. 310).
 
 **Part generation to specification.** Where the library lacks a part with the required strength, the methods of Ch. 149-151 generate one, which turns an infeasible composition into a feasible one. This is the main contribution of generative regulatory design to circuit engineering: not designing circuits, but filling gaps in the part catalogue.
 
@@ -84,7 +84,7 @@ Circuit design is a composition problem rather than a sequence-generation proble
 
 **Surrogate models for circuit behaviour.** Where the ODE model is expensive or the parameters are unknown, a learned surrogate from construct composition to measured dynamics replaces simulation in the design loop, at the cost of needing measured circuits to train on.
 
-**Automated design tools.** Cello compiles a Verilog specification into a DNA sequence by assigning characterised gates to a logic netlist and checking predicted signal levels against gate transfer functions. It is not a learned method, and it remains the reference for what systematic part characterisation plus constraint satisfaction achieves; learned components enter as improved transfer-function predictions and as generated parts when the assignment is infeasible.
+**Automated design tools.** Cello (Nielsen et al., *Science* 2016) compiles a Verilog specification into a DNA sequence by assigning characterised gates to a logic netlist and checking predicted signal levels against gate transfer functions. It is not a learned method, and it remains the reference for what systematic part characterisation plus constraint satisfaction achieves; learned components enter as improved transfer-function predictions and as generated parts when the assignment is infeasible.
 
 ## The design-build-test-learn loop for circuits
 
