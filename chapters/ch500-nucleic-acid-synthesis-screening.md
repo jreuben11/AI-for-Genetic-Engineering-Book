@@ -1,5 +1,11 @@
 # Chapter 500 - Nucleic Acid Synthesis Screening
 
+- [What screening does](#what-screening-does)
+- [The industry baseline](#the-industry-baseline)
+- [The U.S. policy sequence](#the-us-policy-sequence)
+- [What the policy covers and what it does not](#what-the-policy-covers-and-what-it-does-not)
+- [The computational contribution](#the-computational-contribution)
+
 A designed sequence is inert until someone synthesizes it. Commercial DNA synthesis is therefore the field's one natural chokepoint: a small number of providers convert digital sequences into physical material, and screening at that step applies to every design regardless of which model produced it or whether that model had safeguards. The entire architecture of biosecurity for computational biology rests on this observation, and on how much weight a voluntary commercial practice can bear.
 
 ## What screening does

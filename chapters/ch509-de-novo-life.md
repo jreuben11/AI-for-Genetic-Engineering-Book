@@ -1,5 +1,12 @@
 # Chapter 509 - De Novo Life
 
+- [Bottom-up construction](#bottom-up-construction)
+- [Synthetic genomes at eukaryotic scale](#synthetic-genomes-at-eukaryotic-scale)
+- [Expanded genetic codes](#expanded-genetic-codes)
+- [Xenobiology and orthogonality](#xenobiology-and-orthogonality)
+- [Mirror life](#mirror-life)
+- [What the frontier actually tests](#what-the-frontier-actually-tests)
+
 Two programmes approach life from opposite directions. Top-down minimization strips a natural genome to its essential set (Ch. 340); bottom-up construction assembles a self-replicating system from defined components. They are converging, and the convergence is where the computational questions become sharp: at both limits the system is small enough that its behaviour should be predictable, and the gap between "should be" and "is" is the measurement.
 
 ## Bottom-up construction

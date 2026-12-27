@@ -1,5 +1,10 @@
 # Chapter 501 - AI-Resilient Screening
 
+- [The demonstration](#the-demonstration)
+- [The disclosure process](#the-disclosure-process)
+- [From similarity to function](#from-similarity-to-function)
+- [The standing problem](#the-standing-problem)
+
 Identity-based screening (Ch. 500) asks whether an ordered sequence resembles a known sequence of concern. Generative protein design asks for a sequence that performs a given function, and function is not uniquely determined by sequence: natural protein families routinely span below 30% pairwise identity at conserved fold and activity (Ch. 14). A design tool that samples the functional neighbourhood of a protein therefore produces sequences that are, by construction, outside the similarity radius the screener was calibrated on. This is not an exploit; it is what the tools are for.
 
 ## The demonstration

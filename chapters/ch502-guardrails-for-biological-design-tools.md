@@ -1,5 +1,12 @@
 # Chapter 502 - Guardrails for Biological Design Tools
 
+- [Model-level mitigations](#model-level-mitigations)
+- [Structured access](#structured-access)
+- [The agentic layer](#the-agentic-layer)
+- [Orchestration-layer controls](#orchestration-layer-controls)
+- [Red-teaming biodesign pipelines](#red-teaming-biodesign-pipelines)
+- [What this layer can and cannot deliver](#what-this-layer-can-and-cannot-deliver)
+
 Screening (Ch. 500, Ch. 501) acts at the order form, after a design exists. The controls in this chapter act earlier: at the model, at the interface through which it is reached, and at the orchestration layer that chains models into agents. They are weaker than screening in one respect — they apply only where there is something to control, which excludes open-weight models — and stronger in another, since they see intent and sequence of actions rather than a single sequence.
 
 ## Model-level mitigations

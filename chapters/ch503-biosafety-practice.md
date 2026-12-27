@@ -1,5 +1,11 @@
 # Chapter 503 - Biosafety Practice
 
+- [Containment levels](#containment-levels)
+- [Institutional machinery](#institutional-machinery)
+- [The U.S. policy for stopping high-risk life sciences research](#the-us-policy-for-stopping-high-risk-life-sciences-research)
+- [Where computational contributors stand](#where-computational-contributors-stand)
+- [What containment does not reach](#what-containment-does-not-reach)
+
 Biosafety is the accident-prevention regime; biosecurity is the misuse-prevention regime. They share physical infrastructure and institutional machinery and answer to different threat models, and a computational contributor who designs a construct is inside both regimes whether or not they ever enter a laboratory.
 
 ## Containment levels

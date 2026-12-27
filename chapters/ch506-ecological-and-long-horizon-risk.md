@@ -1,5 +1,11 @@
 # Chapter 506 - Ecological and Long-Horizon Risk
 
+- [Released organisms](#released-organisms)
+- [Gene drives](#gene-drives)
+- [Biocontainment and kill switches](#biocontainment-and-kill-switches)
+- [Detection: observatories and wastewater](#detection-observatories-and-wastewater)
+- [Irreversibility as a design constraint](#irreversibility-as-a-design-constraint)
+
 Everything else in this Part concerns harms to people, bounded in time by the lifetime of a patient or the duration of a study. A self-propagating engineered organism is bounded by nothing comparable. Its population dynamics, not its designer, determine where it goes and how long it persists, and the relevant modelling question is not whether a release works but whether its consequences can be reversed.
 
 ## Released organisms

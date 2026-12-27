@@ -1,5 +1,10 @@
 # Chapter 504 - Heritable Editing and Human Enhancement
 
+- [The He Jiankui case](#the-he-jiankui-case)
+- [Where governance now stands](#where-governance-now-stands)
+- [Embryo selection on polygenic scores](#embryo-selection-on-polygenic-scores)
+- [The enhancement debate](#the-enhancement-debate)
+
 Somatic editing changes one person's cells; the edit dies with them. Heritable editing — of a gamete, a zygote or an early embryo — changes every cell of the resulting person and is transmitted to their descendants. The distinction carries the whole weight of the governance difference, and it is the reason the therapeutic programmes of Ch. 485 to Ch. 488 proceed under ordinary clinical regulation while heritable editing is prohibited or unregulated in most jurisdictions and endorsed in none.
 
 ## The He Jiankui case
