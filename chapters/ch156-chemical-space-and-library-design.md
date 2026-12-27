@@ -66,13 +66,7 @@ Filters are applied before scoring because they are cheap and because they encod
 
 For fragment screening, the **rule of three** (MW < 300, cLogP ≤ 3, HBD ≤ 3, HBA ≤ 3, rotatable bonds ≤ 3) sets the fragment regime (Ch. 171).
 
-Ligand efficiency metrics normalize potency by size and are used for triage rather than filtering:
-
-$$\mathrm{LE} = \frac{-\Delta G}{N_{\text{heavy}}} \approx \frac{1.37 \times \mathrm{pIC_{50}}}{N_{\text{heavy}}}\ \ (\text{kcal mol}^{-1}\text{ per heavy atom})$$
-
-$$\mathrm{LLE} = \mathrm{pIC_{50}} - \mathrm{cLogP}$$
-
-LE above ~0.3 and LLE above ~5 are conventional targets for a lead. Both inherit cLogP's unreliability and LE's denominator makes it structurally biased against large ligands even when size is required for the target.
+Ligand efficiency metrics — potency normalized by heavy-atom count or offset by cLogP — are triage quantities rather than filters, and belong to the optimization stage (Ch. 379). They enter library design only as a selection criterion on screening output, not as a constraint on what is enumerated.
 
 ### Structural alerts
 

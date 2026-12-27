@@ -113,6 +113,8 @@ $$\mathrm{LE} = \frac{1.37 \cdot \mathrm{pIC}_{50}}{N_{\text{heavy}}}, \qquad
 \mathrm{LLE} = \mathrm{pIC}_{50} - \mathrm{cLogP}, \qquad
 \mathrm{LELP} = \frac{\mathrm{cLogP}}{\mathrm{LE}}$$
 
+LE is a per-heavy-atom binding free energy — $-\Delta G / N_{\text{heavy}}$ in kcal mol⁻¹, with the 1.37 factor converting $\mathrm{pIC}_{50}$ — so its denominator biases it against large ligands even where the target requires the size, and LE above ~0.3 is the conventional target for a lead. Both LE and LLE inherit cLogP's unreliability.
+
 LLE (ligand-lipophilicity efficiency, also LipE) is the one to track across a campaign. Potency bought by adding lipophilicity does not improve LLE and typically degrades solubility, metabolic stability, promiscuity and hERG simultaneously. Approved oral drugs cluster at LLE ≥ 5; a series whose potency gains come entirely from cLogP has a flat LLE trajectory and is not improving.
 
 ```python

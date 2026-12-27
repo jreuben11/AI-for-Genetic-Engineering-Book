@@ -110,7 +110,7 @@ Strategies, in rough order of reliability:
 3. **Exploit conformational state.** Bind a conformation only the target adopts (DFG-out, αC-helix-out, an inactive state). Selectivity then comes from the energetics of the receptor's conformational equilibrium rather than from the pocket's shape.
 4. **Kinetic selectivity** (Ch. 171 §3): equal affinity, much longer residence time on target.
 5. **Tune physicochemistry.** Basic amines drive hERG and phospholipidosis; reducing basicity with fluorine or a bioisostere improves the safety margin without touching the primary pharmacophore. This is the most-used selectivity intervention in practice and it is not target-specific — it works by reducing promiscuity generally.
-6. **Reduce lipophilicity.** Promiscuity correlates with cLogP; LLE (Ch. 156) is the metric that tracks it.
+6. **Reduce lipophilicity.** Promiscuity correlates with cLogP; LLE (Ch. 379) is the metric that tracks it.
 
 ## 5. Intentional polypharmacology
 
