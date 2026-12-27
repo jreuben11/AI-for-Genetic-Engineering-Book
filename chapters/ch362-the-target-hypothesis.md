@@ -88,7 +88,7 @@ for name, p in [("base", BASE), ("better molecules", mol), ("better targets", tg
     better targets: PoS = 0.205  (2.60x)
 ```
 
-The multipliers here are illustrative, not measured, and the Phase I multiplier in particular is generous — Phase I failures are mostly not molecule-quality failures. The structural point survives any plausible reparameterization: the efficacy transitions carry most of the attrition, and only target evidence touches them.
+The multipliers here are illustrative, not measured, and the Phase I multiplier in particular is generous: Phase I attrition is dominated by safety and tolerability, but mechanism-based toxicity is a property of the target rather than of the molecule, so better molecules do not remove all of it (Tancev, *AI Chemistry* 2026;1(4):23). The structural point survives any plausible reparameterization: the efficacy transitions carry most of the attrition, and only target evidence touches them.
 
 ## 6. What a target hypothesis document should contain
 

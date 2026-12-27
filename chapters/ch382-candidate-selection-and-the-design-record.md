@@ -20,7 +20,7 @@ The two criteria most often waived under pressure are the polymorph landscape an
 
 A backup is a compound from a chemically distinct series — distinct enough that a failure mode of the lead does not apply. "Distinct" means a different scaffold with a different metabolic soft spot, a different ionization state, or a different binding mode, not a close analogue.
 
-The decision is economic. Carrying a backup costs perhaps 15–25% of programme resource. It pays if the probability of a candidate failing for a series-specific reason is high enough, which in practice it is: the attrition data in Ch. 376 implies most nominated candidates do not reach approval, and a substantial fraction of failures are series-specific (idiosyncratic toxicity, unexpected human metabolite, crystal-form problems, human PK diverging from prediction).
+The decision is economic. Carrying a backup costs perhaps 15–25% of programme resource. It pays if the probability of a candidate failing for a series-specific reason is high enough, which in practice it is: the attrition data in Ch. 362 implies most nominated candidates do not reach approval, and a substantial fraction of failures are series-specific (idiosyncratic toxicity, unexpected human metabolite, crystal-form problems, human PK diverging from prediction).
 
 What a backup must share with the lead: the target and the mechanism, so that the biology is not re-tested. What it must not share: the liability most likely to kill the lead. Identifying that liability in advance is the useful exercise, and it is usually visible — the series' highest-risk property is the one where the lead is closest to its TPP threshold.
 

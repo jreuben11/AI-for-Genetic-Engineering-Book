@@ -102,7 +102,7 @@ Mapping from the diagnostic to the cause:
 | Bimodal with both modes above background, weight fixed | genuine bistability, or two integrated copy-number states | vary initial condition; check hysteresis (Ch. 329) |
 | Unimodal, CV rising with induction | burden-driven growth heterogeneity | burden sensor; check $\mu$ distribution (Ch. 313) |
 | Unimodal, mean correct, dynamic range compressed | resource competition or threshold mismatch | measure gate alone vs in circuit; isocost curve (Ch. 313) |
-| ON level falls over passages, no new mode | epigenetic silencing (mammalian) or promoter mutation | sequence the locus; bisulfite or ATAC (Ch. 349) |
+| ON level falls over passages, no new mode | epigenetic silencing (mammalian, Ch. 349) or promoter mutation | sequence the locus; bisulfite or ATAC |
 | Output independent of input | gate mis-assembled, or input sensor not responding | verify construct by sequencing; test sensor alone |
 
 ## The debugging loop

@@ -98,7 +98,7 @@ Several things about that case are consequential beyond the patient.
 
 *Repeat dosing.* Three doses were given. An LNP-delivered editor can be redosed, which both addresses hepatocyte turnover in an infant and allows the clinical effect to be titrated — neither of which an AAV programme permits.
 
-*The economics are unresolved.* A therapy designed for one patient has no conventional development economics, and the question of who pays for the next one is not a scientific question but is the one that determines whether this becomes a route or remains a demonstration (Ch. 492's framing, and Ch. 505's).
+*The economics are unresolved.* A therapy designed for one patient has no conventional development economics, and the question of who pays for the next one is not a scientific question but is the one that determines whether this becomes a route or remains a demonstration (Ch. 505's framing).
 
 *The evidence standard.* A single patient with improving biomarkers, treated with no control and with concurrent standard care, is suggestive and not a controlled result. The report says so, and that is the correct framing: the case establishes feasibility and safety-so-far, not efficacy.
 

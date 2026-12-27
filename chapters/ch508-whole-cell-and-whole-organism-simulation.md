@@ -1,6 +1,6 @@
 # Chapter 508 - Whole-Cell and Whole-Organism Simulation
 
-Two research programmes carry the name "virtual cell" and they share almost nothing. One is mechanistic: a simulation in which every molecular species has a state and every reaction a rate, integrated forward in time (Ch. 280, Ch. 281). The other is predictive: a learned model that maps a cell's state and a perturbation to the resulting state, with no explicit mechanism (Ch. 272, Ch. 278). The mechanistic programme has been realized for the smallest living cell and cannot be parameterized for a larger one. The learned programme scales to any cell for which there is data and has an unresolved dispute about whether it outperforms a linear model. The frontier question is whether the two meet.
+Two research programmes carry the name "virtual cell" and they share almost nothing. One is mechanistic: a simulation in which every molecular species has a state and every reaction a rate, integrated forward in time (Ch. 280, Ch. 281). The other is predictive: a learned model that maps a cell's state and a perturbation to the resulting state, with no explicit mechanism (Ch. 436, Ch. 438). The mechanistic programme has been realized for the smallest living cell and cannot be parameterized for a larger one. The learned programme scales to any cell for which there is data and has an unresolved dispute about whether it outperforms a linear model. The frontier question is whether the two meet.
 
 ## What mechanistic simulation has achieved
 

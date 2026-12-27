@@ -138,7 +138,7 @@ mu=1e-07 agents=2: independent 1.000e-05, shared mechanism 1.000e+00
 
 With $\mu = 10^{-6}$ and $N = 10^9$, single-agent resistance pre-exists with near-certainty, two independent agents reduce it to about 0.1%, and three make it negligible — **and if the resistance mechanism is shared, adding agents changes nothing, at any count.** Efflux-pump upregulation, loss of an apoptotic effector, and epithelial–mesenchymal transition are all shared mechanisms across structurally unrelated drugs, and a combination built on two agents that both depend on an intact apoptotic pathway is not two independent agents.
 
-The design requirement is therefore to establish mechanistic independence of resistance, not merely structural dissimilarity of the agents. The experiment is a resistance-selection campaign against each agent alone, followed by cross-resistance testing of each resistant line against the other agent. This is the same experiment as in Ch. 380, run for a different purpose, and it is the evidence a combination rationale needs.
+The design requirement is therefore to establish mechanistic independence of resistance, not merely structural dissimilarity of the agents. The experiment is a resistance-selection campaign against each agent alone, followed by cross-resistance testing of each resistant line against the other agent. This is the same experiment as in Ch. 366, run for a different purpose, and it is the evidence a combination rationale needs.
 
 ## 6. Designing combinations rather than finding them
 

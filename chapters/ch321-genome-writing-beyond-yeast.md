@@ -31,7 +31,7 @@ For organisms with a cell wall the alternative is *in vivo* replacement, which i
 
 Viral genomes are short enough to assemble directly from oligos, which is why they were first and why synthesis of agents of concern is the sharpest dual-use issue in the field. The technical facts: assembly of a few-kilobase genome from commercial oligos is within the capability of a competent molecular biology laboratory, synthesis providers screen orders against sequences of concern, and screening operates on sequence similarity to listed agents, so it is defeated by divergence and does not apply to oligos below provider-specific length thresholds or to in-house synthesis.
 
-This chapter covers how genomes are written. It does not cover construction of pathogens, and the safeguards — order screening, the know-your-customer regime, benchtop-synthesizer controls, and the research-oversight frameworks — are treated as mechanisms with measurable gaps in Ch. 359, Ch. 360 and Part LXIII, which is the canonical governance chapter set.
+This chapter covers how genomes are written. It does not cover construction of pathogens, and the safeguards — order screening, the know-your-customer regime, benchtop-synthesizer controls, and the research-oversight frameworks — are treated as mechanisms with measurable gaps in Ch. 500, Ch. 503 and Part LXIII, which is the canonical governance chapter set.
 
 ## Mammalian synthetic chromosomes
 

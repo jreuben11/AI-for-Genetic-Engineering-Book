@@ -62,7 +62,7 @@ The design responses that have evidence behind them:
 
 **Surface the known failure modes.** A system whose failure modes have been characterized (Ch. 467) should check for them and say so: "the specified filter was applied as stated", "every reported number traces to an artefact", "sample accounting balances". A green check on a mechanical audit is worth more than a confidence score.
 
-**Preserve the human's veto with a low cost.** Rejecting or editing a recommendation should be one action and should feed back into the record, so the disagreement is data (Ch. 455's preference elicitation).
+**Preserve the human's veto with a low cost.** Rejecting or editing a recommendation should be one action and should feed back into the record, so the disagreement is data (Ch. 459's preference elicitation).
 
 ```python
 def prediction_card(pred, uncertainty, training_distance, baseline_pred,

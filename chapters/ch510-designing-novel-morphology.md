@@ -80,7 +80,7 @@ Measuring whether a predicted morphology matches an observed one is itself unsol
 
 ## What a CAD system for organisms would require
 
-The analogy to mechanical CAD (Ch. 11) is worth taking seriously because it exposes what is missing. A parametric CAD system holds a feature history and the dependencies among parameters, so that an edit propagates and design intent survives; neutral formats that preserve geometry without the feature history are inadequate for iterative design for exactly this reason (arXiv:2611.00777). An organismal CAD system would need four components.
+The analogy to mechanical CAD is worth taking seriously because it exposes what is missing. A parametric CAD system holds a feature history and the dependencies among parameters, so that an edit propagates and design intent survives; neutral formats that preserve geometry without the feature history are inadequate for iterative design for exactly this reason (arXiv:2611.00777). An organismal CAD system would need four components.
 
 **A parameterization of form that development can reach.** Regulatory handles are the candidate, and their coverage of the space a designer would want is unestablished.
 

@@ -135,7 +135,7 @@ Three price points, each with a different underlying driver:
 
 The flattening has a structural cause: in a modern gene-synthesis workflow, oligo synthesis is no longer the dominant cost. Assembly, clonal isolation and verification sequencing are, and those scale with the *error rate* rather than with the cost per base. Reducing the price of a base therefore does not reduce the price of a correct gene. This is the economic argument for enzymatic synthesis and for improved error correction, and it is why claims that "DNA synthesis follows a Moore's law" stopped being true for the quantity that matters — correct, verified, long double-stranded DNA — well before they stopped being quoted.
 
-A second structural cost is screening. Commercial synthesis providers screen orders against sequences of concern, and the screening step, its false-positive handling and its customer-verification requirements add latency that is invisible in per-base pricing. Ch. 359 and Part LXIII treat what that screening does and does not catch.
+A second structural cost is screening. Commercial synthesis providers screen orders against sequences of concern, and the screening step, its false-positive handling and its customer-verification requirements add latency that is invisible in per-base pricing. Ch. 500 and Part LXIII treat what that screening does and does not catch.
 
 ## What this means for genome-scale design
 

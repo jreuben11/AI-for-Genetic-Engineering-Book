@@ -124,7 +124,7 @@ The three-order-of-magnitude spread in expansion from the same infused dose is t
 - **Immune rejection.** For allogeneic products and for transgene products in patients with no endogenous protein, an anti-transgene or anti-CAR response.
 - **Loss of transduced cells.** For AAV in dividing tissue, episomal dilution; for liver-directed therapy in children, growth dilutes the transduced hepatocyte pool, which is why paediatric dosing is a distinct problem.
 
-**Redosing** is constrained by immunity. AAV elicits neutralizing anti-capsid antibodies at titres that preclude re-administration with the same serotype, and pre-existing seroprevalence excludes 30–60% of patients from AAV trials depending on serotype and geography. Strategies: alternative serotypes, capsid engineering to escape pre-existing immunity (Ch. 420 territory), IgG-degrading enzymes (imlifidase) to clear antibodies transiently, and plasmapheresis. Each is a delivery problem that constrains which patients a therapy can reach, and it belongs in the target product profile from the start.
+**Redosing** is constrained by immunity. AAV elicits neutralizing anti-capsid antibodies at titres that preclude re-administration with the same serotype, and pre-existing seroprevalence excludes 30–60% of patients from AAV trials depending on serotype and geography. Strategies: alternative serotypes, capsid engineering to escape pre-existing immunity (Ch. 435 territory), IgG-degrading enzymes (imlifidase) to clear antibodies transiently, and plasmapheresis. Each is a delivery problem that constrains which patients a therapy can reach, and it belongs in the target product profile from the start.
 
 ## 5. What sits between engineering and the clinic
 

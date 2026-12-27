@@ -27,7 +27,7 @@ The mechanistic interpretation is contested and the distinction matters for desi
 2. **Local environment.** The origami's dense negative charge creates a high local concentration of cations and a locally altered pH and hydration shell. Enzymes placed on it experience a different microenvironment from bulk, which can change $k_{\text{cat}}$ or $K_M$ independently of any distance effect. This explanation predicts enhancement that depends on being on the origami at all rather than on inter-enzyme distance, and control experiments separating the two are the ones to demand.
 3. **Protein-bridged intermediate transfer.** A swinging-arm cofactor or a bound intermediate transferred by direct protein–protein contact. This is distance-dependent in the right way but requires the proteins to touch, which is a few nanometres, not tens.
 
-The design-relevant conclusion: treat distance-dependent cascade enhancement as an empirical finding specific to the system, measure the on-origami/off-origami control, and do not design a metabolic pathway on the assumption that proximity alone delivers channelling. Ch. 243-class mechanistic treatments of enzyme kinetics and Part XXXV's metabolic engineering address the pathway-flux question directly.
+The design-relevant conclusion: treat distance-dependent cascade enhancement as an empirical finding specific to the system, measure the on-origami/off-origami control, and do not design a metabolic pathway on the assumption that proximity alone delivers channelling. Ch. 247's mechanistic treatment of enzyme kinetics and Part LVI's metabolic engineering address the pathway-flux question directly.
 
 ## Nanodevices and sensors
 

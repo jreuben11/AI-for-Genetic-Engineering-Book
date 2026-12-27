@@ -108,7 +108,7 @@ Two resources carry most of the public perturbation data in analysis-ready form.
 
 **PerturBase** aggregates single-cell perturbation datasets with a processing pipeline and a browsable interface, aimed at retrieval of specific perturbation effects.
 
-Using them is not free of the heterogeneity problem. Cross-study merging degrades model performance in ways not explained by dataset scale, and the order of operations — selecting highly variable genes before or after merging — changes which metrics improve: selecting before merging preserves perturbation-related signal and improves correlation metrics, while selecting after merging better aligns global expression distributions and improves distributional distances (Ch. 439). There is no neutral preprocessing choice, so the choice must be stated.
+Using them is not free of the heterogeneity problem. Cross-study merging degrades model performance in ways not explained by dataset scale (Ch. 439), and the order of operations — selecting highly variable genes before or after merging — changes which metrics improve: selecting before merging preserves perturbation-related signal and improves correlation metrics, while selecting after merging better aligns global expression distributions and improves distributional distances. There is no neutral preprocessing choice, so the choice must be stated.
 
 ## What a screen should report
 

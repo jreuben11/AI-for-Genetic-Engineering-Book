@@ -169,4 +169,4 @@ The design parameters and their tension:
 
 Homoplasy — the same edit arising independently in two lineages — is the error that corrupts a reconstructed tree, and it is minimized by maximizing the per-site outcome diversity, which is the main argument for prime-editing recorders over Cas9 indel recorders. Saturation is the complementary failure: a fast recorder has no capacity left for late development, so recorders are designed with a distribution of edit rates across sites so that different sites resolve different epochs.
 
-Ch. 354 and Part XXXIV connect these to developmental and tissue models, where they are the measurement technology rather than the engineered function.
+Ch. 65 and Part XXXIV connect these to developmental and tissue models, where they are the measurement technology rather than the engineered function.

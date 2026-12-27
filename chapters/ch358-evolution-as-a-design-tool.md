@@ -27,7 +27,7 @@ The hard part. For a single enzyme, the selection links its activity to growth. 
 - **Auxotrophic complementation.** Delete the host's route to a metabolite and require the pathway to supply it. Direct and strong, and limited to pathways whose product is a metabolite the host needs.
 - **Toxic-substrate detoxification.** The pathway consumes a compound that otherwise inhibits growth. Works for degradation pathways.
 - **Biosensor-driven selection.** A transcription factor responding to the pathway's product drives an antibiotic-resistance gene or an essential gene, so product concentration sets growth. General, and limited by the availability of a sensor for the product (Ch. 337) and by the ease of cheating — mutations that activate the sensor without making the product are the dominant escape.
-- **Growth coupling by metabolic design.** Deleting reactions so that flux through the engineered pathway is the only route to a required cofactor balance, making product formation obligatory for growth. The most robust against cheating, because the link is stoichiometric rather than regulatory, and it requires a genome-scale model to design (Part XXXV).
+- **Growth coupling by metabolic design.** Deleting reactions so that flux through the engineered pathway is the only route to a required cofactor balance, making product formation obligatory for growth. The most robust against cheating, because the link is stoichiometric rather than regulatory, and it requires a genome-scale model to design (Part LVI).
 
 ```python
 import numpy as np

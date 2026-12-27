@@ -26,7 +26,7 @@ Two technical arguments bear on whether the "at this time" clause could ever be 
 
 ## Embryo selection on polygenic scores
 
-Polygenic embryo screening requires no editing. Embryos from an IVF cycle are biopsied and genotyped, polygenic scores (Ch. 494) are computed, and transfer order is chosen by score. It is offered commercially, and it is regulated as an extension of pre-implantation testing where it is regulated at all.
+Polygenic embryo screening requires no editing. Embryos from an IVF cycle are biopsied and genotyped, polygenic scores (Ch. 100) are computed, and transfer order is chosen by score. It is offered commercially, and it is regulated as an extension of pre-implantation testing where it is regulated at all.
 
 The quantitative ceiling is known and is the decisive fact. Karavani et al. (*Cell* 2019, 179:1424–1435) modelled the expected gain from selecting the top-scoring embryo. With a genome-wide score explaining about 25% of variance for height and about 4.3% for cognitive ability, selecting among 10 embryos yields a mean gain of about 3 cm (≈0.5 SD) for height and about 3 IQ points (≈0.2 SD); at five viable embryos, a typical cycle, the figure is about 2.5 cm or 2.5 points, and below five it falls precipitously. Returns diminish sharply: going from 10 embryos to 1,000 increases the mean gain only about 1.7-fold. Better predictors help less than intuition suggests — doubling height variance explained to 50% raises the gain to about 4.24 cm, and quadrupling the IQ variance explained roughly doubles the gain to about 6 points at $n=10$.
 

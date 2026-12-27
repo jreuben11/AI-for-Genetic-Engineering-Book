@@ -89,7 +89,7 @@ def _is_low_complexity(pfm, max_single_base_frac=0.8):
     return bool((pfm.max(axis=1) > max_single_base_frac).mean() > 0.7)
 ```
 
-The `validation_rate` is the diagnostic. A regulatory model whose discovered motifs largely match known transcription-factor motifs has learned regulatory grammar; one whose motifs are mostly low-complexity has learned composition, which is the confound the leakage audits identified (Ch. 14's finding that GC-matched negatives change performance by 0.14-0.41 AUROC).
+The `validation_rate` is the diagnostic. A regulatory model whose discovered motifs largely match known transcription-factor motifs has learned regulatory grammar; one whose motifs are mostly low-complexity has learned composition, which is the confound the leakage audits identified (Ch. 14's finding that GC-matched negatives change performance by 0.14 to 0.31 AUROC).
 
 ## Sparse autoencoders and feature dictionaries
 

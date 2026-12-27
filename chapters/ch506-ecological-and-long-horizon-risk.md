@@ -28,7 +28,7 @@ Confinable architectures exist for precisely this reason. Threshold-dependent dr
 
 Biocontainment aims to make an engineered organism unable to survive outside its intended setting. The approaches, in increasing strength:
 
-**Auxotrophy and synthetic dependency.** Delete a biosynthetic pathway so the organism requires a supplied metabolite; in the stronger form, make an essential protein depend on a synthetic amino acid that does not occur in nature (Ch. 345, Ch. 346). Escape then requires acquiring the metabolite from the environment or reverting the dependency.
+**Auxotrophy and synthetic dependency.** Delete a biosynthetic pathway so the organism requires a supplied metabolite; in the stronger form, make an essential protein depend on a synthetic amino acid that does not occur in nature (Ch. 346, Ch. 359). Escape then requires acquiring the metabolite from the environment or reverting the dependency.
 
 **Kill switches.** A toxin-antitoxin or nuclease circuit that activates on leaving the permissive condition. The failure modes are the ordinary failure modes of engineered circuits — mutational inactivation of the toxin, loss of the construct, and circuit silencing — and escape frequency is therefore bounded by mutation rate times population size, which for a microbial release is a large number.
 

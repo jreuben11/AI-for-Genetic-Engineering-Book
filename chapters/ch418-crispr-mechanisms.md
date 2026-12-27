@@ -10,7 +10,7 @@ Everything in Part LIII is a prediction problem conditioned on a molecular mecha
 
 **Cas13** (type VI) targets RNA, not DNA. Two HEPN domains form a composite ribonuclease active site on the enzyme surface; target recognition activates *collateral* cleavage of bystander RNAs in *cis* and *trans*. Collateral activity is the basis of SHERLOCK-class diagnostics and the chief liability of Cas13 knockdown in mammalian cells, where measured transcriptome-wide collateral effects have repeatedly been mistaken for on-target biology. Cas13 has no PAM but many orthologs have a protospacer-flanking site (PFS) preference.
 
-Beyond these, type V effectors span a large size range — Cas12f/Cas14 at ~400-700 aa, small enough for single-AAV packaging with a promoter (Ch. 429, Ch. 431) — and the IscB/TnpB ancestors of Cas9/Cas12 are smaller still, at the cost of activity.
+Beyond these, type V effectors span a large size range — Cas12f/Cas14 at ~400-700 aa, small enough for single-AAV packaging with a promoter (Ch. 429, Ch. 430) — and the IscB/TnpB ancestors of Cas9/Cas12 are smaller still, at the cost of activity.
 
 ## Genome search and R-loop formation
 

@@ -54,7 +54,7 @@ A large Cochran's $Q$ relative to its degrees of freedom, or an Egger intercept 
 
 ### Allelic series
 
-The most informative design. A gene with a graded set of variants spanning strong LOF, partial LOF, neutral and GOF, each mapped to a quantitative phenotype, yields a dose–response relationship between target function and outcome. This simultaneously establishes direction, monotonicity, and the required degree of modulation. *PCSK9*, *ANGPTL3*, *ANGPTL4*, *LPA*, *APOC3*, *NPC1L1* and *SLC30A8* are the worked examples; all but *SLC30A8* have produced approved or late-stage drugs. Allelic series are also the design most limited by data: constructing one needs large exome cohorts plus functional assays for each variant, which is why deep mutational scanning (Ch. 143 territory) is increasingly coupled to population genetics.
+The most informative design. A gene with a graded set of variants spanning strong LOF, partial LOF, neutral and GOF, each mapped to a quantitative phenotype, yields a dose–response relationship between target function and outcome. This simultaneously establishes direction, monotonicity, and the required degree of modulation. *PCSK9*, *ANGPTL3*, *ANGPTL4*, *LPA*, *APOC3*, *NPC1L1* and *SLC30A8* are the worked examples; all but *SLC30A8* have produced approved or late-stage drugs. Allelic series are also the design most limited by data: constructing one needs large exome cohorts plus functional assays for each variant, which is why deep mutational scanning (Ch. 135 territory) is increasingly coupled to population genetics.
 
 ### Human knockouts
 

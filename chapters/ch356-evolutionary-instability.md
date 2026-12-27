@@ -55,7 +55,7 @@ The relative contributions in *E. coli*, which determine which mitigation matter
 | Insertion sequences | IS elements transpose into the construct, inactivating it | often dominant for plasmid constructs | IS-free host (MDS strains, Ch. 312) |
 | Homologous recombination between repeats | identical terminators, RBSs or promoters recombine, deleting the intervening DNA | dominant for constructs with reused parts | sequence-divergent functional equivalents (Ch. 310, Ch. 317) |
 | Point mutations in promoters and RBSs | reduce expression, reducing cost | steady background | redundancy; coupling to an essential function |
-| Slipped-strand mispairing in homopolymers | frameshift in a coding sequence | sequence-dependent | avoid homopolymer runs > 4 (Ch. 315) |
+| Slipped-strand mispairing in homopolymers | frameshift in a coding sequence | sequence-dependent | avoid homopolymer runs > 4 |
 | Plasmid loss | partitioning failure without selection | high for plasmids without a partition system | chromosomal integration; toxin–antitoxin |
 | Large deletions | RecA-dependent and RecA-independent | moderate | *recA*-deficient host for propagation only |
 

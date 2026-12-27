@@ -6,7 +6,7 @@
 
 **Resource competition** — construct genes and host genes draw on the same finite pools of RNA polymerase, ribosomes, tRNAs, amino acids and ATP. Signature: expressing gene A reduces expression of unrelated gene B, symmetrically and without any designed connection. Remedy: reduce total demand, or use orthogonal machinery (Ch. 342), or add feedback that regulates demand.
 
-**Retroactivity** — a downstream module's binding sites sequester an upstream module's output species, changing the upstream dynamics (Ch. 308). Signature: fan-out dependence; the driving module slows as more downstream sites are added, with the steady state unchanged. Remedy: insulating amplifiers with high gain and strong negative feedback (Ch. 331).
+**Retroactivity** — a downstream module's binding sites sequester an upstream module's output species, changing the upstream dynamics (Ch. 308). Signature: fan-out dependence; the driving module slows as more downstream sites are added, with the steady state unchanged. Remedy: insulating amplifiers with high gain and strong negative feedback (Ch. 308).
 
 **Growth feedback** — expression burden slows growth, growth rate sets dilution of every species, so circuit state feeds back on its own effective degradation rate. Signature: bistability, hysteresis or oscillation appearing in a circuit with no designed feedback; circuit behaviour depending on medium and growth phase. Remedy: lower the burden, or design so that the circuit's operating point is insensitive to $\mu$.
 
