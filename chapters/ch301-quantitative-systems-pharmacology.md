@@ -81,10 +81,13 @@ def aggregate_objective(params, cohort_params, dose_nM, t_obs,
     obs_responder_frac: fraction below `threshold` at each visit, which
                    constrains the tails that means and SDs leave free.
     """
+    varying = params.get("varying", ())
+    base = {k: v for k, v in params.items() if k != "varying"}
+
     def one(subject):
-        p = {**params, **{k: params[k] * jnp.exp(subject[i])
-                          for i, k in enumerate(params["varying"])}} \
-            if "varying" in params else params
+        p = dict(base)
+        for i, k in enumerate(varying):
+            p[k] = base[k] * jnp.exp(subject[i])
         return simulate(p, dose_nM, t_obs)[:, state_index]
 
     traj = jax.vmap(one)(cohort_params)            # (n_subjects, n_times)
