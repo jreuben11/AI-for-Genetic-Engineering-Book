@@ -1,5 +1,12 @@
 # Chapter 476 - Distribution Shift and Generalization
 
+- [The taxonomy, by what changes](#the-taxonomy-by-what-changes)
+- [The shifts that recur in this book, with measured magnitudes](#the-shifts-that-recur-in-this-book-with-measured-magnitudes)
+- [Remedies, matched to kind](#remedies-matched-to-kind)
+- [Out-of-distribution detection](#out-of-distribution-detection)
+- [The practical limits of extrapolation in sequence space](#the-practical-limits-of-extrapolation-in-sequence-space)
+- [What to state](#what-to-state)
+
 Every model in this book is deployed somewhere other than where it was trained. The shifts are named and recurrent — another species, another cell type, another assay, another laboratory, another region of sequence space — and their magnitudes are measured. This chapter organizes them by *kind*, because the kind determines which remedy applies and most proposed remedies address only one.
 
 ## The taxonomy, by what changes

@@ -1,5 +1,12 @@
 # Chapter 447 - Hybrid Mechanistic + ML Modeling
 
+- [Four coupling patterns](#four-coupling-patterns)
+- [ART and the Bayesian ensemble approach](#art-and-the-bayesian-ensemble-approach)
+- [Kinetic models with learned parameters](#kinetic-models-with-learned-parameters)
+- [ML-assisted model refinement](#ml-assisted-model-refinement)
+- [Community-scale metabolic modelling](#community-scale-metabolic-modelling)
+- [Choosing a coupling](#choosing-a-coupling)
+
 A GEM encodes stoichiometry exactly and knows nothing about rates, regulation or expression. A machine-learning model fitted to strain performance data captures those effects and knows nothing about mass balance. Hybrid approaches combine them, and the combinations differ in which component holds the constraint and which holds the fit.
 
 ## Four coupling patterns

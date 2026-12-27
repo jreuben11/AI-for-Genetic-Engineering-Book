@@ -1,5 +1,12 @@
 # Chapter 453 - Black-Box Optimization over Sequences
 
+- [The problem](#the-problem)
+- [Pooled versus sequential oracles](#pooled-versus-sequential-oracles)
+- [Search versus generation](#search-versus-generation)
+- [The budget structure](#the-budget-structure)
+- [Evaluating an optimizer honestly](#evaluating-an-optimizer-honestly)
+- [What the rest of Part LVII covers](#what-the-rest-of-part-lvii-covers)
+
 Part LVII is about one problem: find a sequence that maximizes a property, when the only way to evaluate the property is to make the sequence and measure it. Every design task in this book reduces to it — a guide RNA (Ch. 421), a capsid peptide (Ch. 431), an enzyme variant (Ch. 450), a pathway configuration (Ch. 448), a protein binder (Track B). The algorithms differ by what they assume about the oracle; this chapter states the problem and the distinctions that determine which algorithm applies.
 
 ## The problem

@@ -1,5 +1,11 @@
 # Chapter 411 - Biomarkers and Patient Stratification
 
+- [The taxonomy, and why the distinction matters](#the-taxonomy-and-why-the-distinction-matters)
+- [Companion and complementary diagnostics](#companion-and-complementary-diagnostics)
+- [Multi-omic stratification](#multi-omic-stratification)
+- [The validation burden](#the-validation-burden)
+- [Surrogate endpoints](#surrogate-endpoints)
+
 ## The taxonomy, and why the distinction matters
 
 The FDA–NIH BEST (Biomarkers, EndpointS, and other Tools) resource defines seven biomarker categories, and the two most often confused are the two that determine trial design.

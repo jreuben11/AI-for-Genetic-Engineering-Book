@@ -1,5 +1,11 @@
 # Chapter 465 - Multi-Agent Scientific Systems
 
+- [Architectures](#architectures)
+- [Literature-grounded ideation](#literature-grounded-ideation)
+- [Automating discovery: what has and has not been shown](#automating-discovery-what-has-and-has-not-been-shown)
+- [Domain research-collaborator agents](#domain-research-collaborator-agents)
+- [What to report](#what-to-report)
+
 A multi-agent scientific system decomposes research into roles — generate hypotheses, critique them, search literature, design experiments, analyse results — and assigns each to a model instance with its own instructions and tools. The architecture is now standard; the evidence that the decomposition produces better science than a single well-prompted model is weaker than its adoption suggests, and the places where it demonstrably helps are specific.
 
 ## Architectures

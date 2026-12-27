@@ -1,5 +1,11 @@
 # Chapter 432 - Tissue Targeting and Barrier Crossing
 
+- [The Ly6a lesson](#the-ly6a-lesson)
+- [Designing for cross-species transfer](#designing-for-cross-species-transfer)
+- [The tissues and what limits each](#the-tissues-and-what-limits-each)
+- [Modelling tropism from pooled data](#modelling-tropism-from-pooled-data)
+- [What a tropism claim should state](#what-a-tropism-claim-should-state)
+
 A capsid's tropism is the composition of several physical steps: circulation and clearance, extravasation across an endothelium, binding a cell-surface receptor, internalization, endosomal escape, nuclear entry, and second-strand synthesis. Engineering changes one of them — usually receptor binding — and the others set whether that change produces a clinical effect. The field's central cautionary result comes from exactly this: a capsid engineered to bind a mouse receptor crossed the mouse blood-brain barrier spectacularly and did nothing in primates.
 
 ## The Ly6a lesson

@@ -1,5 +1,12 @@
 # Chapter 474 - Simulation as Evaluation
 
+- [What is simulated, and what each simulator is for](#what-is-simulated-and-what-each-simulator-is-for)
+- [What simulators get right](#what-simulators-get-right)
+- [The biases simulators encode](#the-biases-simulators-encode)
+- [Limits on the conclusions](#limits-on-the-conclusions)
+- [Hybrid designs](#hybrid-designs)
+- [Reading a simulation-based claim](#reading-a-simulation-based-claim)
+
 Simulation supplies ground truth that experiments cannot: the true variant set of a simulated genome, the true composition of a simulated community, the true demographic history of a simulated population, the true optimum of a simulated design landscape. Where the truth is known, a method can be scored exactly. What a simulator cannot supply is the part of reality it does not model, and the question for any simulation-based evaluation is which conclusions survive that gap.
 
 ## What is simulated, and what each simulator is for

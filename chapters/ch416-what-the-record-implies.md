@@ -1,5 +1,12 @@
 # Chapter 416 - What the Record Implies
 
+- [What is demonstrated](#what-is-demonstrated)
+- [What is weakly supported](#what-is-weakly-supported)
+- [What is not supported](#what-is-not-supported)
+- [Why the cohorts cannot settle the question](#why-the-cohorts-cannot-settle-the-question)
+- [What would settle it](#what-would-settle-it)
+- [The conclusion the record supports](#the-conclusion-the-record-supports)
+
 The figures in Ch. 415 support one claim firmly, one weakly, and none at all about approval. Separating these is the whole of the interpretive problem, because the three are routinely reported as a single trend.
 
 ## What is demonstrated

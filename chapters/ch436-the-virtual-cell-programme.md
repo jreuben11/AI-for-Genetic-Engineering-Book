@@ -1,5 +1,11 @@
 # Chapter 436 - The Virtual Cell Programme
 
+- [What a virtual cell would have to predict](#what-a-virtual-cell-would-have-to-predict)
+- [The Turing-test framing and the Virtual Cell Challenge](#the-turing-test-framing-and-the-virtual-cell-challenge)
+- [The CZI benchmarking-and-evaluation recommendations](#the-czi-benchmarking-and-evaluation-recommendations)
+- [What exists and what it would take](#what-exists-and-what-it-would-take)
+- [How to read a virtual-cell claim](#how-to-read-a-virtual-cell-claim)
+
 "Virtual cell" names an objective rather than a method: a computational model that predicts how a cell responds to an intervention it has not been shown. The programme matters to genetic engineering because every design decision in Track F and Track G eventually asks what a perturbation will do to a cell, and that question is currently answered by doing the experiment.
 
 ## What a virtual cell would have to predict

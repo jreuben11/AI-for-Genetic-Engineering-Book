@@ -1,5 +1,12 @@
 # Chapter 490 - Agricultural Genome Engineering
 
+- [What is different](#what-is-different)
+- [Trait design](#trait-design)
+- [Crop pangenomes as a design substrate](#crop-pangenomes-as-a-design-substrate)
+- [Regulatory divergence](#regulatory-divergence)
+- [Gene drives and ecological modelling](#gene-drives-and-ecological-modelling)
+- [What computation contributes here](#what-computation-contributes-here)
+
 Agricultural editing differs from therapeutic editing in every constraint that matters. The organism is the product rather than the patient, germline editing is the point rather than the prohibition, the economics are measured in dollars per hectare rather than per dose, regulatory treatment diverges sharply across jurisdictions, and a released organism can persist and spread. The computational problems inherit all of that.
 
 ## What is different

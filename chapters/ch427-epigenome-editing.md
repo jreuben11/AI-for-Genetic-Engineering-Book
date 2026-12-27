@@ -1,5 +1,11 @@
 # Chapter 427 - Epigenome Editing
 
+- [The effector catalogue](#the-effector-catalogue)
+- [Durability, which is the design question](#durability-which-is-the-design-question)
+- [Design and modelling](#design-and-modelling)
+- [Design pipeline](#design-pipeline)
+- [Where this modality is going](#where-this-modality-is-going)
+
 Epigenome editors change transcription without changing sequence. A catalytically dead Cas9 (dCas9, D10A+H840A) carries an effector to a target locus; the effector either sterically blocks the transcriptional machinery, recruits it, or writes a covalent chromatin mark. The genome is unaltered, which removes genotoxicity from the risk profile and replaces it with a different question: how long does the change last, and what else did it change.
 
 ## The effector catalogue

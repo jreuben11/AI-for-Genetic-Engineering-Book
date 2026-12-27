@@ -1,5 +1,13 @@
 # Chapter 446 - Strain Design Algorithms
 
+- [Growth coupling, formally](#growth-coupling-formally)
+- [OptKnock and the bilevel formulation](#optknock-and-the-bilevel-formulation)
+- [Minimal cut sets](#minimal-cut-sets)
+- [High-throughput search](#high-throughput-search)
+- [Graph learning over GEMs](#graph-learning-over-gems)
+- [Identifying activation targets](#identifying-activation-targets)
+- [What these designs achieve in practice](#what-these-designs-achieve-in-practice)
+
 Given a GEM and a target product, which genetic interventions make the organism produce it? The algorithms answer a specific version of that: which reaction or gene deletions make product formation a *necessary consequence* of growth, so that selection for growth selects for production. Growth coupling is the design principle that makes a strain stable in a bioreactor, where any non-producing escape mutant otherwise outcompetes the producer.
 
 ## Growth coupling, formally

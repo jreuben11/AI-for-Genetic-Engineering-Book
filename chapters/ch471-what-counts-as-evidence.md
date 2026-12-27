@@ -1,5 +1,12 @@
 # Chapter 471 - What Counts as Evidence
 
+- [The hierarchy](#the-hierarchy)
+- [Prospective versus retrospective](#prospective-versus-retrospective)
+- [Effect sizes, not significance](#effect-sizes-not-significance)
+- [Wet-lab validation and what it does not settle](#wet-lab-validation-and-what-it-does-not-settle)
+- [Publication incentives](#publication-incentives)
+- [A claim's checklist](#a-claims-checklist)
+
 Every chapter in this book reports measured claims, and their reliability varies by orders of magnitude. The variation is not random: it tracks a small number of structural properties of how the claim was produced. This chapter states those properties, because the rest of Part LIX is the machinery for checking them.
 
 ## The hierarchy

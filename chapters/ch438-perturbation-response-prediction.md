@@ -1,5 +1,11 @@
 # Chapter 438 - Perturbation Response Prediction
 
+- [Problem formulations](#problem-formulations)
+- [Model families](#model-families)
+- [A residual conditional model, concretely](#a-residual-conditional-model-concretely)
+- [Perturbation representation](#perturbation-representation)
+- [Structural limits](#structural-limits)
+
 Given a cell state and a perturbation, predict the perturbed state. This is the central supervised task of the virtual cell programme, and the one with the most architectural variety and the least settled evidence. This chapter covers the model families and what each is structurally able to express; Ch. 439 covers what they measurably achieve.
 
 ## Problem formulations

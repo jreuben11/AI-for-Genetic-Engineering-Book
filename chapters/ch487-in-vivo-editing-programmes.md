@@ -1,5 +1,11 @@
 # Chapter 487 - In-Vivo Editing Programmes
 
+- [Tissue-specific expression control](#tissue-specific-expression-control)
+- [Dose-response modelling](#dose-response-modelling)
+- [Durability and redosing](#durability-and-redosing)
+- [What the first in-human programmes revealed](#what-the-first-in-human-programmes-revealed)
+- [Programme design consequences](#programme-design-consequences)
+
 *In-vivo* editing administers the editor to the patient and relies on it to reach the right cells. It removes cell manufacturing and makes tissues accessible that cannot be removed and returned, and it transfers the entire burden onto delivery (Ch. 430). The programmes that have reached patients are concentrated where delivery is solved, and what they have revealed is worth more than what the preclinical literature predicted.
 
 ## Tissue-specific expression control

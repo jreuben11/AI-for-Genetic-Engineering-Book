@@ -1,5 +1,13 @@
 # Chapter 440 - Designing Perturbation Experiments
 
+- [The experimental platforms](#the-experimental-platforms)
+- [The cell budget](#the-cell-budget)
+- [Which perturbations: selection and active learning](#which-perturbations-selection-and-active-learning)
+- [Combinatorial perturbation](#combinatorial-perturbation)
+- [Budget allocation across the whole design](#budget-allocation-across-the-whole-design)
+- [Harmonized resources](#harmonized-resources)
+- [What a screen should report](#what-a-screen-should-report)
+
 Perturbation data are the training signal for everything in Part LV and the validation for everything in Part LVII. Designing the screen is therefore the highest-leverage computational decision in the loop, and it is made before any model exists. The constraint is a cell budget: a Perturb-seq experiment measures a fixed number of cells, and every design choice allocates them.
 
 ## The experimental platforms

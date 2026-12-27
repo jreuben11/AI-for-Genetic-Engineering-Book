@@ -1,5 +1,12 @@
 # Chapter 459 - Multi-Objective Design
 
+- [Pareto fronts](#pareto-fronts)
+- [Scalarization versus explicit front estimation](#scalarization-versus-explicit-front-estimation)
+- [Conjunctive thresholds: the formulation that works](#conjunctive-thresholds-the-formulation-that-works)
+- [Preference elicitation](#preference-elicitation)
+- [The objectives, by design domain](#the-objectives-by-design-domain)
+- [Staged filtering, which is what campaigns actually do](#staged-filtering-which-is-what-campaigns-actually-do)
+
 Every design specification in this book is multiple. A therapeutic protein must bind its target, be stable, be soluble, be manufacturable at scale, and not provoke an immune response. A guide RNA must cut efficiently and not elsewhere. A capsid must assemble, reach a tissue, avoid others, evade pre-existing antibodies and be produced at yield. Single-objective design is a simplification that fails at the point where it matters, because the objectives trade against each other and the trade is where the design decision lies.
 
 ## Pareto fronts

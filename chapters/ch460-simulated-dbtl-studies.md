@@ -1,5 +1,10 @@
 # Chapter 460 - Simulated DBTL Studies
 
+- [The construction](#the-construction)
+- [What the simulations find](#what-the-simulations-find)
+- [What simulations get wrong](#what-simulations-get-wrong)
+- [How to use them](#how-to-use-them)
+
 Methods in Part LVII are rarely compared against each other, because a comparison requires running several campaigns on the same problem and each campaign costs months. Simulated design-build-test-learn studies substitute a computational oracle for the wet lab, run many campaigns under controlled conditions, and measure which method configurations matter. They are the only systematic evidence in this area about the design of the loop itself.
 
 ## The construction

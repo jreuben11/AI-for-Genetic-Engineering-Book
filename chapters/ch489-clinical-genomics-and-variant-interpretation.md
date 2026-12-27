@@ -1,5 +1,12 @@
 # Chapter 489 - Clinical Genomics and Variant Interpretation
 
+- [The ACMG/AMP framework](#the-acmgamp-framework)
+- [Where computational predictions enter](#where-computational-predictions-enter)
+- [Reclassification of variants of uncertain significance](#reclassification-of-variants-of-uncertain-significance)
+- [Non-coding variants](#non-coding-variants)
+- [LLMs in clinical interpretation, and their documented failure modes](#llms-in-clinical-interpretation-and-their-documented-failure-modes)
+- [Where this leaves computation](#where-this-leaves-computation)
+
 Clinical variant interpretation decides whether a genetic variant in a patient explains their disease. The decision has consequences — a diagnosis, a surveillance programme, a reproductive choice, an eligibility for a therapy — and it is made within a structured evidence framework that computational predictions enter as one weighted input among many. Understanding where they enter, and with what weight, is what distinguishes a usable model from an impressive one.
 
 ## The ACMG/AMP framework

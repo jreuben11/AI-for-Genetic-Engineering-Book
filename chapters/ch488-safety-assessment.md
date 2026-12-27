@@ -1,5 +1,12 @@
 # Chapter 488 - Safety Assessment
 
+- [The event taxonomy](#the-event-taxonomy)
+- [Assays that see the blind spot](#assays-that-see-the-blind-spot)
+- [Genotoxicity: the specific concern](#genotoxicity-the-specific-concern)
+- [Off-target assessment in the therapeutic cell type](#off-target-assessment-in-the-therapeutic-cell-type)
+- [Reporting a negative](#reporting-a-negative)
+- [The computational contribution, stated plainly](#the-computational-contribution-stated-plainly)
+
 Safety assessment for a genome-editing therapy answers one question: what else did the editor change, and does it matter. The question is harder than off-target prediction (Ch. 420) because the events that matter most are the ones amplicon sequencing cannot see, and because a negative result is a statement about a limit of detection rather than about absence.
 
 ## The event taxonomy

@@ -1,5 +1,11 @@
 # Chapter 483 - Grounding, Citation, and Hallucination
 
+- [Retrieval-augmented reasoning over primary literature](#retrieval-augmented-reasoning-over-primary-literature)
+- [Citation verification](#citation-verification)
+- [Failure modes specific to biological claims](#failure-modes-specific-to-biological-claims)
+- [Calibration of expressed confidence](#calibration-of-expressed-confidence)
+- [What a grounded system should output](#what-a-grounded-system-should-output)
+
 A biological claim with a wrong citation is worse than no claim: it carries the authority of a source that does not support it, and checking it costs a reader more than looking it up themselves would have. This chapter covers how to ground generated claims in primary literature, how to verify the citations, and the failure modes specific to biology.
 
 ## Retrieval-augmented reasoning over primary literature

@@ -1,5 +1,11 @@
 # Chapter 401 - mRNA Vaccine Design
 
+- [Construct anatomy](#construct-anatomy)
+- [Codon optimization](#codon-optimization)
+- [UTR selection and structure](#utr-selection-and-structure)
+- [Antigen design within the construct](#antigen-design-within-the-construct)
+- [Unified design protocols](#unified-design-protocols)
+
 An mRNA vaccine is a nucleoside-modified, capped, polyadenylated transcript encoding an antigen, formulated in a lipid nanoparticle. Every element outside the coding sequence is engineered, and the coding sequence itself is one of ~10^(0.5·L) synonymous options for a protein of length L.
 
 ## Construct anatomy

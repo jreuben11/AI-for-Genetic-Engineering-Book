@@ -1,5 +1,11 @@
 # Chapter 492 - Economics and Portfolio Modelling
 
+- [Risk-adjusted NPV and what the discount rate does](#risk-adjusted-npv-and-what-the-discount-rate-does)
+- [The defect: rNPV cannot see decision quality](#the-defect-rnpv-cannot-see-decision-quality)
+- [Portfolio construction under correlated risk](#portfolio-construction-under-correlated-risk)
+- [Make versus buy](#make-versus-buy)
+- [What a credible return estimate requires](#what-a-credible-return-estimate-requires)
+
 Every claim that a computational method improves discovery is ultimately a claim about money: that it raises the probability of success, shortens a phase, lowers a cost, or widens the set of tractable targets, by enough to pay for itself. The financial models the industry uses to evaluate that claim have a specific structure, and that structure determines which improvements get funded. The structure also has a known defect that systematically disfavours exactly the kind of work this book describes.
 
 ## Risk-adjusted NPV and what the discount rate does

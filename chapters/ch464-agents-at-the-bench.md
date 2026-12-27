@@ -1,5 +1,11 @@
 # Chapter 464 - Agents at the Bench
 
+- [Grounding](#grounding)
+- [The clearest reported closed-loop result](#the-clearest-reported-closed-loop-result)
+- [Measurement-grounded, resource-efficient frameworks](#measurement-grounded-resource-efficient-frameworks)
+- [Semantic representations and agentic self-play](#semantic-representations-and-agentic-self-play)
+- [The safety boundary](#the-safety-boundary)
+
 An agent at the bench is a language-model system whose actions cause physical events: a liquid transfer, an incubation, a measurement. The gap between that and an agent that writes analysis code is the gap between a wrong answer and a wasted plate — or, with the wrong reagent, a hazard. This chapter covers what grounding an agent in laboratory robotics requires, the clearest reported closed-loop results, and the frameworks for making the loop resource-efficient and safe.
 
 ## Grounding

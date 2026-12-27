@@ -1,5 +1,10 @@
 # Chapter 407 - Mechanistic Safety Modelling
 
+- [Adverse outcome pathways](#adverse-outcome-pathways)
+- [Pathway-level toxicity models](#pathway-level-toxicity-models)
+- [Organ-on-chip calibration](#organ-on-chip-calibration)
+- [Linking molecular initiating events to clinical findings](#linking-molecular-initiating-events-to-clinical-findings)
+
 The endpoint-prediction approach of Ch. 405 and Ch. 406 plateaus because clinical toxicity endpoints are mechanistically heterogeneous. Mechanistic safety modelling decomposes them: predict the molecular initiating event, model its propagation through the biology, and connect the result to the clinical finding.
 
 ## Adverse outcome pathways

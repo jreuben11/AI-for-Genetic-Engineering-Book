@@ -1,5 +1,12 @@
 # Chapter 424 - Repair Outcome Prediction
 
+- [The experimental design that makes it learnable](#the-experimental-design-that-makes-it-learnable)
+- [The two mechanistic components](#the-two-mechanistic-components)
+- [inDelphi: a two-stage model over an enumerated support](#indelphi-a-two-stage-model-over-an-enumerated-support)
+- [FORECasT and the mutational-signature view](#forecast-and-the-mutational-signature-view)
+- [Designing for a specific product](#designing-for-a-specific-product)
+- [Where it fails](#where-it-fails)
+
 A nuclease makes a break; the cell writes the edit. Repair-outcome prediction asks for the full distribution over alleles at a cut site — which deletions, which insertions, at what frequency — rather than a scalar efficiency. The task is better posed than activity prediction (Ch. 419) because the experimental design can condition on the cut having occurred, and it is more tractable because much of the outcome is deterministic given local sequence.
 
 ## The experimental design that makes it learnable

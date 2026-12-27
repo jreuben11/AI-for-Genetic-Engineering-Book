@@ -1,5 +1,12 @@
 # Chapter 431 - AAV Capsid Engineering with ML
 
+- [The design spaces](#the-design-spaces)
+- [Production fitness: the task that works](#production-fitness-the-task-that-works)
+- [Multi-trait selection](#multi-trait-selection)
+- [Generative and diffusion approaches](#generative-and-diffusion-approaches)
+- [ML-assisted directed evolution](#ml-assisted-directed-evolution)
+- [Where it stops](#where-it-stops)
+
 AAV capsid engineering is the most successful application of machine learning to delivery, and the reason is experimental rather than algorithmic: a pooled capsid library gives a quantitative fitness label for every variant in one experiment, at a cost that does not scale with library size. The design space is a short peptide insertion or a set of surface substitutions, the label is a sequencing read ratio, and the loop closes in weeks.
 
 ## The design spaces

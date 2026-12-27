@@ -1,5 +1,11 @@
 # Chapter 478 - Causality
 
+- [Why the distinction bites here](#why-the-distinction-bites-here)
+- [The identification problem](#the-identification-problem)
+- [Instrumental variables and Mendelian randomization](#instrumental-variables-and-mendelian-randomization)
+- [Causal representation learning](#causal-representation-learning)
+- [What follows for practice](#what-follows-for-practice)
+
 Engineering is intervention, so every design claim is causal. The models in this book are fitted overwhelmingly to observational data, and the gap between what they learn and what a design needs is the subject of this chapter. It is the structural reason behind several of Part LIX's measured failures: a model that learns P(Y | X) from covariance cannot predict P(Y | do(X)) except where the two coincide.
 
 ## Why the distinction bites here

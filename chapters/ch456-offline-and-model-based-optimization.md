@@ -1,5 +1,12 @@
 # Chapter 456 - Offline and Model-Based Optimization
 
+- [Why naive optimization fails](#why-naive-optimization-fails)
+- [Conservative objective models](#conservative-objective-models)
+- [Trust regions and explicit distribution constraints](#trust-regions-and-explicit-distribution-constraints)
+- [Ensembles and the disagreement penalty](#ensembles-and-the-disagreement-penalty)
+- [The extrapolation problem, stated](#the-extrapolation-problem-stated)
+- [Reporting](#reporting)
+
 Offline model-based optimization is the problem of designing from a fixed dataset with no further evaluations. It is the honest description of a large fraction of real biological design: a published screen exists, a model is fitted to it, candidates are generated and ranked, and a handful are built. There is no round two until someone funds one.
 
 The problem is not finding the surrogate's maximum. That is easy. The problem is that the surrogate's maximum is almost always a point where the surrogate is wrong.

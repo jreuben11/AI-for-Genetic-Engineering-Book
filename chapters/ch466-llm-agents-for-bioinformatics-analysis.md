@@ -1,5 +1,11 @@
 # Chapter 466 - LLM Agents for Bioinformatics Analysis
 
+- [The systems](#the-systems)
+- [What they automate](#what-they-automate)
+- [Where they break](#where-they-break)
+- [Operating practice](#operating-practice)
+- [What the capability is worth](#what-the-capability-is-worth)
+
 A bioinformatics analysis agent takes a research question and a dataset, writes and runs code, and returns a result. The task is well suited to language models — the work is code over standard tools with well-documented interfaces — and it is the application in Part LVIII with the most measurable capability and the most clearly characterized failure modes.
 
 ## The systems

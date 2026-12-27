@@ -1,5 +1,11 @@
 # Chapter 450 - Enzyme Discovery and Biocatalysis
 
+- [Retrobiosynthesis and pathway search](#retrobiosynthesis-and-pathway-search)
+- [Enzyme-reaction matching](#enzyme-reaction-matching)
+- [Generative design of industrial biocatalysts](#generative-design-of-industrial-biocatalysts)
+- [Experimental feedback loops that improve both enzyme and model](#experimental-feedback-loops-that-improve-both-enzyme-and-model)
+- [What is reliable](#what-is-reliable)
+
 A pathway is a sequence of chemical transformations; an enzyme is required for each. Enzyme discovery asks which enzyme performs a needed transformation, and biocatalysis asks whether it performs it well enough — fast enough, stable enough, at the required concentration, in the required solvent — to be used industrially. The two questions have different methods and a shared bottleneck: activity on a non-natural substrate is not predictable from sequence to useful accuracy, so measurement is required and the method's value lies in how few measurements it needs.
 
 ## Retrobiosynthesis and pathway search

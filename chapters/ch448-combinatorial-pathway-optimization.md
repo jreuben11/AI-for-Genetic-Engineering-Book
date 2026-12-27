@@ -1,5 +1,13 @@
 # Chapter 448 - Combinatorial Pathway Optimization
 
+- [The design space](#the-design-space)
+- [What the measured response surface looks like](#what-the-measured-response-surface-looks-like)
+- [Models and the two-stage structure](#models-and-the-two-stage-structure)
+- [Exploration versus exploitation in strain recommendation](#exploration-versus-exploitation-in-strain-recommendation)
+- [What the loop delivers, measured](#what-the-loop-delivers-measured)
+- [Growth coupling and active learning over GEM scores](#growth-coupling-and-active-learning-over-gem-scores)
+- [Reporting](#reporting)
+
 A heterologous pathway has several genes; each can be driven by one of several promoters, placed in one or several copies, with one of several terminators and one of several enzyme homologues. The product of those choices is the design space, and the quantity to maximize — titer, rate or yield — is measurable only by building and growing the strain. This is a black-box optimization problem (Ch. 453) with an expensive, noisy, batched oracle, and it is the setting where machine learning has been applied longest in metabolic engineering.
 
 ## The design space

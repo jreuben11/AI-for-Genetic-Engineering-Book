@@ -1,5 +1,11 @@
 # Chapter 497 - Federated and Distributed Analysis
 
+- [Federated GWAS versus meta-analysis](#federated-gwas-versus-meta-analysis)
+- [Federated learning and what it does not protect](#federated-learning-and-what-it-does-not-protect)
+- [Heterogeneity as a statistical problem](#heterogeneity-as-a-statistical-problem)
+- [Trusted research environments and data visiting](#trusted-research-environments-and-data-visiting)
+- [What federation is and is not for](#what-federation-is-and-is-not-for)
+
 Federation moves the computation to the data. Each site keeps its records, runs a local step, and returns only an aggregate; a coordinator combines the aggregates into the global result. The motivation is legal and jurisdictional rather than cryptographic — data-residency rules, national biobank access conditions and institutional review constraints frequently forbid transfer outright, so federation is what makes an analysis possible at all. Whether it also makes it private is a separate question, answered by the cryptographic layer (Ch. 496) and the output-privacy layer (Ch. 495) rather than by federation itself.
 
 ## Federated GWAS versus meta-analysis

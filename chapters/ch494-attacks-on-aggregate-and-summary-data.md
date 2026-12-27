@@ -1,5 +1,11 @@
 # Chapter 494 - Attacks on Aggregate and Summary Data
 
+- [Membership inference from allele frequencies](#membership-inference-from-allele-frequencies)
+- [Beacon attacks](#beacon-attacks)
+- [Attribute inference from summary statistics and polygenic scores](#attribute-inference-from-summary-statistics-and-polygenic-scores)
+- [Model inversion against trained models](#model-inversion-against-trained-models)
+- [What this implies for release design](#what-this-implies-for-release-design)
+
 Aggregation was the standard defence before 2008: release allele frequencies, effect sizes and p-values, withhold the genotypes. The attacks in this chapter show that aggregates over high-dimensional genomic data leak membership, and that the leakage grows with the number of statistics released rather than with their individual precision. The threat model here is not an argument against sharing summary data; it is the specification that the defences of Ch. 495 to Ch. 498 have to meet.
 
 ## Membership inference from allele frequencies

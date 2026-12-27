@@ -1,5 +1,12 @@
 # Chapter 493 - Genomic Data as Identifying Data
 
+- [Uniqueness](#uniqueness)
+- [Phenotype prediction and demographic narrowing](#phenotype-prediction-and-demographic-narrowing)
+- [Surname inference](#surname-inference)
+- [Relative matching](#relative-matching)
+- [Genomic data is relational](#genomic-data-is-relational)
+- [What follows](#what-follows)
+
 Privacy regimes built for health records assume a separation between an identifier and the data attached to it: strip the name, the address and the record number, and the data becomes anonymous. A genome does not admit that separation. The sequence is the identifier. It is unique to the individual, stable for life, shared in predictable fractions with relatives, and predictive of phenotypes the individual may not know. Each of those properties has been turned into a working re-identification method.
 
 ## Uniqueness

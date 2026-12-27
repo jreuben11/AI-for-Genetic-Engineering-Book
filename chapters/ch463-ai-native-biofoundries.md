@@ -1,5 +1,11 @@
 # Chapter 463 - AI-Native Biofoundries
 
+- [The cloud-edge architecture](#the-cloud-edge-architecture)
+- [Natural language as the campaign specification](#natural-language-as-the-campaign-specification)
+- [Active learning coupled to automated execution](#active-learning-coupled-to-automated-execution)
+- [Autonomous enzyme-engineering campaigns](#autonomous-enzyme-engineering-campaigns)
+- [What is genuinely new, and what is not](#what-is-genuinely-new-and-what-is-not)
+
 An AI-native biofoundry inverts the design of Ch. 461: instead of automation controlled by scripts with a model bolted on, the facility is built so that a language-model agent is the primary interface and the DBTL cycle is specified in natural language. The architecture that has emerged is cloud-edge — planning and reasoning in the cloud, instrument control at the edge, coupled by a tool protocol — and the claims made for it are the ones in this Part most in need of careful reading.
 
 ## The cloud-edge architecture

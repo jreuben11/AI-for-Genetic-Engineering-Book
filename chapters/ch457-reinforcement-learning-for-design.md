@@ -1,5 +1,11 @@
 # Chapter 457 - Reinforcement Learning for Design
 
+- [Policy-gradient sequence design](#policy-gradient-sequence-design)
+- [Constrained RL for multi-objective targets](#constrained-rl-for-multi-objective-targets)
+- [Reward model specification](#reward-model-specification)
+- [Reward hacking, concretely](#reward-hacking-concretely)
+- [When RL is the wrong tool](#when-rl-is-the-wrong-tool)
+
 Reinforcement learning applies to design when the design is constructed through a sequence of decisions and the reward arrives at the end. That description fits sequence generation token by token, retrosynthetic route construction, and experimental protocol selection; it does not fit choosing a point from a candidate set, which is a bandit problem and belongs to Ch. 454. The distinction matters because the RL machinery's cost — sample complexity, instability, reward specification — is only worth paying when the sequential structure is real.
 
 ## Policy-gradient sequence design

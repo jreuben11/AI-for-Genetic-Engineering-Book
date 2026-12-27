@@ -1,5 +1,11 @@
 # Chapter 496 - Cryptographic Computation
 
+- [Secure multiparty computation](#secure-multiparty-computation)
+- [Secure relatedness and set intersection](#secure-relatedness-and-set-intersection)
+- [Homomorphic encryption](#homomorphic-encryption)
+- [Trusted execution environments](#trusted-execution-environments)
+- [Choosing among them](#choosing-among-them)
+
 Differential privacy (Ch. 495) controls what an output reveals. Cryptographic computation controls what the *computing party* sees: the analysis runs on data nobody involved can read in the clear. The two are orthogonal and complementary — a secure protocol that releases exact GWAS statistics is still vulnerable to the attacks of Ch. 494, because those attacks consume only the output.
 
 ## Secure multiparty computation

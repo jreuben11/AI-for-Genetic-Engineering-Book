@@ -1,5 +1,10 @@
 # Chapter 498 - Synthetic Data and Governance
 
+- [Generative models of genomes and health records](#generative-models-of-genomes-and-health-records)
+- [Measuring leakage](#measuring-leakage)
+- [Consent](#consent)
+- [Cross-border transfer and legal de-identification](#cross-border-transfer-and-legal-de-identification)
+
 Synthetic data promises an escape from the dilemma of Ch. 493: train a generative model on protected records, release samples instead of the records, and let anyone analyse them. The promise holds only to the degree that the samples do not carry the training individuals, and that degree is measurable. It is almost never measured.
 
 ## Generative models of genomes and health records

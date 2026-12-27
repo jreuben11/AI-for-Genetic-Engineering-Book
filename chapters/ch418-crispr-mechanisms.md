@@ -1,5 +1,11 @@
 # Chapter 418 - CRISPR Mechanisms
 
+- [The effector families](#the-effector-families)
+- [Genome search and R-loop formation](#genome-search-and-r-loop-formation)
+- [Repair, which decides the outcome](#repair-which-decides-the-outcome)
+- [What determines outcome, as a factorization](#what-determines-outcome-as-a-factorization)
+- [Where the abstraction leaks](#where-the-abstraction-leaks)
+
 Everything in Part LIII is a prediction problem conditioned on a molecular mechanism. A model that predicts editing outcome from a 20-nucleotide spacer is implicitly modelling a sequence of physical events: nuclease loading, genome search, R-loop formation, cleavage, and host repair. Each event has its own sequence dependence, its own kinetics, and its own failure mode, and the features that predict one are largely useless for another. The mechanism is therefore not background; it is the factorization that determines which model is identifiable from which assay.
 
 ## The effector families

@@ -1,5 +1,11 @@
 # Chapter 434 - Non-Viral and Protein Delivery
 
+- [Virus-like particles for ribonucleoprotein delivery](#virus-like-particles-for-ribonucleoprotein-delivery)
+- [Engineered delivery peptides](#engineered-delivery-peptides)
+- [Direct ribonucleoprotein delivery](#direct-ribonucleoprotein-delivery)
+- [Protein-engineered nanocages](#protein-engineered-nanocages)
+- [Choosing a modality](#choosing-a-modality)
+
 AAV and LNP cover most clinical delivery, and both have structural limits: AAV's cargo ceiling and single-dose immunity, LNP's hepatic default and surfactant toxicity. The approaches in this chapter address one or both, and share a property that makes them computationally interesting — the delivery vehicle is itself a designed protein or peptide, so protein-design methods (Track B) apply directly rather than by analogy.
 
 ## Virus-like particles for ribonucleoprotein delivery

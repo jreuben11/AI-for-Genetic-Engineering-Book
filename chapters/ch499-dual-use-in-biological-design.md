@@ -1,5 +1,10 @@
 # Chapter 499 - Dual-Use in Biological Design
 
+- [The capability landscape](#the-capability-landscape)
+- [Measuring knowledge-level capability](#measuring-knowledge-level-capability)
+- [Measuring agentic capability](#measuring-agentic-capability)
+- [How uplift is measured, and why it is contested](#how-uplift-is-measured-and-why-it-is-contested)
+
 Every capability in this book is dual-use in the strict sense: a model that predicts whether a protein variant retains function does so regardless of what the protein does, and a pipeline that designs a delivery vehicle for a therapeutic payload designs one for any payload. The governance question is not whether the capability is dual-use but how much it changes what a malicious actor could achieve, and that quantity — *uplift* — is what the evaluation literature attempts to measure.
 
 ## The capability landscape

@@ -1,5 +1,12 @@
 # Chapter 423 - Benchmark Integrity in Off-Target Prediction
 
+- [The leakage: a grouping key finer than the biological unit](#the-leakage-a-grouping-key-finer-than-the-biological-unit)
+- [Free baselines that are not beaten](#free-baselines-that-are-not-beaten)
+- [What conformal selection can and cannot certify](#what-conformal-selection-can-and-cannot-certify)
+  - [The certificate's value, measured at matched yield](#the-certificates-value-measured-at-matched-yield)
+- [What survives](#what-survives)
+- [The transferable lesson](#the-transferable-lesson)
+
 This chapter is a case study with a general lesson. The off-target literature reports pair-level ROC-AUC above 0.9 and, more recently, certified safety selection over generated guide libraries. A 2026 audit (Malekpouri and Lotfi, arXiv:2611.15555) reproduced those numbers, then removed one source of leakage and recomputed. What survives is instructive about this benchmark, about distribution-free guarantees generally, and about the obligation to report free baselines.
 
 ## The leakage: a grouping key finer than the biological unit

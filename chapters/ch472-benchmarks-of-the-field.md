@@ -1,5 +1,12 @@
 # Chapter 472 - Benchmarks of the Field
 
+- [The major benchmarks and what each actually measures](#the-major-benchmarks-and-what-each-actually-measures)
+- [Construction](#construction)
+- [Maintenance](#maintenance)
+- [Saturation and what it means](#saturation-and-what-it-means)
+- [Retirement, done properly](#retirement-done-properly)
+- [How to use a benchmark](#how-to-use-a-benchmark)
+
 A benchmark is a social institution as much as a dataset: it coordinates what a field competes on, and its construction decides what counts as progress. This chapter surveys the benchmarks that have governed the areas in this book, and treats construction, maintenance, saturation and retirement as the properties that determine whether a benchmark's numbers mean anything.
 
 ## The major benchmarks and what each actually measures

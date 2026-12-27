@@ -1,5 +1,11 @@
 # Chapter 468 - Benchmarking Autonomous Discovery
 
+- [Autonomous Science Bench](#autonomous-science-bench)
+- [Self-driving microscopy](#self-driving-microscopy)
+- [Wet-lab task evaluations](#wet-lab-task-evaluations)
+- [Nature as the final verifier](#nature-as-the-final-verifier)
+- [Reading a discovery claim](#reading-a-discovery-claim)
+
 Analysis benchmarks (Ch. 467) give an agent a dataset. Discovery benchmarks give it a budget and a laboratory, and ask it to decide what to measure. The difference is the one that matters for the closed loops of Part LVII: an agent that analyses well may still choose the wrong experiments, and an agent that chooses well may still fail to learn from the results.
 
 ## Autonomous Science Bench
