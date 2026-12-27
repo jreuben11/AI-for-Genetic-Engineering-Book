@@ -1,5 +1,11 @@
 # Chapter 259 - Pathway and Enrichment Analysis
 
+- [Over-representation analysis](#over-representation-analysis)
+- [GSEA and threshold-free methods](#gsea-and-threshold-free-methods)
+- [Topology-aware methods](#topology-aware-methods)
+- [Gene-set sources and their problems](#gene-set-sources-and-their-problems)
+- [What an enrichment result supports](#what-an-enrichment-result-supports)
+
 Enrichment analysis converts a gene list or a ranked gene vector into statements about pathways. It is run on nearly every omics dataset produced, and it is run incorrectly on most of them. A survey of 186 open-access articles comprising 235 analyses found that 95% of over-representation analyses did not use or describe an appropriate background gene list — only 8 of 197 (4.1%) did — that 43% of analyses applied no multiple-testing correction, that 11 analyses drew conclusions with no statistical test at all, and that only 35 analyses (15%) avoided every one of these problems (Wijesooriya et al., *PLoS Computational Biology* 2022). The methods are not hard; the defaults are wrong.
 
 ## Over-representation analysis

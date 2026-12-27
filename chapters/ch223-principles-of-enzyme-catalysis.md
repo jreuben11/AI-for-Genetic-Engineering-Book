@@ -1,5 +1,13 @@
 # Chapter 223 - Principles of Enzyme Catalysis
 
+- [Transition-state stabilization](#transition-state-stabilization)
+- [Electrostatic preorganization](#electrostatic-preorganization)
+- [Near-attack conformations](#near-attack-conformations)
+- [Tunnelling](#tunnelling)
+- [The dynamics controversy](#the-dynamics-controversy)
+- [Decomposing a catalytic effect](#decomposing-a-catalytic-effect)
+- [What this implies for design](#what-this-implies-for-design)
+
 An enzyme accelerates a reaction by $10^6$ to $10^{17}$ over the uncatalysed rate in water. Under transition state theory the entire effect appears as a reduction in the activation free energy, since $k \propto e^{-\beta \Delta G^\ddagger}$ and a factor of $10^{17}$ is about 23 kcal/mol at 298 K. The question is where that 23 kcal/mol comes from, and the answer determines what a designer should optimize.
 
 ## Transition-state stabilization

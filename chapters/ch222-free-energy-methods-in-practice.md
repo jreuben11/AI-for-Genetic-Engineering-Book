@@ -1,5 +1,12 @@
 # Chapter 222 - Free Energy Methods in Practice
 
+- [What the accuracy figures mean](#what-the-accuracy-figures-mean)
+  - [Open-source and force-field comparisons](#open-source-and-force-field-comparisons)
+  - [Absolute binding free energy at scale](#absolute-binding-free-energy-at-scale)
+- [Convergence diagnostics](#convergence-diagnostics)
+- [Blind challenges](#blind-challenges)
+- [What a reported FEP ΔΔ*G* establishes](#what-a-reported-fep-deltadelta-g-establishes)
+
 Alchemical free-energy calculation is the most accurate structure-based affinity method in routine use, and its reported accuracy is quoted far more often than the conditions under which it was obtained. This chapter establishes what the numbers mean, what breaks them, and what a blind challenge shows when the same methods meet a problem nobody has tuned on.
 
 ## What the accuracy figures mean

@@ -1,5 +1,12 @@
 # Chapter 288 - Morphogenesis and Pattern Formation
 
+- [Reaction-diffusion and its parameter problem](#reaction-diffusion-and-its-parameter-problem)
+- [Positional information as inference](#positional-information-as-inference)
+- [Mechanical feedback](#mechanical-feedback)
+- [Growth and remodelling](#growth-and-remodelling)
+- [Jamming and the rigidity transition](#jamming-and-the-rigidity-transition)
+- [What the data constrain](#what-the-data-constrain)
+
 Morphogenesis is where tissue models are asked to do something harder than reproduce a growth curve: produce a specific spatial arrangement, repeatedly, from an initially unstructured one. Three explanatory frameworks compete and increasingly combine. Reaction-diffusion makes pattern an instability of a chemical system. Positional information makes it a readout of a pre-existing gradient. Mechanics makes it a consequence of forces, with chemistry along for the ride. Each is identifiable from different data, and the standard failure is to fit one and claim to have excluded the others.
 
 ## Reaction-diffusion and its parameter problem

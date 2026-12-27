@@ -1,5 +1,14 @@
 # Chapter 276 - Interpreting Hybrid Models
 
+- [Four kinds of identifiability](#four-kinds-of-identifiability)
+- [Structural functional non-identifiability](#structural-functional-non-identifiability)
+- [Practical parametric identifiability](#practical-parametric-identifiability)
+- [Practical functional identifiability by ensemble](#practical-functional-identifiability-by-ensemble)
+- [The three measures are not correlated](#the-three-measures-are-not-correlated)
+- [The trade-off that justifies hybrids](#the-trade-off-that-justifies-hybrids)
+- [Extrapolation](#extrapolation)
+- [Conditions for a mechanistic claim](#conditions-for-a-mechanistic-claim)
+
 A trained hybrid model contains a function that was fitted rather than derived. Whether that function says anything about the system depends on whether the data determined it, and the standard parameter-identifiability machinery of Ch. 253 does not answer that question, because the object of interest is a function and its weights are not unique even when it is.
 
 ## Four kinds of identifiability

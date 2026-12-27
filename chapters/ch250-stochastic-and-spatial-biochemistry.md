@@ -1,5 +1,11 @@
 # Chapter 250 - Stochastic and Spatial Biochemistry
 
+- [The chemical master equation](#the-chemical-master-equation)
+- [Exact and approximate simulation](#exact-and-approximate-simulation)
+- [Noise in gene expression](#noise-in-gene-expression)
+- [Space](#space)
+- [Crowding](#crowding)
+
 The ODE models of Ch. 248 assume concentrations are continuous and the compartment is well mixed. Both assumptions fail at copy numbers of tens, which is the regime of transcription factors, plasmids, promoters and most signalling complexes, and at length scales where diffusion is slower than reaction. This chapter covers the formalisms that replace them and the computational cost of each.
 
 ## The chemical master equation

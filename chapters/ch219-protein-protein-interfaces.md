@@ -1,5 +1,12 @@
 # Chapter 219 - Protein-Protein Interfaces
 
+- [Hot spots](#hot-spots)
+- [SKEMPI and the noise floor](#skempi-and-the-noise-floor)
+- [Predicting ΔΔ*G* at interfaces](#predicting-deltadelta-g-at-interfaces)
+- [Co-folding models as affinity predictors](#co-folding-models-as-affinity-predictors)
+- [Coevolutionary signals and their limits](#coevolutionary-signals-and-their-limits)
+- [Specificity against affinity](#specificity-against-affinity)
+
 A protein-protein interface buries 1,200-2,000 Å$^2$ of surface in a typical complex, and the binding free energy is not distributed over it uniformly. A small subset of residues — hot spots — contributes most of the affinity, which is what makes interfaces targetable by small molecules and designable by substitution.
 
 ## Hot spots

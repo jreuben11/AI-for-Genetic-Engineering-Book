@@ -1,5 +1,11 @@
 # Chapter 255 - Network Inference from Data
 
+- [What the data can identify](#what-the-data-can-identify)
+- [Method families](#method-families)
+- [The benchmark results](#the-benchmark-results)
+- [Evaluation](#evaluation)
+- [When inference is worth doing](#when-inference-is-worth-doing)
+
 The task: given expression measurements, output a ranked list of directed regulatory edges. Several hundred methods exist. The benchmark results are consistent and unflattering, and understanding why is more useful than learning the methods.
 
 ## What the data can identify

@@ -1,5 +1,11 @@
 # Chapter 281 - Simulation Engines and Composition
 
+- [The engines](#the-engines)
+- [Vivarium: ports, stores and updaters](#vivarium-ports-stores-and-updaters)
+- [The coupling problems](#the-coupling-problems)
+- [Registries and reuse](#registries-and-reuse)
+- [A practical sequence](#a-practical-sequence)
+
 No single solver covers a whole cell. Metabolism wants a linear program, gene expression wants a stochastic simulation, diffusion wants a reaction–diffusion master equation, mechanics wants a physics engine. Composition is the engineering problem of running them together such that the result means something, and it is where most multiscale projects fail.
 
 ## The engines

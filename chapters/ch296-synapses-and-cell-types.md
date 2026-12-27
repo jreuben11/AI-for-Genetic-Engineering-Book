@@ -1,5 +1,10 @@
 # Chapter 296 - Synapses and Cell Types
 
+- [Synapse detection as partner assignment](#synapse-detection-as-partner-assignment)
+- [Neurotransmitter prediction from ultrastructure](#neurotransmitter-prediction-from-ultrastructure)
+- [Morphological typing from embeddings](#morphological-typing-from-embeddings)
+- [Transcriptomic typing, and the mismatch](#transcriptomic-typing-and-the-mismatch)
+
 A segmentation (Ch. 295) gives objects, not a graph. Two further predictions turn objects into edges with labels: where the synapses are and which object is presynaptic at each one, and what kind of cell each object is. Both are learned from the same EM voxels, and both carry errors that propagate into every downstream analysis of the wiring diagram.
 
 ## Synapse detection as partner assignment

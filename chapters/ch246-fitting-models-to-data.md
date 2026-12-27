@@ -1,5 +1,13 @@
 # Chapter 246 - Fitting Models to Data
 
+- [Maximum-entropy and Bayesian reweighting](#maximum-entropy-and-bayesian-reweighting)
+  - [The role of *θ*](#the-role-of-theta)
+  - [Measured behaviour](#measured-behaviour)
+- [Overfitting diagnostics](#overfitting-diagnostics)
+- [Replica-averaged restrained simulation](#replica-averaged-restrained-simulation)
+- [When experiments disagree](#when-experiments-disagree)
+- [A reporting standard](#a-reporting-standard)
+
 Every method in this Part produces an ensemble, and every experiment in Ch. 245 produces an average over one. Reconciling them is an inverse problem: find the ensemble consistent with the data and with prior physical knowledge, without letting the data's limited information content dictate more than it can support. The machinery is reweighting, and its central difficulty is that the fit always improves and the ensemble does not always get better.
 
 ## Maximum-entropy and Bayesian reweighting

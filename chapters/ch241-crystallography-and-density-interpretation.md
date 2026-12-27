@@ -1,5 +1,12 @@
 # Chapter 241 - Crystallography and Density Interpretation
 
+- [Refinement and the R-factors](#refinement-and-the-r-factors)
+- [Multiconformer modelling](#multiconformer-modelling)
+- [Cryocooling](#cryocooling)
+- [Time-resolved crystallography](#time-resolved-crystallography)
+- [Ligand density in fragment screening](#ligand-density-in-fragment-screening)
+- [Automated model building](#automated-model-building)
+
 A crystal structure is a model refined against a diffraction pattern averaged over roughly $10^{15}$ unit cells and over the exposure time. The model's parameters — coordinates, occupancies, B-factors — are chosen to fit that average, and whether heterogeneity is represented at all depends on whether the refinement protocol allowed it. Most deposited structures do not, which is the subject of this chapter.
 
 ## Refinement and the R-factors

@@ -1,5 +1,12 @@
 # Chapter 215 - The Thermodynamics of Binding
 
+- [The quantity](#the-quantity)
+- [Enthalpy-entropy decomposition and compensation](#enthalpy-entropy-decomposition-and-compensation)
+- [Solvation and the hydrophobic effect](#solvation-and-the-hydrophobic-effect)
+- [Structured water and the cost of displacing it](#structured-water-and-the-cost-of-displacing-it)
+- [Cooperativity and multivalency](#cooperativity-and-multivalency)
+- [Where the decomposition is used and where it misleads](#where-the-decomposition-is-used-and-where-it-misleads)
+
 Binding affinity is a free energy, and every design decision that depends on affinity depends on a quantity that decomposes into terms which largely cancel. The cancellation is the subject of this chapter: enthalpy and entropy each run to tens of kcal/mol while their difference is a few, so a method that computes either accurately and the other crudely is worse than useless.
 
 ## The quantity

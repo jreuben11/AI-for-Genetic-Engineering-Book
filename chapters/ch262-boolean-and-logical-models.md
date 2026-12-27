@@ -1,5 +1,13 @@
 # Chapter 262 - Boolean and Logical Models
 
+- [The formalism](#the-formalism)
+- [Update schemes](#update-schemes)
+- [Continuous-time Boolean simulation](#continuous-time-boolean-simulation)
+- [Attractors at scale](#attractors-at-scale)
+- [Model checking](#model-checking)
+- [Inferring logic from data](#inferring-logic-from-data)
+- [What a Boolean model is for](#what-a-boolean-model-is-for)
+
 A Boolean model replaces concentrations with on/off states and rate laws with logical functions. It discards quantitative dynamics and keeps topology plus regulatory logic, which is often all the data support (Ch. 253). In exchange it gives global analysis: every attractor of the system can in principle be enumerated, which no ODE model allows.
 
 ## The formalism

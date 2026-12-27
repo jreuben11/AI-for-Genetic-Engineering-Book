@@ -1,5 +1,12 @@
 # Chapter 274 - Symbolic Regression and Model Discovery
 
+- [Sparse identification](#sparse-identification)
+- [The weak formulation](#the-weak-formulation)
+- [Genetic-programming symbolic regression](#genetic-programming-symbolic-regression)
+- [Extracting equations from a learned component](#extracting-equations-from-a-learned-component)
+- [Model selection under noise](#model-selection-under-noise)
+- [What a recovered equation establishes](#what-a-recovered-equation-establishes)
+
 Given time-series data, recover the governing equations. The methods work, in the sense that they return equations; the question is what a returned equation establishes. For the hybrid models of Ch. 271 the immediate application is extracting a closed form from the learned component, and the measured results there set the realistic expectation.
 
 ## Sparse identification

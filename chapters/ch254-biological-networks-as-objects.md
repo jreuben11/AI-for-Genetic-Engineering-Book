@@ -1,5 +1,11 @@
 # Chapter 254 - Biological Networks as Objects
 
+- [What each network's edges are](#what-each-networks-edges-are)
+- [Representation choices that change the answer](#representation-choices-that-change-the-answer)
+- [Topology measures and their routine overinterpretation](#topology-measures-and-their-routine-overinterpretation)
+- [Incompleteness and ascertainment bias](#incompleteness-and-ascertainment-bias)
+- [What a network analysis can and cannot establish](#what-a-network-analysis-can-and-cannot-establish)
+
 A biological network is a data structure built from an assay, and the assay determines what the edges mean. Most errors in network biology are category errors: treating a co-expression edge as a regulatory edge, a graph projection of a metabolic hypergraph as a metabolic network, or a literature-curated interactome as a sample of the true one.
 
 ## What each network's edges are

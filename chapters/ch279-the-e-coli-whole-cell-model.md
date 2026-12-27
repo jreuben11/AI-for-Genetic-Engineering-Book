@@ -1,5 +1,12 @@
 # Chapter 279 - The *E. coli* Whole-Cell Model
 
+- [The framing](#the-framing)
+- [Simulation across conditions](#simulation-across-conditions)
+- [The whole-colony extension](#the-whole-colony-extension)
+  - [What it quantified](#what-it-quantified)
+  - [What to be careful about](#what-to-be-careful-about)
+- [What this instance establishes](#what-this-instance-establishes)
+
 *Escherichia coli* has roughly 4,500 genes against *M. genitalium*'s 525, and it is the organism with the deepest measurement record. The model built on it is the programme's mature instance, and its framing is deliberately different: not a predictive oracle but an instrument for cross-evaluating heterogeneous datasets.
 
 ## The framing

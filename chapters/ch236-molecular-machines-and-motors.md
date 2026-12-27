@@ -1,5 +1,11 @@
 # Chapter 236 - Molecular Machines and Motors
 
+- [The physical setting](#the-physical-setting)
+- [Rotary motors](#rotary-motors)
+- [Linear motors](#linear-motors)
+- [Helicases and polymerases](#helicases-and-polymerases)
+- [Simulating single-molecule observables](#simulating-single-molecule-observables)
+
 A molecular motor converts chemical free energy into directed mechanical work in an environment where thermal forces dominate inertia. The design problem nature solved is rectification: biasing Brownian motion using a chemical cycle, rather than pushing against viscosity. Understanding the rectification mechanism is what distinguishes a mechanochemical model from a description.
 
 ## The physical setting

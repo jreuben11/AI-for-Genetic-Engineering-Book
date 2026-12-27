@@ -1,5 +1,12 @@
 # Chapter 207 - Sampling Conformational Space with Physics
 
+- [Markov state models](#markov-state-models)
+  - [Building the state decomposition](#building-the-state-decomposition)
+  - [Validating an MSM](#validating-an-msm)
+- [Adaptive sampling](#adaptive-sampling)
+- [How much simulation is enough](#how-much-simulation-is-enough)
+  - [Enhanced sampling as the alternative](#enhanced-sampling-as-the-alternative)
+
 Molecular dynamics integrates Newton's equations on a force field (Ch. 190) and, given infinite time, samples $p(\mathbf{x}) \propto e^{-\beta U}$. The practical problem is that the slowest process of interest is usually the one that determines function, and it is usually slower than any single trajectory affordable. A 1 µs trajectory of a kinase does not observe a DFG flip; a 100 ns trajectory of a protein with a 10 µs loop closure observes one basin and reports it as the ensemble.
 
 Two strategies address this without modifying the Hamiltonian. Run many short trajectories from well-chosen starting points and stitch their statistics together with a Markov state model. Or bias the dynamics along a collective variable and reweight — the subject of Ch. 191 and, for reactions, Ch. 226. This chapter covers the first, together with the convergence diagnostics that decide when a population claim is admissible.

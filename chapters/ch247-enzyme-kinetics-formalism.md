@@ -1,5 +1,14 @@
 # Chapter 247 - Enzyme Kinetics Formalism
 
+- [Mass action and elementary steps](#mass-action-and-elementary-steps)
+- [The two Michaelis–Menten derivations](#the-two-michaelismenten-derivations)
+- [Generic rate laws for networks](#generic-rate-laws-for-networks)
+- [Cooperativity](#cooperativity)
+- [Inhibition and activation](#inhibition-and-activation)
+- [Identifiability from standard assays](#identifiability-from-standard-assays)
+- [Where the parameters come from](#where-the-parameters-come-from)
+- [What this formalism cannot represent](#what-this-formalism-cannot-represent)
+
 Every dynamical model of a cell is built from rate laws, and almost every rate law in the literature is a Michaelis–Menten form or a decorated variant of it. The formalism is a set of approximations to mass-action kinetics, each with a validity domain, and the parameters it exposes are not all identifiable from the assays that are routinely used to measure them. Both facts propagate into every downstream model in this track.
 
 ## Mass action and elementary steps

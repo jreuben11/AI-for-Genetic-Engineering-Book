@@ -1,5 +1,11 @@
 # Chapter 216 - Electrostatics and Protonation
 
+- [Continuum electrostatics](#continuum-electrostatics)
+- [pKa prediction](#pka-prediction)
+  - [What a wrong protonation costs](#what-a-wrong-protonation-costs)
+- [Beyond fixed charges](#beyond-fixed-charges)
+- [The practical hierarchy](#the-practical-hierarchy)
+
 Electrostatics dominates biomolecular energetics at every length scale: it sets protonation states, it is the largest term in most force fields, and it is screened by water and ions in a way no pairwise function fully captures. Protonation in particular is a silent error source — a wrongly assigned histidine changes the charge of a binding site, and nothing in a docking or free-energy pipeline reports the mistake.
 
 ## Continuum electrostatics

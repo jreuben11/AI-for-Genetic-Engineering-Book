@@ -1,5 +1,15 @@
 # Chapter 225 - Machine-Learned Reactive Potentials for Enzymes
 
+- [ML/MM with electrostatic embedding](#mlmm-with-electrostatic-embedding)
+  - [Measured accuracy](#measured-accuracy)
+  - [Transferability across variants](#transferability-across-variants)
+  - [A designed-enzyme application](#a-designed-enzyme-application)
+  - [Documented failure modes](#documented-failure-modes)
+- [Range-corrected Δ-machine learning](#range-corrected-delta-machine-learning)
+- [Universal potentials at enzyme scale](#universal-potentials-at-enzyme-scale)
+- [Foundation potentials and their domain](#foundation-potentials-and-their-domain)
+- [Related infrastructure](#related-infrastructure)
+
 A machine-learned interatomic potential (Ch. 193) trained on reactive configurations evaluates energies and forces at near-DFT accuracy for the cost of a classical force field. Applied to enzymes, this removes the sampling bottleneck that limits QM/MM free-energy calculations to tens of picoseconds per window, and removes the per-system choice of QM region and boundary. What it adds is a training-data problem: the potential must cover the reactive configurations the simulation will visit, and it fails silently outside that coverage.
 
 ## ML/MM with electrostatic embedding

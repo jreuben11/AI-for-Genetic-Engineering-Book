@@ -1,5 +1,15 @@
 # Chapter 208 - Generative Ensemble Prediction
 
+- [Retraining the predictor as a generative model](#retraining-the-predictor-as-a-generative-model)
+  - [AlphaFlow and ESMFlow](#alphaflow-and-esmflow)
+  - [ConfDiff](#confdiff)
+- [Eliciting alternative states from an unmodified predictor](#eliciting-alternative-states-from-an-unmodified-predictor)
+  - [MSA clustering: AF-Cluster](#msa-clustering-af-cluster)
+  - [Reduced-MSA and targeted perturbation](#reduced-msa-and-targeted-perturbation)
+  - [Seeding physics: AF2RAVE](#seeding-physics-af2rave)
+- [State-specific complex prediction](#state-specific-complex-prediction)
+- [Choosing among these](#choosing-among-these)
+
 Three routes convert a single-structure predictor into an ensemble generator: perturb the input so one model emits several answers, retrain the model as a generative process over conformations, or use the predictor only to seed physics. All three are in production use and they fail differently.
 
 ## Retraining the predictor as a generative model

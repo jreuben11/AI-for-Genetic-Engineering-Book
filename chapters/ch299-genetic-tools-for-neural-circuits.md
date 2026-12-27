@@ -1,5 +1,11 @@
 # Chapter 299 - Genetic Tools for Neural Circuits
 
+- [Enhancers as the specificity layer](#enhancers-as-the-specificity-layer)
+- [Reaching the CNS](#reaching-the-cns)
+- [Designing actuators](#designing-actuators)
+- [Designing sensors](#designing-sensors)
+- [Chemogenetics](#chemogenetics)
+
 Perturbing one cell type in a living brain requires three independent things to work: a vector that reaches the tissue, a regulatory element that restricts expression to the intended population, and a protein that reports or drives activity on the right timescale. Each has a computational design problem, and each is solved against a different oracle. The failure mode of the field is to validate each part against its own oracle and assume the combination works.
 
 ## Enhancers as the specificity layer

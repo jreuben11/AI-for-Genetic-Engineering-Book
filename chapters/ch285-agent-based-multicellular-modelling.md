@@ -1,5 +1,11 @@
 # Chapter 285 - Agent-Based Multicellular Modelling
 
+- [The formalism families](#the-formalism-families)
+- [PhysiCell over BioFVM](#physicell-over-biofvm)
+- [CompuCell3D and Morpheus](#compucell3d-and-morpheus)
+- [What the data constrain](#what-the-data-constrain)
+- [Choosing a formalism](#choosing-a-formalism)
+
 An agent-based multicellular model gives every cell its own state and its own update rule, and lets tissue-scale behaviour come out of local interaction rather than out of a constitutive law written at the tissue scale. The step from the single-cell models of Part XXXIII to a tissue is not a step in complexity of the cell: most agent-based tissue models carry a far cruder cell than a whole-cell model does. It is a step in what the model is for. A whole-cell model asks what one cell does given its genome; a tissue model asks what geometry, mechanics and diffusive coupling do to a population whose individual behaviour is already stipulated.
 
 That reframing sets the identifiability problem for the whole of Part XXXIV. The mechanical parameters of a cell-based model — adhesion energies, repulsion stiffnesses, friction coefficients — are rarely measured in the tissue being modelled. They are chosen so that the simulated tissue looks like the imaged one. A model fit that way can reproduce the target morphology and still be wrong about which mechanism produced it, because several mechanical parameterizations and often several formalisms produce the same coarse morphology. What the imaging data constrain is usually a few aggregate observables (cell counts over time, layer thickness, a front velocity, a sorting index); what the model carries is tens of parameters. The chapters that follow name, for each class of tissue model, which of its parameters the usual data can pin down.

@@ -1,5 +1,12 @@
 # Chapter 282 - Spatial Stochastic Simulation
 
+- [The RDME and its discretization constraint](#the-rdme-and-its-discretization-constraint)
+- [Algorithms](#algorithms)
+- [Particle methods](#particle-methods)
+- [Crowding and localization](#crowding-and-localization)
+- [GPU and distributed implementation](#gpu-and-distributed-implementation)
+- [Validating a spatial stochastic simulation](#validating-a-spatial-stochastic-simulation)
+
 The methods introduced in Ch. 250 — the reaction–diffusion master equation and particle-based Brownian dynamics — are the computational substrate of every spatially resolved whole-cell model. This chapter is their implementation: the discretization constraints that determine whether a simulation means anything, the algorithms that make them tractable, and the GPU and distributed strategies that put a whole cell within reach.
 
 ## The RDME and its discretization constraint

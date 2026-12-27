@@ -1,5 +1,11 @@
 # Chapter 287 - Performance for Tissue Simulation
 
+- [Diffusion at organ scale](#diffusion-at-organ-scale)
+- [Mechanics on GPUs](#mechanics-on-gpus)
+- [Multi-GPU and dynamic load balancing](#multi-gpu-and-dynamic-load-balancing)
+- [What sets the ceiling](#what-sets-the-ceiling)
+- [Real-time interaction](#real-time-interaction)
+
 A tissue simulation spends its time in three places, and which one dominates depends on the cell count, the domain size and the number of substrates, not on which is conceptually hardest. Knowing the split for a given model is the precondition for making it faster, because every optimization in this chapter addresses exactly one of the three and Amdahl's law applies ruthlessly to the other two.
 
 *Diffusion* scales with domain volume and substrate count, independent of cell number. A $120\,000\ \mu\text{m}$ cube at $10\ \mu\text{m}$ resolution is $1.7\times10^9$ voxels; the cells in it are irrelevant to the cost of a diffusion step.

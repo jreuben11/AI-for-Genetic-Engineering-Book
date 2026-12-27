@@ -1,5 +1,16 @@
 # Chapter 213 - Cryptic Pockets and Allosteric Sites
 
+- [Simulation-based prediction](#simulation-based-prediction)
+  - [CryptoSite](#cryptosite)
+  - [The class-imbalance problem](#the-class-imbalance-problem)
+- [Learned prediction from a single structure](#learned-prediction-from-a-single-structure)
+  - [PocketMiner](#pocketminer)
+  - [AE-PocketMiner](#ae-pocketminer)
+  - [Generate-then-detect](#generate-then-detect)
+- [Benchmarks](#benchmarks)
+- [Allosteric-site prediction](#allosteric-site-prediction)
+- [Reading a prediction](#reading-a-prediction)
+
 A cryptic pocket is absent from the apo structure and present in the holo structure: the ligand paid for it. The prediction problem is to identify, from the closed structure alone, which surface regions can open. The allosteric-site problem is adjacent but distinct — which pockets, open or cryptic, are coupled to a functional site — and the two are routinely conflated because a method that predicts one is often evaluated on data labelled for the other.
 
 Both matter for engineering because the druggable and the engineerable surface of a protein is larger than its apo structure suggests, and because allosteric control is the mechanism by which a designed switch works (Ch. 198).

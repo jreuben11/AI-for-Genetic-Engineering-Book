@@ -1,5 +1,12 @@
 # Chapter 263 - Rule-Based and Compositional Formalisms
 
+- [Combinatorial complexity](#combinatorial-complexity)
+- [BioNetGen](#bionetgen)
+- [Kappa](#kappa)
+- [Petri nets](#petri-nets)
+- [Process algebras and bigraphs](#process-algebras-and-bigraphs)
+- [Choosing](#choosing)
+
 Writing a reaction network by hand fails for systems with combinatorial state. A receptor with four phosphosites, two adaptor binding sites and a dimerization interface has more distinguishable states than a modeller will enumerate, and most of them are never populated. Rule-based languages specify the *rules* a reaction obeys and let the reaction network be generated, or never generated at all.
 
 ## Combinatorial complexity

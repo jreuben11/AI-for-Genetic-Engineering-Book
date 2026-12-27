@@ -1,5 +1,12 @@
 # Chapter 226 - Reaction Paths and Barriers
 
+- [Chain-of-states methods](#chain-of-states-methods)
+- [Committor analysis](#committor-analysis)
+- [Sampling methods](#sampling-methods)
+- [Reactive datasets](#reactive-datasets)
+- [Multidimensional free-energy surfaces](#multidimensional-free-energy-surfaces)
+- [Generalized reaction potentials](#generalized-reaction-potentials)
+
 Finding a transition state means locating a first-order saddle on the potential energy surface — a maximum along one direction and a minimum along all others. In a 3N-dimensional space with $N \sim 10^5$, this is done by chain-of-states methods that discretize a path between known endpoints and relax it, or by sampling methods that harvest reactive trajectories without committing to a coordinate.
 
 ## Chain-of-states methods

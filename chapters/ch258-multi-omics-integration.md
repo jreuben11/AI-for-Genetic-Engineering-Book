@@ -1,5 +1,12 @@
 # Chapter 258 - Multi-Omics Integration
 
+- [The three integration points](#the-three-integration-points)
+- [Matrix factorization](#matrix-factorization)
+- [Graph-based intermediate integration](#graph-based-intermediate-integration)
+- [Pathway- and biodomain-grounded integration](#pathway--and-biodomain-grounded-integration)
+- [Unpaired and partially paired data](#unpaired-and-partially-paired-data)
+- [Evaluating an integration method](#evaluating-an-integration-method)
+
 Integration combines measurements of different molecular layers on the same samples into a representation that supports a task the layers cannot support separately. The representations themselves — count matrices, normalization, compositionality, modality alignment — are Ch. 12; this chapter is about what to do with several of them at once, and about the gap between reported benchmark gains and transferable performance.
 
 ## The three integration points

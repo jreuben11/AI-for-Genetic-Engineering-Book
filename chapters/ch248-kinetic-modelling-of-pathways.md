@@ -1,5 +1,12 @@
 # Chapter 248 - Kinetic Modelling of Pathways
 
+- [Assembling the system](#assembling-the-system)
+- [Rate law selection](#rate-law-selection)
+- [Ensemble modelling](#ensemble-modelling)
+- [Metabolic control analysis](#metabolic-control-analysis)
+- [Sensitivity beyond the local limit](#sensitivity-beyond-the-local-limit)
+- [Interface with the other formalisms](#interface-with-the-other-formalisms)
+
 A pathway kinetic model is a system of ODEs over metabolite concentrations with rate laws from Ch. 247. It predicts transients, control distribution and the response to enzyme-level perturbation — things constraint-based models (Ch. 264) cannot predict — at the cost of requiring parameters that are mostly unmeasured. The engineering question is how to get useful answers from a model whose parameters are unknown by one to two orders of magnitude.
 
 ## Assembling the system

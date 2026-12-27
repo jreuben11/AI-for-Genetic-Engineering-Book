@@ -1,5 +1,12 @@
 # Chapter 204 - Oligonucleotide Chemistry
 
+- [Backbone chemistry](#backbone-chemistry)
+- [Sugar chemistry and the RNase H constraint](#sugar-chemistry-and-the-rnase-h-constraint)
+- [Conjugates](#conjugates)
+- [mRNA chemistry](#mrna-chemistry)
+- [Predicting potency from sequence and chemistry](#predicting-potency-from-sequence-and-chemistry)
+- [What to require](#what-to-require)
+
 An unmodified oligonucleotide is degraded in serum within minutes, is cleared by the kidney, does not enter cells, and triggers innate immune sensors. Every approved oligonucleotide drug is therefore a chemically modified molecule, and the modification pattern — which positions carry which backbone and sugar chemistry — is as much the drug as the sequence is. This chapter is about that pattern: what each modification does, what it costs, and what can be predicted about it.
 
 ## Backbone chemistry

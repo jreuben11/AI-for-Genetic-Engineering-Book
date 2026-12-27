@@ -1,5 +1,12 @@
 # Chapter 275 - Conditional and Personalized Hybrid Models
 
+- [Three ways to handle between-individual variation](#three-ways-to-handle-between-individual-variation)
+- [The platelet case, in detail](#the-platelet-case-in-detail)
+  - [The result, which is a result about data availability](#the-result-which-is-a-result-about-data-availability)
+- [Glycemic dynamics](#glycemic-dynamics)
+- [Covariates, parameters and causation](#covariates-parameters-and-causation)
+- [Choosing](#choosing)
+
 A hybrid model fitted to one subject describes that subject. The clinical and population problems need more: a model that holds across individuals while admitting that individuals differ, and that predicts a new individual's trajectory from sparse data on that individual. Three constructions address this, and which one works depends almost entirely on how much data each individual supplies.
 
 ## Three ways to handle between-individual variation

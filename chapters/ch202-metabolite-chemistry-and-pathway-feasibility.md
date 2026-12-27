@@ -1,5 +1,11 @@
 # Chapter 202 - Metabolite Chemistry and Pathway Feasibility
 
+- [Reaction rules over metabolic space](#reaction-rules-over-metabolic-space)
+- [Thermodynamic feasibility](#thermodynamic-feasibility)
+- [Host constraints beyond thermodynamics](#host-constraints-beyond-thermodynamics)
+- [Non-enzymatic transformation](#non-enzymatic-transformation)
+- [Finding out what the cell actually made](#finding-out-what-the-cell-actually-made)
+
 Retrosynthesis over organic chemistry (Ch. 184, Ch. 185) searches reactions that a chemist can run. Retrobiosynthesis searches reactions that an enzyme can catalyze, in a cell, at physiological concentrations, without poisoning the host. The search machinery is similar; the feasibility criteria are not, and they are where most computationally proposed pathways fail.
 
 ## Reaction rules over metabolic space

@@ -1,5 +1,12 @@
 # Chapter 286 - Coupling Scales in Tissue Models
 
+- [Logical models inside agents](#logical-models-inside-agents)
+- [Synchronizing the clocks](#synchronizing-the-clocks)
+- [Mechanics coupled to signalling](#mechanics-coupled-to-signalling)
+- [Benchmarks for coupled models](#benchmarks-for-coupled-models)
+- [The seven challenges](#the-seven-challenges)
+- [What the data constrain](#what-the-data-constrain)
+
 A tissue model couples at least three scales: an intracellular network that decides what a cell is doing, an agent whose mechanics and phenotype carry that decision into space, and a diffusive field that carries signals between agents. Each of the three has its own natural time step, spanning four orders of magnitude, and most of the real difficulty in multiscale tissue modelling lies not in any one scale but in the interfaces: what a continuous concentration means to a Boolean node, what a Boolean node means to a continuous rate, and how often each side should look at the other.
 
 ## Logical models inside agents

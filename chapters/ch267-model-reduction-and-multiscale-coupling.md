@@ -1,5 +1,13 @@
 # Chapter 267 - Model Reduction and Multiscale Coupling
 
+- [Timescale separation](#timescale-separation)
+- [Lumping](#lumping)
+- [Sensitivity-based and projection-based reduction](#sensitivity-based-and-projection-based-reduction)
+- [Surrogates](#surrogates)
+- [Coupling patterns](#coupling-patterns)
+- [Interface correctness](#interface-correctness)
+- [Choosing a reduction](#choosing-a-reduction)
+
 Two inverse operations. Reduction removes detail that does not affect the output of interest, producing a cheaper model with a stated error. Coupling joins models at different scales or in different formalisms, producing a model that is more expensive than either and whose error comes from the interface rather than from either component.
 
 ## Timescale separation

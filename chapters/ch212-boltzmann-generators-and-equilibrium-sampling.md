@@ -1,5 +1,12 @@
 # Chapter 212 - Boltzmann Generators and Equilibrium Sampling
 
+- [The original construction](#the-original-construction)
+- [Flow matching and equivariance](#flow-matching-and-equivariance)
+- [Transferability and its price](#transferability-and-its-price)
+- [Trajectory generators as asymptotically exact samplers](#trajectory-generators-as-asymptotically-exact-samplers)
+- [Benchmarking against trajectory models](#benchmarking-against-trajectory-models)
+- [Sampling versus likelihood, as a design axis](#sampling-versus-likelihood-as-a-design-axis)
+
 A Boltzmann generator is a model with a tractable likelihood $q(\mathbf{x})$, which is what makes its samples correctable. Draw $\mathbf{x} \sim q$, compute $U(\mathbf{x})$, and the importance weight $w \propto e^{-\beta U(\mathbf{x})}/q(\mathbf{x})$ turns any sample into an asymptotically unbiased equilibrium estimator. No reaction coordinate is required and samples are i.i.d. rather than serially correlated. The cost of the likelihood is architectural: the model must be a normalizing flow or something else with an exact change-of-variables, which constrains expressiveness relative to a diffusion model.
 
 The distinction from the emulators of Ch. 209 is not a matter of degree. An emulator cannot be reweighted at all, so its calibration is a fixed property to be audited. A generator's calibration is a tunable: poor overlap with the target shows up as a low effective sample size, and more samples improve the estimate.

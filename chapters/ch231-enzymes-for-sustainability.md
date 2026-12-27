@@ -1,5 +1,11 @@
 # Chapter 231 - Enzymes for Sustainability
 
+- [PET hydrolases](#pet-hydrolases)
+- [Carbonic anhydrase for carbon capture](#carbonic-anhydrase-for-carbon-capture)
+- [RuBisCO](#rubisco)
+- [Nitrogenase](#nitrogenase)
+- [What the four cases show](#what-the-four-cases-show)
+
 Four targets recur: depolymerizing plastic, fixing carbon, fixing nitrogen, and the enzymes that make each possible. Each has had a substantial computational campaign mounted on it, and the outcomes differ in a way that is instructive about where protein engineering helps and where the constraint lies elsewhere.
 
 ## PET hydrolases

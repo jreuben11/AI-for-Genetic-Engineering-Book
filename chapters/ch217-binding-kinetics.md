@@ -1,5 +1,10 @@
 # Chapter 217 - Binding Kinetics
 
+- [Why rates are harder than free energies](#why-rates-are-harder-than-free-energies)
+- [Measured accuracy of computed *k*<sub>off</sub>](#measured-accuracy-of-computed-k_textoff)
+- [The methods](#the-methods)
+- [Kinetic selectivity as a design objective](#kinetic-selectivity-as-a-design-objective)
+
 Affinity is a ratio of rates, $K_d = k_{\text{off}}/k_{\text{on}}$, and the two factors are independently tunable. Two compounds with identical $K_d$ can differ hundred-fold in residence time $\tau = 1/k_{\text{off}}$, and for a target whose occupancy must persist after the free drug has cleared, residence time is the property that matters. Making $k_{\text{off}}$ a design objective requires computing it, which is harder than computing a free energy by a wide margin.
 
 ## Why rates are harder than free energies

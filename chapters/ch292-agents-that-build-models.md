@@ -1,5 +1,12 @@
 # Chapter 292 - Agents That Build Models
 
+- [The autonomous modelling loop](#the-autonomous-modelling-loop)
+- [What the results say](#what-the-results-say)
+- [Keeping generation and evaluation apart](#keeping-generation-and-evaluation-apart)
+- [Searching over model space](#searching-over-model-space)
+- [Verifying machine-authored models](#verifying-machine-authored-models)
+- [What the data constrain](#what-the-data-constrain)
+
 Everything in Part XXXIV so far has been built by people. Building a multiscale virtual tissue model requires abstracting observations into assumptions, casting them in a mathematical framework, implementing them in a simulator, and checking the output against expected behaviour — four steps needing four kinds of expertise, which is why the models are few and slow to appear. The question this chapter addresses is whether a language-model agent can run that loop without a human in it, what it needs in order to, and how anyone would know whether the result is any good.
 
 ## The autonomous modelling loop

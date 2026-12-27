@@ -1,5 +1,17 @@
 # Chapter 273 - Training Hybrid Models
 
+- [Multi-start is mandatory](#multi-start-is-mandatory)
+- [Parameterization](#parameterization)
+- [The objective](#the-objective)
+- [Regularization is the dominant hyperparameter](#regularization-is-the-dominant-hyperparameter)
+- [Solvers and gradients](#solvers-and-gradients)
+- [Model selection and early stopping](#model-selection-and-early-stopping)
+- [Two-stage and warm-start strategies](#two-stage-and-warm-start-strategies)
+- [Multiple shooting](#multiple-shooting)
+- [Synthetic data from the mechanistic simulator](#synthetic-data-from-the-mechanistic-simulator)
+- [Transfer across systems](#transfer-across-systems)
+- [A pipeline](#a-pipeline)
+
 Fitting a hybrid model is harder than fitting either of its components. The objective landscape is multimodal, the learned term can make the system stiff during training, and the standard machine-learning practice of reporting one run from one initialization is invalid when the mechanistic parameters are supposed to mean something. The pipeline below is assembled from what has been measured to work.
 
 ## Multi-start is mandatory

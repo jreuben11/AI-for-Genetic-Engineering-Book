@@ -1,5 +1,12 @@
 # Chapter 269 - Parameter Estimation at Scale
 
+- [Gradients](#gradients)
+- [The landscape problem, and multiple shooting](#the-landscape-problem-and-multiple-shooting)
+- [Global search](#global-search)
+- [Bayesian inference](#bayesian-inference)
+- [Likelihood-free and simulation-based inference](#likelihood-free-and-simulation-based-inference)
+- [Identifiability, again](#identifiability-again)
+
 Ch. 252 covered fitting a signalling model and Ch. 253 the identifiability analysis that must accompany it. This chapter is the computational problem: hundreds of parameters, stiff dynamics, a loss landscape that defeats naive optimization, and the methods that make inference possible when the likelihood is not available at all.
 
 ## Gradients
