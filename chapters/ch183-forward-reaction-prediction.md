@@ -18,7 +18,7 @@ It works well — top-1 accuracy above 90% on USPTO-MIT with reagents given, and
 
 1. **The output space is constrained by the input.** The product is mostly a rearrangement of the reactant atoms, so the decoder is copying with local edits, which is what attention does well.
 2. **No template vocabulary.** Any product expressible in SMILES is reachable, including the multi-bond rearrangements no template library contains.
-3. **Scale transfers.** Performance improves with corpus size, which is the opposite of the retrosynthesis situation (Ch. 184).
+3. **Scale transfers.** Performance improves with corpus size, where in retrosynthesis more leaderboard accuracy on the standard corpus buys no route-finding ability (Ch. 184).
 
 ```python
 # Forward prediction with the released checkpoint, via the RXN4Chemistry client

@@ -44,7 +44,7 @@ The natural lumpings in biochemistry: combine phospho-forms that are kinetically
 
 ## Surrogates
 
-When the model is a simulator rather than a system of equations — a whole-cell model (Ch. 283), an agent-based tissue model (Ch. 287) — reduction means learning an input–output map.
+When the model is a simulator rather than a system of equations — a whole-cell model (Ch. 283), an agent-based tissue model (Ch. 285) — reduction means learning an input–output map.
 
 Design considerations that determine whether a surrogate is usable:
 

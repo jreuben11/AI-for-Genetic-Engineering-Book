@@ -475,7 +475,7 @@ GLIMPSE2 implements this as a Gibbs sampler over a modified Li-Stephens HMM, wit
 
 ($r^2$ at 0.01% MAF against the UK Biobank panel.) At 0.5x, imputed genotypes improved $r^2$ by more than 0.1 over the UK Biobank Axiom array for variants below 0.01% MAF; in downstream association testing, 0.5x data reproduced array effect sizes and $p$-values, and 1x outperformed the array for rare loss-of-function, missense and synonymous variants. For cohorts with no suitable panel, STITCH performs reference-free imputation by estimating founder haplotypes from the cohort itself, which works in founder populations and livestock and degrades in outbred human cohorts.
 
-Two failure modes are specific to this design. Genotype-likelihood miscalibration propagates directly into the posterior, so base quality recalibration (Ch. 26) is load-bearing rather than cosmetic. And the imputed callset inherits the panel's ascertainment exactly, which means that evaluating a low-coverage design against a truth set derived from the same panel will overstate accuracy.
+Two failure modes are specific to this design. Genotype-likelihood miscalibration propagates directly into the posterior, so base quality recalibration (Ch. 38, with the calibration check in Ch. 26) is load-bearing rather than cosmetic. And the imputed callset inherits the panel's ascertainment exactly, which means that evaluating a low-coverage design against a truth set derived from the same panel will overstate accuracy.
 
 ```bash
 # GLIMPSE2: compress the panel once, then impute per chunk and ligate.

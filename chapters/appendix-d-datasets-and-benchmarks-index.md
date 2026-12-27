@@ -50,7 +50,7 @@ A quantification is defined by its annotation release as much as by its reads, a
 | Resource | Identifier | Access | Split | Chapter |
 |---|---|---|---|---|
 | INSDC (GenBank / ENA / DDBJ) | Accession per record; mirrored daily across all three | Open | Redundant and contradictory submissions; deduplicate before any split | Ch. 13 |
-| SRA / ENA read archive | `PRJNA…` → `SAMN…` → `SRX…` → `SRR…`; the run accession is the download unit | Open; `dbGaP` subsets Controlled | BioProject is the grouping variable, not the run | Ch. 13, Ch. 16 |
+| SRA / ENA read archive | `PRJNA…` → `SAMN…` → `SRX…` → `SRR…`; the run accession is the download unit | Open; `dbGaP` subsets Controlled | BioProject is the grouping variable, not the run | Ch. 13, Ch. 14 |
 | Assembly database | `GCA_` (GenBank) / `GCF_` (RefSeq) plus version | Open | The `GCA`/`GCF` distinction and the version are both load-bearing | Ch. 13 |
 | OpenGenome2 | Corpus release accompanying Evo 2 (Brixi et al., 2025, bioRxiv 2025.02.18.638918) | Open | Deduplicated and taxonomically balanced at construction; a downstream split must still check overlap against the corpus, not only against the labelled set | Ch. 10, Ch. 13, Ch. 119 |
 | UniRef | `UniRef100_`/`UniRef90_`/`UniRef50_` cluster identifiers | CC BY 4.0 | The clustering levels exist to build homology-reduced training sets; UniRef50 is the standard protein pretraining corpus | Ch. 13, Ch. 14, Ch. 128 |
@@ -97,7 +97,7 @@ COSMIC is free for research and development inside a not-for-profit organisation
 | PDB | 4-character codes and extended `pdb_0000xxxx` identifiers; wwPDB mirrors at RCSB, PDBe, PDBj, BMRB | ~230,000 entries (Ch. 13) | CC0 1.0 | Entries are not independent; cluster by sequence and by fold before splitting, and prefer a release-date cutoff for prospective claims | Ch. 13, Ch. 14, Ch. 81 |
 | AlphaFold DB | UniProt accession plus model version | over 214 million sequences (Ch. 13; Varadi et al., *Nucleic Acids Res.* 2024) | CC BY 4.0 | Predictions, not measurements; using them as labels creates leakage that is hard to detect downstream. Filter on pLDDT | Ch. 13, Ch. 81, Ch. 209 |
 | ESM Atlas | MGnify-derived sequence identifiers | | Open | Same caveat as AlphaFold DB, over metagenomic sequence | Ch. 13, Ch. 81 |
-| Pfam, InterPro | `PF`/`IPR` accessions, release-numbered | Open | Family and clan are the grouping variables for remote-homology tasks | Ch. 21, Ch. 125, Ch. 134 |
+| Pfam, InterPro | `PF`/`IPR` accessions, release-numbered | Open | Family and clan are the grouping variables for remote-homology tasks | Ch. 21, Ch. 134 |
 | CATH, SCOPe | Hierarchical classification codes | Academic or Open per resource | Superfamily holdout is the strictly stronger protein split and the right one when the task depends on structure | Ch. 14, Ch. 81, Ch. 132 |
 | Foldseek-clustered databases | Cluster representatives over AFDB and PDB | Open | The practical structural-clustering path at scale, since all-against-all structural alignment is otherwise infeasible | Ch. 81 |
 | mdCATH | Per-domain trajectory sets keyed on CATH domains | Open | Domain, then CATH superfamily, for any emulator trained on it | Ch. 209 |
@@ -114,7 +114,7 @@ PDB archive files and the data returned by RCSB programmatic APIs are released u
 | Genome-wide Perturb-seq atlases | GEO series per study (Replogle, Norman and successors) | | Open | Hold out perturbations, not cells; unseen-perturbation and unseen-combination are different tasks with different baselines | Ch. 436, Ch. 438 |
 | scPerturb | Harmonized per-study releases | | Open | Study is the grouping variable after harmonization | Ch. 439, Ch. 440 |
 | LINCS L1000 | `sig_id`, `pert_id`, cell line | about a million profiles over 978 landmark genes with the remainder inferred (Ch. 13) | Open | The inference step is baked into the data; treat non-landmark genes as model-derived | Ch. 13 |
-| DepMap | Release quarter (`24Q4`-style); `ACH-` cell line and gene identifiers | approximately a thousand cell lines (Ch. 13) | Open | Lineage is the grouping variable; cell-line dependency does not transfer to primary tissue | Ch. 13, Ch. 366, Ch. 368 |
+| DepMap | Release quarter (`24Q4`-style); `ACH-` cell line and gene identifiers | approximately a thousand cell lines (Ch. 13) | Open | Lineage is the grouping variable; cell-line dependency does not transfer to primary tissue | Ch. 13, Ch. 366 |
 | JUMP Cell Painting | Plate, well and perturbation identifiers | | Open | Plate and batch dominate; a well-level random split measures plate effects | Ch. 73, Ch. 205 |
 
 ## Spatial
@@ -123,13 +123,13 @@ PDB archive files and the data returned by RCSB programmatic APIs are released u
 |---|---|---|---|---|
 | HEST-1k | Per-sample identifiers pairing H&E with spatial transcriptomics | Open | Patient, then tissue; adjacent spots are not independent | Ch. 72 |
 | Platform repositories (Visium, Xenium, CosMx, MERFISH, seqFISH, Slide-seq, Stereo-seq) | Vendor or study-specific sample identifiers | Open, per study | Section and donor are grouping variables; spatial autocorrelation means neighbouring spots leak | Ch. 67, Ch. 69, Ch. 70 |
-| SpatialData | Format rather than corpus; Zarr-backed | Open (format) | Supplies the common representation that makes cross-platform splits expressible | Ch. 13, Ch. 27 |
+| SpatialData | Format rather than corpus; Zarr-backed | Open (format) | Supplies the common representation that makes cross-platform splits expressible | Ch. 13 |
 
 ## Mass spectrometry and metabolomics
 
 | Resource | Identifier | Access | Split | Chapter |
 |---|---|---|---|---|
-| ProteomeXchange | `PXD` accessions, federating PRIDE and MassIVE | Open | Submitted identifications depend on the search engine, database and FDR procedure, which differ across submissions; reanalyse before pooling | Ch. 13, Ch. 75 |
+| ProteomeXchange | `PXD` accessions, federating PRIDE and MassIVE | Open | Submitted identifications depend on the search engine, database and FDR procedure, which differ across submissions; reanalyse before pooling, by the procedure of Ch. 75 | Ch. 13, Ch. 75 |
 | PRIDE | `PXD` accessions | Open | As above | Ch. 13, Ch. 77 |
 | MassIVE, MassIVE-KB | `MSV` datasets; reprocessed spectral libraries | Open | Library-derived peptides leak into library-free benchmarks | Ch. 76, Ch. 91 |
 | GNPS | Library spectrum identifiers (`CCMSLIB`); networking jobs | Open | Spectral library membership is the leakage channel for annotation tasks | Ch. 80, Ch. 91 |
@@ -168,7 +168,7 @@ PDB archive files and the data returned by RCSB programmatic APIs are released u
 | Reactome, KEGG, WikiPathways, SIGNOR | Pathway and reaction identifiers; KEGG requires a licence for bulk download | Open to Commercial by resource | Pathway membership is curated and incomplete; absence is not evidence | Ch. 256, Ch. 259, Ch. 407 |
 | STRING, IntAct, BioGRID, CORUM, HuRI | Interaction identifiers; STRING scores mix evidence channels | Open | A predicted interaction channel in a training label is model-derived | Ch. 254, Ch. 260, Ch. 480 |
 | Rhea, BRENDA, MetaCyc | Reaction and EC identifiers; BRENDA kinetics carry assay conditions | Open or Academic | Kinetic parameters are condition-dependent; organism and assay must travel with the value (Ch. 247) | Ch. 188, Ch. 202, Ch. 247 |
-| eQuilibrator | Compound and reaction identifiers | Open | Group-contribution thermodynamic estimates, not measurements | Ch. 202, Ch. 249 |
+| eQuilibrator | Compound and reaction identifiers | Open | Component-contribution thermodynamic estimates, not measurements, and they carry a covariance matrix that users discard | Ch. 249 |
 | Open Targets | Target, disease and evidence identifiers; release-versioned | Open | Evidence is aggregated from sources with different ascertainment; a target score is not a measurement | Ch. 363, Ch. 364, Ch. 367 |
 | OMIM, HPO, MONDO, Orphanet | `MIM`, `HP`, `MONDO`, `ORPHA` identifiers | Open to Academic by resource | Phenotype ontologies; annotation depth follows research attention | Ch. 48, Ch. 257, Ch. 364 |
 
@@ -221,7 +221,7 @@ Ch. 472 treats what each major benchmark measures and when one should be retired
 | DART-Eval | Regulatory DNA model evaluation against sequence baselines | Includes the negative controls, which is its contribution | Ch. 124, Ch. 125, Ch. 444 |
 | GIAB | Small-variant and SV calling accuracy | Benchmark regions plus stratification BEDs; outside them, accuracy is unmeasured | Ch. 47, Ch. 472 |
 | CAMI | Metagenome assembly, binning and profiling | Simulated communities with known composition | Ch. 85, Ch. 472 |
-| PertEval-scFM | Perturbation response prediction | Unseen perturbation, read against a mean-expression baseline | Ch. 439, Ch. 472 |
+| PertEval-scFM | Perturbation response prediction | Unseen perturbation, read against a mean-expression baseline | Ch. 472 |
 | MoleculeNet | Molecular property prediction | Random by default; scaffold available and preferred | Ch. 158, Ch. 162 |
 | Therapeutics Data Commons | Therapeutic ML tasks across ADMET, affinity and generation | Scaffold and cold-start per task | Ch. 161, Ch. 162 |
 | PoseBusters | Docking and co-folding pose validity | Release-date test set with physical validity checks | Ch. 162, Ch. 165 |

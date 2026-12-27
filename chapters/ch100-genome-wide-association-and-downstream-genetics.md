@@ -380,7 +380,7 @@ finemap --sss --in-files master --n-causal-snps 5 --n-iterations 100000
 
 ## Colocalization with molecular QTLs
 
-A credible set in a non-coding region names variants, not genes. Colocalization asks whether the trait association and a molecular QTL at the same locus — expression, splicing, protein abundance, chromatin accessibility — are driven by the same causal variant, which if true nominates the QTL's gene. GTEx and the eQTL Catalogue as resources are Ch. 13.
+A credible set in a non-coding region names variants, not genes. Colocalization asks whether the trait association and a molecular QTL at the same locus — expression, splicing, protein abundance, chromatin accessibility — are driven by the same causal variant, which if true nominates the QTL's gene. GTEx as a resource is Ch. 13.
 
 coloc (Giambartolomei et al., 2014, *PLoS Genet.* 10:e1004383) enumerates five hypotheses for a region: H0, "No association with either trait"; H1, "Association with trait 1, not with trait 2"; H2, the converse; H3, "Association with trait 1 and trait 2, two independent SNPs"; H4, "Association with trait 1 and trait 2, one shared SNP". Posterior probabilities follow from per-variant Wakefield approximate Bayes factors and three priors: $p_1 = p_2 = 1\times10^{-4}$ that a variant is associated with either trait alone, and $p_{12} = 1\times10^{-6}$ that one variant is associated with both. PP4 is the quantity usually reported, and it is sensitive to $p_{12}$ in exactly the cases that matter: the paper notes a locus where "PP4 drops from 91% to 49% if one uses p12~10⁻⁶ instead of p12~10⁻⁵". A reported PP4 without its prior is uninterpretable.
 

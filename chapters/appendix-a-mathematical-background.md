@@ -139,7 +139,7 @@ Flux balance analysis is the linear program $\max c^\top v$ subject to $Sv = 0$,
 
 ### Discrete selection and submodularity
 
-A set function $F:2^V\to\mathbb{R}$ is submodular if $F(A\cup\{v\})-F(A) \ge F(B\cup\{v\})-F(B)$ for $A\subseteq B$: diminishing returns. For monotone submodular $F$ with $F(\emptyset)=0$, greedy selection of $k$ elements achieves $F(S_{\text{greedy}}) \ge (1-1/e)F(S^\star) \approx 0.632\,F(S^\star)$, and no polynomial algorithm does better in general under standard assumptions. Facility-location and entropy objectives are submodular, which licenses greedy construction of diverse screening libraries and batch experimental designs (Ch. 455, Ch. 156); mutual-information objectives are not submodular in general, and greedy carries no guarantee for them.
+A set function $F:2^V\to\mathbb{R}$ is submodular if $F(A\cup\{v\})-F(A) \ge F(B\cup\{v\})-F(B)$ for $A\subseteq B$: diminishing returns. For monotone submodular $F$ with $F(\emptyset)=0$, greedy selection of $k$ elements achieves $F(S_{\text{greedy}}) \ge (1-1/e)F(S^\star) \approx 0.632\,F(S^\star)$, and no polynomial algorithm does better in general under standard assumptions. Facility-location and entropy objectives are submodular, which licenses greedy batch experimental design (Ch. 455). The library-diversity algorithm of Ch. 156 is MaxMin over max-min dispersion, which is a $1/2$-approximation and not an instance of this bound. Mutual-information objectives are not submodular in general, and greedy carries no guarantee for them.
 
 ### Gaussian processes and Bayesian optimization
 
@@ -187,7 +187,7 @@ The heat kernel on $SO(3)$, the analogue of the Gaussian, is $\mathcal{IG}_{SO(3
 
 $$f_\sigma(\theta) = \frac{1-\cos\theta}{\pi}\sum_{\ell=0}^{\infty}(2\ell+1)\,e^{-\ell(\ell+1)\sigma^2/2}\,\frac{\sin\!\big((\ell+\tfrac12)\theta\big)}{\sin(\theta/2)}$$
 
-and a uniformly random axis. This is the perturbation kernel for diffusion on rotations (Ch. 137, Ch. 139). In practice it is tabulated: the series converges slowly for small $\sigma$, and implementations precompute a CDF over $\theta$ on a grid of $\sigma$ and sample by inversion, taking the score $\partial_\theta \log f_\sigma$ from the same table.
+and a uniformly random axis. This is the perturbation kernel for diffusion on rotations (Ch. 137). In practice it is tabulated: the series converges slowly for small $\sigma$, and implementations precompute a CDF over $\theta$ on a grid of $\sigma$ and sample by inversion, taking the score $\partial_\theta \log f_\sigma$ from the same table.
 
 ```python
 import numpy as np

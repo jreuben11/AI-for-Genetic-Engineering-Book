@@ -24,7 +24,7 @@ $$\phi_R + \phi_P + \phi_Q = 1,$$
 where $R$ is ribosome-affiliated protein, $P$ is the metabolic (catabolic plus anabolic) sector, and $Q$ is a growth-rate-independent housekeeping sector that in *E. coli* accounts for roughly half of total protein. Growth is then set by the flux balance between the $P$ sector producing precursors and the $R$ sector converting them to protein. Two predictions follow immediately and are both measured:
 
 - Expressing a protein with no metabolic function at mass fraction $\phi_U$ reduces growth rate approximately linearly, $\lambda \approx \lambda_0 (1 - \phi_U / (1 - \phi_{R,0} - \phi_Q))$, because the useless protein is taken out of the $P$ and $R$ sectors proportionally.
-- Overexpression beyond the point where the burden exceeds the pathway's benefit reduces product titre, which is why maximum titre occurs at intermediate expression and why promoter-strength libraries have interior optima (Ch. 311).
+- Overexpression beyond the point where the burden exceeds the pathway's benefit reduces product titre, which is why maximum titre occurs at intermediate expression and why a sweep over a promoter-strength library (Ch. 311) finds its best titre in the interior rather than at the strongest member.
 
 Eukaryotic equivalents are less clean — yeast shows an analogous ribosomal law with a different offset, and mammalian cells have large non-allocatable sectors — but the accounting logic is identical.
 

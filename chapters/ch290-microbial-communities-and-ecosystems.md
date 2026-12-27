@@ -129,7 +129,7 @@ Generalized modelling offers a route to stability conclusions without committing
 
 Design turns the inference problem around: given monoculture characterizations, predict and then build a community with a wanted property. Metabolic blueprints derived from monocultures have been used to predict and design synthetic consortia, which is the strongest form of the claim because the prediction precedes the assembly. Synthetic communities with defined membership — a bacterial synthetic community on maize roots, a synthetic soil community — are where mechanistic drivers of stability can actually be tested, because the composition is known, the perturbation is controlled, and genome-scale models exist for every member. Community-level behaviour deviating from single-species predictions is the finding these systems exist to quantify.
 
-Engineering such consortia for production is the subject of Part LVI; what this chapter supplies is the modelling and the honest error bars.
+Engineering such consortia, by dividing labour across strains, is Ch. 353; what this chapter supplies is the modelling and the honest error bars.
 
 Two integration routes connect this chapter to the rest of the part. PhysiCelldFBA links single-cell genome-scale metabolism to spatially explicit multicellular dynamics in PhysiCell (Ch. 285), so the same machinery serves host tissue and microbial community. Coarse-graining genome-scale models for dynamic multi-scale simulation — demonstrated for *Pseudomonas aeruginosa* in gel environments — is the reduction (Ch. 267) that makes the LP count tractable when the full reconstruction is unaffordable, trading flux resolution for simulation scale.
 

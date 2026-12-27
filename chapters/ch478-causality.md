@@ -16,7 +16,7 @@ Three concrete consequences.
 
 **Correlational regulatory networks are not intervention maps.** The gap between inferred and mechanistic networks (Ch. 441) is this gap.
 
-**Observational association does not identify a target.** A gene whose expression correlates with a phenotype may be a cause, a consequence, or a shared effect. Target selection from association alone (Ch. 485) has a known failure rate for exactly this reason.
+**Observational association does not identify a target.** A gene whose expression correlates with a phenotype may be a cause, a consequence, or a shared effect. Target selection from association alone is where this costs most (Ch. 485), and the predictive ceiling it imposes is quantified in Ch. 368.
 
 ## The identification problem
 

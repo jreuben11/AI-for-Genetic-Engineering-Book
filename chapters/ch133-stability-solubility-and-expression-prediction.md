@@ -22,7 +22,7 @@ Five findings from that dataset constrain how stability models should be built a
 
 **Evolution does not maximise stability.** Natural amino-acid frequencies deviate systematically from stability-optimal ones: Glu, Asp and Lys are overrepresented; Trp, Phe, Tyr and Met underrepresented — attributable to solubility, synthesis cost and codon usage. This is the direct refutation of using evolutionary likelihood as a stability oracle. A pLM reports what evolution selected; evolution selected for a weighted combination of stability, function, solubility and expression, and the weights are unknown.
 
-**Functional sites are visible as conserved-but-not-stabilising.** About 9% of sites are conserved while contributing nothing to stability, including buried sites such as L55 in FKBP3 — a useful discriminator for annotating function without any functional assay (Ch. 134).
+**Functional sites are visible as conserved-but-not-stabilising.** About 9% of sites are conserved while contributing nothing to stability, including buried sites such as L55 in FKBP3 — a useful discriminator for annotating function without any functional assay, and one the sequence- and structure-based annotators of Ch. 134 do not use.
 
 **Stabilising mutations are rare.** Roughly 2,600 mutations raised stability by $\geq$1 kcal/mol, at 0.2-0.6% of mutants depending on domain type. A stabilisation campaign screening at random needs $\sim$10$^2$-10$^3$ variants per hit, which is the baseline any predictor must beat. PROSS redesigns of 172 domains gained 0.6 $\pm$ 1.0 kcal/mol on average, with ~40% gaining more than 1 kcal/mol.
 

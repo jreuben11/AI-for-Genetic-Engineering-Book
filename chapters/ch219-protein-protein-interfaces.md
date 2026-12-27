@@ -23,7 +23,7 @@ SKEMPI 2.0 is the reference dataset: 7,085 mutations (about 6,187 unique) across
 
 Two of its reported statistics should be read before any model trained on it. Standard errors on reported $K_d$ are about 50%, which is about 0.25 kcal/mol. And for 84% of 1,741 pairs measuring the same mutation in different papers, the $\Delta\Delta G$ values agree within 1 kcal/mol — meaning 16% do not. That is the noise floor: a predictor reporting RMSE below about 1 kcal/mol on this data is fitting disagreement between laboratories.
 
-The composition biases matter as much. Protease-inhibitor, antibody-antigen and pMHC/TCR complexes make up almost half the data, and requiring a structure excludes fuzzy complexes entirely (Ch. 237). A model's reported performance is a weighted average over those classes.
+The composition biases matter as much. Protease-inhibitor, antibody-antigen and pMHC/TCR complexes make up almost half the data, and requiring a structure excludes complexes held together by disordered regions entirely (Ch. 237). A model's reported performance is a weighted average over those classes.
 
 ## Predicting $\Delta\Delta G$ at interfaces
 

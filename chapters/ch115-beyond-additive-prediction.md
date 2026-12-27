@@ -173,7 +173,7 @@ Relative gains need their baseline beside them. In cowpea, Olaoye et al. (2026, 
 
 ### Constraint and sequence models as annotation
 
-Functional genomics is available for few species. Evolutionary constraint, the degree to which a position resists change over millions of years (Ch. 96), needs only genomes. So do language models of protein and DNA sequence (Ch. 116, Ch. 121). Both score individual variants without any phenotype.
+Functional genomics is available for few species. Evolutionary constraint, the degree to which a position resists change over millions of years (Ch. 96), needs only genomes. So do language models of protein (Ch. 127) and DNA (Ch. 121) sequence. Both score individual variants without any phenotype.
 
 - **Nucleotide conservation in maize.** Ramstein and Buckler (2022, Genome Biol 23:183) predicted conservation from genomic features and used it to weight variants for grain yield. Within one population of hybrids accuracy was 0.25 with the top 0.1% of variants and 0.24 with equal weights. From that population to a different panel it was 0.33 against 0.24. In the reverse direction there was no significant gain, and flowering time and plant height did not improve.
 - **Protein language model in sorghum.** Johansen et al. (2026, bioRxiv 10.64898/2026.04.10.717708) grouped missense variants in 387 accessions into ten classes by ESM2 score. Scores agreed with signatures of selection in the population. The extended models did not consistently improve prediction; the largest gains, 7% to 8%, are the best among 240 combinations of twelve traits, ten classes and two models.

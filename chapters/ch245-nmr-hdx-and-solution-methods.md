@@ -81,7 +81,7 @@ Limitations: multimodal distributions are unsupported, which excludes EX1 behavi
 
 SAXS and SANS report the orientationally averaged scattering of the solute, from which the radius of gyration (Guinier region), the pair-distance distribution $P(r)$ and the flexibility signature (Kratky plot) follow. The information content is low-dimensional — a handful of independent Shannon channels — so SAXS constrains overall size and shape and does not determine a structure.
 
-This low information content is exactly why SAXS is useful as an ensemble restraint and dangerous as an ensemble validation: many different ensembles reproduce one scattering curve. The SAXS-FRET dispute of Ch. 237 turned on the forward model converting an ensemble to a curve, and the resolution came from making that conversion explicit.
+This low information content is exactly why SAXS is useful as an ensemble restraint and dangerous as an ensemble validation: many different ensembles reproduce one scattering curve. The SAXS-FRET dispute of Ch. 246 turned on the forward model converting an ensemble to a curve, and the resolution came from making that conversion explicit.
 
 Calculators (CRYSOL, FoXS, Pepsi-SAXS) differ in how they treat the hydration shell and the excluded volume, which are fitted parameters; two calculators on the same ensemble give different curves, and fitting those parameters per-ensemble absorbs ensemble error into the forward model. Their accuracy-versus-speed characteristics were not verified for this chapter.
 
@@ -118,7 +118,7 @@ def guinier_analysis(q, intensity, intensity_error=None, q_rg_max=1.3):
     """Rg from the Guinier region, with the qRg limit enforced.
 
     Fitting beyond qRg ~ 1.3 biases Rg; for a flexible chain the valid window is
-    narrower still, which is one source of the SAXS/FRET discrepancy in Ch. 237.
+    narrower still, which is one source of the SAXS/FRET discrepancy in Ch. 246.
     """
     q = np.asarray(q, float)
     i = np.asarray(intensity, float)

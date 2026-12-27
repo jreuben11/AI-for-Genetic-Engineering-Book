@@ -36,7 +36,7 @@ The funnel is the result worth internalising: $10^5$ designs to 14 with model-ma
 
 **Function.** In *E. coli*, single DBPs did not repress transcription; designed homodimers and heterodimers (18 of 192 de novo designs) gave more than 2-fold repression, up to 20-fold for cognate targets. In HEK293T, DBPs fused to GCN4 and VP64 activation domains gave 3-5-fold activation for four designs as measured by ENGRAM.
 
-That single domains do not repress while dimers do is mechanistically informative. A 50-65-residue domain reading 3-7 base pairs binds too weakly and too non-specifically to occlude a promoter against the competition of genomic DNA; two modules joined by a designed linker multiply specificity and affinity. Modular composition, rather than single-domain improvement, is the route to usable specificity — which is the same conclusion zinc fingers and TALEs reached (Ch. 220).
+That single domains do not repress while dimers do is mechanistically informative. A 50-65-residue domain reading 3-7 base pairs binds too weakly and too non-specifically to occlude a promoter against the competition of genomic DNA; two modules joined by a designed linker multiply specificity and affinity. Modular composition, rather than single-domain improvement, is the route to usable specificity — which is how zinc-finger and TALE arrays reached usable specificity too, with the caveat that their modules are not independent of each other (Ch. 220).
 
 ## Natural modular systems as the comparison
 

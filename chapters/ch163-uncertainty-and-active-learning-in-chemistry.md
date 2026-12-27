@@ -174,7 +174,7 @@ The evidence is mixed and endpoint-dependent. A multi-endpoint ADMET benchmark a
 1. **Uncertainty sampling on a noisy endpoint** acquires high-aleatoric compounds and learns nothing. Use epistemic-only uncertainty, which requires the decomposition above.
 2. **The pool is not the deployment distribution.** Active learning over a screening library optimizes model accuracy on that library, which may not be where the project's chemistry goes.
 
-Reported cost reductions from ML-boosted docking campaigns — three orders of magnitude relative to exhaustive enumeration (Ch. 169) — are the strongest active-learning results in the field, and they come from the optimization setting rather than the model-improvement setting, with a cheap and abundant oracle (docking) rather than an expensive one (assay).
+Reported cost reductions from ML-boosted docking campaigns — a consistent 10–100×, and three orders of magnitude only with aggressive settings on large libraries (Ch. 169) — are the strongest active-learning results in the field, and they come from the optimization setting rather than the model-improvement setting, with a cheap and abundant oracle (docking) rather than an expensive one (assay).
 
 ## Reporting
 

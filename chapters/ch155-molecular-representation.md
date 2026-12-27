@@ -17,7 +17,7 @@
 
 A small molecule is a labelled graph embedded in three-dimensional space, subject to quantum mechanics. Every computational representation discards some of that and keeps the rest. The choice of what to discard determines which hypotheses a downstream model can express, and it is the single largest source of silent failure in molecular machine learning: a model cannot learn stereochemistry from a representation that does not encode it, and it cannot be blamed for failing to.
 
-This chapter covers the representations in production use. Graph representations in the abstract — node and edge tensors, adjacency, pooling — are Ch. 11; here the concern is chemistry-specific: what a bond order is, what a tautomer does to a canonical string, why a fingerprint collision is usually harmless and occasionally fatal.
+This chapter covers the representations in production use. Graph representations in the abstract — node and edge tensors and adjacency — are Ch. 11, and pooling is Ch. 158; here the concern is chemistry-specific: what a bond order is, what a tautomer does to a canonical string, why a fingerprint collision is usually harmless and occasionally fatal.
 
 ## The molecular graph and its ambiguities
 

@@ -79,7 +79,7 @@ Terms that appear unexplained in experimental papers and cannot be reconstructed
 
 **Confluence.** The fraction of a culture vessel's growth surface covered by adherent cells. Many cell behaviours depend on it, so it is a condition to report, not an incidental detail.
 
-**Copy number.** The number of plasmid molecules per cell, set mainly by the origin of replication. It multiplies expression and burden together, so a high-copy origin is not a free gain in output (Ch. 309).
+**Copy number.** The number of plasmid molecules per cell, set mainly by the origin of replication. It multiplies expression and burden together, so a high-copy origin is not a free gain in output (Ch. 312 for the range, Ch. 313 for the burden).
 
 **Covalent inhibitor.** An inhibitor forming a chemical bond with its target, reversibly or irreversibly. Irreversible inhibitors are governed by *k*<sub>inact</sub>/*K*<sub>I</sub> rather than by affinity alone, since potency accumulates with exposure time (Ch. 171).
 
@@ -183,7 +183,7 @@ Terms that appear unexplained in experimental papers and cannot be reconstructed
 
 **Mock.** A control treated identically but without the active agent — transfected without DNA, infected without virus, treated with vehicle alone. Distinct from an untreated control, which does not receive the procedure.
 
-**MOI.** Multiplicity of infection: infectious particles per target cell. Phenotypes in viral transduction depend on MOI, so a result reported without it is not reproducible (Ch. 396).
+**MOI.** Multiplicity of infection: infectious particles per target cell. Phenotypes in viral transduction depend on MOI, so a result reported without it is not reproducible. Ch. 396 states the same requirement for clinical products, in vector genomes per kilogram.
 
 **Mycoplasma.** A bacterial contaminant of cell culture that is invisible by light microscopy, changes cell physiology substantially, and is widespread. Cell-line data without a mycoplasma test is of unknown provenance.
 
@@ -205,7 +205,7 @@ Terms that appear unexplained in experimental papers and cannot be reconstructed
 
 **PAINS.** Pan-assay interference compounds: substructures that appear as hits across unrelated assays through aggregation, redox cycling, reactivity or fluorescence rather than specific binding. A PAINS filter flags chemotypes for scrutiny and does not by itself prove an artefact (Ch. 378).
 
-**Passage number.** The number of times a cell line has been subcultured since thawing. Phenotype, karyotype and drug response drift with passage, so it belongs in the methods alongside the line's identity (Ch. 14).
+**Passage number.** The number of times a cell line has been subcultured since thawing. Phenotype, karyotype and drug response drift with passage, so it belongs in the methods alongside the line's identity (Ch. 18).
 
 **Pharmacophore.** The arrangement in space of the features required for activity — donors, acceptors, hydrophobes, charges — abstracted away from any one scaffold.
 

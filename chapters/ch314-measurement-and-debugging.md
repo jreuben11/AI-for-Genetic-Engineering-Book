@@ -106,7 +106,7 @@ Mapping from the diagnostic to the cause:
 | Observation | Likely cause | Next experiment |
 |---|---|---|
 | Bimodal with a mode at background, weight rising over time | plasmid loss or construct inactivation | plate on selective vs non-selective; sequence survivors (Ch. 356) |
-| Bimodal with both modes above background, weight fixed | genuine bistability, or two integrated copy-number states | vary initial condition; check hysteresis (Ch. 329) |
+| Bimodal with both modes above background, weight fixed | genuine bistability, or two integrated copy-number states | vary initial condition; check hysteresis (Ch. 252, Ch. 329) |
 | Unimodal, CV rising with induction | burden-driven growth heterogeneity | burden sensor; check $\mu$ distribution (Ch. 313) |
 | Unimodal, mean correct, dynamic range compressed | resource competition or threshold mismatch | measure gate alone vs in circuit; isocost curve (Ch. 313) |
 | ON level falls over passages, no new mode | epigenetic silencing (mammalian, Ch. 349) or promoter mutation | sequence the locus; bisulfite or ATAC |

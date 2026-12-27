@@ -124,6 +124,6 @@ For a given task, the question is which electrostatic failure dominates.
 
 Protonation assignment dominates whenever a titratable group sits in the site, and no amount of downstream rigour repairs a wrong assignment. Check it first.
 
-Screening dominates for ions and highly charged systems — nucleic acids (Ch. 232), ion channels (Ch. 221), polyelectrolyte condensates (Ch. 238) — and charge scaling is the cheapest useful correction.
+Screening dominates for ions and highly charged systems — nucleic acids (Ch. 232), ion channels (Ch. 221), condensates, whose charge patterning is Ch. 238 — and charge scaling is the cheapest useful correction.
 
 Polarization dominates at interfaces between media of different dielectric, in metal coordination (Ch. 230), and in cation-$\pi$ interactions. Explicit polarizable models or an ML potential with long-range electrostatics are the options, and the ML route now has a measured advantage on complete protein-ligand active sites.

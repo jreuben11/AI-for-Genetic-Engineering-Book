@@ -26,7 +26,7 @@ Silencing is the recurring failure mode and the one that determines whether a ci
 |---|---|---|
 | CpG-free or CpG-depleted promoter and transgene | removes methylation substrate | restricts codon and promoter choice |
 | Ubiquitous chromatin opening elements (UCOE), A/T-rich MARs, insulators (cHS4) | maintain an open chromatin state around the locus | large elements; increase construct size |
-| Safe-harbour integration (AAVS1, CLYBL, H11, ROSA26) | locus selected for permissiveness (Ch. 312) | still silences in some lines and differentiation states |
+| Safe-harbour integration (AAVS1, CLYBL, H11, ROSA26) | locus selected for permissiveness (Ch. 428) | still silences in some lines and differentiation states |
 | Single-copy integration | avoids repeat-induced silencing | lower expression; requires site-specific integration |
 | Episomal maintenance (S/MAR, EBNA1/oriP) | avoids genomic position effects | replication and partitioning are imperfect; loss over divisions |
 | Continuous selection | removes silenced cells from the population | not available in a therapeutic setting; masks the problem |
@@ -127,7 +127,7 @@ The output quantifies the trade: the open loop varies by the full 100-fold copy-
 
 ## Inducible systems and circuit architecture
 
-Small-molecule-inducible systems (tet-on/tet-off, cumate, abscisic acid and rapamycin-based dimerizers, and the destabilizing-domain and degron systems of Ch. 333) remain the workhorses for external control. Their performance depends on architecture as much as on the regulator chemistry: the same regulator in a different circuit topology gives different fold induction, leak and dynamic range, and inducible-system performance has been examined explicitly as a function of circuit architecture rather than of regulator identity (bioRxiv 10.64898/2026.08.06.743186).
+Small-molecule-inducible systems (tet-on/tet-off, cumate, abscisic acid and rapamycin-based dimerizers, destabilizing domains, and the degron systems of Ch. 333) remain the workhorses for external control. Their performance depends on architecture as much as on the regulator chemistry: the same regulator in a different circuit topology gives different fold induction, leak and dynamic range, and inducible-system performance has been examined explicitly as a function of circuit architecture rather than of regulator identity (bioRxiv 10.64898/2026.08.06.743186).
 
 The architectural choices that matter:
 

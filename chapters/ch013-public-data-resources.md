@@ -117,7 +117,7 @@ The `is_primary_data` filter matters: the corpus contains the same cells in mult
 
 **MetaboLights** and **Metabolomics Workbench** hold metabolomics data; **GNPS/MassIVE** hosts the MS/MS molecular-networking ecosystem and community spectral libraries (Ch. 91).
 
-**MGnify** (EBI) is the metagenomics resource: assemblies, MAGs, and protein catalogues — including the unified human gut and other biome-specific protein catalogues with hundreds of millions of sequences. **JGI IMG/M** and **NCBI's** metagenome holdings complement it, and **GTDB** provides the standardized bacterial and archaeal taxonomy that makes cross-study comparison possible (Ch. 84).
+**MGnify** (EBI) is the metagenomics resource: assemblies, MAGs, and protein catalogues — including the unified human gut and other biome-specific protein catalogues with hundreds of millions of sequences. **JGI IMG/M** and **NCBI's** metagenome holdings complement it, and **GTDB** provides the standardized bacterial and archaeal taxonomy that makes cross-study comparison possible; the profilers that consume it are Ch. 84.
 
 ## Chemistry and bioactivity
 

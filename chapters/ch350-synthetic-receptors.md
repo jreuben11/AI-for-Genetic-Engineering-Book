@@ -122,6 +122,6 @@ The `signal_to_basal` figure is the quantity that determines whether a receptor 
 2. **Does the application tolerate coupling to endogenous signalling?** For a research tool in one cell line, usually yes; for a therapy that must behave identically across patients and tissue states, no.
 3. **How much gain is required?** A low-abundance antigen with a stoichiometric receptor gives a signal too small to drive a transcriptional output.
 4. **What basal activity is tolerable?** A reporter tolerates a few percent; a cytotoxic output does not.
-5. **What response time is required?** Transcriptional outputs are hours; post-translational outputs are minutes (Ch. 333).
+5. **What response time is required?** A transcriptional output takes hours to accumulate to a measurable level; a post-translational one responds in minutes (Ch. 333 for the per-layer delays behind both).
 
 The answers rarely point at one platform, which is why realized therapeutic circuits combine them — a contact-dependent synNotch priming step feeding a CAR, which itself signals through endogenous T-cell machinery (Ch. 352).

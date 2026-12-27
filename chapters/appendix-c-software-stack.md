@@ -202,7 +202,7 @@ NUPACK's licence restricts it to non-commercial academic use *and* requires a pa
 | ADMET-AI | Chemprop-based ADMET prediction over TDC endpoints, for large libraries | Python and web server | Swanson et al., *Bioinformatics* 40(7):btae416 (2024); `github.com/swansonk14/admet_ai` |
 | Deep-PK | Deep-learning prediction of small-molecule PK and toxicity across many endpoints | Web server with API | Myung, de Sá & Ascher, *Nucleic Acids Res.* 52(W1):W469-W475 (2024); `biosig.lab.uq.edu.au/deeppk/` |
 
-Of the PK tools, Simcyp and Monolix are licensed products and PK-Sim is not, which constrains which of them can appear in a reproducible published workflow (Ch. 408, Ch. 409).
+Of the PK tools, Simcyp and Monolix are licensed products and PK-Sim is not, which constrains which of them can appear in a reproducible published workflow. The modelling they implement is Ch. 408 and Ch. 409.
 
 ## Cancer, pathogen, breeding, connectomics, nanotechnology, aging, privacy, literature and quantum
 

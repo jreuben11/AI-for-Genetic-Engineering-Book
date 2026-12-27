@@ -18,7 +18,7 @@ Evolving the system rather than the part requires the same three ingredients as 
 | Method | What it varies | Scale |
 |---|---|---|
 | Multiplex genome engineering (MAGE) | many loci simultaneously by oligo-mediated recombineering | tens of loci, combinatorially |
-| Combinatorial assembly libraries | promoter, RBS and gene-order variants | $10^3$–$10^6$ constructs (Ch. 317) |
+| Combinatorial assembly libraries | promoter, RBS and gene-order variants | $10^3$–$10^6$ constructs; assembly methods are Ch. 317 |
 | SCRaMbLE | gene content, copy number and order on a synthetic chromosome | genome architecture (Ch. 320) |
 | Transposon-mediated insertion libraries | insertion position and orientation of a cassette | genome-wide |
 | OrthoRep on a multi-gene p1 | all genes on the orthogonal replicon | whole pathway, continuously |

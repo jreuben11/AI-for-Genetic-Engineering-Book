@@ -62,7 +62,7 @@ def probe_scorecard(p):
 
 A compound that fails any criterion is a tool compound. The distinction is not pedantic — it determines whether a phenotype can be attributed to a target.
 
-Two recurring classes of false probe. **Assay interferers** — aggregators, redox cyclers, covalent promiscuous electrophiles, PAINS substructures (Ch. 156) — produce activity in many assays through mechanisms unrelated to any target. And **promiscuous kinase or bromodomain inhibitors** repurposed as selective probes on the strength of one panel: selectivity measured against 50 kinases says nothing about the other 450, and a probe's selectivity claim is only as broad as its panel.
+Two recurring classes of false probe. **Assay interferers** — aggregators, redox cyclers, covalent promiscuous electrophiles, PAINS substructures (Ch. 378) — produce activity in many assays through mechanisms unrelated to any target. And **promiscuous kinase or bromodomain inhibitors** repurposed as selective probes on the strength of one panel: selectivity measured against 50 kinases says nothing about the other 450, and a probe's selectivity claim is only as broad as its panel.
 
 The downstream value of good probes is measurable: a systematic analysis of chemical probes in the literature quantified their contribution to target–disease evidence in early drug discovery (bioRxiv 10.64898/2026.02.19.706919), which is the argument for the investment the quality bar requires.
 

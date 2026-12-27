@@ -85,7 +85,7 @@ MWC produces positive homotropic cooperativity only; it cannot generate negative
 
 **KNF** (Koshland, Némethy, Filmer) allows sequential, induced-fit transitions with subunit-interaction energies and can produce negative cooperativity. It has more parameters and is correspondingly harder to constrain. Structural data distinguishes the two far more effectively than kinetic data does: a concerted quaternary shift visible in two crystal or cryo-EM states supports MWC in a way a Hill coefficient never will.
 
-For circuit design (Ch. 266), what matters is the achievable effective Hill coefficient and the dynamic range, both of which are measurable; the mechanism is secondary.
+For circuit design, what matters is the achievable effective gain (Ch. 252) and the dynamic range (Ch. 328), both of which are measurable; the mechanism is secondary.
 
 ## Inhibition and activation
 
