@@ -38,47 +38,9 @@ The ESM-specific audit literature is substantial and bears directly on engineeri
 
 **Epistasis information is partially inaccessible.** Order-resolved analysis of what interaction information survives through ESM-2 shows that predictive performance alone does not establish which forms of biological interaction the representation retains — relevant to Ch. 135, where epistasis is the quantity that matters for multi-mutant design.
 
-## ESM3: sequence, structure and function in one model
+## Beyond sequence-only modelling
 
-ESM3 changes the formulation from "model sequence" to "model the joint distribution of sequence, structure and function", with every modality discretised into tokens in a shared latent space.
-
-**Tokenization.** Sequence tokens are amino acids. Structure tokens come from a discrete autoencoder that encodes the local atomic neighbourhood around each residue into one token per residue, with reconstruction under 0.5 Å RMSD on CAMEO — so a structure is a string of the same length as its sequence, and structure becomes something a language model can read and write. Function is represented by keyword tokens from InterPro and GO plus residue-level multi-hot annotations, with additional SS8 secondary-structure and SASA tracks as higher-level abstractions.
-
-Per-residue structure tokenization is the central design decision. Alternative structure representations — coordinates, distance matrices, frames (Ch. 11) — are continuous and require architecture built for them. A one-token-per-residue discrete code makes structure exactly as modellable as sequence, lets a single transformer handle both, and makes any conditioning pattern expressible as a masking pattern.
-
-**Architecture and objective.** A bidirectional transformer with shallow per-track MLP heads and geometric attention in the first block conditioning on backbone coordinates. Training is generative masked language modelling with supervision across all masking rates under a noise schedule: high masking rates favour generation, low rates favour representation learning. One model therefore serves both uses, which fixed-rate BERT-style masking does not.
-
-**Scale.** 1.4B, 7B and 98B parameters, the largest with 216 transformer blocks, trained with ~$1.07 \times 10^{24}$ FLOPs on 2.78 billion natural proteins and 771 billion unique tokens; training data totals 3.15 billion sequences, 236 million structures and 539 million proteins with function annotations, plus synthetic sequences from an inverse folding model.
-
-**Generation.** Tokens are sampled iteratively from a fully or partially masked context, one at a time or in parallel, in any order. Because masking is the only conditioning mechanism, any combination of prompts works without retraining: fix an active site's structure tokens and generate the rest; fix a function keyword and generate sequence and structure; fix a sequence and fill in structure.
-
-```python
-from esm.models.esm3 import ESM3
-from esm.sdk.api import ESMProtein, GenerationConfig
-
-model = ESM3.from_pretrained("esm3_sm_open_v1").to("cuda")
-
-# Scaffold a catalytic triad: positions fixed, everything else generated.
-# Underscore = masked. Sequence and structure are prompted independently.
-prompt = ESMProtein(sequence="_" * 60 + "H" + "_" * 40 + "D" + "_" * 30 + "S" + "_" * 68)
-
-chain_of_thought = [
-    GenerationConfig(track="structure", num_steps=8,  temperature=0.7),
-    GenerationConfig(track="sequence",  num_steps=16, temperature=0.7),
-    GenerationConfig(track="structure", num_steps=8,  temperature=0.0),  # refine
-]
-out = prompt
-for cfg in chain_of_thought:
-    out = model.generate(out, cfg)
-```
-
-The ordering is the method, not a detail. Generating structure first and sequence second conditions the sequence on a geometry that can be checked before any sequence exists, which is why the GFP campaign below used exactly this order.
-
-**esmGFP.** The design target was a fluorescent protein distant from all known ones. The chain of thought generated structure tokens first, filtered backbones for active-site geometry, generated sequence conditioned on that structure, then jointly optimised sequence and structure while rejecting chains that lost active-site coordination. Tens of thousands of candidates were drawn from intermediate and final optimisation points, bucketed by similarity to known fluorescent proteins and ranked.
-
-Round 1 tested 88 designs on a 96-well plate in *E. coli*; the best (well B8) had 57% identity to the nearest known fluorescent protein and was ~50$\times$ dimmer than natural GFPs. Round 2 continued the chain of thought from B8 and produced esmGFP (well C10): 58% identity to tagRFP, its closest known relative, with 96 mutations, and 36% identity to *A. victoria* GFP. After two days of maturation esmGFP reached brightness comparable to avGFP, cgreGFP and ppluGFP, though it matured more slowly; peak excitation 496 nm (EGFP 489 nm) and peak emission 512 nm. Mutating Thr65 and Tyr66 to glycine abolished fluorescence, confirming the chromophore. The authors estimate the design is equivalent to over 500 million years of natural evolution from its closest known relative.
-
-Two aspects of this result deserve separation. The protein is real and works, which is a genuine demonstration that a generative model can produce a functional protein far outside the natural distribution for a non-trivial function requiring precise chromophore chemistry. The campaign required two rounds of wet-lab testing of 88 and ~96 designs, with round 1's best hit 50$\times$ dimmer than natural, and the "500 million years" figure is a calibration of sequence distance against molecular-clock rates, not a measurement. The honest summary is a two-round, ~200-construct campaign with a working output — which is excellent by de novo design standards (Ch. 145) and not the same as one-shot generation.
+The ESM lineage's current head, ESM3, abandons sequence-only modelling: it discretises structure and functional annotation into per-residue token tracks alongside sequence and trains one bidirectional transformer over the joint distribution, which makes any conditioning pattern a masking pattern and turns the model into a generator as well as an encoder. Ch. 131 covers the tokenization, the training scale, the sampling procedure and the esmGFP design campaign.
 
 ## Choosing a model
 
@@ -88,7 +50,7 @@ Two aspects of this result deserve separation. The protein is real and works, wh
 | Zero-shot variant effects | ESM-1b or ESM-2 masked marginals; AlphaMissense if clinical (Ch. 121) |
 | Single-sequence structure | ESMFold; AlphaFold2 with MSA if accuracy matters (Ch. 129) |
 | Conditional sequence generation from family/function tags | ProGen2 |
-| Joint sequence-structure-function generation, motif scaffolding | ESM3 |
+| Joint sequence-structure-function generation, motif scaffolding | ESM3 (Ch. 131) |
 | Stability ($\Delta\Delta G$) | Structure-based predictors, not pLM likelihood (Ch. 133) |
 
 The one combination to avoid is a large pLM's zero-shot likelihood used as a stability oracle in a design loop. It conflates function with stability, has documented structural deficiencies, and is cheap to replace with a model trained on the quantity of interest.
