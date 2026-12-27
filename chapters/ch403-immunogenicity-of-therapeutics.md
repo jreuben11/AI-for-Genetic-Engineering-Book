@@ -102,9 +102,7 @@ def _hotspots(risk, sequence, z=1.5, min_len=9):
     return sorted(regions, key=lambda r: -r["mean_risk"])
 ```
 
-**Deimmunization** then substitutes residues within hotspots to abolish binding while preserving function. The design problem is a constrained optimization: minimize predicted epitope content subject to maintaining binding affinity, stability and expression. The constraint usually binds — hotspots in an antibody are frequently in the CDRs, where substitution costs affinity, and hotspots in an enzyme are frequently near the active site.
-
-The practical procedure: identify substitutions that remove the anchor residue at P1, P4, P6 or P9 of the predicted binding core (the positions whose side chains occupy the class II pockets), rank them by predicted effect on binding and on stability, make a panel, and measure both ADA risk (by assay, Section 4) and function.
+**Deimmunization** then substitutes residues within hotspots to abolish binding while preserving function, which is a constrained design problem developed in Ch. 435. The constraint usually binds for a biologic in particular: hotspots in an antibody are frequently in the CDRs, where substitution costs affinity, and hotspots in an enzyme are frequently near the active site, so the panel that comes out of the design step has to be measured for both ADA risk and function by the cascade below.
 
 **Tolerogenic design** is the alternative to epitope removal: co-opt regulatory mechanisms rather than hide from recognition. Routes include engineered regulatory T-cell epitopes ("Tregitopes", sequences from IgG Fc that expand Tregs), fusion to tolerizing moieties, nanoparticle co-delivery with rapamycin, and antigen-specific tolerance induction protocols. These have the advantage of addressing patient-specific HLA variation, which epitope removal cannot.
 
@@ -126,13 +124,7 @@ Two cases where immunogenicity assessment is both harder and more consequential.
 
 **De novo designed proteins.** A designed binder (Ch. 386, Ch. 390) has no natural homologue, so no part of its sequence has been subject to central tolerance. Every segment is potentially a T-cell epitope. The practical consequence is that designed proteins should be scanned and assayed as a matter of course, and the scanning should treat the whole sequence as candidate rather than focusing on CDR-analogous regions. Designed miniproteins have the compounding property of small size with high stability, which favours intact uptake and presentation.
 
-**AAV capsids.** Pre-existing immunity is the limiting factor for gene therapy (Ch. 396): neutralizing anti-capsid antibodies from prior natural infection exclude a substantial fraction of patients, varying by serotype and geography, and capsid-specific CD8⁺ T cells cause the transaminase elevations that limit liver-directed dosing. The computational contributions:
-
-- **Epitope mapping** on the capsid surface, for both antibody and T-cell epitopes, from structures and from characterized neutralizing antibodies.
-- **Capsid engineering** to escape pre-existing neutralization while preserving assembly and tropism — the ancestral-reconstruction approach (Anc80), directed evolution with machine-learning-guided library design, and variable-region swapping. The constraint is severe: capsid fitness is a sharply peaked function of sequence, and most substitutions abolish assembly or packaging.
-- **Serotype selection by population seroprevalence**, which is a measurable epidemiological quantity and an under-used input to programme design.
-
-Capsid immunogenicity feeds directly into the delivery problem of Part LIV: the capsid is both the delivery vehicle and the immunogen, and the two cannot be optimized independently.
+**AAV capsids.** Pre-existing immunity is the limiting factor for gene therapy (Ch. 396), and it is the one case where the immunogen is also the delivery vehicle, so the two cannot be optimized independently. Seroprevalence, capsid epitope mapping and engineering to escape neutralization are Ch. 435; capsid engineering against the assembly and tropism constraints is Ch. 431.
 
 ## What the prediction is worth
 

@@ -11,6 +11,8 @@ Above the tissue is the body. Physiologically based pharmacokinetic models, orga
 
 ## The PBPK structure
 
+The same structure appears in drug development as the first-in-human dose projection and drug–drug interaction tool (Ch. 408), and as the pharmacokinetic end of a QSP model (Ch. 301).
+
 A PBPK model is a system of material balances over organ compartments connected by blood flow. For a perfusion-limited tissue $i$ — one where distribution is fast relative to delivery, so the tissue is well-mixed with its outflowing blood —
 
 $$V_i \frac{dC_i}{dt} = Q_i\left(C_{\text{art}} - \frac{C_i}{K_{p,i}/B\!:\!P}\right) - \text{CL}_{\text{int},i}\, f_{u,i} \frac{C_i}{K_{p,i}}$$

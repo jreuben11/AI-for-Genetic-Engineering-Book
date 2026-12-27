@@ -168,7 +168,7 @@ The `valid` counter is the part that is usually got wrong: an `N` must invalidat
 
 ## Minimizers
 
-A minimizer is the smallest k-mer (under some ordering) in each window of $w$ consecutive k-mers. Minimizers sample a sequence sparsely while guaranteeing that two sequences sharing a long enough exact match share at least one minimizer — the property that makes seed-and-extend mapping work (Ch. 23) and that minimap2 is built on. Computing them requires a sliding-window minimum, which is $O(n)$ amortized with a monotonic deque, not $O(nw)$.
+A minimizer is the smallest k-mer (under some ordering) in each window of $w$ consecutive k-mers. Minimizers sample a sequence sparsely while guaranteeing that two sequences sharing a long enough exact match share at least one minimizer — the property that makes seed-and-extend mapping work and that minimap2 is built on. The density bound, universal hitting sets and the ordering choices that control repeat behaviour are Ch. 23, along with a packed production extractor over canonical $k$-mers; what follows is the composable version that plugs into the iterator above. Computing minimizers requires a sliding-window minimum, which is $O(n)$ amortized with a monotonic deque, not $O(nw)$.
 
 ```rust
 use std::collections::VecDeque;

@@ -10,7 +10,7 @@ Population pharmacokinetics describes what the body does to a drug with compartm
 
 ## The scope ladder
 
-A QSP model is built by choosing where to stop at each end. At the pharmacokinetic end, the options run from a one-compartment model through a physiologically based (PBPK) structure with perfusion-limited tissue compartments and measured organ volumes and blood flows. At the pharmacodynamic end, from a direct effect on a single biomarker through a signalling cascade, a cell-population model, and a tissue-level description.
+A QSP model is built by choosing where to stop at each end. At the pharmacokinetic end, the options run from a one-compartment model through a physiologically based (PBPK) structure with perfusion-limited tissue compartments and measured organ volumes and blood flows (Ch. 291 for that structure, Ch. 408 for its use in drug development). At the pharmacodynamic end, from a direct effect on a single biomarker through a signalling cascade, a cell-population model, and a tissue-level description.
 
 The choice is made by what the model has to predict. A model that must extrapolate to a population whose organ function differs — paediatrics, renal impairment, pregnancy — needs PBPK, because those differences enter as measurable physiological parameters. A model that must extrapolate across doses needs an explicit target-binding layer, because saturation of target binding is what makes exposure–response nonlinear. A model that must extrapolate from one indication to another needs the pathway, because that is what the two indications share. Adding a layer the question does not require adds parameters that the data cannot identify (Ch. 253), and the model becomes less reliable, not more detailed.
 

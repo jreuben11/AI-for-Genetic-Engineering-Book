@@ -72,7 +72,7 @@ def complexity(seq: str):
 
 **Novelty must be measured by alignment, not by likelihood.** A memorised training sequence has high likelihood by construction, so any likelihood-based novelty metric scores memorisation as excellent. Training-data extraction from genomic language models has been demonstrated directly through the generation interface (arXiv:2610.15396; Ch. 122), so this is a live failure mode rather than a theoretical one.
 
-The procedure: align every generated sequence against the training corpus and report the identity and alignment-length distribution, with natural held-out sequence as the comparator. DNA-Diffusion's numbers are the model — mean alignment length 23.4 bp for generated against 48.8 bp for endogenous test sequences, with only 111 of 300,000 generated sequences exceeding 40 bp of overlap. The phage campaign's equivalent control was showing that the base models did not recall $\Phi$X174 at any prompt length, and reporting that mutations in 13 of 16 functional genomes could not be traced to any known natural sequence (Ch. 153).
+The procedure: align every generated sequence against the training corpus and report the identity and alignment-length distribution, with natural held-out sequence as the comparator. DNA-Diffusion's numbers are the model for how to report it (Ch. 150): a mean alignment length for generated sequence well below the endogenous comparator, and a count rather than a rate for the sequences that exceed a stated overlap threshold. The phage campaign's equivalent control was showing that the base models did not recall $\Phi$X174 at any prompt length, and reporting that mutations in 13 of 16 functional genomes could not be traced to any known natural sequence (Ch. 153).
 
 ```python
 import subprocess, tempfile, os
@@ -112,7 +112,7 @@ def novelty_vs_corpus(seqs: dict[str, str], corpus_db: str, threads=8):
 
 ## The circularity problem
 
-Designer and evaluator are frequently not independent, and the dependence is usually structural rather than incidental.
+Designer and evaluator are frequently not independent, and the dependence is usually structural rather than incidental. The protein-design form of this, where generator and filter both descend from the PDB, is Ch. 136; what follows is specific to genomic models.
 
 **Shared training data.** Every genomic model is trained on reference genomes and public functional assays. Enformer, Borzoi, AlphaGenome and ChromBPNet all learn from ENCODE and allied resources; AlphaGenome was trained on Borzoi's splits, so the two share held-out regions and are not independent oracles of one another (Ch. 120). An MPRA oracle and an accessibility oracle for the same cell line come from overlapping consortia with shared batch structure, peak-calling pipelines and genomic coverage.
 

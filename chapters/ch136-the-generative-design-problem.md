@@ -92,7 +92,7 @@ A full campaign applies filters in increasing order of cost:
 6. Novelty and hazard screening against sequence and structure databases (Ch. 134).
 7. Physics: minimisation, MD stability, free-energy calculation on the final few.
 
-The circularity problem is that stages 1-4 are models trained on the PDB, and so are the generators. RFdiffusion is fine-tuned from RoseTTAFold; the filter is AlphaFold2; both learned from the same structures. A design that satisfies the filter has satisfied a model that shares the generator's inductive biases and blind spots, which inflates the pass rate relative to any physical criterion and means the filter cannot detect errors the two models make in common.
+The circularity problem is that stages 1-4 are models trained on the PDB, and so are the generators. RFdiffusion is fine-tuned from RoseTTAFold; the filter is AlphaFold2; both learned from the same structures. A design that satisfies the filter has satisfied a model that shares the generator's inductive biases and blind spots, which inflates the pass rate relative to any physical criterion and means the filter cannot detect errors the two models make in common. The same failure in DNA design, where the shared resource is ENCODE rather than the PDB, is Ch. 154.
 
 Three mitigations are available and all are partial.
 

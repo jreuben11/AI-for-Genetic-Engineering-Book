@@ -122,7 +122,7 @@ Two caveats on using round-trip accuracy as ground truth. The forward model has 
 
 ## Chemistry LLMs for forward prediction
 
-Chemma (Ch. 159) reports yield prediction $R^2$ of 0.83 (Suzuki–Miyaura), 0.79 (Buchwald–Hartwig) and 0.74 (C–H arylation), and — the more striking figure — maintains $R^2 \approx 0.8$ on held-out substrate scopes where a random forest degrades substantially. Its training mix was 1.28 million reaction question–answer pairs from the Open Reaction Database and USPTO-50k.
+Chemma (Ch. 159) is the instructive case for forward prediction, because it holds its accuracy on held-out substrate scopes where a random forest degrades: an instruction-tuned model over a million reaction question–answer pairs generalizes across scope in a way a descriptor model does not. The yield figures are Ch. 187.
 
 ChemBART, ReactionT5 and the dual-task models that train forward prediction and retrosynthesis jointly share a motivation worth stating: the two tasks are inverses, so a model trained on both has a consistency constraint available that neither task alone provides. Reported gains are modest and the formulation is sound.
 
