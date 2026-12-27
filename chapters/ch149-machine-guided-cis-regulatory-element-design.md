@@ -68,7 +68,7 @@ The most striking structural result: a 49 bp subsequence containing three abutti
 
 Most target cell types have no MPRA, so design proceeds against accessibility oracles trained on single-cell data.
 
-**CREsted** (Kempynck et al., *Nat. Methods* 2026) provides end-to-end enhancer modelling, explanation and design from scATAC across tissues and species, which is the packaged form of the DeepFlyBrain/DeepMEL approach.
+**CREsted** (bioRxiv 2025.04.02.646812) provides end-to-end enhancer modelling, explanation and design from scATAC across tissues and species, which is the packaged form of the DeepFlyBrain/DeepMEL approach.
 
 **Fine-tuned Borzoi** extends genomic track prediction to rare cell states by fine-tuning on data from the state of interest, inheriting the pretrained sequence representation (Ch. 120).
 

@@ -22,7 +22,7 @@ Five findings from that dataset constrain how stability models should be built a
 
 ## Models
 
-Current $\Delta\Delta G$ predictors are structure-based and trained on the mega-scale data. ThermoMPNN (Dieckhaus et al., *PNAS* 2024) adapts the ProteinMPNN graph encoder (Ch. 132) with a regression head, exploiting a representation already known to encode the local environment that the PCA above identifies as determinative. Stability Oracle (Diaz et al., *Nat. Commun.* 2024) uses a graph-transformer over the local environment with explicit data augmentation to enforce the forward/reverse antisymmetry that ProTherm-trained models violate.
+Current $\Delta\Delta G$ predictors are structure-based and trained on the mega-scale data. ThermoMPNN (Dieckhaus et al., *PNAS* 2024, bioRxiv 2023.07.27.550881) adapts the ProteinMPNN graph encoder (Ch. 132) with a regression head, exploiting a representation already known to encode the local environment that the PCA above identifies as determinative. Stability Oracle (Diaz et al., *Nat. Commun.* 2024, s41467-024-49780-2) uses a graph-transformer over the local environment with explicit data augmentation to enforce the forward/reverse antisymmetry that ProTherm-trained models violate.
 
 Two constraints on their use. Training domains are 40-72 residues, so extrapolation to large multi-domain proteins and to membrane proteins is unvalidated. And the assay measures resistance to proteolysis as a proxy for $\Delta G$, which fails when folding is non-cooperative, when the protein aggregates, or when cleavage occurs from the folded state — the authors' own caveats, and all three apply disproportionately to designed proteins.
 

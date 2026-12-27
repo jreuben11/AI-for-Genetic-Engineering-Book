@@ -12,7 +12,7 @@ The last point is why flow matching displaced diffusion for protein backbones. A
 
 ## Riemannian flow matching on SE(3)
 
-FoldFlow (Bose et al., arXiv:2310.02391) is a family of SE(3) flow matching models for protein backbone generation. Three variants illustrate the design space: base Riemannian flow matching on SE(3) with geodesic paths; a stochastic variant adding noise to the transport; and an optimal-transport variant that pairs noise samples with data samples to straighten the paths and reduce the integration steps required. FrameFlow (Yim et al., 2023) established the formulation that RFdiffusion2 adopts — Gaussian probability paths for $\mathbb{R}^3$ translations and Riemannian flow matching on SE(3) frames (Ch. 138), which trains stably from random initialisation without self-conditioning or auxiliary losses, both of which RFdiffusion's DDPM formulation required.
+FoldFlow (Bose et al., ICLR 2024, arXiv:2310.02391) is a family of SE(3) flow matching models for protein backbone generation. Three variants illustrate the design space: base Riemannian flow matching on SE(3) with geodesic paths; a stochastic variant adding noise to the transport; and an optimal-transport variant that pairs noise samples with data samples to straighten the paths and reduce the integration steps required. FrameFlow (Yim et al., 2023) established the formulation that RFdiffusion2 adopts — Gaussian probability paths for $\mathbb{R}^3$ translations and Riemannian flow matching on SE(3) frames (Ch. 138), which trains stably from random initialisation without self-conditioning or auxiliary losses, both of which RFdiffusion's DDPM formulation required.
 
 ```python
 import numpy as np
@@ -53,7 +53,7 @@ Dividing by $(1-t)$ is the source of the numerical trouble in these models: the 
 
 ## Scaling: Proteina
 
-Proteina (Geffner et al., arXiv:2503.00710) tests whether scale behaves for protein backbone generation the way it does for images and text. Its architecture is a deliberately **non-equivariant** transformer over C$\alpha$ coordinates with optional AlphaFold-inspired triangle layers, up to five times the parameter count of previous models, trained by flow matching on D21M — over 20 million synthetic structures built by clustering and augmenting existing databases, with about 69.7% carrying CATH fold-class labels.
+Proteina (Geffner et al., ICLR 2025, arXiv:2503.00710) tests whether scale behaves for protein backbone generation the way it does for images and text. Its architecture is a deliberately **non-equivariant** transformer over C$\alpha$ coordinates with optional AlphaFold-inspired triangle layers, up to five times the parameter count of previous models, trained by flow matching on D21M — over 20 million synthetic structures built by clustering and augmenting existing databases, with about 69.7% carrying CATH fold-class labels.
 
 Dropping equivariance is the notable choice. SE(3)-equivariant architectures guarantee that the model's output transforms correctly under global rotation, which halves the function class the model must learn (the same argument as reverse-complement equivariance in Ch. 118). Proteina instead relies on data augmentation and scale, trading a guaranteed symmetry for an architecture that scales better — the same trade AlphaFold3's diffusion head makes against AlphaFold2's invariant point attention. It generates designable, diverse backbones up to 800 residues, beyond the ~400-residue degradation point of RFdiffusion (Ch. 137).
 
