@@ -1,5 +1,21 @@
 # Chapter 111 - Machine Learning for Complex Traits
 
+- [The empirical record](#the-empirical-record)
+  - [Benchmarks across species](#benchmarks-across-species)
+  - [Why linearity is hard to beat](#why-linearity-is-hard-to-beat)
+- [Phantom non-linearity](#phantom-non-linearity)
+  - [Joint tagging](#joint-tagging)
+  - [Structure](#structure)
+- [Where non-linearity helps](#where-non-linearity-helps)
+  - [A controlled comparison](#a-controlled-comparison)
+  - [Conditions found in real data](#conditions-found-in-real-data)
+- [Designing the comparison](#designing-the-comparison)
+  - [Baseline and controls](#baseline-and-controls)
+  - [Splits and metrics](#splits-and-metrics)
+  - [Uncertainty](#uncertainty)
+  - [Reporting predictions against the ceiling](#reporting-predictions-against-the-ceiling)
+- [Practical choices](#practical-choices)
+
 Neural networks, tree ensembles and transformers have been applied to genotype-to-phenotype prediction since the early 2000s, and the comparison with penalised linear regression keeps returning the same answer. For most traits, at the sample sizes that exist, the linear model is as good or better. The exceptions are real and have identifiable causes. A third category, apparent exceptions produced by linkage disequilibrium, population structure or an uneven comparison, is larger than the second. This chapter assumes the models and the accuracy theory of Ch. 110.
 
 ## The empirical record

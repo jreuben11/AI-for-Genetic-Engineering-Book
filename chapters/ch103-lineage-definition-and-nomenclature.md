@@ -1,5 +1,19 @@
 # Chapter 103 - Lineage Definition and Nomenclature
 
+- [Pango: designation rules and the shape they impose](#pango-designation-rules-and-the-shape-they-impose)
+- [Assignment maps a sequence to a label by modelling the label](#assignment-maps-a-sequence-to-a-label-by-modelling-the-label)
+- [Nextstrain clades and Nextclade are a different system at a different grain](#nextstrain-clades-and-nextclade-are-a-different-system-at-a-different-grain)
+- [Measured disagreement, and version pinning as a methodological requirement](#measured-disagreement-and-version-pinning-as-a-methodological-requirement)
+- [Incomplete genomes bias assignment toward ancestral lineages](#incomplete-genomes-bias-assignment-toward-ancestral-lineages)
+- [WHO labels sit above the phylogeny, not inside it](#who-labels-sit-above-the-phylogeny-not-inside-it)
+- [Bacterial typing: why MLST looks the way it does](#bacterial-typing-why-mlst-looks-the-way-it-does)
+- [cgMLST: the scheme, the allele database, and why profiles do not travel](#cgmlst-the-scheme-the-allele-database-and-why-profiles-do-not-travel)
+- [The pairwise allelic distance under missing data](#the-pairwise-allelic-distance-under-missing-data)
+- [wgMLST, accessory content and the resolution-applicability tradeoff](#wgmlst-accessory-content-and-the-resolution-applicability-tradeoff)
+- [SNP distance and allelic distance are sensitive to different things](#snp-distance-and-allelic-distance-are-sensitive-to-different-things)
+- [Thresholds become operational definitions, and the evidence is thin](#thresholds-become-operational-definitions-and-the-evidence-is-thin)
+- [Where all of this breaks](#where-all-of-this-breaks)
+
 A phylogeny is continuous. Every internal node is a candidate lineage, every branch a candidate boundary, and nothing in the tree marks where one named group should end. A nomenclature cuts that continuum into named pieces, and the cut is a human decision taken for a human purpose: so that two epidemiologists in different countries can say "B.1.1.7" or "ST131" and mean the same organisms. Nomenclature optimises communication, not inference.
 
 The consequence propagates silently. A lineage frequency series, a growth-rate estimate, a cluster-based outbreak alert — each treats the label as if it denoted a natural kind with a fixed extension, when it denotes a committee's or a threshold's decision at a particular moment, implemented by a tool of a particular version. Two errors compound and are routinely conflated: *designation* error, where the label set itself is wrong, incomplete or revised, and *assignment* error, where a sequence is mapped to the wrong member of a correct label set.

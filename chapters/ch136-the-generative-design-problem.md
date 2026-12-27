@@ -1,5 +1,12 @@
 # Chapter 136 - The Generative Design Problem
 
+- [Specifying a functional objective](#specifying-a-functional-objective)
+- [Design-then-filter](#design-then-filter)
+- [In-silico versus wet-lab success](#in-silico-versus-wet-lab-success)
+- [The filtering stack and its circularity](#the-filtering-stack-and-its-circularity)
+- [Diversity](#diversity)
+- [Cost](#cost)
+
 ## Specifying a functional objective
 
 Protein function is not a property a generative model can be asked for directly. What a model can be conditioned on is a proxy, and the design problem is largely the problem of choosing a proxy that function follows from. Five specification types cover current practice.

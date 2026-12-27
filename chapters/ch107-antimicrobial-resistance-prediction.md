@@ -1,5 +1,17 @@
 # Chapter 107 - Antimicrobial Resistance Prediction
 
+- [Mechanisms, ordered by how legible they are in a genome](#mechanisms-ordered-by-how-legible-they-are-in-a-genome)
+- [What a catalogue is, and what it cannot contain](#what-a-catalogue-is-and-what-it-cannot-contain)
+  - [Grading, and the WHO tuberculosis catalogue](#grading-and-the-who-tuberculosis-catalogue)
+- [A rules engine that can decline to answer](#a-rules-engine-that-can-decline-to-answer)
+- [The error framework, and why it is asymmetric](#the-error-framework-and-why-it-is-asymmetric)
+- [MIC regression, and what essential agreement hides](#mic-regression-and-what-essential-agreement-hides)
+- [The accuracy gradient, by organism and drug](#the-accuracy-gradient-by-organism-and-drug)
+- [Learned classifiers learn lineage](#learned-classifiers-learn-lineage)
+- [Running the tools](#running-the-tools)
+- [What a laboratory may report](#what-a-laboratory-may-report)
+- [Failure modes](#failure-modes)
+
 The quantity a clinical laboratory measures is the minimum inhibitory concentration (MIC): the lowest antibiotic concentration that prevents visible growth of an isolate after overnight incubation. Reference broth microdilution tests a geometric series of concentrations, each twice the last — 0.25, 0.5, 1, 2, 4 mg/L — so an MIC is a censored, discretised observation whose resolution is one doubling dilution and whose reproducibility is about the same. Repeating the test on the same isolate in the same laboratory moves the answer by one dilution often enough that agreement within one doubling dilution, not exact agreement, is the accepted standard of equivalence between methods (ISO 20776-2:2021 defines essential agreement as a device MIC "within plus or minus one two-fold dilution step from the MIC value established with the reference method").
 
 A breakpoint converts that number into a category. A committee — the Clinical and Laboratory Standards Institute (CLSI) in the United States, the European Committee on Antimicrobial Susceptibility Testing (EUCAST) in much of Europe — fixes concentrations above which an isolate is reported resistant (R) and below which susceptible (S), with an intermediate band (EUCAST now reads I as "susceptible, increased exposure"). Breakpoints are set from pharmacokinetics, attainable dosing, and clinical outcome data, not from the MIC distribution alone, and they are revised. The purely microbiological boundary is the epidemiological cut-off (ECOFF), the upper edge of the wild-type MIC distribution for a species. The aggregate of categorical results across a laboratory's isolates, tabulated as percentage susceptible per organism-drug pair, is the antibiogram, and it is what empirical therapy is chosen from.

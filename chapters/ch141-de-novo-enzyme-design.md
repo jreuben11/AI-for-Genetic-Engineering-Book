@@ -1,5 +1,12 @@
 # Chapter 141 - De Novo Enzyme Design
 
+- [What catalysis requires](#what-catalysis-requires)
+- [Theozymes](#theozymes)
+- [Scaffolding pipelines](#scaffolding-pipelines)
+- [Reaction-conditioned design](#reaction-conditioned-design)
+- [What designed enzymes achieve](#what-designed-enzymes-achieve)
+- [Design plus evolution](#design-plus-evolution)
+
 ## What catalysis requires
 
 An enzyme accelerates a reaction by stabilising its transition state more than its ground state. The rate enhancement is

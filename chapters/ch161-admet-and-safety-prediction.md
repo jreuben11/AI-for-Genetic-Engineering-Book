@@ -1,5 +1,19 @@
 # Chapter 161 - ADMET and Safety Prediction
 
+- [The endpoints and what each assay measures](#the-endpoints-and-what-each-assay-measures)
+  - [Absorption](#absorption)
+  - [Distribution](#distribution)
+  - [Metabolism](#metabolism)
+  - [Excretion](#excretion)
+  - [Toxicity](#toxicity)
+- [Multi-task QSPR](#multi-task-qspr)
+  - [Transfer learning across species and assay formats](#transfer-learning-across-species-and-assay-formats)
+- [Benchmark reality](#benchmark-reality)
+- [Calibration and the decision](#calibration-and-the-decision)
+- [Beyond rule of five](#beyond-rule-of-five)
+- [Expert systems and their continuing role](#expert-systems-and-their-continuing-role)
+- [What to build](#what-to-build)
+
 ADMET — absorption, distribution, metabolism, excretion, toxicity — is where most drug candidates die, and where computational prediction has the clearest economic argument: the endpoints are measured in assays costing $10$–$10^3$ per compound, there are decades of accumulated data, and a model that defers even a fraction of the measurements pays for itself. It is also where benchmark performance diverges most from deployed performance, because ADMET datasets are small, heterogeneous, and structurally clustered.
 
 ## The endpoints and what each assay measures

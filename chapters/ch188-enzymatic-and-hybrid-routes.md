@@ -1,5 +1,12 @@
 # Chapter 188 - Enzymatic and Hybrid Routes
 
+- [Biocatalytic retrosynthesis](#biocatalytic-retrosynthesis)
+- [Enzyme–substrate compatibility](#enzymesubstrate-compatibility)
+- [Hybrid planners](#hybrid-planners)
+- [Cascade design](#cascade-design)
+- [Where biocatalysis wins](#where-biocatalysis-wins)
+- [Protocol](#protocol)
+
 Enzymes catalyse transformations that synthetic chemistry does badly: selective oxidation of unactivated C–H bonds, asymmetric reduction without a chiral auxiliary, regioselective glycosylation, amination of a ketone to a single enantiomer. They do it in water, at ambient temperature, with no protecting groups. The planning problem is correspondingly different — the constraint is not whether a bond can be formed but whether an enzyme exists that accepts *this* substrate.
 
 ## Biocatalytic retrosynthesis

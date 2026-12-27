@@ -1,5 +1,18 @@
 # Chapter 104 - Phylodynamics
 
+- [The heterochronous coalescent](#the-heterochronous-coalescent)
+- [Effective population size is not prevalence](#effective-population-size-is-not-prevalence)
+- [Birth-death-sampling models](#birth-death-sampling-models)
+- [Identifiability, with its scope stated](#identifiability-with-its-scope-stated)
+- [Coalescent or birth-death](#coalescent-or-birth-death)
+- [Molecular clocks in the epidemiological setting](#molecular-clocks-in-the-epidemiological-setting)
+- [Root-to-tip regression is a diagnostic, not an estimator](#root-to-tip-regression-is-a-diagnostic-not-an-estimator)
+- [Testing for temporal signal](#testing-for-temporal-signal)
+- [Fast dating, and what it gives up](#fast-dating-and-what-it-gives-up)
+- [Re from sequences, Rt from cases](#re-from-sequences-rt-from-cases)
+- [BEAST-class practice and convergence](#beast-class-practice-and-convergence)
+- [Where it fails](#where-it-fails)
+
 When a pathogen accumulates substitutions on the same timescale over which it is transmitted between hosts, the genealogy of sampled infections carries information about the transmission process that generated it. Each transmission is a branching event; each recovery, death or diagnosis-with-isolation removes a lineage; each sequenced specimen is a tip. If substitutions are frequent enough that most transmissions separate genomes by at least one mutation, the tree's branching times are informative about transmission rates, and the tree becomes an epidemiological observation rather than only an evolutionary one.
 
 The precondition has a name. A *measurably evolving population* is one "from which molecular sequences can be taken at different points in time, among which there are a statistically significant number of genetic differences" (Drummond et al., 2003, *Trends Ecol. Evol.* 18:481). The related *phylodynamic threshold* is the sampling duration needed for that to hold: at minimum, the time for one mutation to appear somewhere in the genome, which is the inverse of the product of genome length and substitution rate (Duchene et al., 2020, *Virus Evol.* 6:veaa061). For an influenza A genome of 13,500 nt at roughly 6 × 10<sup>-3</sup> subs/site/year that is about 4.5 days; for a hepatitis B virus genome of 3,200 nt at 1.5 × 10<sup>-5</sup> subs/site/year, about 20 years (Weber et al., bioRxiv 10.1101/2025.07.07.663495). Below the threshold sampling times calibrate nothing: rates and times are jointly unidentifiable from sequences alone (Ch. 93), and whatever the posterior reports comes from the prior.

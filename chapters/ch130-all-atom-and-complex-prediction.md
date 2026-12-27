@@ -1,5 +1,12 @@
 # Chapter 130 - All-Atom and Complex Prediction
 
+- [Why the monomer formulation had to change](#why-the-monomer-formulation-had-to-change)
+- [AlphaFold3](#alphafold3)
+- [The open ecosystem](#the-open-ecosystem)
+- [Model disagreement](#model-disagreement)
+- [Cost](#cost)
+- [Consequences for engineering protein-nucleic acid interfaces](#consequences-for-engineering-protein-nucleic-acid-interfaces)
+
 ## Why the monomer formulation had to change
 
 AlphaFold2 predicts a protein chain's atoms (Ch. 129). Most biology of engineering interest is not a single chain in vacuum: a transcription factor bound to DNA, an enzyme with its substrate and a metal ion, an antibody on an antigen, a ribonucleoprotein, a phosphorylated kinase. Each requires entities the monomer formulation cannot represent — nucleic acid chains, small molecules with arbitrary topology, ions, covalent modifications — and a residue-frame representation cannot express a ligand, which has no backbone to build frames from.

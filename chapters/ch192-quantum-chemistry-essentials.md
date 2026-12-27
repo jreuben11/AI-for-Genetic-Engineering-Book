@@ -1,5 +1,13 @@
 # Chapter 192 - Quantum Chemistry Essentials
 
+- [The electronic-structure problem](#the-electronic-structure-problem)
+- [Wavefunction methods](#wavefunction-methods)
+- [Density functional theory](#density-functional-theory)
+- [Basis sets](#basis-sets)
+- [What a dataset encodes](#what-a-dataset-encodes)
+- [Running a reference calculation](#running-a-reference-calculation)
+- [Accuracy targets](#accuracy-targets)
+
 A machine-learned potential reproduces its training labels. Those labels come from an electronic-structure calculation, and every systematic error in that calculation is inherited exactly. A potential trained on a functional that underestimates barrier heights by 4 kcal mol⁻¹ will reproduce that underestimate with an RMSE of 0.02 kcal mol⁻¹ and report excellent accuracy. The reference method is the ceiling (Ch. 194, Ch. 195).
 
 ## The electronic-structure problem

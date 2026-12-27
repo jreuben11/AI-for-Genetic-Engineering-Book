@@ -1,5 +1,18 @@
 # Chapter 168 - Physics-Based Free Energy
 
+- [Statistical mechanics of binding](#statistical-mechanics-of-binding)
+  - [The thermodynamic cycle](#the-thermodynamic-cycle)
+- [Relative FEP in practice](#relative-fep-in-practice)
+  - [Perturbation maps](#perturbation-maps)
+  - [Estimators](#estimators)
+  - [Soft-core potentials and the endpoint problem](#soft-core-potentials-and-the-endpoint-problem)
+  - [Charge-changing perturbations](#charge-changing-perturbations)
+  - [Software](#software)
+- [Endpoint methods: MMPBSA and ensemble variants](#endpoint-methods-mmpbsa-and-ensemble-variants)
+- [Accuracy, honestly](#accuracy-honestly)
+- [FEP without a crystal structure](#fep-without-a-crystal-structure)
+- [Where FEP belongs](#where-fep-belongs)
+
 Alchemical free energy calculation is the reference against which every learned affinity model is measured (Ch. 167). It computes binding free energy from statistical mechanics by simulating an unphysical path between two chemical states, and in favourable conditions reaches ~1 kcal mol⁻¹ accuracy — enough to rank analogues in a series. This chapter covers the theory, the two production methods, the convergence problems, and the honest accuracy figures.
 
 ## Statistical mechanics of binding

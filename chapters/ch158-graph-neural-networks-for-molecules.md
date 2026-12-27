@@ -1,5 +1,15 @@
 # Chapter 158 - Graph Neural Networks for Molecules
 
+- [Message passing](#message-passing)
+  - [Directed message passing](#directed-message-passing)
+  - [Other 2D architectures in use](#other-2d-architectures-in-use)
+- [Equivariant GNNs for 3D](#equivariant-gnns-for-3d)
+- [Pretraining molecular GNNs](#pretraining-molecular-gnns)
+- [When GNNs beat fingerprints, and when they do not](#when-gnns-beat-fingerprints-and-when-they-do-not)
+  - [Over-smoothing and over-squashing](#over-smoothing-and-over-squashing)
+- [Training details that matter](#training-details-that-matter)
+- [Evaluating a GNN claim](#evaluating-a-gnn-claim)
+
 A molecular graph neural network learns the featurization that Ch. 155 hand-codes. Atoms carry hidden states, messages pass along bonds, and a readout pools atom states into a molecular vector. The architecture is a natural fit to the data and its practical advantage over a fingerprint baseline is narrower than the literature suggests; this chapter covers both the mechanics and the conditions.
 
 ## Message passing

@@ -1,5 +1,20 @@
 # Chapter 163 - Uncertainty and Active Learning in Chemistry
 
+- [Decomposing the uncertainty](#decomposing-the-uncertainty)
+- [Estimators](#estimators)
+  - [Deep ensembles](#deep-ensembles)
+  - [Mean–variance networks](#meanvariance-networks)
+  - [Evidential regression](#evidential-regression)
+  - [Gaussian processes with a Tanimoto kernel](#gaussian-processes-with-a-tanimoto-kernel)
+  - [MC dropout and Bayesian last layers](#mc-dropout-and-bayesian-last-layers)
+- [Calibration](#calibration)
+- [Conformal prediction](#conformal-prediction)
+- [Active learning](#active-learning)
+  - [Acquisition functions](#acquisition-functions)
+  - [Cost-aware selection](#cost-aware-selection)
+  - [Does it help?](#does-it-help)
+- [Reporting](#reporting)
+
 A molecular property model's point prediction is only half the output a project can use. The other half is how much to trust it, because the decision it feeds — synthesize or not, measure or not — is a decision under a budget, and a compound selected on an overconfident prediction costs a synthesis slot that a better-calibrated model would have spent elsewhere.
 
 ## Decomposing the uncertainty

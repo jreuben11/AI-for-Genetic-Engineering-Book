@@ -1,5 +1,12 @@
 # Chapter 140 - Language-Model Generation of Proteins
 
+- [Generation without structure](#generation-without-structure)
+- [ProGen](#progen)
+- [ProtGPT2 and ProGen2](#protgpt2-and-progen2)
+- [Sampling](#sampling)
+- [Diversity and quality](#diversity-and-quality)
+- [Where sequence models fit](#where-sequence-models-fit)
+
 ## Generation without structure
 
 Structure-based design (Ch. 137, Ch. 138) requires knowing the geometry of the desired function. A language model requires knowing the family. Sampling from $p_\theta(\text{sequence})$ conditioned on a family or function tag produces sequences resembling members of that family without any structure being specified, predicted or filtered.

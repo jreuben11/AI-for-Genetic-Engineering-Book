@@ -1,5 +1,12 @@
 # Chapter 131 - Multimodal Protein Models
 
+- [Modalities as token tracks](#modalities-as-token-tracks)
+- [The all-rates masking objective](#the-all-rates-masking-objective)
+- [Generative sampling across modalities](#generative-sampling-across-modalities)
+- [Function conditioning](#function-conditioning)
+- [esmGFP](#esmgfp)
+- [Where multimodal models fit](#where-multimodal-models-fit)
+
 ## Modalities as token tracks
 
 A protein has a sequence, a structure, and a set of functional annotations. Models that handle only one of these need a separate model for every direction of inference: a folding model for sequence to structure (Ch. 129), an inverse folding model for structure to sequence (Ch. 132), an annotation model for sequence to function (Ch. 134). A joint model over all three handles every direction, and every partial-information case, with one set of weights.

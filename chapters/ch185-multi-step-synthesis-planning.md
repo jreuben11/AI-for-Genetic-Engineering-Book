@@ -1,5 +1,17 @@
 # Chapter 185 - Multi-Step Synthesis Planning
 
+- [The search problem](#the-search-problem)
+- [Search algorithms](#search-algorithms)
+  - [Monte Carlo tree search](#monte-carlo-tree-search)
+  - [Retro* and neural-guided A*](#retro-and-neural-guided-a)
+  - [Proof-number search and bidirectional search](#proof-number-search-and-bidirectional-search)
+  - [LLM-driven search](#llm-driven-search)
+- [Value functions and guidance](#value-functions-and-guidance)
+- [Planning under uncertainty](#planning-under-uncertainty)
+- [Synthesizability-aware and practical planning](#synthesizability-aware-and-practical-planning)
+- [Building blocks](#building-blocks)
+- [Protocol](#protocol)
+
 Multi-step planning searches an AND–OR graph: a target molecule is an OR node whose children are candidate reactions, each reaction is an AND node whose children are its precursor molecules, and the search terminates when every leaf of a subtree is purchasable. The expansion operator is a single-step model (Ch. 184), and the search's job is to spend its budget on the expansions that lead somewhere.
 
 ## The search problem

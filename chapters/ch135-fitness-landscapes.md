@@ -1,5 +1,13 @@
 # Chapter 135 - Fitness Landscapes
 
+- [The object](#the-object)
+- [Deep mutational scanning](#deep-mutational-scanning)
+- [Epistasis](#epistasis)
+- [Ruggedness and its consequence for optimisation](#ruggedness-and-its-consequence-for-optimisation)
+- [Zero-shot prediction](#zero-shot-prediction)
+- [Few-shot and supervised prediction](#few-shot-and-supervised-prediction)
+- [Landscapes as design objectives](#landscapes-as-design-objectives)
+
 ## The object
 
 A fitness landscape maps sequence to a scalar performance measure under a specified selection. The sequence space for a protein of length $L$ has $20^L$ points; a deep mutational scan measures a vanishing fraction of it, typically all $19L$ single substitutions and a biased sample of doubles.

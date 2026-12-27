@@ -1,5 +1,18 @@
 # Chapter 156 - Chemical Space and Library Design
 
+- [Three kinds of space](#three-kinds-of-space)
+- [Synthon-based enumeration](#synthon-based-enumeration)
+- [Property and structural filters](#property-and-structural-filters)
+  - [Property rules](#property-rules)
+  - [Structural alerts](#structural-alerts)
+- [Diversity and coverage](#diversity-and-coverage)
+- [Navigating the space](#navigating-the-space)
+  - [Visualizing](#visualizing)
+  - [Chemical-space networks](#chemical-space-networks)
+  - [Generative navigation](#generative-navigation)
+- [Designing a screening library: the decision sequence](#designing-a-screening-library-the-decision-sequence)
+- [Cost model](#cost-model)
+
 Chemical space is the set of possible molecules. For organic molecules up to 500 Da the usual estimate is $10^{33}$ to $10^{60}$, a number produced by combinatorial counting and useful only as a statement that exhaustive enumeration is impossible. The operational question is narrower and answerable: which molecules can be obtained, at what cost, on what timescale, and how do you search the obtainable set.
 
 ## Three kinds of space

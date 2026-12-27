@@ -1,5 +1,12 @@
 # Chapter 150 - Generative Models of Regulatory DNA
 
+- [Generation versus optimisation](#generation-versus-optimisation)
+- [DNA-Diffusion](#dna-diffusion)
+- [Autoregressive generation and language-model conditioning](#autoregressive-generation-and-language-model-conditioning)
+- [Reinforcement learning and constrained RL](#reinforcement-learning-and-constrained-rl)
+- [Tunable activity with score-entropy discrete diffusion](#tunable-activity-with-score-entropy-discrete-diffusion)
+- [Evaluating a generative model](#evaluating-a-generative-model)
+
 ## Generation versus optimisation
 
 The methods of Ch. 149 optimise a sequence against an oracle starting from random or natural sequence. A generative model instead learns a distribution over regulatory DNA and samples from it, optionally conditioned on cell type or activity.

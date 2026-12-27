@@ -1,5 +1,24 @@
 # Chapter 164 - Docking
 
+- [Organic chemistry for the structure-based modeller](#organic-chemistry-for-the-structure-based-modeller)
+  - [Atoms, valence, hybridization](#atoms-valence-hybridization)
+  - [Functional groups](#functional-groups)
+  - [Acids, bases and ionization](#acids-bases-and-ionization)
+  - [Non-covalent interactions](#non-covalent-interactions)
+  - [Binding thermodynamics](#binding-thermodynamics)
+- [The docking problem](#the-docking-problem)
+  - [Rigid versus flexible](#rigid-versus-flexible)
+- [Search algorithms](#search-algorithms)
+  - [Preparation is most of the result](#preparation-is-most-of-the-result)
+- [Scoring functions](#scoring-functions)
+  - [Force-field based](#force-field-based)
+  - [Empirical](#empirical)
+  - [Knowledge-based (statistical potentials)](#knowledge-based-statistical-potentials)
+  - [Consensus](#consensus)
+- [What docking is good at, and the scoring problem](#what-docking-is-good-at-and-the-scoring-problem)
+- [Pose validity checks](#pose-validity-checks)
+- [Protocol](#protocol)
+
 Docking predicts how a small molecule sits in a protein binding site and scores how well it fits. It is the oldest structure-based method still in production, the computational engine behind every ultra-large virtual screen (Ch. 169), and the method whose limitations are most consistently misreported. This chapter covers search, scoring, and the specific sense in which docking works and does not.
 
 Part XIX assumes no organic chemistry, so the organic chemistry below supplies what the rest of Track C needs. A reader with a chemistry background should skip to the docking problem itself.

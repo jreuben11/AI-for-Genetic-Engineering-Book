@@ -1,5 +1,10 @@
 # Chapter 126 - Epitranscriptomics
 
+- [Measurement, and why the ground truth is contested](#measurement-and-why-the-ground-truth-is-contested)
+- [What nanopore modification calling actually delivers](#what-nanopore-modification-calling-actually-delivers)
+- [Sequence-based prediction](#sequence-based-prediction)
+- [Functional consequences](#functional-consequences)
+
 RNA carries over 170 known chemical modifications. Four matter most for current computational work: N6-methyladenosine (m6A), the most abundant internal mRNA modification, deposited by the METTL3/METTL14 complex and read by YTH-domain proteins, affecting splicing, export, translation and decay; pseudouridine ($\psi$), an isomerisation of uridine that alters base-pairing thermodynamics and is central to mRNA therapeutics; 5-methylcytosine (m5C); and adenosine-to-inosine editing (A-to-I) by ADAR, which is read as G by the ribosome and by sequencing and therefore recodes protein sequence.
 
 For engineering the stakes are concrete. N1-methylpseudouridine (m1$\psi$) substitution in therapeutic mRNA reduces innate immune activation and increases translation, and every structure prediction and UTR design model in Ch. 123 was calibrated on unmodified RNA, so a design validated computationally may fold differently in the molecule actually manufactured.

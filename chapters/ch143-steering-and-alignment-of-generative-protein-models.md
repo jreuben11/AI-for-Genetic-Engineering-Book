@@ -1,5 +1,11 @@
 # Chapter 143 - Steering and Alignment of Generative Protein Models
 
+- [The problem](#the-problem)
+- [Inference-time guidance](#inference-time-guidance)
+- [Weight-space alignment](#weight-space-alignment)
+- [Reward hacking](#reward-hacking)
+- [Conditioning versus alignment](#conditioning-versus-alignment)
+
 ## The problem
 
 A pretrained generator models the distribution of natural proteins. A design campaign wants proteins with a property — high affinity, high stability, solubility, a specific fold — and the subset with that property is a vanishing fraction of the pretrained distribution. Steering is the problem of moving probability mass toward that subset without leaving the manifold of sequences that fold at all.

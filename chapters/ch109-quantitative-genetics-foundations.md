@@ -1,5 +1,22 @@
 # Chapter 109 - Quantitative Genetics Foundations
 
+- [From effects to variances](#from-effects-to-variances)
+  - [One locus](#one-locus)
+  - [Several loci](#several-loci)
+- [Heritability and breeding value](#heritability-and-breeding-value)
+  - [Definitions](#definitions)
+  - [Resemblance between relatives](#resemblance-between-relatives)
+- [Relationship matrices](#relationship-matrices)
+  - [From pedigree](#from-pedigree)
+  - [From markers](#from-markers)
+  - [Dominance and epistatic relationship matrices](#dominance-and-epistatic-relationship-matrices)
+- [Estimating variance components](#estimating-variance-components)
+  - [The mixed model and REML](#the-mixed-model-and-reml)
+  - [Production software](#production-software)
+- [Pedigree and SNP heritability estimate different things](#pedigree-and-snp-heritability-estimate-different-things)
+- [Non-additive variance in practice](#non-additive-variance-in-practice)
+- [Accuracy, reliability and what heritability does not give](#accuracy-reliability-and-what-heritability-does-not-give)
+
 A quantitative trait is a measurement such as height, grain yield or milk protein that varies continuously because many genomic positions and many environmental inputs each move it slightly. Quantitative genetics predicts and manipulates such traits without identifying the positions. Its central objects are variances and covariances between relatives, and its central computation is a Gaussian mixed model whose covariance matrix is known up to scale from genealogy or from DNA.
 
 The biology required is small. A diploid organism carries two copies of each chromosome, one inherited from each parent. At a biallelic site the two alternative sequences are alleles, and an individual's genotype is coded as the count $x \in \{0,1,2\}$ of one designated allele. When a parent makes a gamete it transmits one of its two copies at every site, chosen by a process that switches between the copies at a few random crossover points per chromosome, so neighbouring sites travel together and sites on different chromosomes are transmitted independently. An individual is homozygous at a site if its two alleles match and heterozygous if they differ. In a large randomly mating population with allele frequency $p$, genotype counts are binomial$(2,p)$, a state called Hardy-Weinberg equilibrium.

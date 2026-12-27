@@ -1,5 +1,14 @@
 # Chapter 197 - Quantum Computing for Chemistry and Biology
 
+- [Mapping electrons to qubits](#mapping-electrons-to-qubits)
+- [Variational algorithms, and why they stalled](#variational-algorithms-and-why-they-stalled)
+- [Phase estimation and the fault-tolerant path](#phase-estimation-and-the-fault-tolerant-path)
+- [The state-preparation bottleneck](#the-state-preparation-bottleneck)
+- [What error correction costs](#what-error-correction-costs)
+- [Molecules of biological size](#molecules-of-biological-size)
+- [Quantum machine learning](#quantum-machine-learning)
+- [A realistic assessment](#a-realistic-assessment)
+
 Electronic structure is the textbook application for a quantum computer: the obstacle to exact classical solution is the exponential dimension of the many-electron Hilbert space, and a quantum register represents that space with a linear number of qubits. The argument is sound and has been known since Feynman. What has changed, and what this chapter is about, is that the field has moved from asking whether it is possible to asking whether it is worthwhile — and the honest current answer, for molecules of biological interest, is that classical methods are still cheaper almost everywhere.
 
 ## Mapping electrons to qubits

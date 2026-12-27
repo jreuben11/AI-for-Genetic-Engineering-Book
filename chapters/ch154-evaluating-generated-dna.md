@@ -1,5 +1,12 @@
 # Chapter 154 - Evaluating Generated DNA
 
+- [Four questions](#four-questions)
+- [Plausibility](#plausibility)
+- [Novelty](#novelty)
+- [Function](#function)
+- [The circularity problem](#the-circularity-problem)
+- [A reporting checklist](#a-reporting-checklist)
+
 ## Four questions
 
 Any generated sequence must answer four separate questions, and no single metric addresses more than one.

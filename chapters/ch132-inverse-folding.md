@@ -1,5 +1,12 @@
 # Chapter 132 - Inverse Folding
 
+- [The problem](#the-problem)
+- [ProteinMPNN](#proteinmpnn)
+- [LigandMPNN](#ligandmpnn)
+- [ESM-IF](#esm-if)
+- [The design loop](#the-design-loop)
+- [Current directions](#current-directions)
+
 ## The problem
 
 Given a backbone — the N, C$\alpha$, C, O coordinates of every residue, with no side chains and no sequence — produce an amino acid sequence that folds to it. This is the second half of every structure-based design pipeline: a generative model proposes a backbone (Ch. 137, Ch. 138), and an inverse folding model supplies the sequence that will realise it.

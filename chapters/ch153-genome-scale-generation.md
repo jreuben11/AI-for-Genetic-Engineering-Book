@@ -1,5 +1,10 @@
 # Chapter 153 - Genome-Scale Generation
 
+- [What a genome requires](#what-a-genome-requires)
+- [The phage result](#the-phage-result)
+- [Minimal genomes and whole-genome synthesis](#minimal-genomes-and-whole-genome-synthesis)
+- [What generation would need to achieve](#what-generation-would-need-to-achieve)
+
 ## What a genome requires
 
 Generating a sequence of $10^5$-$10^7$ bp that constitutes a viable replicon is a different problem from generating a regulatory element. A genome must encode a complete set of essential functions — replication, transcription, translation, energy metabolism, membrane — with each gene correctly framed, each expressed at a workable level, and the whole compatible with a host or self-sufficient. Global statistics being right is necessary and nowhere near sufficient.

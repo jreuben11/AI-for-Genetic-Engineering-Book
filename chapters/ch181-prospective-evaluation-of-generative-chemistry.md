@@ -1,5 +1,11 @@
 # Chapter 181 - Prospective Evaluation of Generative Chemistry
 
+- [What a prospective claim must contain](#what-a-prospective-claim-must-contain)
+- [Reading the de novo design literature](#reading-the-de-novo-design-literature)
+- [Clinical-stage molecules](#clinical-stage-molecules)
+- [Designing a prospective test](#designing-a-prospective-test)
+- [How to read a "designed by AI" claim](#how-to-read-a-designed-by-ai-claim)
+
 Every method in Part XX is evaluated retrospectively on benchmarks whose defects Ch. 173 catalogues. The only evidence that settles anything is what was synthesized, measured, and what happened next. That evidence exists, it is thinner than the literature implies, and reading it correctly requires knowing which comparison each number is against.
 
 ## What a prospective claim must contain

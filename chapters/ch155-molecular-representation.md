@@ -1,5 +1,20 @@
 # Chapter 155 - Molecular Representation
 
+- [The molecular graph and its ambiguities](#the-molecular-graph-and-its-ambiguities)
+- [Line notations](#line-notations)
+  - [SMILES](#smiles)
+  - [SELFIES](#selfies)
+  - [InChI and InChIKey](#inchi-and-inchikey)
+- [Fingerprints](#fingerprints)
+  - [Circular (Morgan / ECFP)](#circular-morgan--ecfp)
+  - [Path-based, pharmacophoric and substructure keys](#path-based-pharmacophoric-and-substructure-keys)
+  - [Similarity and what it means](#similarity-and-what-it-means)
+- [Descriptors](#descriptors)
+- [Atom and bond featurization for learned models](#atom-and-bond-featurization-for-learned-models)
+- [Tokenization for chemical language models](#tokenization-for-chemical-language-models)
+- [What each representation makes learnable](#what-each-representation-makes-learnable)
+- [Representation choice as an engineering decision](#representation-choice-as-an-engineering-decision)
+
 A small molecule is a labelled graph embedded in three-dimensional space, subject to quantum mechanics. Every computational representation discards some of that and keeps the rest. The choice of what to discard determines which hypotheses a downstream model can express, and it is the single largest source of silent failure in molecular machine learning: a model cannot learn stereochemistry from a representation that does not encode it, and it cannot be blamed for failing to.
 
 This chapter covers the representations in production use. Graph representations in the abstract — node and edge tensors, adjacency, pooling — are Ch. 11; here the concern is chemistry-specific: what a bond order is, what a tautomer does to a canonical string, why a fingerprint collision is usually harmless and occasionally fatal.

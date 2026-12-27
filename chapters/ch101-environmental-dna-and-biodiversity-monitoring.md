@@ -1,5 +1,22 @@
 # Chapter 101 - Environmental DNA and Biodiversity Monitoring
 
+- [Markers and the resolution–conservation tradeoff](#markers-and-the-resolutionconservation-tradeoff)
+- [Degenerate primers and in-silico PCR](#degenerate-primers-and-in-silico-pcr)
+- [Primer bias is a systematic, taxon-correlated distortion](#primer-bias-is-a-systematic-taxon-correlated-distortion)
+- [Reference databases and the structure of their gaps](#reference-databases-and-the-structure-of-their-gaps)
+- [From reads to sequence variants](#from-reads-to-sequence-variants)
+- [ASVs versus OTUs](#asvs-versus-otus)
+- [Taxonomic assignment and the threshold problem](#taxonomic-assignment-and-the-threshold-problem)
+- [A reproducible pipeline](#a-reproducible-pipeline)
+- [Multi-scale occupancy: the model](#multi-scale-occupancy-the-model)
+- [Fitting the model](#fitting-the-model)
+- [False positives, and why they are harder than false negatives](#false-positives-and-why-they-are-harder-than-false-negatives)
+- [Biodiversity metrics at scale](#biodiversity-metrics-at-scale)
+- [Is a read count an abundance?](#is-a-read-count-an-abundance)
+- [What eDNA is not measuring](#what-edna-is-not-measuring)
+- [Conservation genomics beyond detection](#conservation-genomics-beyond-detection)
+- [Genetic diversity indicators in policy](#genetic-diversity-indicators-in-policy)
+
 A fish in a lake is not an observation. The observation is a sequence read that a classifier assigns to that species, and between the fish and the read sit at least eight conditional events: the animal sheds mucus, scales, faeces or gametes; the shed material survives nuclease activity, UV and microbial attack; water movement carries it to where a bottle is dipped or a filter pumped; the filter retains it; extraction releases DNA without co-eluting enough humic acid to poison the polymerase; the primers anneal to that species' template well enough to amplify it against the competing templates of everything else present; the sequencer reads the amplicon; and the bioinformatics assigns it to a reference that exists and is correctly labelled. Each event has probability below one, several are strongly species-specific, and the product is what a survey measures. Occupancy modelling decomposes that product; everything else in eDNA practice raises one factor at the risk of silently lowering another.
 
 Shotgun eDNA shares the read-level machinery of metagenomics (Ch. 84, Ch. 86); eDNA metabarcoding is amplicon-based, and its distinctive failure modes come from the PCR. Pathogen-directed environmental surveillance is Ch. 108, sedimentary DNA Ch. 99.

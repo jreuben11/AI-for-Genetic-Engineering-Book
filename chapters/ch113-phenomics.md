@@ -1,5 +1,26 @@
 # Chapter 113 - Phenomics
 
+- [Sensors and what they respond to](#sensors-and-what-they-respond-to)
+- [From flight to plot value](#from-flight-to-plot-value)
+  - [Learned traits](#learned-traits)
+  - [Height](#height)
+- [Trait curves over time](#trait-curves-over-time)
+  - [Flights as noisy samples of a trajectory](#flights-as-noisy-samples-of-a-trajectory)
+  - [Three representations](#three-representations)
+- [Secondary traits in prediction](#secondary-traits-in-prediction)
+  - [Indirect and multi-trait selection](#indirect-and-multi-trait-selection)
+  - [High-dimensional spectra](#high-dimensional-spectra)
+- [Phenomic selection and its accuracy](#phenomic-selection-and-its-accuracy)
+  - [The proposal](#the-proposal)
+  - [Why predictive ability misleads](#why-predictive-ability-misleads)
+  - [Where it is useful](#where-it-is-useful)
+- [Measurement error and the ceiling](#measurement-error-and-the-ceiling)
+  - [An error budget](#an-error-budget)
+  - [Spatial variation](#spatial-variation)
+  - [Repeatability is not validity](#repeatability-is-not-validity)
+- [Livestock and clinical phenotypes](#livestock-and-clinical-phenotypes)
+- [Data management](#data-management)
+
 Genotyping cost per sample has fallen faster than the cost of growing and measuring an organism, so phenotypes now limit genomic prediction. Phenomics replaces manual scoring with sensors: cameras on drones and robots, spectrometers, load cells, accelerometers on animals. It contributes in three separate ways that are often conflated. It measures a target trait more cheaply, it measures related traits that improve prediction of the target, and it predicts the target of unphenotyped candidates from their own sensor data without DNA. Each has a different validity criterion.
 
 ## Sensors and what they respond to

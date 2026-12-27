@@ -1,5 +1,15 @@
 # Chapter 170 - DNA-Encoded Libraries
 
+- [The experiment](#the-experiment)
+- [Counts are not affinities](#counts-are-not-affinities)
+- [Machine learning on DEL data](#machine-learning-on-del-data)
+  - [Loss functions for count data](#loss-functions-for-count-data)
+  - [Denoising frameworks](#denoising-frameworks)
+  - [Public benchmarks](#public-benchmarks)
+  - [Does a DEL-trained model generalize?](#does-a-del-trained-model-generalize)
+- [From DEL hit to compound](#from-del-hit-to-compound)
+- [What DEL data is and is not good for](#what-del-data-is-and-is-not-good-for)
+
 A DNA-encoded library attaches a unique DNA barcode to every member of a combinatorial chemical library, so that $10^8$–$10^{10}$ compounds can be screened in one tube and the binders identified by sequencing. For machine learning it is the only source of binding data generated at scale under a single protocol, which makes it the most interesting training set in the field and the most structurally peculiar.
 
 ## The experiment

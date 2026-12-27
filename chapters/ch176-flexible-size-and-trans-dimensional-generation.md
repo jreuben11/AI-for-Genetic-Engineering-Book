@@ -1,5 +1,11 @@
 # Chapter 176 - Flexible-Size and Trans-Dimensional Generation
 
+- [Why fixed size is a problem](#why-fixed-size-is-a-problem)
+- [Generative molecular morphing via unbalanced optimal transport](#generative-molecular-morphing-via-unbalanced-optimal-transport)
+- [Jump diffusion and trans-dimensional flows](#jump-diffusion-and-trans-dimensional-flows)
+- [Steering trans-dimensional flows with RL](#steering-trans-dimensional-flows-with-rl)
+- [Where flexible size matters](#where-flexible-size-matters)
+
 Diffusion and flow models over atom coordinates operate on a fixed-dimensional state space, so the number of atoms must be decided before generation begins. Standard practice samples it from a pocket-size-conditioned empirical distribution and then holds it fixed. This is a modelling artefact with real consequences: the optimal ligand size for a pocket is not known in advance, and fixing it forecloses the part of the design space where size is the decision.
 
 ## Why fixed size is a problem

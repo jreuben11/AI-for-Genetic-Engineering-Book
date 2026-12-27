@@ -1,5 +1,25 @@
 # Chapter 112 - Genotype-by-Environment Interaction
 
+- [Quantifying interaction](#quantifying-interaction)
+  - [Variance components](#variance-components)
+  - [Scale and rank](#scale-and-rank)
+- [Models of the interaction](#models-of-the-interaction)
+  - [Joint regression](#joint-regression)
+  - [Factor-analytic models](#factor-analytic-models)
+  - [Reaction norms and covariance kernels](#reaction-norms-and-covariance-kernels)
+- [Four prediction problems](#four-prediction-problems)
+  - [Field evidence](#field-evidence)
+- [Envirotyping](#envirotyping)
+  - [From weather to covariates](#from-weather-to-covariates)
+  - [Crop models as feature extractors](#crop-models-as-feature-extractors)
+  - [Reducing dimension](#reducing-dimension)
+- [Predicting environments never sampled](#predicting-environments-never-sampled)
+  - [Which part of the prediction is wrong](#which-part-of-the-prediction-is-wrong)
+  - [Validation design](#validation-design)
+  - [Extrapolation](#extrapolation)
+- [Design consequences](#design-consequences)
+- [Interaction in livestock and humans](#interaction-in-livestock-and-humans)
+
 Genotype-by-environment interaction (GxE) is variation in the difference between genotypes from one environment to another. A cultivar trial at one site in one year estimates performance there, and growers need performance on their own farms in years that have not happened. GxE therefore sets how many environments a programme must test in, whether it should breed for one target region or several, and how much of prediction accuracy survives outside the trials used for training. The mixed-model machinery is that of Ch. 109 and Ch. 110 with a second axis.
 
 An environment means one site in one season under one management. The set of environments for which varieties are bred is the target population of environments (TPE), and a multi-environment trial (MET) is a sample from it.

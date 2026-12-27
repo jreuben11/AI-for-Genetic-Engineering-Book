@@ -1,5 +1,14 @@
 # Chapter 137 - Diffusion for Protein Backbones
 
+- [Diffusing frames](#diffusing-frames)
+- [Sampling and its knobs](#sampling-and-its-knobs)
+- [Unconditional generation](#unconditional-generation)
+- [Motif scaffolding](#motif-scaffolding)
+- [Symmetric oligomers](#symmetric-oligomers)
+- [Binder design](#binder-design)
+- [Functional site design](#functional-site-design)
+- [Limitations](#limitations)
+
 ## Diffusing frames
 
 RFdiffusion (Watson et al., *Nature* 2023) is a denoising diffusion probabilistic model over protein backbones, where a backbone is a set of rigid residue frames: a C$\alpha$ coordinate plus an N-C$\alpha$-C orientation (Ch. 11, Ch. 129).

@@ -1,5 +1,12 @@
 # Chapter 196 - Simulation in the Design Loop
 
+- [Where simulation fits](#where-simulation-fits)
+- [MD as a filter on designed proteins](#md-as-a-filter-on-designed-proteins)
+- [Ligands: strain, pose, and residence](#ligands-strain-pose-and-residence)
+- [Reactive ML potentials and enzyme mechanism](#reactive-ml-potentials-and-enzyme-mechanism)
+- [Simulation as a generative oracle](#simulation-as-a-generative-oracle)
+- [Failure modes of a simulation filter](#failure-modes-of-a-simulation-filter)
+
 Generative models (Ch. 173–181, and Part XVI for proteins) propose; something has to dispose. Simulation is the only oracle in the loop that is grounded in physics rather than in a correlation learned from the same literature the generator was trained on, which makes it the natural filter — and its cost per candidate determines where in the funnel it can sit.
 
 ## Where simulation fits

@@ -1,5 +1,19 @@
 # Chapter 159 - Chemical Language and Molecular Foundation Models
 
+- [The model families](#the-model-families)
+  - [Encoder-only](#encoder-only)
+  - [Encoder–decoder and decoder-only](#encoderdecoder-and-decoder-only)
+  - [Reaction models](#reaction-models)
+  - [Chemistry-adapted general LLMs](#chemistry-adapted-general-llms)
+- [Pretraining objectives, ranked by what they deliver](#pretraining-objectives-ranked-by-what-they-deliver)
+- [Fine-tuning](#fine-tuning)
+  - [Standard recipe](#standard-recipe)
+  - [Parameter-efficient fine-tuning](#parameter-efficient-fine-tuning)
+  - [Data-efficient fine-tuning in the low-data regime](#data-efficient-fine-tuning-in-the-low-data-regime)
+  - [Test-time augmentation](#test-time-augmentation)
+- [What chemical language models are actually good for](#what-chemical-language-models-are-actually-good-for)
+- [Evaluation hygiene for foundation-model claims](#evaluation-hygiene-for-foundation-model-claims)
+
 A chemical language model treats a molecule as a token sequence (Ch. 155) and applies the transformer recipe: pretrain on $10^7$–$10^9$ unlabelled SMILES, fine-tune on labelled endpoints. The architectural transfer is clean. The empirical transfer is not, and the gap between the two is the substance of this chapter.
 
 ## The model families

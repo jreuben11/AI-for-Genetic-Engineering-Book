@@ -1,5 +1,13 @@
 # Chapter 122 - The Audit Literature
 
+- [Reported blind spots in frontier models](#reported-blind-spots-in-frontier-models)
+- [Trivial baselines](#trivial-baselines)
+- [Why these confounds exist](#why-these-confounds-exist)
+- [Benchmark fragmentation](#benchmark-fragmentation)
+- [Interpretability claims](#interpretability-claims)
+- [Memorisation](#memorisation)
+- [How to read a capability claim](#how-to-read-a-capability-claim)
+
 A capability claim about a genomic foundation model has three parts: a benchmark, a baseline, and a split. The audit literature attacks all three. How far each attack reaches varies by task, and the per-task breakdown rather than the headline is where the information is. This matters directly for engineering practice: a design pipeline is only as sound as its oracle, and an oracle whose benchmark score comes from leakage will fail silently on designed sequence, which by construction has no homolog in the training set.
 
 ## Reported blind spots in frontier models

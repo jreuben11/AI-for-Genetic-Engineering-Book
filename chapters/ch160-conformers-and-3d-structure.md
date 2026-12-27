@@ -1,5 +1,14 @@
 # Chapter 160 - Conformers and 3D Structure
 
+- [The conformational problem](#the-conformational-problem)
+- [Distance-geometry generation: ETKDG](#distance-geometry-generation-etkdg)
+- [Systematic and semi-empirical search: CREST](#systematic-and-semi-empirical-search-crest)
+- [Learned conformer generation](#learned-conformer-generation)
+  - [The benchmark problem](#the-benchmark-problem)
+- [Ensembles as model input](#ensembles-as-model-input)
+- [When 3D actually helps](#when-3d-actually-helps)
+- [Protocol](#protocol)
+
 A molecular graph has no geometry. Any 3D model must first choose one, and that choice is usually the dominant error term — larger than the architecture, larger than the training-set size. This chapter covers how conformers are generated, how ensembles are weighted, how generators are scored, and the narrow conditions under which 3D information improves a property model.
 
 ## The conformational problem

@@ -1,5 +1,15 @@
 # Chapter 184 - Single-Step Retrosynthesis
 
+- [Three formulations](#three-formulations)
+  - [Template-based](#template-based)
+  - [Template-free (sequence-to-sequence)](#template-free-sequence-to-sequence)
+  - [Semi-template and graph-edit](#semi-template-and-graph-edit)
+- [What the benchmark numbers mean](#what-the-benchmark-numbers-mean)
+- [Single-step quality does not predict planning success](#single-step-quality-does-not-predict-planning-success)
+- [The one-to-many problem](#the-one-to-many-problem)
+- [Precedent retrieval](#precedent-retrieval)
+- [Choosing a model](#choosing-a-model)
+
 Given a product, propose precursor sets. Single-step retrosynthesis is the expansion operator inside every multi-step planner (Ch. 185), and its quality determines what the planner can find. It is also the task whose benchmark the field has most comprehensively misread: USPTO-50K top-$k$ accuracy does not predict route-finding success, and the models that top that leaderboard are not necessarily the ones to plan with.
 
 ## Three formulations
