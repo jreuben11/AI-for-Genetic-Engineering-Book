@@ -165,13 +165,28 @@ PDB archive files and the data returned by RCSB programmatic APIs are released u
 | SAbDab, CoV-AbDab, Thera-SAbDab | PDB code or antibody name per entry | Open | Structural antibody sets are small and target-clustered | Ch. 399 |
 | VDJdb, McPAS-TCR | Database-specific record identifiers | Open | Hold out by epitope for unseen-epitope claims, which is the task that matters and the one most models fail | Ch. 398 |
 | NetMHCpan and MHCflurry training sets | Allele plus measurement source | Academic (tool licences differ from data) | Allele holdout for pan-allele claims | Ch. 56, Ch. 398, Ch. 435 |
-| GISAID | `EPI_ISL` accessions | Registered, with redistribution prohibited to non-authorized users | Sampling is biased toward high-surveillance countries and outbreak clusters, so conservation must be computed over the period and geography of intended use rather than over all deposited sequences (Ch. 399). The terms bar redistribution of a derived corpus | Ch. 388, Ch. 399 |
+| GISAID | `EPI_ISL` accessions | Registered, with redistribution prohibited to non-authorized users | Sampling is biased toward high-surveillance countries and outbreak clusters, so conservation must be computed over the period and geography of intended use rather than over all deposited sequences (Ch. 399). The terms bar redistribution of a derived corpus | Ch. 102, Ch. 388, Ch. 399 |
 
 GISAID's agreement states that data may not be distributed to third parties other than authorized users, and bars making the data available through a separate portal or database. This is the reason sequence corpora for pathogen models are assembled from INSDC rather than from GISAID where both hold the same isolates.
 
-## Pathogen surveillance and resistance
+## Pathogen surveillance, typing and resistance
 
-Pending Part XIII (Ch. 102 to Ch. 108): lineage nomenclature and typing scheme releases, resistance gene and mutation catalogues, and wastewater lineage-deconvolution reference sets, with the sampling-design biases that determine what a surveillance corpus can support.
+Surveillance corpora are assembled from a sampling frame, and the frame determines what the corpus can support. Outbreak-driven oversampling, laboratory batching and selection on viral load all shape which sequences exist (Ch. 102), so a frequency or conservation figure computed over a surveillance archive describes the sampled population rather than the circulating one.
+
+| Resource | Identifier | Access | Split or caveat | Chapter |
+|---|---|---|---|---|
+| INSDC pathogen holdings (ENA, GenBank) | Standard INSDC accessions | Open | The redistributable option where the same isolates are also in a restricted archive | Ch. 102 |
+| Pathoplexus | Per-submission accessions | Open | Established to hold pathogen sequence under open terms, which is the constraint GISAID imposes | Ch. 102 |
+| MIxS and PHA4GE metadata standards | Checklist and package names | Open (standard) | Metadata completeness, not sequence volume, is what limits most surveillance analyses | Ch. 102 |
+| Pango designations | Lineage names plus the designation release | Open | Nomenclature and label are the same object, so a model trained on lineage labels inherits the designation rules and their revisions | Ch. 103 |
+| Nextclade reference trees and datasets | Dataset name plus version tag | Open | Assignment tools disagree; report the tool and version with any assignment | Ch. 103 |
+| PubMLST and BIGSdb, BIGSdb-Pasteur, EnteroBase | Scheme identifier plus allele and profile identifiers | Open | Allele definitions are curated and versioned; a cgMLST profile is only comparable within a scheme version | Ch. 103 |
+| CARD | Version-numbered ontology plus model identifiers | Academic, registration | Spans acquired genes and target-site mutations in one model set, so detection and interpretation are not separable | Ch. 107 |
+| ResFinder and PointFinder | Database release plus gene or mutation identifier | Open | Split deliberately between acquired genes and chromosomal mutations; evaluate at the stated release | Ch. 107 |
+| AMRFinderPlus | Database version plus hierarchy node | Open | Where a hit lands in the gene hierarchy decides whether the report names an allele, a family or nothing | Ch. 107 |
+| WHO mutation catalogue | Catalogue edition | Open | Ships grading rules alongside the variant list; its predictive values derive from the sampling frame that built it | Ch. 107 |
+| Phenotypic resistance reference sets | Per-study isolate collections with MICs | Open or Academic | The reference standard is imperfect and the clinical breakpoint moves, so genotype-to-phenotype accuracy is quoted against a named breakpoint version | Ch. 107 |
+| Wastewater lineage-deconvolution references | Lineage definition set plus the reference barcode release | Open | Deconvolution is identifiable only up to the lineages in the barcode set; unrepresented lineages are absorbed by their nearest relative | Ch. 108 |
 
 ## Benchmark suites
 
