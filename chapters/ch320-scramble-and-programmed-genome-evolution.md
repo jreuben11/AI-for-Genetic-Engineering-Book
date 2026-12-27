@@ -11,7 +11,7 @@ Induction is by a Cre fusion that is inactive until triggered:
 | System | Trigger | Property |
 |---|---|---|
 | Cre-EBD (oestrogen binding domain) | β-oestradiol | standard Sc2.0 system; tight but leaky at high expression |
-| L-SCRaMbLE | red light, via a photosensitive cofactor | fast on/off, dose-controllable, no chemical carryover |
+| L-SCRaMbLE (bioRxiv 10.1101/2022.12.12.519280) | red light, via a photosensitive cofactor | fast on/off, dose-controllable, no chemical carryover |
 | Cre under a tightly repressed promoter | inducer | simplest; leak causes rearrangement during propagation |
 
 Leak is the practical constraint. A strain whose Cre leaks rearranges during routine growth, so the "unrearranged" reference strain drifts, and comparisons against it are invalid. Tight control is a prerequisite for using SCRaMbLE as an experiment rather than as a source of noise.
@@ -22,9 +22,9 @@ Leak is the practical constraint. A strain whose Cre leaks rearranges during rou
 
 **Phenotype optimization.** Select SCRaMbLEd populations for a trait — thermotolerance, solvent tolerance, growth on an alternative carbon source, product titre — and the surviving genotypes carry rearrangements that confer it. This is directed evolution operating on genome architecture rather than on a single gene (Ch. 358). L-SCRaMbLE has been applied to optimize flux through heterologous pathways, where the relevant variation is relative gene copy number and ordering rather than coding sequence.
 
-**Discovery.** The rearrangements that survive selection are hypotheses about which genes and dosages matter. SCRaMbLE has turned up biology that was not being looked for: a screen of SCRaMbLEd synthetic yeast genomes identified a role for ribosomal proteins in genetic code expansion, connecting genome architecture to noncanonical amino acid incorporation efficiency (Ch. 343) — a link that no targeted experiment would have proposed.
+**Discovery.** The rearrangements that survive selection are hypotheses about which genes and dosages matter. SCRaMbLE has turned up biology that was not being looked for: a screen of SCRaMbLEd synthetic yeast genomes identified a role for ribosomal proteins in genetic code expansion (bioRxiv 10.1101/2025.08.31.673356), connecting genome architecture to noncanonical amino acid incorporation efficiency (Ch. 343) — a link that no targeted experiment would have proposed.
 
-**Aneuploidy and ploidy studies.** SCRaMbLEing synthetic disomic strains dissects which aneuploidy phenotypes follow from which chromosome content, and polyploid SCRaMbLE reveals how much rearrangement a genome tolerates when extra copies buffer loss.
+**Aneuploidy and ploidy studies.** SCRaMbLEing synthetic disomic strains (bioRxiv 10.1101/2022.09.01.506252) dissects which aneuploidy phenotypes follow from which chromosome content, and polyploid SCRaMbLE reveals how much rearrangement a genome tolerates when extra copies buffer loss.
 
 ## Making SCRaMbLE usable: selection and reporters
 
@@ -32,9 +32,9 @@ The yield problem: most SCRaMbLE products are neutral or deleterious, and the in
 
 **Selection coupled to the trait.** Impose a condition only improved variants survive. This works when the trait is selectable and fails when it is not (titre of a non-essential product, for instance).
 
-**Reporters for recombination itself.** ERICA (Elementary Random Integration Cassette) is a loxPsym-flanked `URA3` cassette that integrates randomly and enables iterative selection, improving screening efficiency of SCRaMbLEd strains. The general pattern — place a counter-selectable marker between loxPsym sites so that recombination at that locus is detectable by loss of the marker — turns "did anything happen?" from a sequencing question into a plating question, which is what makes iterated rounds affordable.
+**Reporters for recombination itself.** ERICA (Elementary Random Integration Cassette; Swidah and Monti, bioRxiv 10.64898/2026.04.20.719597) is a loxPsym-flanked `URA3` cassette that integrates randomly and enables iterative selection, improving screening efficiency of SCRaMbLEd strains. The general pattern — place a counter-selectable marker between loxPsym sites so that recombination at that locus is detectable by loss of the marker — turns "did anything happen?" from a sequencing question into a plating question, which is what makes iterated rounds affordable.
 
-**Iterative SCRaMbLE.** Repeated induction–selection cycles on synthetic genome modules and chromosomes compound rearrangements beyond what one round reaches. Each round needs the marker state reset, which is why marker recycling and random-integration reporters are enabling rather than incidental.
+**Iterative SCRaMbLE.** Repeated induction–selection cycles on synthetic genome modules and chromosomes (bioRxiv 10.1101/2024.12.06.627136) compound rearrangements beyond what one round reaches. Each round needs the marker state reset, which is why marker recycling and random-integration reporters are enabling rather than incidental.
 
 ## Analysing outcomes
 

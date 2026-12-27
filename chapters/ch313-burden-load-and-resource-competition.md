@@ -28,7 +28,7 @@ The consequence for logic circuits: a gate's ON level depends on how many other 
 
 ## A host-aware model
 
-The standard mechanistic formulation couples a coarse-grained host — ribosomes, energy, a housekeeping proteome fraction, a transport/metabolism fraction — to the construct, with growth rate emerging as total translation flux rather than being imposed. The following is a compact, runnable version with the structure of the Weisse-class host-aware models: four host species plus an arbitrary construct, energy balance, and growth rate computed from translational flux.
+The standard mechanistic formulation couples a coarse-grained host — ribosomes, energy, a housekeeping proteome fraction, a transport/metabolism fraction — to the construct, with growth rate emerging as total translation flux rather than being imposed. The following is a compact, runnable version with the structure of the Weisse-class host-aware models (Weisse et al., *PNAS* 2015; see also arXiv:2004.00995 for burden prediction with host-circuit models): four host species plus an arbitrary construct, energy balance, and growth rate computed from translational flux.
 
 ```python
 import jax, jax.numpy as jnp
@@ -122,13 +122,13 @@ Two behaviours fall out of this model that no part-level model produces. Constru
 
 ## Winner-take-all
 
-In circuits containing positive feedback, resource competition is not merely a quantitative perturbation. Consider two mutually non-interacting self-activating modules sharing a ribosome pool. Each module's gain depends on free ribosomes; free ribosomes fall as either module activates. The system acquires an effective mutual inhibition that no one designed, and for sufficient gain the symmetric state is unstable: one module captures the resource pool and the other is suppressed. This **winner-take-all** behaviour is the strongest form of modularity failure, because the circuit's logic is wrong rather than merely mistuned. Reported mitigations include distributing modules across cell populations so that competition becomes inter-cellular rather than intra-cellular (Ch. 353), splitting ribosome pools with orthogonal ribosomes, and closing CRISPRi-mediated negative feedback loops around each module so that each module's demand is self-limiting.
+In circuits containing positive feedback, resource competition is not merely a quantitative perturbation. Consider two mutually non-interacting self-activating modules sharing a ribosome pool. Each module's gain depends on free ribosomes; free ribosomes fall as either module activates. The system acquires an effective mutual inhibition that no one designed, and for sufficient gain the symmetric state is unstable: one module captures the resource pool and the other is suppressed. This **winner-take-all** behaviour is the strongest form of modularity failure, because the circuit's logic is wrong rather than merely mistuned. Reported mitigations include splitting ribosome pools (arXiv:2009.00539), distributing modules across cell populations so that competition becomes inter-cellular rather than intra-cellular (Ch. 353), and closing CRISPRi-mediated negative feedback loops around each module so that each module's demand is self-limiting (bioRxiv 10.1101/2025.05.15.654351).
 
 ## Growth feedback
 
 Growth rate enters every species' balance as a dilution term $-\mu x$. When $\mu$ is itself a decreasing function of circuit expression, a circuit with no designed feedback has an implicit negative feedback loop of gain $\partial \mu / \partial x$. For a self-activating gene this can create bistability where the isolated circuit has none; for a toggle switch it shifts the separatrix, so the switch's memory depends on the medium; for an oscillator it can suppress oscillation entirely or add a slow envelope. The qualitative character of the circuit therefore depends on a parameter the designer never specified.
 
-The practical diagnostic: measure the circuit's behaviour at several growth rates set independently of the circuit (chemostat dilution rate, carbon source quality, or temperature) and check whether the behaviour is a function of the induction level alone or of induction and $\mu$ jointly. A circuit whose behaviour collapses onto one curve as a function of induction is growth-robust; one that does not is reporting growth rate, not logic.
+The practical diagnostic: measure the circuit's behaviour at several growth rates set independently of the circuit (growth-phase dependence characterized in bioRxiv 10.64898/2026.10.09.752898) (chemostat dilution rate, carbon source quality, or temperature) and check whether the behaviour is a function of the induction level alone or of induction and $\mu$ jointly. A circuit whose behaviour collapses onto one curve as a function of induction is growth-robust; one that does not is reporting growth rate, not logic.
 
 ## Burden biosensors and load-aware design
 

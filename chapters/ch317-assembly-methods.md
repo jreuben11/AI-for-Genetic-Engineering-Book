@@ -20,7 +20,7 @@ MoClo and the Golden Gate standards formalize this as fixed levels with reserved
 
 ## Overhang selection is the controlling variable in Golden Gate
 
-A Type IIS assembly's error rate is set by whether T4 DNA ligase joins mismatched overhangs. Comprehensive profiling of all four-base overhangs by SMRT sequencing of ligation products quantifies this directly, with counts normalized to 100,000 ligation events. The findings that drive design:
+A Type IIS assembly's error rate is set by whether T4 DNA ligase joins mismatched overhangs. Comprehensive profiling of all four-base overhangs by SMRT sequencing of ligation products (Potapov et al., *ACS Synth. Biol.* 2018; preprint bioRxiv 10.1101/322297) quantifies this directly, with counts normalized to 100,000 ligation events. The findings that drive design:
 
 - Fidelity falls with overhang GC content; `GNNN` and `GGNN` overhangs are overrepresented among low-fidelity overhangs, with `GGCG` and `GGCC` yielding mostly mismatched products, while `AAGA` and `CCAA` show very few.
 - The dominant mismatch is G:T, followed by T:T and purine:purine.
@@ -142,7 +142,7 @@ Synthesis errors (Ch. 315) enter at the oligo level and are carried into every a
 
 **Consensus from sequencing.** Clone the assembly, sequence many clones, and select a correct one. The number of clones needed is set by the error rate and length (Ch. 315). This is exact but expensive, and it is where most of the cost of a verified gene sits.
 
-**Sequencing-based retrieval.** Sequence a pool of clones in bulk with barcodes, identify which barcodes carry perfect sequence, and retrieve those physically — by printing, by picking indexed colonies, or by barcode-targeted PCR from the pool. This decouples the verification cost from the picking cost and is what makes high-throughput gene synthesis economic; it is the industrial realization of the DropSynth-class approach of partitioning a pool before assembly so that each partition contains the oligos for one gene.
+**Sequencing-based retrieval.** Sequence a pool of clones in bulk with barcodes, identify which barcodes carry perfect sequence, and retrieve those physically — by printing, by picking indexed colonies, or by barcode-targeted PCR from the pool. This decouples the verification cost from the picking cost and is what makes high-throughput gene synthesis economic; it is the industrial realization of the DropSynth-class approach (Plesa et al., *Science* 2018; DropSynth 2.0, bioRxiv 10.1101/740977) of partitioning a pool before assembly so that each partition contains the oligos for one gene.
 
 ```python
 def error_correction_plan(length_bp, e_raw, rounds_mce=1, mce_fold=4.0,
@@ -187,4 +187,4 @@ Three recurring pathologies and their standard handling:
 
 ## Automation
 
-Acoustic liquid handling reduces Golden Gate reactions to sub-microlitre volumes, cutting reagent cost by one to two orders of magnitude and making combinatorial assembly of hundreds of variants per plate routine. The design flow that exploits this is combinatorial rather than one-shot: rather than designing one construct and verifying it, generate the full combinatorial set of part variants at each position, assemble all of them, and select by measurement (Ch. 314). This converts a design problem the models cannot solve — predicting composite behaviour from part data (Ch. 334) — into a screening problem, and it is currently the most reliable route to a working multi-gene construct.
+Acoustic liquid handling (Kanigowska et al., arXiv:2310.00325) reduces Golden Gate reactions to sub-microlitre volumes, cutting reagent cost by one to two orders of magnitude and making combinatorial assembly of hundreds of variants per plate routine. The design flow that exploits this is combinatorial rather than one-shot: rather than designing one construct and verifying it, generate the full combinatorial set of part variants at each position, assemble all of them, and select by measurement (Ch. 314). This converts a design problem the models cannot solve — predicting composite behaviour from part data (Ch. 334) — into a screening problem, and it is currently the most reliable route to a working multi-gene construct.

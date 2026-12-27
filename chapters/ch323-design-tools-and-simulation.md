@@ -79,7 +79,7 @@ Successive versions changed what can be asked:
 
 - **oxDNA1** reproduces duplex thermodynamics and persistence length at a fixed salt concentration, with averaged (sequence-independent) base pairing available.
 - **oxDNA2** adds explicit Debye–Hückel electrostatics so ionic strength is a parameter, and corrects the major/minor groove asymmetry — both necessary for origami, where Mg²⁺ dependence and groove geometry set the structure.
-- **oxDNA3** introduces sequence-dependent curvature and elasticity, so intrinsic bending and local stiffness variation encoded by sequence are represented rather than averaged away. This matters specifically for designs whose geometry depends on sequence-encoded curvature and for predicting shape deviations that earlier versions attribute to design error.
+- **oxDNA3** (Grabow et al., arXiv:2612.17236) introduces sequence-dependent curvature and elasticity, so intrinsic bending and local stiffness variation encoded by sequence are represented rather than averaged away. This matters specifically for designs whose geometry depends on sequence-encoded curvature and for predicting shape deviations that earlier versions attribute to design error.
 
 A representative workflow:
 
@@ -135,7 +135,7 @@ Because oxDNA is too slow for iterative design, a second class of methods predic
 
 - **CanDo** treats each duplex as a finite-element beam with experimentally derived stretching, bending and torsional stiffness, and solves for the mechanical ground state plus thermal fluctuations. It gives a shape and a flexibility map in minutes.
 - **mrDNA** uses a multi-resolution coarse-graining that relaxes at low resolution then refines, bridging to oxDNA- or atomistic-level detail.
-- **SNUPI** and staged energy-minimization approaches (UC3B-class) similarly aim at rapid shape prediction for iterative design, reporting predicted conformation fast enough that shape becomes a quantity the designer can optimize against rather than check after the fact.
+- **SNUPI** and staged energy-minimization approaches (UC3B, bioRxiv 10.64898/2026.12.14.773481) similarly aim at rapid shape prediction for iterative design, reporting predicted conformation fast enough that shape becomes a quantity the designer can optimize against rather than check after the fact.
 
 The division of labour that works in practice: a fast elastic model during design iteration, oxDNA for the final design and for anything involving hybridization or dynamics, and cryo-EM for ground truth.
 
@@ -167,4 +167,4 @@ def folding_diagnostics(staples, scaffold, na_mM=0, mg_mM=12.5):
 
 The two flags it raises are the two staple-level causes of poor yield that are fixable by redesign: a binding domain too short to stay bound at the folding temperature, and a staple with enough self-structure to compete with its intended target. Everything else about yield — Mg²⁺ optimum, anneal ramp, aggregation at high concentration — is determined empirically, by a Mg²⁺-versus-temperature screen read on a gel.
 
-Machine-learned predictors are beginning to address adjacent quantities that have enough training data: predicting origami stability in physiological media from design and sequence features, for example, where the measured endpoint is degradation rather than folding and datasets exist across many designs. Design-to-yield itself has no comparable dataset, because yield is reported inconsistently and usually only for successful designs.
+Machine-learned predictors are beginning to address adjacent quantities that have enough training data: predicting origami stability in physiological media from design and sequence features (bioRxiv 10.1101/2025.07.18.665506), for example, where the measured endpoint is degradation rather than folding and datasets exist across many designs. Design-to-yield itself has no comparable dataset, because yield is reported inconsistently and usually only for successful designs.

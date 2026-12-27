@@ -2,7 +2,7 @@
 
 ## The compilation problem
 
-Genetic design automation takes a behavioural specification and emits DNA. For combinational logic the specification is a Boolean function of sensor inputs; the output is a sequence that, transformed into a host, produces the specified truth table. The pipeline mirrors electronic design automation, and Cello is its reference implementation:
+Genetic design automation takes a behavioural specification and emits DNA. For combinational logic the specification is a Boolean function of sensor inputs; the output is a sequence that, transformed into a host, produces the specified truth table. The pipeline mirrors electronic design automation, and Cello (Nielsen et al., *Science* 2016; Cello 2.0, Jones et al., *Nat. Protoc.* 2022) is its reference implementation:
 
 1. **Logic synthesis** — Verilog to a gate-level netlist (Cello calls out to Yosys).
 2. **Technology mapping** — assign a physical gate from a characterized library to each netlist node.
@@ -137,7 +137,7 @@ Three details in that code carry most of the engineering. Annealing on $\log S$ 
 
 ## The user constraints file
 
-Cello's UCF is a JSON document that holds everything library-specific: gate architectures built from nested parts, response-function parameters, part sequences, placement rules, and integration sites. Optional sections carry an input-composition function, cytometry distributions per gate state, and a toxicity table mapping input activity to relative OD600. The `Eco1C2G2T2` library replaces additive input composition with a weighted sum, modelling transcriptional roadblocking between adjacent tandem promoters. Five libraries ship with Cello 2.0, spanning *E. coli*, *S. cerevisiae* and *Bacteroides thetaiotaomicron*.
+Cello's UCF is a JSON document that holds everything library-specific: gate architectures built from nested parts, response-function parameters, part sequences, placement rules, and integration sites. Optional sections carry an input-composition function, cytometry distributions per gate state, and a toxicity table mapping input activity to relative OD600. The `Eco1C2G2T2` library replaces additive input composition with a weighted sum, modelling transcriptional roadblocking between adjacent tandem promoters. Five libraries ship with Cello 2.0 (Jones et al., *Nat. Protoc.* 2022), spanning *E. coli*, *S. cerevisiae* and *Bacteroides thetaiotaomicron*.
 
 Separating the UCF from the compiler is the design decision that makes the tool reusable: retargeting to a new host is writing a new UCF, not modifying the compiler. It also localizes the compiler's blind spots. Cello does not model the effect of gate ordering on the DNA, so permutation-dependent behaviour (Ch. 308) is outside what any UCF can express.
 
@@ -204,7 +204,17 @@ optimized = problem.sequence
 
 ## Where the flow stops being predictive
 
-The compiler predicts a truth table and a quantitative response. For the original Cello libraries, circuits compiled from specification and built without iteration frequently produced the specified truth table, and the gap between predicted and measured quantitative response remained substantial — Cello 2.0's own documentation defers the accuracy discussion to its manual and states that the tool does not model gate ordering. The failure modes, in the order they are encountered:
+The compiler predicts a truth table and a quantitative response. Nielsen et al. (*Science* 2016) built 60 compiled circuits in *E. coli* NEB 10-beta against the `Eco1C1G1T1` constraints file, each as the software specified with no additional tuning. 45 of the 60 performed correctly in every output state, and across all circuits 412 output states were measured of which 92% matched prediction; the largest circuits used up to 10 regulators and 55 parts. The reported causes of the failures are specific and are the same list a designer confronts today:
+
+- repressors that became toxic above an expression threshold, with two circuits showing a growth defect;
+- transcriptional roadblocking by a promoter in the downstream position of a NOR gate reducing upstream transcription;
+- gate responses that did not connect as predicted, that is, signal mismatch after composition;
+- unexpected behaviour from one input sensor (the aTc sensor, in seven circuits) and from one gate (AmtR, in two);
+- genetic instability from homologous recombination between reused parts, addressed by moving to sequence-diverse terminators and insulators.
+
+A transient fault state was observed in one four-layer circuit. No multi-generation stability data accompanies the correctness figures, so "45 of 60 correct" is a statement about behaviour at the time of measurement and not about persistence (Ch. 356).
+
+Cello 2.0's own documentation defers its accuracy discussion to its manual and states that the tool does not model gate ordering. The failure modes, in the order they are encountered:
 
 1. **Toxicity.** A gate assignment with a good logic score expresses a repressor at a level the host does not tolerate. UCF toxicity tables are the mitigation, and they are measured per gate in isolation, so combined toxicity is underestimated.
 2. **Signal mismatch after composition.** Resource competition shifts thresholds (Ch. 308, Ch. 313); the compiler assumes they are fixed.
