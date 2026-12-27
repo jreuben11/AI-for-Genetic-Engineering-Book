@@ -66,17 +66,11 @@ Filters are applied before scoring because they are cheap and because they encod
 
 For fragment screening, the **rule of three** (MW < 300, cLogP ≤ 3, HBD ≤ 3, HBA ≤ 3, rotatable bonds ≤ 3) sets the fragment regime (Ch. 171).
 
-Ligand efficiency metrics normalize potency by size and are used for triage rather than filtering:
-
-$$\mathrm{LE} = \frac{-\Delta G}{N_{\text{heavy}}} \approx \frac{1.37 \times \mathrm{pIC_{50}}}{N_{\text{heavy}}}\ \ (\text{kcal mol}^{-1}\text{ per heavy atom})$$
-
-$$\mathrm{LLE} = \mathrm{pIC_{50}} - \mathrm{cLogP}$$
-
-LE above ~0.3 and LLE above ~5 are conventional targets for a lead. Both inherit cLogP's unreliability and LE's denominator makes it structurally biased against large ligands even when size is required for the target.
+Ligand efficiency metrics — potency normalized by heavy-atom count or offset by cLogP — are triage quantities rather than filters, and belong to the optimization stage (Ch. 379). They enter library design only as a selection criterion on screening output, not as a constraint on what is enumerated.
 
 ### Structural alerts
 
-**PAINS** (pan-assay interference compounds) is a set of 480 substructure filters derived by Baell and Holloway from six AlphaScreen HTS campaigns against protein–protein interaction targets. The original paper is explicit that the alerts are assay-specific and frequency-derived. In practice PAINS is applied universally and the resulting flags are over-read: a PAINS hit is a prompt to check for interference mechanisms (redox cycling, aggregation, covalent reaction, fluorescence), not a verdict. Several PAINS classes contain approved drugs. Published reanalyses have found that a substantial fraction of PAINS-flagged compounds are not frequent hitters in ChEMBL.
+**PAINS** (pan-assay interference compounds) is a set of 480 substructure filters derived by Baell and Holloway from six AlphaScreen HTS campaigns, and it is the alert set most often applied as though it were a verdict. Its assay-specific derivation, the approved drugs it flags, and the reanalyses showing that much of what it flags is not promiscuous are in Ch. 378. At the library-design stage the consequence is narrow: flagging a compound is a reason to route it to a separate pool, not to delete it from the design.
 
 Other alert sets: **BRENK** (105 alerts for unwanted functionality in lead compounds), **NIH/MLSMR** filters, **Glaxo/Dundee** hard filters, and the **REOS** property-plus-substructure scheme. RDKit ships all of the common catalogues:
 

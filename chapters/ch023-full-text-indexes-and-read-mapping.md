@@ -178,20 +178,7 @@ For DNA, the **FMD-index** (Li, 2012) builds the BWT from both strands of every 
 
 ## Compressed indexes for pangenomes
 
-An FM-index's rank structure is $O(n)$ regardless of redundancy, so indexing 300 human genomes with a plain FM-index costs 300 times one genome. Run-length compression of the BWT changes this: the **r-index** (Gagie, Navarro and Prezza, 2018, 2020) supports count and locate in $O(r)$ space, where $r$ is the number of BWT runs, by sampling the suffix array at run boundaries (two values per run). The **move structure** (Nishimoto and Tabei, 2021) achieves constant-time LF in $O(r)$ space by representing the LF permutation as a set of intervals; Movi (Zakeri et al., 2024) implements it.
-
-Construction is the bottleneck, not query. Prefix-free parsing (Boucher, Gagie, Kuhnle, Langmead, Manzini and Mun, 2019) underlies MONI and Movi but needs more memory than the input sequences. `ropebwt3` (Li, *Bioinformatics*, 2024) instead builds the BWT incrementally: compute the partial multi-string BWT of a batch with `libsais`, then merge it into a run-length-encoded B+-tree holding the accumulated BWT, giving $O(n \log r)$ time and $O(r \log r)$ space with no temporary disk and the ability to append new genomes. Measured on 100 haplotype-resolved human assemblies (about 600 Gb including both strands):
-
-| Tool | Elapsed | Peak RAM | Working disk |
-|---|---|---|---|
-| grlBWT | 8.3 h | 84.8 GB | ~2 TB |
-| ropebwt3 | 20.5 h | 83.0 GB | none |
-| pfp-thresholds | <51.7 h | 788.1 GB | - |
-| metagraph (lossless k-mer) | 16.9 h | 251.0 GB | - |
-
-On 320 HPRC human assemblies ropebwt3 took 81.2 h at 99.2 GB (64.9 h at 170.5 GB with merge and partial construction overlapped), against 23.3 h and 270.4 GB for grlBWT. On 7.33 Tb of AllTheBacteria assemblies it took 25.6 days at 67.3 GB peak, producing a 14.66-trillion-symbol double-strand BWT whose final static index is 27.6 GB. Query throughput against the 100-genome human index, on 125 bp short reads: 1758.5 kb/s for SMEMs of 31 bp or longer at 10.6 GB, against 453.2 kb/s and 68.4 GB for MONI and 5894.0 kb/s at 47.6 GB for Movi's pseudo-matching length. The comparison is not like-for-like, and the paper says so: PML is not the longest exact match (it corresponded to the longest MEM for 195 of one million short reads and for none of the long reads, averaging 22-27% shorter).
-
-The design trade-off ropebwt3 reports is worth stating because it recurs: the standard r-index imposes a fixed sampling rate of two suffix-array values per run, so for the bacterial BWT with 17.6 billion runs an r-index would exceed 200 GB, while an FM-index sampled at one position per 8,192 bp takes 17.5 GB. Run-based sampling is optimal only when $r \ll n/\text{rate}$.
+An FM-index's rank structure is $O(n)$ regardless of redundancy, so indexing 300 human genomes with a plain FM-index costs 300 times one genome. Run-length compression of the BWT removes that factor, because a haplotype added to a collection of near-identical genomes extends the BWT's runs rather than multiplying them: the r-index and the move structure answer count, locate and matching-statistic queries in space proportional to the number of runs $r$ instead of the text length $n$, which is what brings pangenome-scale exact matching within one machine's memory. Their construction, the space-time trade-off between them and their measured query rates are in Ch. 28.
 
 ## Minimizers
 

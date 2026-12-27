@@ -109,6 +109,8 @@ def population_coverage(epitope_alleles, allele_frequencies,
 
 Reported "95% population coverage" figures in the multi-epitope vaccine literature are usually computed this way and should be read as an upper bound: they assume that every predicted binder is presented and immunogenic, which Section 4 and Ch. 399 show it is not.
 
+A coverage figure is meaningless without the reference population, because allele frequencies differ substantially across ancestries: an epitope presented only by an allele at 0.5% frequency carries a different risk, and a different clinical relevance, from one presented by a common allele. Reporting coverage against a convenient population rather than the intended one is one of the concrete routes by which representation in reference datasets becomes unequal performance (Ch. 505).
+
 ## 4. TCR and BCR repertoire analysis
 
 **Sequencing.** Bulk TCR-seq (multiplex PCR on genomic DNA or 5′-RACE on RNA) gives clonotype frequencies at depth without α/β pairing; single-cell gives pairing at lower depth. The same unpaired/paired asymmetry as for antibodies (Ch. 384), with the same consequence: models of pairing are trained on a much smaller corpus.
@@ -152,5 +154,7 @@ Each has a predictable direction of effect, and together they explain most of th
 **Pathogen bias.** T-cell epitope data in IEDB is dominated by a few well-studied pathogens and by HLA-A*02:01-restricted epitopes from them.
 
 **Negative-data bias.** "Non-binders" in training sets are frequently random peptides, not experimentally confirmed non-binders. A model trained to separate real ligands from random peptides learns the amino-acid composition of the proteome as much as it learns binding.
+
+**Distribution bias.** Every training peptide comes from a natural proteome. A designed or engineered sequence is outside that distribution, so predictions on one are extrapolation and their calibration is unverified (Ch. 476) — which matters wherever epitope scores are used as a design objective rather than as a filter over natural peptides.
 
 **Immunogenicity bias.** The largest one. There is far more binding data than immunogenicity data, so models predict binding and are used to predict immunogenicity. Most predicted binders are not immunogenic, for reasons — central and peripheral tolerance, repertoire availability, competition for presentation, co-stimulation context — that are absent from the model's inputs. Ch. 404 quantifies the gap: in the TESLA consortium's prospective test, 37 of 608 tested predicted neoepitopes were immunogenic, a 6% validation rate.

@@ -4,93 +4,15 @@ A drug candidate must be potent, selective, soluble, permeable, metabolically st
 
 ## 1. Scalarization and its failure
 
-The default is a weighted sum or product of desirability functions:
+The default is a weighted sum or product of desirability functions mapping each property to $[0,1]$ — the multi-parameter optimization score used throughout pharma, whose construction, the case for geometric over arithmetic aggregation, and the irreducible arbitrariness of its thresholds, weights and property set are set out in Ch. 381. The GuacaMol MPO benchmarks are instances of it.
 
-$$r(x) = \sum_k w_k\, d_k(y_k(x)) \quad \text{or} \quad r(x) = \prod_k d_k(y_k(x))^{w_k},$$
-
-with $d_k$ mapping each property to $[0,1]$ — a sigmoid or trapezoid encoding the acceptable range. This is the multi-parameter optimization (MPO) score used throughout pharma, and the GuacaMol MPO benchmarks are instances of it.
-
-Its properties, which matter:
-
-- **A weighted sum permits compensation.** A compound can score well by being extremely potent and insoluble. Since solubility below a threshold makes a compound untestable, this is not a trade a project would accept.
-- **A geometric mean (or any product) does not compensate**, because a zero in any factor zeroes the score. This is usually the right choice and is why the product form dominates in practice.
-- **Weights are a decision disguised as a hyperparameter.** $w$ encodes the project's trade-off preferences, and projects rarely know them. Different weights give different optima and the ranking of candidates changes.
-- **Scalarization returns one point.** The project wants to see the trade-off, choose a position on it, and change its mind later.
-
-```python
-import numpy as np
-
-def desirability_trapezoid(y, lo_fail, lo_ok, hi_ok, hi_fail):
-    """Piecewise-linear desirability: 0 outside [lo_fail, hi_fail], 1 in [lo_ok, hi_ok]."""
-    y = np.asarray(y, dtype=float)
-    d = np.zeros_like(y)
-    rise = (y > lo_fail) & (y < lo_ok)
-    d[rise] = (y[rise] - lo_fail) / (lo_ok - lo_fail)
-    d[(y >= lo_ok) & (y <= hi_ok)] = 1.0
-    fall = (y > hi_ok) & (y < hi_fail)
-    d[fall] = (hi_fail - y[fall]) / (hi_fail - hi_ok)
-    return d
-
-def mpo_score(props, spec, mode="geometric"):
-    """spec: {name: (lo_fail, lo_ok, hi_ok, hi_fail, weight)}"""
-    ds, ws = [], []
-    for name, (lf, lo, ho, hf, w) in spec.items():
-        ds.append(desirability_trapezoid(props[name], lf, lo, ho, hf))
-        ws.append(w)
-    D, W = np.stack(ds), np.asarray(ws)
-    if mode == "geometric":          # no compensation: a failed criterion fails the compound
-        return np.exp((W[:, None] * np.log(np.maximum(D, 1e-9))).sum(0) / W.sum())
-    return (W[:, None] * D).sum(0) / W.sum()
-
-# A realistic oral small-molecule spec.
-SPEC = {
-    "pIC50":      (5.0, 7.0, 12.0, 13.0, 3.0),
-    "logP":       (0.0, 1.5,  3.5,  5.0, 1.0),
-    "logS":       (-6.5, -4.5, 0.0, 1.0, 1.0),
-    "hERG_pIC50": (0.0, 0.0,  4.5,  5.5, 2.0),   # low is good: inverted range
-    "clint":      (0.0, 0.0,  20.0, 50.0, 1.0),
-    "tpsa":       (20.0, 40.0, 120.0, 140.0, 0.5),
-}
-```
+What is specific to generative chemistry is that the scalarization is not a reporting convenience but the thing the model optimizes against, so every defect of the score becomes a defect of the samples. A weighted sum that permits compensation is satisfied by compounds that are extremely potent and untestably insoluble, and a generator finds them faster than a screening library would, because that is precisely what it is searching for. A scalarization also returns one point, while a project wants to see the trade-off, choose a position on it, and change its mind later.
 
 ## 2. Pareto methods
 
-A solution $x$ **dominates** $x'$ if it is at least as good on every objective and strictly better on one. The **Pareto front** is the set of non-dominated solutions. Returning the front rather than a scalar optimum gives the project the trade-off curve.
+A solution $x$ **dominates** $x'$ if it is at least as good on every objective and strictly better on one, and the **Pareto front** is the set of non-dominated solutions; the front, hypervolume as the scalar summary of its quality, and the dimensionality limit that forces hard thresholds to be demoted to constraints are developed in Ch. 459.
 
-```python
-import numpy as np
-
-def pareto_front(Y, maximize=None):
-    """Y: [n, k] objective matrix. Returns a boolean mask of non-dominated rows."""
-    Y = np.asarray(Y, dtype=float)
-    if maximize is not None:
-        Y = Y * np.where(np.asarray(maximize), 1.0, -1.0)
-    n = len(Y)
-    nd = np.ones(n, dtype=bool)
-    for i in range(n):
-        if not nd[i]:
-            continue
-        dominated_by_i = np.all(Y <= Y[i], axis=1) & np.any(Y < Y[i], axis=1)
-        nd[dominated_by_i] = False
-    return nd
-
-def hypervolume_2d(Y, ref):
-    """Exact 2D hypervolume (maximization) relative to a reference point."""
-    P = Y[pareto_front(Y, maximize=[True, True])]
-    P = P[np.argsort(-P[:, 0])]
-    hv, prev_y = 0.0, ref[1]
-    for x, y in P:
-        if y > prev_y:
-            hv += (x - ref[0]) * (y - prev_y)
-            prev_y = y
-    return float(hv)
-```
-
-**Hypervolume** — the volume dominated by the front relative to a reference point — is the standard scalar summary of front quality and the right metric for comparing multi-objective methods. It is exponential in objective count to compute exactly; for $k > 4$ use Monte Carlo estimation.
-
-**Multi-objective Bayesian optimization** (qEHVI, qNEHVI, ParEGO) selects the batch maximizing expected hypervolume improvement, and is the correct method when the oracle is expensive and the objective count is small — which describes a lead-optimization campaign exactly.
-
-**Multi-objective GFlowNets** sample proportionally to a scalarized reward with the scalarization weights themselves sampled, so the model learns a *conditional* policy over preference vectors and can produce the whole front from one trained model.
+**Multi-objective Bayesian optimization** (qEHVI, qNEHVI, ParEGO) selects the batch maximizing expected hypervolume improvement, and is the correct outer loop when the oracle is expensive and the objective count is small — which describes a lead-optimization campaign exactly, with the generator supplying the candidate pool rather than performing the search. **Multi-objective GFlowNets** collapse the two by conditioning the policy on the preference vector, so one trained model covers the front.
 
 ## 3. Steering generative models
 

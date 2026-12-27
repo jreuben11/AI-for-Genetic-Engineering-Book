@@ -14,53 +14,17 @@ Expression data is a matrix of integer counts: genes (or peaks, or proteins) × 
 
 The objective is to make counts comparable across samples by removing technical scale. The methods differ in what they assume.
 
-**CPM / TPM / FPKM.** Divide by library size (CPM) and additionally by gene length (TPM, FPKM). TPM normalizes to a fixed total per sample so it is a proportion; FPKM does not sum to a constant and is not comparable across samples, which is why it should not be used for cross-sample comparison. All three are sensitive to a few very highly expressed genes absorbing the library — in a tissue dominated by one transcript, everything else is depressed.
+**Depth and length scaling.** CPM divides by library size, TPM and FPKM additionally by feature length. All three answer a within-sample question, leave the compositional constraint intact, and are not counts, so none of them belongs on the left-hand side of a count model; their definitions and the differences between them are in Ch. 57.
 
-**Median-of-ratios (DESeq2)** and **TMM (edgeR)** estimate a size factor robust to that problem: take the median (or a trimmed mean) of per-gene ratios to a reference, which is unaffected by a minority of genes changing a lot. These are the right defaults for bulk differential expression and they assume most genes are not differentially expressed.
-
-```python
-import numpy as np
-
-def median_of_ratios(counts: np.ndarray) -> np.ndarray:
-    """DESeq2 size factors. counts: (genes, samples).
-    Geometric-mean reference; genes with any zero are excluded."""
-    with np.errstate(divide="ignore"):
-        log_counts = np.log(counts)
-    ref = log_counts.mean(axis=1)                       # log geometric mean
-    usable = np.isfinite(ref)
-    ratios = log_counts[usable] - ref[usable, None]
-    return np.exp(np.median(ratios, axis=0))
-
-def tmm(counts: np.ndarray, ref_col: int | None = None,
-        logratio_trim: float = 0.3, sum_trim: float = 0.05) -> np.ndarray:
-    """edgeR trimmed mean of M-values."""
-    lib = counts.sum(axis=0)
-    if ref_col is None:
-        p75 = np.percentile(counts / lib, 75, axis=0)
-        ref_col = int(np.argmin(np.abs(p75 - p75.mean())))
-    f = np.ones(counts.shape[1])
-    ref = counts[:, ref_col] / lib[ref_col]
-    for j in range(counts.shape[1]):
-        obs = counts[:, j] / lib[j]
-        keep = (counts[:, j] > 0) & (counts[:, ref_col] > 0)
-        M = np.log2(obs[keep] / ref[keep])               # log fold change
-        A = 0.5 * np.log2(obs[keep] * ref[keep])         # average abundance
-        w = ((lib[j] - counts[keep, j]) / (lib[j] * counts[keep, j])
-             + (lib[ref_col] - counts[keep, ref_col])
-             / (lib[ref_col] * counts[keep, ref_col]))   # delta-method weights
-        lo, hi = np.quantile(M, [logratio_trim, 1 - logratio_trim])
-        slo, shi = np.quantile(A, [sum_trim, 1 - sum_trim])
-        sel = (M >= lo) & (M <= hi) & (A >= slo) & (A <= shi)
-        if sel.sum():
-            f[j] = 2 ** (np.sum(M[sel] / w[sel]) / np.sum(1 / w[sel]))
-    return f / np.exp(np.mean(np.log(f)))
-```
+**Size factors.** Median-of-ratios (DESeq2) and TMM (edgeR) estimate a per-sample scale from the bulk of features rather than from the library total, so a minority of features changing a lot does not move the estimate. Both assume most features are not differentially expressed, and both are derived in Ch. 57. Per-cell counts are too sparse for either in single-cell data, where pooling-based or model-based alternatives take their place (Ch. 61).
 
 **Log transform.** `log(x + 1)` is near-universal and is a variance-stabilizing approximation for the negative binomial. The pseudocount is not innocuous: it sets how much low counts are shrunk toward zero and therefore changes the geometry of the resulting space, and the common choice of 1 on CPM-scaled data implies a much larger effective prior than on raw counts.
 
 **Pearson residuals (sctransform).** Fit a regularized negative-binomial GLM per gene with sequencing depth as the only covariate, and use the residuals as the representation. This removes the depth-dependence that log-CPM leaves behind and makes variance roughly uniform across the expression range, which is what makes highly-variable-gene selection meaningful. Residuals must be clipped, or a handful of extreme values dominate the subsequent PCA.
 
 ```python
+import numpy as np
+
 def pearson_residuals(counts: np.ndarray, theta: float = 100.0,
                       clip: float | None = None) -> np.ndarray:
     """Analytic Pearson residuals under an NB model with depth as the only
@@ -107,6 +71,7 @@ Aggregation is correct for sample-level questions, and this is now well establis
 Single-cell resolution is required for questions that are *about* cells: identifying cell types, detecting compositional shifts in cell-type proportions, cell-cell variability, trajectories, and interactions between perturbation and cell state.
 
 ```python
+import numpy as np
 import pandas as pd
 import scipy.sparse as sp
 

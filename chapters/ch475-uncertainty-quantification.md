@@ -51,7 +51,9 @@ The separate return of the two components is not decoration: the acquisition fun
 
 Split conformal prediction gives distribution-free marginal coverage under exchangeability: with a calibration set of size *n*, a prediction set built from the (⌈(n+1)(1−α)⌉)-th order statistic of the calibration non-conformity scores satisfies P(*Y* ∈ *C*(*X*)) ≥ 1 − α, with an upper bound of 1 − α + 1/(n+1) when scores are almost surely distinct.
 
-The guarantee is sound and the practical constraints are two. Discrete scores tie, and conservative tie-breaking preserves the lower bound while voiding the upper one — so a conformal interval on integer-valued scores is conservative by an unquantified amount. And the guarantee is *marginal*: coverage holds on average over the distribution, not for any particular input, so a conformal interval does not say that this prediction is reliable. Conditional coverage requires stronger assumptions, and Mondrian conformal prediction gives validity conditional on a declared taxonomy — assay of origin, cell type, sequence family — which is usually what a biological application wants.
+The guarantee is sound and the practical constraints are three. Discrete scores tie, and conservative tie-breaking preserves the lower bound while voiding the upper one — so a conformal interval on integer-valued scores is conservative by an unquantified amount. The guarantee is *marginal*: coverage holds on average over the distribution, not for any particular input, so a conformal interval does not say that this prediction is reliable. Conditional coverage requires stronger assumptions, and Mondrian conformal prediction gives validity conditional on a declared taxonomy — assay of origin, cell type, sequence family — which is usually what a biological application wants. And the calibration set has a hard minimum size of ⌈1/α⌉ − 1, because the required order statistic does not exist below it: 19 points at α = 0.05, 9 at α = 0.1. Below that the construction returns an unbounded interval and the guarantee is vacuous, which is the binding constraint on per-stratum Mondrian calibration.
+
+For classification the construction returns prediction *sets* rather than intervals, and the degenerate sets are informative outputs rather than failures: an empty set means the input conforms to no class and is out of the model's competence, a full set means the classes are not separable at this input. Collapsing either to a single argmax label discards the only signal the construction added.
 
 ```python
 import numpy as np
@@ -64,6 +66,10 @@ def split_conformal(cal_pred, cal_y, test_pred, alpha=0.1, sigma_cal=None,
     narrowest arm in the CRISPR audit; it requires a sigma estimate, which the
     Gaussian head above supplies.
     """
+    if len(cal_y) < int(np.ceil(1.0 / alpha)) - 1:
+        raise ValueError(f"need >= {int(np.ceil(1.0 / alpha)) - 1} calibration "
+                         f"points for alpha={alpha}; below that the quantile "
+                         f"does not exist and the interval is unbounded")
     if sigma_cal is None:
         scores = np.abs(cal_y - cal_pred)
         q = np.quantile(scores, np.ceil((len(scores) + 1) * (1 - alpha)) / len(scores),

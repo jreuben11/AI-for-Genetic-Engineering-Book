@@ -10,25 +10,40 @@ $$V_i \frac{dC_i}{dt} = Q_i\left(C_{\text{art}} - \frac{C_i}{K_{p,i}/B\!:\!P}\ri
 
 where $Q_i$ is blood flow, $K_{p,i}$ the tissue-plasma partition coefficient, $B\!:\!P$ the blood-to-plasma ratio, $f_u$ the unbound fraction and $\text{CL}_{\text{int}}$ intrinsic clearance, nonzero only in eliminating organs. A permeability-limited tissue splits into vascular, interstitial and cellular subcompartments with a permeability-surface-area product between them. The venous compartment collects flow-weighted outflow from every tissue, the arterial compartment receives it back through the lung, and the system closes.
 
-The *system* parameters — tissue volumes, blood flows, tissue composition — are tabulated for reference individuals and scalable by age, sex and body composition. The *drug* parameters are the problem: $K_p$ for every tissue, $f_u$, $\text{CL}_{\text{int}}$, $B\!:\!P$, $\log D$, $pK_a$. Of these, $K_p$ is not measured per tissue in practice; it is predicted from tissue composition by a mechanistic partitioning model, of which the two canonical families are Rodgers and Rowland (which treats ionization explicitly, with acidic phospholipid binding for cations) and Schmitt (which can be calibrated to a library of measured partitioning). The $K_p$ model is an embedded sub-model with its own assumptions, and in an early-discovery workflow the properties it consumes are themselves QSAR predictions from structure.
+A tissue draining into the portal vein is a structural exception: its effluent enters the liver rather than the venous pool, so the liver's arterial supply is its total flow minus the portal contribution, and an orally dosed or hepatically extracted drug sees first pass only if the compartment graph is wired that way. Omitting the portal edge inflates predicted oral exposure by the hepatic extraction ratio.
+
+The *system* parameters — tissue volumes, blood flows, tissue composition — are tabulated for reference individuals and scalable by age, sex and body composition, and the enzyme abundances that set $\text{CL}_{\text{int}}$ are tabulated the same way, which is what makes extrapolation to children or to hepatic impairment a change of parameters rather than a refit. The *drug* parameters are the problem: $K_p$ for every tissue, $f_u$, $\text{CL}_{\text{int}}$, $B\!:\!P$, $\log D$, $pK_a$. Of these, $K_p$ is not measured per tissue in practice; it is predicted from tissue composition by a mechanistic partitioning model, of which the two canonical families are Rodgers and Rowland (which treats ionization explicitly, with acidic phospholipid binding for cations) and Schmitt (which can be calibrated to a library of measured partitioning). The $K_p$ model is an embedded sub-model with its own assumptions, and in an early-discovery workflow the properties it consumes are themselves QSAR predictions from structure.
 
 ```python
-# PBPK forward solve: perfusion-limited compartments plus one
-# permeability-limited tissue, assembled from a table rather than hand-written
-# per organ, so the same code serves any compartment set. Stiff because flows
-# and volumes span orders of magnitude.
+# PBPK forward solve over perfusion-limited compartments, assembled from a
+# table rather than hand-written per organ, so the same code serves any
+# compartment set; a permeability-limited tissue enters as the vascular /
+# interstitial / cellular split described above, with its own PS products.
+# Stiff because flows and volumes span orders of magnitude.
 import jax
 import jax.numpy as jnp
 import diffrax as dfx
 from functools import partial
 
+# Reference adult, ~70 kg: volumes (L) and blood flows (L/h). Cardiac output
+# is the sum of the systemic flows less the gut's portal contribution, which
+# reaches the liver rather than the arterial pool; the lung carries all of it.
+REFERENCE_ADULT = {
+    "lung":    (0.5,  312.0), "liver":   (1.8,  90.0),
+    "kidney":  (0.31,  66.0), "gut":     (1.2,  60.0),
+    "muscle":  (29.0,  45.0), "adipose": (14.5, 15.0),
+    "brain":   (1.45,  42.0), "rest":    (10.0, 54.0),
+}
+V_VEN, V_ART, Q_CO = 3.4, 1.7, 312.0
 
-def build_rhs(V, Q, Kp, BP, CLint, fu, Q_co, V_ven, V_art, elim_idx):
-    """V, Q, Kp, CLint: (n_tissue,). elim_idx: indices with nonzero CLint.
+
+def build_rhs(V, Q, Kp, BP, CLint, fu, Q_co, V_ven, V_art, portal=None):
+    """V, Q, Kp, CLint: (n_tissue,). CLint is zero in non-eliminating organs.
 
     State layout: [C_tissue (n), C_ven, C_art]. Concentrations are total
     tissue concentrations; the effluent blood concentration of tissue i is
-    C_i / (Kp_i / BP).
+    C_i / (Kp_i / BP). portal: (gut_index, liver_index) to route the gut's
+    effluent through the liver instead of the venous pool.
     """
     n = V.shape[0]
 
@@ -36,16 +51,24 @@ def build_rhs(V, Q, Kp, BP, CLint, fu, Q_co, V_ven, V_art, elim_idx):
         Ct, Cven, Cart = y[:n], y[n], y[n + 1]
         C_eff = Ct / (Kp / BP)                     # blood leaving each tissue
         clearance = CLint * fu * Ct / Kp           # zero where CLint == 0
-        dCt = (Q * (Cart - C_eff) - clearance) / V
+        C_in = jnp.full(n, Cart)
+        to_ven = Q * C_eff
+        if portal is not None:
+            g, h = portal                          # static Python ints
+            C_in = C_in.at[h].set(
+                (Q[g] * C_eff[g] + (Q[h] - Q[g]) * Cart) / Q[h])
+            to_ven = to_ven.at[g].set(0.0)         # gut drains to the liver
+        dCt = (Q * (C_in - C_eff) - clearance) / V
         # venous pool collects every tissue's effluent; lung returns to artery
-        dCven = (jnp.sum(Q * C_eff) - Q_co * Cven + infusion(t)) / V_ven
+        dCven = (jnp.sum(to_ven) - Q_co * Cven + infusion(t)) / V_ven
         dCart = Q_co * (Cven - Cart) / V_art       # no pulmonary elimination
         return jnp.concatenate([dCt, jnp.array([dCven, dCart])])
 
     return rhs
 
 
-@partial(jax.jit, static_argnames=("n_save",))
+# rhs and infusion are Python callables, not JAX types: they must be static.
+@partial(jax.jit, static_argnums=(0, 3), static_argnames=("n_save",))
 def simulate(rhs, y0, t1, infusion, n_save=200):
     ts = jnp.linspace(0.0, t1, n_save)
     sol = dfx.diffeqsolve(
@@ -66,6 +89,8 @@ def pk_statistics(ts, C_tissue, fu_tissue, threshold):
     t_above = jnp.trapezoid(above.astype(Cu.dtype), ts)
     return jnp.max(Cu), auc, t_above
 ```
+
+An intravenous bolus enters as an initial condition on the venous compartment, $C_{\text{ven}}(0) = \text{dose}/V_{\text{ven}}$, rather than through `infusion`, which carries infusions and absorption from a gut depot.
 
 ## Deep uncertainty in virtual screening
 

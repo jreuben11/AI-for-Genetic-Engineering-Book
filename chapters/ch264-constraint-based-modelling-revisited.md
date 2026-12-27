@@ -78,76 +78,132 @@ Each layer narrows the feasible set and adds parameters.
 
 ## Communities
 
-Microbial community models compartmentalize each member's network and connect them through a shared extracellular pool. The question is what the community optimizes, and the formulations differ precisely there.
+The first decision in a multi-organism model is compartmentalisation. A *lumped* model pools all members' reactions into one network, which is computationally trivial and biologically wrong: it lets any organism's enzymes act on any other's intracellular metabolites. A *compartmentalised* model gives each member its own internal metabolite set plus a shared extracellular pool, so exchange between members must pass through transporters the member models actually encode. Only the second can represent cross-feeding, auxotrophy or metabolic division of labour.
 
-**Naive joint FBA** maximizes the sum of biomass fluxes over the merged network. This permits a solution in which one member grows and another is driven to zero because that maximizes the total, which is not a community steady state.
+The second is the objective, and the formulations differ precisely there. Single-organism FBA maximizes biomass flux on the argument that a lineage under selection approximates a growth-rate optimiser; no corresponding argument exists for a community, which is not a unit of selection.
 
-**SteadyCom** (Chan, Simons and Maranas) fixes the observation that at steady state all members share one community growth rate $\mu$, with relative abundances $X_k$ as variables. Each member's fluxes are scaled by its abundance, biomass flux equals $\mu X_k$, and $\sum_k X_k = 1$. For fixed $\mu$ the problem is an LP; the maximum community growth rate is found by bisection on $\mu$. The output — $\mu$ plus the abundance distribution — is directly comparable with 16S or metagenomic abundance data, which naive joint FBA's output is not.
+**Naive joint FBA** maximizes the sum of biomass fluxes over the merged network. This permits a solution in which one member grows and another is driven to zero because that maximizes the total, which is not a community steady state; Chan, Simons and Maranas note that joint FBA also admits a non-growing organism supplying substrate to a growing one, and typically needs ad hoc constraints to reproduce observed co-growth (*PLoS Comput. Biol.* 2017, 13:e1005539).
+
+**SteadyCom** (same paper) replaces the shared objective with the condition for time-averaged coexistence: all members share one community growth rate $\mu$, with relative abundances $X_k$ as variables. Each member's fluxes are scaled by its abundance, biomass flux equals $\mu X_k$, and $\sum_k X_k = 1$. The equal-rate requirement "applies not at every time point but averaged over the time interval of the study", so instantaneous composition may vary. "Though nonlinear, SteadyCom becomes a linear program (LP) once the community growth rate μ is fixed", and the maximum $\mu$ follows from testing feasibility at successive values — bisection suffices — generally in fewer than ten iterations for an accuracy of 10⁻⁶ or better. The output, $\mu$ plus the abundance distribution, is directly comparable with 16S or metagenomic abundance data, which naive joint FBA's output is not.
+
+A two-member cross-feeding pair is enough to separate the formulations. Organism A ferments glucose to acetate and is auxotrophic for an amino acid; organism B respires the acetate and secretes the amino acid.
 
 ```python
-import cobra
-from cobra import Model, Reaction
+"""SteadyCom-style community FBA: equal growth rate, abundances as variables."""
 import numpy as np
+from scipy.optimize import linprog
 
-def steadycom_feasible(members, mu, medium, abundance_lb=1e-6):
-    """SteadyCom feasibility LP at fixed community growth rate mu.
-    members: {name: cobra.Model with exchange reactions on a shared namespace}.
-    Returns the solution with relative abundances X_k, or None if infeasible."""
-    comm = Model("community")
-    abund = {}
-    for name, m in members.items():
-        m = m.copy()
-        for rxn in m.reactions:                      # namespace the interior
-            if not rxn.boundary:
-                rxn.id = f"{name}__{rxn.id}"
-        for met in m.metabolites:
-            if met.compartment != "e":
-                met.id = f"{name}__{met.id}"
-        comm.merge(m, inplace=True)
-        X = Reaction(f"X_{name}", lower_bound=abundance_lb, upper_bound=1.0)
-        comm.add_reactions([X])
-        abund[name] = X
+# Organism A: ferments glucose to acetate, is auxotrophic for an amino acid.
+A_MET = ["glc", "ac", "atp", "aa"]
+A_RXN = ["glc_in", "ferment", "ac_out", "aa_in", "BIO"]
+S_A = np.array([                       # rows = metabolites, cols = reactions
+    [ 1, -1,  0,  0,  0],              # glc
+    [ 0,  2, -1,  0,  0],              # ac
+    [ 0,  2,  0,  0, -2],              # atp
+    [ 0,  0,  0,  1, -1],              # aa
+], float)
+UB_A = np.array([10.0, 100.0, 100.0, 100.0, 100.0])   # per gDW of A
 
-    # Biomass flux of member k must equal mu * X_k ; uptake scales with X_k.
-    for name, m in members.items():
-        bio = comm.reactions.get_by_id(f"{name}__{_biomass_id(m)}")
-        c = comm.problem.Constraint(bio.flux_expression - mu * abund[name].flux_expression,
-                                    lb=0, ub=0, name=f"growth_{name}")
-        comm.add_cons_vars(c)
-        for rxn in comm.reactions:
-            if rxn.id.startswith(f"{name}__") and rxn.lower_bound < 0 and _is_uptake(rxn):
-                lim = comm.problem.Constraint(
-                    rxn.flux_expression + abs(rxn.lower_bound) * abund[name].flux_expression,
-                    lb=0, ub=None, name=f"uptake_{rxn.id}")
-                comm.add_cons_vars(lim)
+# Organism B: respires acetate, secretes the amino acid A needs.
+B_MET = ["ac", "atp", "aa"]
+B_RXN = ["ac_in", "respire", "aa_synth", "aa_out", "BIO"]
+S_B = np.array([
+    [ 1, -1,  0,  0,  0],              # ac
+    [ 0,  3, -2,  0, -1],              # atp
+    [ 0,  0,  1, -1,  0],              # aa
+], float)
+UB_B = np.array([100.0, 100.0, 100.0, 100.0, 100.0])
 
-    total = comm.problem.Constraint(sum(a.flux_expression for a in abund.values()),
-                                    lb=1.0, ub=1.0, name="abundance_sum")
-    comm.add_cons_vars(total)
-    comm.medium = medium
-    comm.objective = sum(a.flux_expression for a in abund.values())
-    sol = comm.optimize()
-    return sol if sol.status == "optimal" else None
+GLC_SUPPLY = 5.0                       # mmol gDW_community^-1 h^-1
+NA, NB = len(A_RXN), len(B_RXN)
+N = NA + NB + 2                        # V_A, V_B, X_A, X_B
+iA, iB, iXA, iXB = slice(0, NA), slice(NA, NA + NB), NA + NB, NA + NB + 1
 
+def _blocks(mu):
+    """Equalities and inequalities of the SteadyCom LP at fixed community rate mu.
 
-def max_community_growth(members, medium, lo=0.0, hi=2.0, tol=1e-4):
-    """Bisection on mu: the SteadyCom outer loop."""
-    best = None
+    Fluxes V = X_k * v_k are abundance-weighted, so S_k V_k = 0 still holds and the
+    growth coupling V_k[BIO] = mu * X_k is linear once mu is fixed.
+    """
+    A_eq = np.zeros((S_A.shape[0] + S_B.shape[0] + 3, N))
+    A_eq[: S_A.shape[0], iA] = S_A
+    A_eq[S_A.shape[0] : S_A.shape[0] + S_B.shape[0], iB] = S_B
+    r = S_A.shape[0] + S_B.shape[0]
+    A_eq[r, iA.start + A_RXN.index("BIO")] = 1.0        # V_A[BIO] - mu X_A = 0
+    A_eq[r, iXA] = -mu
+    A_eq[r + 1, iB.start + B_RXN.index("BIO")] = 1.0    # V_B[BIO] - mu X_B = 0
+    A_eq[r + 1, iXB] = -mu
+    A_eq[r + 2, [iXA, iXB]] = 1.0                       # abundances sum to 1
+    b_eq = np.zeros(A_eq.shape[0]); b_eq[-1] = 1.0
+
+    rows, rhs = [], []
+    g = np.zeros(N); g[iA.start + A_RXN.index("glc_in")] = 1.0
+    rows.append(g); rhs.append(GLC_SUPPLY)              # shared glucose supply
+    x = np.zeros(N)                                     # acetate pool: uptake <= release
+    x[iB.start + B_RXN.index("ac_in")] = 1.0
+    x[iA.start + A_RXN.index("ac_out")] = -1.0
+    rows.append(x); rhs.append(0.0)
+    y = np.zeros(N)                                     # amino-acid pool
+    y[iA.start + A_RXN.index("aa_in")] = 1.0
+    y[iB.start + B_RXN.index("aa_out")] = -1.0
+    rows.append(y); rhs.append(0.0)
+    for j, ub in enumerate(UB_A):                       # V <= X_k * v_max
+        row = np.zeros(N); row[iA.start + j] = 1.0; row[iXA] = -ub
+        rows.append(row); rhs.append(0.0)
+    for j, ub in enumerate(UB_B):
+        row = np.zeros(N); row[iB.start + j] = 1.0; row[iXB] = -ub
+        rows.append(row); rhs.append(0.0)
+    return A_eq, b_eq, np.array(rows), np.array(rhs)
+
+def feasible(mu):
+    A_eq, b_eq, A_ub, b_ub = _blocks(mu)
+    res = linprog(np.zeros(N), A_ub=A_ub, b_ub=b_ub, A_eq=A_eq, b_eq=b_eq,
+                  bounds=[(0, None)] * N, method="highs")
+    return res
+
+def steadycom(lo=0.0, hi=20.0, tol=1e-6):
+    best = feasible(lo)
     while hi - lo > tol:
         mid = 0.5 * (lo + hi)
-        sol = steadycom_feasible(members, mid, medium)
-        if sol is None:
-            hi = mid
+        res = feasible(mid)
+        if res.status == 0:
+            lo, best = mid, res
         else:
-            lo, best = mid, sol
+            hi = mid
     return lo, best
+
+mu, res = steadycom()
+V = res.x
+print(f"community growth rate mu = {mu:.4f} /h")
+print(f"abundances: X_A = {V[iXA]:.3f}, X_B = {V[iXB]:.3f}")
+for name, v in zip(A_RXN, V[iA]):
+    print(f"  A.{name:<9}{v:8.3f}")
+for name, v in zip(B_RXN, V[iB]):
+    print(f"  B.{name:<9}{v:8.3f}")
+
+# Joint FBA: maximise summed biomass with no equal-rate constraint.
+A_eq, b_eq, A_ub, b_ub = _blocks(0.0)
+A_eq, b_eq = A_eq[:-3], b_eq[:-3]                       # drop growth coupling and sum(X)
+c = np.zeros(N)
+c[iA.start + A_RXN.index("BIO")] = -1.0
+c[iB.start + B_RXN.index("BIO")] = -1.0
+A_ub2 = np.vstack([A_ub, np.eye(N)[[iXA, iXB]].sum(0)[None, :]])
+joint = linprog(c, A_ub=A_ub2, b_ub=np.append(b_ub, 1.0), A_eq=A_eq, b_eq=b_eq,
+                bounds=[(0, None)] * N, method="highs")
+jv = joint.x
+bioA, bioB = jv[iA.start + A_RXN.index("BIO")], jv[iB.start + B_RXN.index("BIO")]
+print(f"\njoint FBA total biomass flux = {-joint.fun:.3f}"
+      f"  (X_A {jv[iXA]:.3f}, X_B {jv[iXB]:.3f})")
+print(f"  implied per-organism rates: A {bioA / jv[iXA]:.2f} /h, B {bioB / jv[iXB]:.2f} /h")
 ```
 
-(`_biomass_id` and `_is_uptake` are the model-specific lookups: the member's biomass reaction identifier, and whether an exchange is oriented as uptake in that member's convention.)
+The two formulations disagree about both the composition and the answer. A's biomass stoichiometry makes its growth rate equal to its glucose uptake, so the per-gDW uptake bound of 10 caps $\mu$ at 10 h⁻¹ and the community biomass flux at $\mu\sum_k X_k = 10$. Joint FBA reaches 25, and it gets there by driving A's biomass flux to 5 and B's to 20 while B consumes nothing but the acetate A excretes. Because the shared glucose supply forces $X_A \geq 0.5$ and B's biomass flux forces $X_B \geq 0.2$, B's specific growth rate exceeds A's by a factor between 4 and 16 at every optimal vertex. No chemostat sustains that: B washes A out, and with A gone there is no acetate and no community. The objective-function problem in concrete form — joint FBA's objective is not wrong for a reason the solver can detect.
 
-**OptCom** poses the community as a bilevel problem with each member maximizing its own objective subject to a community-level objective, which represents the game-theoretic structure honestly and is far harder to solve. **cFBA** handles cyclic, time-varying communities. **COMETS** adds space and time by running dFBA per member on a lattice (Ch. 290).
+Degeneracy does not disappear under the equal-rate constraint. Any $X_A \in [0.2, 0.5]$ attains $\mu = 10$ here, so the abundances printed are one point in an interval, and the 4-to-16-fold spread in the joint-FBA growth-rate ratio is the same artefact: both formulations pin the biomass fluxes and leave the composition partly free. Relative abundance is therefore an FVA quantity, not a point prediction, which is how the SteadyCom paper reports it — maximum and minimum relative abundance per member, by FVA at a fixed community growth rate (Chan, Simons and Maranas, *PLoS Comput. Biol.* 2017, 13:e1005539, Fig 2).
 
-The standing conceptual problem is that community members do not optimize a shared objective and are not individually at their own optima either; SteadyCom's assumption — equal growth rates — is a consequence of steady-state coexistence rather than an optimality claim, which is why it is the most defensible of the three.
+Several further formulations are in use. **OptCom** poses the community as a bilevel problem with each member maximizing its own objective subject to a community-level objective, which represents the game-theoretic structure honestly and is far harder to solve (Zomorrodi and Maranas, *PLoS Comput. Biol.* 2012, 8:e1002363). **cFBA** assumes balanced growth — one specific growth rate for all members with every intracellular and extracellular metabolite at steady state — and computes the community growth rate, the intra- and inter-species fluxes and the relative biomass fractions together (Khandelwal et al., *PLoS ONE* 2013, doi:10.1371/journal.pone.0064567). **MICOM** takes relative abundances from metagenomic data as weights rather than solving for them, and resolves the degeneracy by a two-step cooperative trade-off: maximize community growth, then minimize the sum of squared member growth rates subject to community growth held at a fraction of its maximum (Diener, Gibbons and Resendis-Antonio, *mSystems* 2020, 5:e00606-19). **COMETS** drops the steady state instead, running dFBA per member on a lattice with diffusion between voxels (Dukovski et al., *Nat. Protoc.* 2021, doi:10.1038/s41596-021-00593-3); **BacArena** makes the agent an individual cell rather than a voxel population, solving one FBA per individual per time step alongside metabolite diffusion, movement and division (Bauer et al., *PLoS Comput. Biol.* 2017, 13:e1005544).
+
+The standing conceptual problem is that community members do not optimize a shared objective and are not individually at their own optima either; SteadyCom's assumption — equal growth rates — is a consequence of steady-state coexistence rather than an optimality claim, which is why it is the most defensible of the objectives on offer. It is still an ecological assumption imposed from outside, defensible for a well-mixed continuous culture and much less so for a gut with spatial structure and non-uniform washout.
 
 ## What constraint-based models determine
 

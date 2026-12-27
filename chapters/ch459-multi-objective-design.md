@@ -40,6 +40,10 @@ def hypervolume(front: np.ndarray, ref: np.ndarray) -> float:
     return float(hv)
 ```
 
+Exact hypervolume is exponential in the number of objectives; beyond four, Monte Carlo estimation over the dominated region is the practical option and its sampling error must be reported alongside the estimate. Hypervolume's value as a reporting quantity is that it summarizes a campaign's progress without a weight vector: a programme whose front is advancing is improving whichever point is eventually selected, and that statement survives a later change of preferences in a way that a scalarized score does not.
+
+The front's weakness is dimensionality. A design escapes domination by excelling on any single axis, so with a dozen objectives almost everything is non-dominated and the front stops discriminating. The usable compromise is to demote the objectives that have hard thresholds — minimum solubility, a safety margin, a genotoxicity flag — to constraints in a feasibility filter, and keep two to four genuine trade-offs as Pareto axes.
+
 ## Scalarization versus explicit front estimation
 
 **Scalarization** reduces the problem to one objective: a weighted sum, a weighted product, Chebyshev scalarization (minimize the maximum weighted deviation from an ideal point), or a constrained formulation (maximize one subject to thresholds on the rest).
@@ -48,7 +52,9 @@ Weighted sums have a defect that matters in practice: they cannot reach concave 
 
 The deeper problem with scalarization is that the weights encode an exchange rate nobody can state. Asked how much activity is worth one unit of off-target risk, an experimentalist cannot answer, and the number a modeller picks determines the design.
 
-**Explicit front estimation** returns the front and defers the choice. For a design problem this is almost always the right output, because the person who must choose can look at three designs and say which they want, and cannot state a weight vector. Multi-objective Bayesian optimization (EHVI — expected hypervolume improvement, and its batched variant qEHVI) selects evaluations that most expand the dominated hypervolume, which targets the front directly.
+**Explicit front estimation** returns the front and defers the choice. For a design problem this is almost always the right output, because the person who must choose can look at three designs and say which they want, and cannot state a weight vector. Multi-objective Bayesian optimization selects evaluations that most expand the dominated hypervolume, which targets the front directly: EHVI (expected hypervolume improvement), its batched variant qEHVI, qNEHVI for noisy observations, and ParEGO, which scalarizes with a weight vector resampled each round and so sweeps the front rather than committing to one exchange rate.
+
+A generative alternative avoids the sweep. Multi-objective GFlowNets sample proportionally to a scalarized reward with the scalarization weights supplied as a conditioning input, so one trained model is a policy over preference vectors and the whole front is recovered by conditioning at sampling time rather than by retraining per weight.
 
 ```python
 from botorch.acquisition.multi_objective import qExpectedHypervolumeImprovement

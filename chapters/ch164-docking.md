@@ -60,7 +60,7 @@ Binding affinity is the sum of these, minus the desolvation cost of forming them
 
 **Salt bridge / ionic interaction.** A charged pair (carboxylate–ammonium, carboxylate–guanidinium) at 2.7–4 Å. Strong in vacuum, heavily attenuated by water; buried salt bridges contribute more than surface ones, and a buried *unpaired* charge is strongly destabilizing.
 
-**Hydrophobic effect.** Burying apolar surface releases ordered water, which is entropically favourable. Empirically about 25–30 cal mol⁻¹ Å⁻² of buried apolar surface — roughly 0.7 kcal mol⁻¹ per buried methylene. This is the largest single contributor to most drug binding and the reason potency correlates with lipophilicity, which is also why lipophilicity must be controlled for (ligand-lipophilicity efficiency, Ch. 156).
+**Hydrophobic effect.** Burying apolar surface releases ordered water, which is entropically favourable. Empirically about 25–30 cal mol⁻¹ Å⁻² of buried apolar surface — roughly 0.7 kcal mol⁻¹ per buried methylene. This is the largest single contributor to most drug binding and the reason potency correlates with lipophilicity, which is also why lipophilicity must be controlled for (ligand-lipophilicity efficiency, Ch. 379).
 
 **π-stacking.** Between aromatic rings: parallel-displaced (offset face-to-face, ~3.4–3.8 Å interplanar) and T-shaped (edge-to-face, ~5 Å centroid separation) are the favourable geometries; exact face-to-face is not. 1–3 kcal mol⁻¹.
 

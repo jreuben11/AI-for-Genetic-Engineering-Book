@@ -14,34 +14,33 @@ The choice is usually made by what the data permit rather than by what the biolo
 
 ## Matrix factorization
 
-**MOFA and MOFA+** (Argelaguet et al.) fit a multi-view, multi-group factor model: each view $m$ is approximated as $Y^m \approx Z W^{m\top} + \varepsilon^m$ with a shared factor matrix $Z$ and view-specific loadings $W^m$. Automatic relevance determination operates at two levels — per view per factor, and per feature — so a factor can be active in one view and inactive in another, and the model discovers which. Likelihoods are per-view (Gaussian, Bernoulli, Poisson), which handles mixed data types without forcing everything into a Gaussian.
+**MOFA and MOFA+** (Argelaguet et al.) fit a sparse multi-view, multi-group linear factor model in which a shared factor matrix is read out through view-specific loadings, with per-view likelihoods and automatic relevance determination deciding in which views each factor is active (Ch. 64). For integration at the cohort level the relevant output is not the factors but the **variance decomposition**: how much variance each factor explains in each view and group.
 
-The primary output is not the factors but the **variance decomposition**: how much variance each factor explains in each view and group. This is the quantity that answers the question an integration analysis is usually asked — is there shared structure across modalities, or does each modality have its own — and it answers it before any downstream prediction. A variance table showing that every factor is active in exactly one view is the result that the modalities carry independent information, and it is worth more than a marginal AUC gain from a deep model on the same data.
-
-Related: iCluster+ and iClusterBayes (latent-variable clustering across data types), DIABLO in mixOmics (supervised sparse multi-block discriminant analysis, which selects correlated features across blocks that also discriminate the outcome), MCIA and joint NMF. Similarity network fusion (Wang et al., *Nature Methods* 2014) takes the different route of building a patient-similarity network per modality and fusing the networks by iterative cross-diffusion, which is the ancestor of the graph methods below.
+That table answers the question an integration analysis is usually asked — is there shared structure across modalities, or does each modality have its own — and it answers it before any downstream model is fitted. A decomposition in which every retained factor is active in exactly one view is the finding that the modalities carry independent information, and it is worth more than a marginal AUC gain from a deep model on the same data. Run it first and let the result decide whether an integrated model is worth building.
 
 ```python
-from mofapy2.run.entry_point import entry_point
-import numpy as np
-
-# data: list of views, each a list of groups, each an (samples x features) array
-ent = entry_point()
-ent.set_data_options(scale_views=True, center_groups=True)
-ent.set_data_matrix(data, views_names=["mrna", "methylation", "proteomics"],
-                    groups_names=["cohort_a", "cohort_b"])
-ent.set_model_options(factors=15, spikeslab_weights=True, ard_weights=True)
-ent.set_train_options(convergence_mode="slow", seed=0, iter=2000)
-ent.build(); ent.run()
-ent.save("mofa.hdf5")
-
-# The variance decomposition is the result to read first.
 import mofax
-m = mofax.mofa_model("mofa.hdf5")
-r2 = m.get_r2()                       # factor x view x group variance explained
-print(r2.pivot_table(index="Factor", columns="View", values="R2"))
+
+def variance_decomposition_summary(path, min_r2=1.0):
+    """Shared vs modality-specific factors from a fitted MOFA/MOFA+ model.
+
+    min_r2 is the variance-explained threshold, on the scale get_r2 returns,
+    below which a factor counts as inactive in that view.
+    """
+    m = mofax.mofa_model(path)
+    r2 = m.get_r2().pivot_table(index="Factor", columns="View", values="R2")
+    active = r2 > min_r2
+    retained = active.any(axis=1)
+    shared = active.sum(axis=1) > 1
+    return dict(table=r2.round(2),
+                n_retained=int(retained.sum()),
+                n_shared=int(shared.sum()),
+                n_modality_specific=int((retained & ~shared).sum()))
 ```
 
-A factor explaining under about 1% of variance in every view is noise; MOFA's ARD usually prunes these, and factors surviving at low variance should be checked against technical covariates (batch, sequencing depth, sample age) before they are interpreted.
+The threshold matters less than the shape of the table: a factor explaining under about one per cent of variance in every view is not evidence of anything, shared or specific.
+
+Related: iCluster+ and iClusterBayes (latent-variable clustering across data types), DIABLO in mixOmics (supervised sparse multi-block discriminant analysis, which selects correlated features across blocks that also discriminate the outcome), MCIA and joint NMF. Similarity network fusion (Wang et al., *Nature Methods* 2014) takes the different route of building a patient-similarity network per modality and fusing the networks by iterative cross-diffusion, which is the ancestor of the graph methods below.
 
 ## Graph-based intermediate integration
 

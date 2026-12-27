@@ -52,7 +52,7 @@ The distinction that matters: a *designed* covalent inhibitor is a legitimate an
 
 ## 3. PAINS and the limits of substructure filters
 
-Baell and Holloway (2010) derived 480 substructure filters from six AlphaScreen campaigns, identifying classes that appear as hits repeatedly. The widely implemented families are toxoflavins, isothiazolones, hydroxyphenylhydrazones, curcumin-like enones, phenolic Mannich bases, catechols, rhodanines, quinones and 2-aminothiophenes.
+Baell and Holloway (2010) derived 480 substructure filters from six AlphaScreen campaigns against protein–protein interaction targets, identifying classes that appear as hits repeatedly. The derivation is frequency-based: a substructure is an alert because compounds containing it hit often in that collection against those targets, not because a mechanism was demonstrated for it. The widely implemented families are toxoflavins, isothiazolones, hydroxyphenylhydrazones, curcumin-like enones, phenolic Mannich bases, catechols, rhodanines, quinones and 2-aminothiophenes.
 
 PAINS filters are substantially over-applied, and the over-application is documented. Three limits:
 
@@ -60,7 +60,7 @@ PAINS filters are substantially over-applied, and the over-application is docume
 2. **False positives on approved drugs.** Multiple marketed drugs match PAINS substructures. A PAINS alert on a compound with clean orthogonal confirmation, a crystal structure and interpretable SAR is a false alarm.
 3. **Reported overcalling.** Capuzzi et al. (*J Chem Inf Model* 2017) tested PAINS alerts against large public bioactivity data and found that many flagged substructures showed no evidence of promiscuity, while many promiscuous compounds carried no alert.
 
-The defensible use: PAINS alerts are a reason to require additional orthogonal evidence, never a reason to discard a compound with it.
+The defensible use: a PAINS alert is a prompt to test the interference mechanisms its class is associated with — redox cycling, aggregation, covalent reactivity, fluorescence or luminescence interference — and a reason to require additional orthogonal evidence. It is never a verdict, and never a reason to discard a compound that already has that evidence.
 
 ```python
 from rdkit import Chem

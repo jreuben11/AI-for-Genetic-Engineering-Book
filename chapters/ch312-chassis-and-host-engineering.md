@@ -42,13 +42,7 @@ For a circuit intended to run for more than a few dozen generations, or in an an
 
 ## Landing pads and serine integrases
 
-A landing pad is a pre-installed recombination target at a characterized locus. Large serine integrases (Bxb1, φC31, TP901-1, φBT1, and the orthogonal sets curated for multiplexed use) catalyse unidirectional recombination between an *attB* and an *attP* site, producing *attL* and *attR* products that the integrase alone cannot reverse — reversal requires a recombination directionality factor. Unidirectionality is what makes integrases usable both for stable integration and for memory (Ch. 329).
-
-Design points:
-
-- **Orthogonality.** Each integrase recognizes its own *att* pair; mixing integrases in one cell requires verified non-cross-reacting sets. Central dinucleotide variants of a single integrase's *att* core give additional orthogonal pairs within one enzyme's specificity, at the cost of reduced efficiency for some variants.
-- **Site selection.** An integration locus must be transcriptionally permissive, not disrupt an essential or fitness-relevant gene, be stable (away from repeats and IS elements), and ideally be insulated from neighbouring transcription.
-- **Scars.** Integration leaves *attL*/*attR* between the payload and the genome; these are ~40–50 bp and can act as weak transcriptional elements and as recombination substrates if repeated.
+A landing pad is a pre-installed recombination target at a characterized locus, addressed by a large serine integrase whose mechanism, orthogonal *att* sets and *attL*/*attR* scars are covered in Ch. 428. What chassis engineering contributes is the locus. An integration site must be transcriptionally permissive, must not disrupt an essential or fitness-relevant gene, must be stable — away from repeats and IS elements, which is one reason to install a landing pad in a reduced strain — and should be insulated from neighbouring transcription. Installing the pad once and reusing it turns every later construct from a strain-construction problem into a one-step recombination, which is the throughput argument for landing pads over repeated markerless editing.
 
 Scoring candidate integration sites from genome annotation:
 
@@ -93,7 +87,7 @@ def score_integration_site(site, genes, essential, repeats, expression,
 
 The `permissive` term encodes the empirical trade-off: an integration site in a transcriptional desert silences the payload, and one inside a highly transcribed operon suffers read-through and supercoiling interference from its neighbours. The optimum is a moderately transcribed region, which is why characterized landing pads are curated rather than chosen by rule alone.
 
-**Mammalian safe harbours.** The equivalent loci in human and mouse cells are AAVS1 (*PPP1R12C* intron 1), CLYBL, hROSA26, and the mouse *H11* and *Rosa26* loci. Each is defined by the same criteria plus a cancer-risk criterion: distance from oncogenes and from miRNA genes. None is silencing-free — payload expression at AAVS1 declines over weeks in some lines and differentiation states, which is the recurring failure mode of Ch. 349 rather than a property of the locus alone. Integration there is by nuclease-assisted homology-directed repair, by integrase after landing-pad installation, or by prime-editing-assisted site-specific integration.
+**Mammalian safe harbours.** Human and mouse cells pose the same site-selection problem with a curated rather than a computed answer, and with a cancer-risk criterion added to the list above; the loci themselves, their criteria, their silencing behaviour and the methods for installing a payload at them are in Ch. 428. For chassis selection the consequence is that a mammalian host offers a handful of characterized sites rather than a genome to score, so the design question is which curated locus rather than where.
 
 ## Measuring portability
 

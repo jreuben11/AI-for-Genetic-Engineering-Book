@@ -26,7 +26,9 @@ Relative binding free energy between ligands $L_1$ and $L_2$ uses a different cy
 
 $$\Delta\Delta G_{\text{bind}} = \Delta G_{\text{bind}}(L_2) - \Delta G_{\text{bind}}(L_1) = \Delta G_{L_1 \to L_2}^{\text{complex}} - \Delta G_{L_1 \to L_2}^{\text{solvent}}.$$
 
-Relative FEP is the production workhorse because the mutation is small — a methyl to an ethyl, a hydrogen to a fluorine — so the perturbation is well-converged, and because the quantity a project wants is which analogue is better, not an absolute number. Absolute binding FEP (ABFE) has become practical more recently and is used for hit triage across unrelated chemotypes, where no common core exists to mutate through.
+Relative FEP is the production workhorse because the mutation is small — a methyl to an ethyl, a hydrogen to a fluorine — so the perturbation is well-converged, and because the quantity a project wants is which analogue is better, not an absolute number.
+
+Absolute binding FEP (ABFE) has become practical more recently and is used for hit triage across unrelated chemotypes, where no common core exists to mutate through. It needs no reference compound and no atom mapping, which is the whole of its appeal, and it is harder for three reasons: the perturbation is the entire ligand rather than a substituent, the restraints that hold the decoupled ligand in the site carry the $\Delta G_{\text{restraint}}$ term of the cycle above, which is an analytic standard-state correction and an error source of its own, and the protein must relax to its apo state within the simulation — a reorganization that relative FEP never asks for, because both endpoints are bound.
 
 ## 2. Relative FEP in practice
 

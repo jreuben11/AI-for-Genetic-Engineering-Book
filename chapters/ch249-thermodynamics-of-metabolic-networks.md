@@ -53,7 +53,7 @@ dgp = cc.dg_prime(rxn, {"kegg:C00031": Q_("1mM"), "kegg:C00002": Q_("3mM"),
                         "kegg:C00668": Q_("0.1mM"), "kegg:C00008": Q_("0.5mM")})
 ```
 
-Learned estimators trained on the same measured corpus plus quantum-chemical descriptors report lower held-out error than group contribution on compounds outside the additive regime, but they inherit the corpus's coverage: the measured set is concentrated in central metabolism, and error on a novel heterocycle from a designed pathway is not bounded by the reported test error.
+Learned estimators trained on the same measured corpus plus quantum-chemical descriptors (dGPredictor and graph-neural-network approaches, bioRxiv 10.1101/2024.01.15.575679) report lower held-out error than group contribution on compounds outside the additive regime, but they inherit the corpus's coverage: the measured set is concentrated in central metabolism, and error on a novel heterocycle from a designed pathway is not bounded by the reported test error. That regime is where the estimate stops being usable as a point value — for a metabolite with no measured relative the uncertainty runs to tens of kJ mol⁻¹, which is large enough to flip the sign of $\Delta_r G'^\circ$ and therefore the predicted direction of the reaction.
 
 ## Feasibility constraints in network models
 
@@ -75,13 +75,16 @@ MDF (Noor et al., *PLoS Comput Biol* 2014) asks the design question: given a pat
 
 $$-\Delta_r G'^\circ_j - RT\sum_i S_{ij} y_i \geq B \quad \forall j, \qquad \ln c^{\min}_i \leq y_i \leq \ln c^{\max}_i.$$
 
-This is an LP in $(y, B)$. The optimum $B^\ast$ is the driving force of the pathway's bottleneck reaction under the most favourable feasible concentration profile; $B^\ast \leq 0$ means the pathway cannot carry net flux within those bounds, whatever enzymes are expressed.
+This is an LP in $(y, B)$. The optimum $B^\ast$ is the driving force of the pathway's bottleneck reaction under the most favourable feasible concentration profile; $B^\ast \leq 0$ means the pathway cannot carry net flux within those bounds, whatever enzymes are expressed. The reactions sitting at exactly $-B^\ast$ in the solution are the bottlenecks, and every other step has slack: those are the steps to redesign, since improving an enzyme cannot buy driving force that the stoichiometry and the bounds do not allow.
 
-Interpretation requires care on three points.
+Interpretation requires care on four points.
 
 - **The bounds carry the result.** Default physiological ranges ($1\ \mu\mathrm{M}$ to $10\ \mathrm{mM}$) are wide, and whether a route passes often hinges on whether one intermediate is allowed to reach $10\ \mathrm{mM}$. Report the bounds with the MDF.
 - **Fixed cofactor ratios dominate.** ATP/ADP/P$_\mathrm{i}$ and NAD(P)H/NAD(P)$^+$ should be pinned at measured values, not left free, or the LP will buy driving force by setting the cell's energy charge to whatever the pathway needs.
 - **MDF is a bound, not a prediction.** It establishes that no concentration profile does better. It says nothing about whether the cell adopts that profile, and the optimizing profile frequently pushes several intermediates to a bound simultaneously, which is not a physiological state.
+- **The network context changes the answer.** $B^\ast$ is computed over the reactions included in $S$, so a heterologous route evaluated in isolation can pass and then fail once it shares ATP, NAD(P)H and CoA pools with central metabolism, because the shared pools are no longer free to take the values the LP chose for them.
+
+Because $\Delta_r G'^\circ$ carries uncertainty, the output to report is the distribution of $B^\ast$ over $\Delta_r G'^\circ$ vectors sampled from the component-contribution covariance, not the point value at the mean estimate. Sampling also identifies routes whose bottleneck identity changes between samples, which is a different and worse failure than a route with a low but stable $B^\ast$.
 
 Enzyme-cost minimization generalizes MDF by replacing the min-driving-force objective with total enzyme mass, where each reaction's enzyme demand is the product of a capacity term $v/k_{\mathrm{cat}}$, a saturation term and the thermodynamic term $1/(1 - e^{\Delta_r G'/RT})$ above. It answers the better question — what does this route cost in protein — at the price of needing $k_{\mathrm{cat}}$ values with all the uncertainty of Ch. 247.
 
@@ -92,7 +95,7 @@ from scipy.optimize import linprog
 def mdf(S, dg0, lnc_lo, lnc_hi, RT=2.4790, fixed=None):
     """Max-min driving force. S: m x n stoichiometry (internal metabolites x
     pathway reactions, all written in the intended direction). dg0 in kJ/mol.
-    Returns (B*, ln concentrations)."""
+    Returns (B*, ln concentrations, indices of the bottleneck reactions)."""
     m, n = S.shape
     # variables: [y_1..y_m, B]; maximize B  ->  minimize -B
     c = np.zeros(m + 1); c[-1] = -1.0
@@ -112,7 +115,9 @@ def mdf(S, dg0, lnc_lo, lnc_hi, RT=2.4790, fixed=None):
                   bounds=bounds, method="highs")
     if not res.success:
         raise RuntimeError(res.message)
-    return res.x[-1], res.x[:m]
+    y, B = res.x[:m], res.x[-1]
+    dg = np.asarray(dg0, dtype=float) + RT * (S.T @ y)
+    return B, y, np.flatnonzero(np.isclose(dg, -B, atol=1e-6))
 
 # Reverse beta-oxidation-style toy: four steps, one near-equilibrium bottleneck.
 S = np.array([[-1.,  0.,  0.,  0.],
@@ -121,8 +126,9 @@ S = np.array([[-1.,  0.,  0.,  0.],
               [ 0.,  0.,  1., -1.]])
 dg0 = [-12.0, 4.5, -3.0, -20.0]
 lo, hi = np.log(np.full(4, 1e-6)), np.log(np.full(4, 1e-2))
-B, y = mdf(S, dg0, lo, hi)
-print(f"MDF = {B:.2f} kJ/mol; concentrations = {np.exp(y)}")
+B, y, bottlenecks = mdf(S, dg0, lo, hi)
+print(f"MDF = {B:.2f} kJ/mol; concentrations = {np.exp(y)}; "
+      f"limiting steps = {bottlenecks}")
 ```
 
 A positive $B^\ast$ of less than about $1\ \mathrm{kJ\,mol^{-1}}$ should be read as infeasible in practice: it sits inside the component-contribution uncertainty on $\Delta_r G'^\circ$, which is commonly several kJ/mol per reaction, and it implies a forward/backward ratio near unity at the bottleneck.

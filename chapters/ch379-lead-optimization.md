@@ -94,16 +94,16 @@ The residuals are the useful output. A large positive residual identifies a subs
 
 - **Applicability domain.** A model's prediction outside the training chemotype distribution is unreliable, and the single most common failure is applying a model trained on one series to a new scaffold. Report the distance to the training set with every prediction (Ch. 367).
 - **Scaffold-based splits.** Random splits on congeneric data inflate performance; the model memorizes the scaffold and predicts the substituent offset. Report scaffold-split performance.
-- **Assay consistency.** Merging IC₅₀ values across assays, laboratories and substrate concentrations introduces 0.3–0.5 log units of noise, which is the same magnitude as the effects being modelled (Ch. 15).
+- **Assay consistency.** Merging IC₅₀ values across assays, laboratories and substrate concentrations introduces between-assay variance of the same magnitude as the effects being modelled, which the model then attributes to structure (Ch. 15). The measured reproducibility ceiling on pooled public potency data, and the RMSE below which a reported result is evidence of leakage rather than accuracy, are in Ch. 157.
 - **The dynamic-range problem.** Lead optimization operates on a series spanning perhaps 2 log units of potency, where a global model trained on ChEMBL's 8 log units looks excellent by $R^2$ and is uninformative within the series. Evaluate on the within-series variance, not the global variance.
 
 ## 3. Scaffold hopping and bioisosterism
 
-**Scaffold hopping** replaces the core while preserving the pharmacophore arrangement. Motivations: escaping IP, fixing a liability intrinsic to the core (metabolic lability, hERG, poor solubility), and improving ligand efficiency. Computational approaches: shape and electrostatic similarity (ROCS, with Tanimoto-combo scores), pharmacophore fingerprints, fragment replacement in a bound structure (BROOD, SPARK), and generative models conditioned on a shape or pharmacophore constraint.
+**Scaffold hopping** replaces the core while preserving the pharmacophore arrangement. Motivations: escaping IP, fixing a liability intrinsic to the core (metabolic lability, hERG, poor solubility), improving ligand efficiency, and selectivity. Computational approaches: shape and electrostatic similarity (ROCS, with Tanimoto-combo scores), pharmacophore fingerprints, fragment replacement in a bound structure (BROOD, SPARK), and generative models conditioned on a shape, pharmacophore or exit-vector constraint (Ch. 177). Overlay-based shape matching is pre-generative and still competitive here, for the simple reason that the objective of a scaffold hop *is* 3D similarity under a fixed decoration, which is what the overlay scores directly.
 
-**Bioisosteric replacement** substitutes a functional group for one with similar properties. Classical (carboxylic acid → tetrazole, acylsulfonamide, oxadiazolone) and non-classical (phenyl → bicyclo[1.1.1]pentane, cubane, or a spiro-fused azetidine). The BCP-for-phenyl replacement is the most consequential recent addition: it reduces lipophilicity, improves solubility and metabolic stability, and removes the planar aromatic that often drives hERG and CYP inhibition, at the cost of difficult synthesis.
+**Bioisosteric replacement** substitutes a functional group for one with similar properties. Classical (carboxylic acid → tetrazole, acylsulfonamide, oxadiazolone; amide → oxadiazole, triazole) and non-classical (phenyl → bicyclo[1.1.1]pentane, cubane, or a spiro-fused azetidine). The BCP-for-phenyl replacement is the most consequential recent addition: it reduces lipophilicity, improves solubility and metabolic stability, and removes the planar aromatic that often drives hERG and CYP inhibition, at the cost of difficult synthesis.
 
-Data-driven bioisostere mining uses the MMP machinery above with property filters: find transformations whose median potency effect is near zero and whose median effect on the liability being fixed is favourable. This is a search over the MMP table rather than a model.
+Curated and data-mined replacement tables — BIOSTER, SwissBioisostere — formalize the practice. They are reliable and limited in exactly the same way: they contain what has been tried, so a table lookup will never propose the replacement that has not been made. Data-driven bioisostere mining extends them using the MMP machinery above with property filters: find transformations whose median potency effect is near zero and whose median effect on the liability being fixed is favourable. This is a search over the MMP table rather than a model, and it inherits the MMP table's context-dependence — a replacement that is neutral on potency across 200 pairs can still cost a log unit in this series.
 
 ## 4. Property-based design
 
@@ -112,6 +112,8 @@ The lipophilicity-related metrics that constrain the series:
 $$\mathrm{LE} = \frac{1.37 \cdot \mathrm{pIC}_{50}}{N_{\text{heavy}}}, \qquad
 \mathrm{LLE} = \mathrm{pIC}_{50} - \mathrm{cLogP}, \qquad
 \mathrm{LELP} = \frac{\mathrm{cLogP}}{\mathrm{LE}}$$
+
+LE is a per-heavy-atom binding free energy — $-\Delta G / N_{\text{heavy}}$ in kcal mol⁻¹, with the 1.37 factor converting $\mathrm{pIC}_{50}$ — so its denominator biases it against large ligands even where the target requires the size, and LE above ~0.3 is the conventional target for a lead. Both LE and LLE inherit cLogP's unreliability.
 
 LLE (ligand-lipophilicity efficiency, also LipE) is the one to track across a campaign. Potency bought by adding lipophilicity does not improve LLE and typically degrades solubility, metabolic stability, promiscuity and hERG simultaneously. Approved oral drugs cluster at LLE ≥ 5; a series whose potency gains come entirely from cLogP has a flat LLE trajectory and is not improving.
 

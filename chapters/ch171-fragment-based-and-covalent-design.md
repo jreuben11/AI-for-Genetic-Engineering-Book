@@ -6,7 +6,7 @@ Two strategies that start from weak binding and engineer it into potency by diff
 
 ### The thermodynamic argument
 
-A fragment of 12–18 heavy atoms binds weakly — $K_d$ from 10 μM to 10 mM, i.e. $\Delta G$ from −7 to −3 kcal mol⁻¹ — but binds *efficiently*. Ligand efficiency (Ch. 156),
+A fragment of 12–18 heavy atoms binds weakly — $K_d$ from 10 μM to 10 mM, i.e. $\Delta G$ from −7 to −3 kcal mol⁻¹ — but binds *efficiently*. Ligand efficiency (Ch. 379),
 
 $$\mathrm{LE} = \frac{1.37 \times \mathrm{p}K_d}{N_{\text{heavy}}},$$
 

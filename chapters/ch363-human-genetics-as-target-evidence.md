@@ -22,35 +22,9 @@ Rare-variant evidence is more interpretable than GWAS because the variant class 
 
 ### Mendelian randomization
 
-MR uses genetic variants as instruments for an exposure, exploiting random allele assortment at meiosis to approximate randomization. The Wald ratio estimator for a single instrument is
+MR uses genetic variants as instruments for an exposure, exploiting random allele assortment at meiosis to approximate randomization. The Wald ratio estimator, the three instrument conditions, the pleiotropy-robust variants and the diagnostics that bound them are developed in Ch. 478.
 
-$$\hat{\beta}_{\text{MR}} = \frac{\hat{\beta}_{g \to \text{outcome}}}{\hat{\beta}_{g \to \text{exposure}}}$$
-
-with inverse-variance weighting across instruments. Validity requires three assumptions: relevance (the instrument predicts exposure), independence (no confounding of instrument and outcome), and the exclusion restriction (the instrument affects the outcome only through the exposure). The third is untestable and is where MR fails.
-
-*Cis*-MR — instruments restricted to variants in or near the gene encoding the drug target, with the exposure being the target's expression or circulating protein level — is the design relevant to target validation, because it restricts the pathway through which the instrument can act and so makes the exclusion restriction more defensible. Pleiotropy-robust estimators (MR-Egger, weighted median, MR-PRESSO) partly diagnose violations but each imposes its own assumptions; MR-Egger in particular has very low power with few instruments.
-
-```python
-import numpy as np
-import statsmodels.api as sm
-
-def ivw(beta_exp, se_exp, beta_out, se_out):
-    """Inverse-variance-weighted MR with first-order SEs, plus Cochran's Q."""
-    w = 1.0 / (se_out**2 / beta_exp**2)          # first-order delta-method weights
-    ratios = beta_out / beta_exp
-    beta = np.sum(w * ratios) / np.sum(w)
-    se = np.sqrt(1.0 / np.sum(w))
-    Q = np.sum(w * (ratios - beta) ** 2)          # heterogeneity -> pleiotropy signal
-    return beta, se, Q, len(beta_exp) - 1
-
-def egger(beta_exp, se_exp, beta_out, se_out):
-    """MR-Egger: nonzero intercept indicates directional pleiotropy."""
-    X = sm.add_constant(beta_exp)
-    fit = sm.WLS(beta_out, X, weights=1.0 / se_out**2).fit()
-    return fit.params[1], fit.bse[1], fit.params[0], fit.pvalues[0]
-```
-
-A large Cochran's $Q$ relative to its degrees of freedom, or an Egger intercept significantly different from zero, means the instruments disagree about the causal effect — the usual cause being that some of them act through a second pathway. In *cis*-MR with correlated instruments the standard errors must additionally account for LD, via the generalized IVW estimator with the LD matrix in the weighting.
+The design relevant to target validation is ***cis*-MR**: instruments restricted to variants in or near the gene encoding the target, with the exposure being the target's expression or circulating protein level. Restricting the instruments to the locus restricts the pathways through which they can act, which is the only structural defence available for the exclusion restriction, and it has a direct pharmacological reading — the estimate is the outcome effect per unit change in the target's own level, which is what a drug modulates. The cost is few instruments, often correlated, so the robust estimators that need many instruments are unavailable precisely where the design is strongest, and colocalization carries the burden those estimators would otherwise carry.
 
 ### Allelic series
 

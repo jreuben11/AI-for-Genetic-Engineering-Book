@@ -7,9 +7,9 @@ A nucleic acid is large, polyanionic, and degraded in serum; it does not cross a
 Four components, in a typical molar ratio near 50 : 38.5 : 10 : 1.5:
 
 - **Ionizable lipid** — the active component. Neutral at physiological pH, protonated at endosomal pH.
-- **Cholesterol** — fills packing defects, sets membrane rigidity and fusogenicity.
-- **Helper phospholipid** — DSPC (cylindrical, stabilizing) or DOPE (cone-shaped, fusogenic).
-- **PEG-lipid** — controls particle size during assembly and circulation time; its alkyl chain length sets how fast it desorbs.
+- **Cholesterol** — fills packing defects, sets membrane rigidity and fusogenicity. Analogues with modified sterol rings alter endosomal trafficking and have produced measurable delivery gains, so the "structural" components are not inert.
+- **Helper phospholipid** — DSPC (cylindrical, stabilizing) or DOPE (cone-shaped, fusogenic). Which one wins depends on the ionizable lipid's own molecular geometry, since the two together set the phase behaviour; this is one of the couplings that makes composition non-additive.
+- **PEG-lipid** — controls particle size during assembly and circulation time; its alkyl chain length sets how fast it desorbs. Its molar fraction has an effect on size and biodistribution out of all proportion to its share of the formulation.
 
 The clinical ionizable lipids are DLin-MC3-DMA (patisiran), ALC-0315 (Comirnaty), and SM-102 (Spikevax). The structural logic they share:
 
@@ -19,7 +19,7 @@ The clinical ionizable lipids are DLin-MC3-DMA (patisiran), ALC-0315 (Comirnaty)
 
 **Endosomal escape is the bottleneck**, and the measured efficiency is startling: only a few percent of internalized cargo reaches the cytosol, the remainder being recycled or degraded (Gilleron et al. 2013, *Nat. Biotechnol.*; Sahay et al. 2013, *Nat. Biotechnol.*). Almost all potency gains in the field come from improving this number, not from improving uptake.
 
-**Tropism is largely passive.** After systemic administration, apolipoprotein E adsorbs to the particle and routes it to hepatocytes via the LDL receptor, which is why the liver is the default destination. Redirecting it is a formulation change: SORT lipids (Cheng et al. 2020, *Nat. Nanotechnol.*) add a fifth, permanently charged component — a cationic lipid shifts delivery to lung, an anionic phospholipid to spleen — and the mechanism is a change in the adsorbed protein corona rather than a targeting ligand. Interpretable models trained on extrahepatic targeting datasets (arXiv:2609.17721) are beginning to extract which structural and formulation variables drive this, which is the useful form of the question since the design levers are compositional.
+**Tropism is largely passive.** After systemic administration, apolipoprotein E adsorbs to the particle and routes it to hepatocytes via the LDL receptor, which is why the liver is the default destination. Redirecting it is a formulation change: SORT lipids (Cheng et al. 2020, *Nat. Nanotechnol.*) add a fifth, permanently charged component — a cationic lipid shifts delivery to lung, an anionic phospholipid to spleen — and the mechanism is a change in the adsorbed protein corona rather than a targeting ligand. Which corona proteins and which receptors is not established, which is why the liver is easy and every other organ is still approached empirically. Interpretable models trained on extrahepatic targeting datasets (arXiv:2609.17721) are beginning to extract which structural and formulation variables drive this, which is the useful form of the question since the design levers are compositional.
 
 ## 2. Combinatorial libraries
 

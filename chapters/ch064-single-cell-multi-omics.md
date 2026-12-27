@@ -118,7 +118,7 @@ $$Y^{gm} = Z^{g} (W^{m})^{\top} + \varepsilon^{gm}$$
 
 with $Z^g \in \mathbb{R}^{N_g \times K}$ the factor values for the cells in group $g$ and $W^m \in \mathbb{R}^{D_m \times K}$ the feature weights for view $m$, shared across groups. Two levels of sparsity act on these. An automatic relevance determination prior models differential factor activity across views and groups, so a factor can be active in one modality and inactive in another, and inactive factors are pruned; this is the extension over MOFA v1, where ARD applied to weights only. A spike-and-slab prior pushes individual weights and factor values toward zero, so each factor involves a small set of features.
 
-The output that makes the model useful is the variance decomposition $R^2_{gmk}$, the fraction of variance in view $m$ and group $g$ explained by factor $k$. A factor loading on one modality only is modality-specific variation; a factor loading on several is shared, and is the structure that justifies calling the result integration.
+The output that makes the model useful is the variance decomposition $R^2_{gmk}$, the fraction of variance in view $m$ and group $g$ explained by factor $k$. A factor loading on one modality only is modality-specific variation; a factor loading on several is shared, and is the structure that justifies calling the result integration. A factor explaining under about one per cent of variance in every view is noise; ARD usually prunes these, and a factor that survives at low variance is checked against technical covariates — batch, sequencing depth, sample age — before it is interpreted biologically.
 
 Gaussian, Poisson and Bernoulli likelihoods are supported, but non-Gaussian ones use local variational bounds that slow training substantially, and the authors recommend transforming to approximate Gaussianity instead. Inference is mean-field variational Bayes with a GPU stochastic variant using step size $\rho(t) = \tau/(1+\kappa t)^{3/4}$, reported as up to roughly 20-fold faster than standard VI, and efficient only when cells greatly outnumber features.
 
@@ -137,6 +137,12 @@ ent.set_model_options(factors=20, spikeslab_weights=True, ard_weights=True,
 ent.set_train_options(iter=1000, convergence_mode="slow", gpu_mode=True, seed=1)
 ent.build(); ent.run()
 ent.save("mofa_model.hdf5")
+
+# Read the variance decomposition before anything else: factor x view x group.
+import mofax
+
+m = mofax.mofa_model("mofa_model.hdf5")
+print(m.get_r2().pivot_table(index="Factor", columns="View", values="R2").round(2))
 ```
 
 ### totalVI

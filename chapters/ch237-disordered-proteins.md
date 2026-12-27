@@ -12,23 +12,15 @@ The exponent $\nu$ reports the solvent quality: $\nu \approx 0.59$ in good solve
 
 The physical content is that charge patterning, not just composition, sets dimensions. Two sequences with identical amino-acid composition but with charges segregated into blocks rather than mixed differ substantially in $R_g$, because segregated charges attract across the chain.
 
-## The SAXS-FRET controversy
+## What SAXS and FRET each measure
 
-Two measurements of the same quantity disagreed for a decade, and the resolution is the most instructive case in this chapter about forward models.
-
-FRET generally showed denaturant-induced expansion of unfolded and disordered chains; most SAXS studies found no statistically significant change in $R_g$. One influential SAXS analysis reported a scaling exponent $\nu \approx 1/2$ in water rising to about 3/5 in denaturant, with measured $\nu$ in water and low denaturant of 0.48-0.54 and $R_g$ increasing 10-20% depending on sequence, and argued that hydrophobic fluorophores compact the chain (Riback et al., *Science* 2017, 358:238-241).
-
-The rebuttal made three points (Best, Zheng, Borgia, Schuler et al., *Science* 2018, 361:eaar7101). Those $\nu$ values fall within the range already obtained by ensemble refinement of prior FRET data. Earlier SAXS underestimated expansion because the unfolded state of a foldable sequence is only accessible above a denaturant threshold, and Guinier $R_g$ extraction for disordered chains is difficult. And **polymer models overstate $\Delta R_g$ relative to what FRET measures, because $R_g$ changes less than the end-to-end distance that FRET actually reports** — so comparing the two requires a model converting between them, and the conversion is where the discrepancy lived. Only extremely hydrophobic dyes cause additional compaction; commonly used hydrophilic dyes agree with SAXS.
-
-The stated consensus: after ensemble refinement, SAXS and FRET on the same proteins give consistent distributions within statistical error.
-
-The general lesson is the one Ch. 246 formalizes. This was a disagreement about forward models and observable-to-ensemble inversion, not about raw data. Both experiments were correct about what they measured; the dispute was over what each measurement implies about the ensemble, and resolving it required making the inversion explicit. A continuum-scattering-model analysis makes the remaining modelling error quantitative and notes that force fields tuned to describe folded proteins predict overly compact structures for disordered proteins (arXiv:2404.07289).
+SAXS reports $R_g$ and FRET reports an end-to-end distance, and the two disagreed for a decade over whether denaturant expands an unfolded chain. The resolution is that $R_g$ changes less than the end-to-end distance does, so converting between them is a modelling step, and after ensemble refinement the two techniques give consistent distributions within statistical error (Riback et al., *Science* 2017, 358:238-241; Best, Zheng, Borgia, Schuler et al., *Science* 2018, 361:eaar7101; the dispute and its resolution, Ch. 246). The practical consequence for any IDP ensemble is that the $R_g$-to-$R_{ee}$ ratio is not a constant to be assumed but a property of the ensemble, and reporting a chain's dimensions by one observable alone fixes the other only through whichever polymer model was used.
 
 ## Simulation
 
 ### All-atom
 
-Standard protein force fields produce IDP ensembles that are too compact, because they were parameterized on folded proteins where the relevant balance is protein-protein rather than protein-water. Two fixes are in use: a99SB-disp, paired with its own TIP4P-D-like water, and CHARMM36m with increased protein-water Lennard-Jones $\epsilon$ — the "water scaling" correction.
+Standard protein force fields produce IDP ensembles that are too compact, because they were parameterized on folded proteins where the relevant balance is protein-protein rather than protein-water; a continuum-scattering-model analysis of SAXS data notes the same compaction and makes the remaining modelling error quantitative (arXiv:2404.07289). Two fixes are in use: a99SB-disp, paired with its own TIP4P-D-like water, and CHARMM36m with increased protein-water Lennard-Jones $\epsilon$ — the "water scaling" correction.
 
 Both were parameterized partly on IDP radii of gyration, and both carry a documented cost elsewhere: OPC and TIP4P-D water models **destabilize structured RNAs** (bioRxiv 2025.09.18.677163; Ch. 232). The water modification that expands disordered proteins also loosens RNA tertiary structure, and no current water model serves both. A simulation of a protein-RNA complex with a disordered region therefore has no correct water model available, which should be stated when one is chosen.
 

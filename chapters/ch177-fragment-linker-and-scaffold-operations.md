@@ -73,14 +73,12 @@ For PROTACs the problem is harder still, because the linker must stabilize a ter
 
 ## 4. Scaffold hopping
 
-Replace the core while preserving the decoration and the pharmacophore. The objectives are usually IP position, a physicochemical fix (reduce planarity, reduce logP, remove a metabolic liability), or selectivity.
+Replace the core while preserving the decoration and the pharmacophore. Why a programme does this, the overlay and bioisostere-table methods that predate generative models, and the replacement tables themselves are in Ch. 379; what follows is the operation expressed as conditional generation.
 
-Approaches:
+Two formulations, differing in what is held fixed:
 
-- **Shape and pharmacophore matching.** Overlay candidate cores onto the original by 3D shape and pharmacophoric colour (ROCS-class), rank by overlap. Pre-generative and still competitive, because the objective *is* 3D similarity.
-- **Bioisosteric replacement tables.** Curated and data-mined replacements (matched molecular pairs over large corpora, Ch. 157) for specific motifs: carboxylate → tetrazole, acylsulfonamide, oxadiazolone; phenyl → bicyclo[1.1.1]pentane, cubane, spirocycle; amide → oxadiazole, triazole. Databases (BIOSTER, SwissBioisostere) formalize this. Reliable and limited to what has been tried.
-- **Constrained generation.** Fix the R-groups and their exit vectors, generate the core, which is the inverse of scaffold decoration and uses the same inpainting machinery.
-- **Pharmacophore-conditioned generation.** Specify the pharmacophore features and their 3D positions, generate anything that presents them. The most general formulation and the one most prone to producing unsynthesizable answers.
+- **Constrained generation.** Fix the R-groups and their exit vectors, generate the core. This is the inverse of scaffold decoration and uses the same inpainting machinery, with the same defect: the core must form bonds to fixed atoms at fixed positions, so naive inpainting produces cores that reach the exit vectors with strained geometry or do not reach them at all. Exit-vector positions and directions, not just the R-group identities, have to be part of the conditioning.
+- **Pharmacophore-conditioned generation.** Specify the pharmacophore features and their 3D positions, generate anything that presents them. The most general formulation and the one most prone to producing unsynthesizable answers, because nothing in the constraint rewards a makeable ring system over an exotic one.
 
 ```python
 from rdkit import Chem

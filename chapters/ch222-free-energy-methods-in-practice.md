@@ -2,17 +2,9 @@
 
 Alchemical free-energy calculation is the most accurate structure-based affinity method in routine use, and its reported accuracy is quoted far more often than the conditions under which it was obtained. This chapter establishes what the numbers mean, what breaks them, and what a blind challenge shows when the same methods meet a problem nobody has tuned on.
 
-## The construction
-
-Relative binding free energy (RBFE) computes $\Delta\Delta G$ between two ligands by transforming one into the other in both the bound and the solvated state, closing a thermodynamic cycle:
-
-$$\Delta\Delta G_{\text{bind}} = \Delta G_{\text{bind}}(L_2) - \Delta G_{\text{bind}}(L_1) = \Delta G_{\text{complex}}(L_1 \to L_2) - \Delta G_{\text{solvent}}(L_1 \to L_2)$$
-
-The alchemical transformation proceeds through unphysical intermediates parameterized by $\lambda \in [0,1]$, with soft-core potentials to avoid singularities as atoms appear and disappear. Free-energy differences between adjacent $\lambda$ windows come from BAR or MBAR (Ch. 212).
-
-Absolute binding free energy (ABFE) decouples the ligand from the site entirely, with restraints to keep it in place and an analytic correction for their removal plus the standard-state term. It needs no reference compound and no atom mapping, and it is harder: the perturbation is larger, the restraint treatment introduces its own error, and the protein must reorganize to the apo state within the simulation.
-
 ## What the accuracy figures mean
+
+Relative binding free energy (RBFE) mutates one ligand into another in both the bound and the solvated state and takes the difference around a closed thermodynamic cycle; absolute binding free energy (ABFE) decouples the ligand from the site entirely, under restraints. Both proceed through unphysical intermediates in a coupling parameter $\lambda$, with soft-core potentials at the endpoints and BAR or MBAR between adjacent windows (the cycles, the estimators and the endpoint problem, Ch. 168).
 
 The familiar "about 1 kcal/mol" originates in Wang et al., *JACS* 2015, 137:2695-2703, which states that the RMSE of FEP/REST is about 1.1 kcal/mol, with per-system Table 2 values spanning 0.93-1.41 kcal/mol over 8 datasets and 199 ligands. The introduction claims over 200 ligands and 10 targets; cite the table.
 

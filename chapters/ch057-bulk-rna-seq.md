@@ -199,19 +199,62 @@ Normalization answers two distinct questions and conflating them is the most com
 
 $$\mathrm{TPM}_t = 10^6 \cdot \frac{\alpha_t / \tilde{\ell}_t}{\sum_s \alpha_s / \tilde{\ell}_s}.$$
 
-The sum is $10^6$ by construction, making TPM a composition: if one transcript doubles, every other transcript's TPM falls even with its molar amount unchanged. FPKM, $10^9 \alpha_t / (\tilde{\ell}_t N)$, divides by the raw library size instead of the length-corrected total, so FPKM does not sum to a constant and the same FPKM value in two samples does not denote the same molar fraction (Wagner et al., *Theory Biosci.* 2012). Neither is a count, and neither should enter a count-based model.
+The sum is $10^6$ by construction, making TPM a composition: if one transcript doubles, every other transcript's TPM falls even with its molar amount unchanged. A tissue dominated by one transcript — haemoglobin in blood, albumin in liver, a viral transcript in an infected sample — depresses every other feature's TPM by the fraction the dominant one occupies, which is a property of the measurement and not of the sample's biology. FPKM, $10^9 \alpha_t / (\tilde{\ell}_t N)$, divides by the raw library size instead of the length-corrected total, so FPKM does not sum to a constant and the same FPKM value in two samples does not denote the same molar fraction (Wagner et al., *Theory Biosci.* 2012). CPM, $10^6 \alpha_t / N$, omits the length division entirely, so it is comparable across samples for one feature but not across features of different length. None of the three is a count, and none should enter a count-based model.
 
 **Across samples, per feature.** A size factor $s_j$ absorbs library depth and composition so that $\log \mathbb{E}[K_{gj}] = \log s_j + x_j^\top \beta_g$. Two estimators dominate.
 
-TMM (Robinson and Oshlack, *Genome Biol.* 2010) picks a reference sample $r$ and computes, for each gene, the log ratio $M_g = \log_2 \frac{Y_{gj}/N_j}{Y_{gr}/N_r}$ and the mean abundance $A_g = \tfrac{1}{2}\log_2 \frac{Y_{gj} Y_{gr}}{N_j N_r}$. It trims the upper and lower 30% by $M$ and 5% by $A$, then takes a weighted mean of the surviving $M_g$ with weights equal to inverse delta-method variances,
+TMM (Robinson and Oshlack, *Genome Biol.* 2010) picks a reference sample $r$ — in edgeR, the sample whose upper quartile of depth-scaled counts is closest to the mean upper quartile — and computes, for each gene, the log ratio $M_g = \log_2 \frac{Y_{gj}/N_j}{Y_{gr}/N_r}$ and the mean abundance $A_g = \tfrac{1}{2}\log_2 \frac{Y_{gj} Y_{gr}}{N_j N_r}$. It trims the upper and lower 30% by $M$ and 5% by $A$, then takes a weighted mean of the surviving $M_g$ with weights equal to inverse delta-method variances. Writing the approximate asymptotic variance of $M_g$ as
 
-$$w_g = \frac{N_j - Y_{gj}}{N_j Y_{gj}} + \frac{N_r - Y_{gr}}{N_r Y_{gr}}, \qquad \log_2 \mathrm{TMM}_j = \frac{\sum_g w_g M_g}{\sum_g w_g}.$$
+$$v_g = \frac{N_j - Y_{gj}}{N_j Y_{gj}} + \frac{N_r - Y_{gr}}{N_r Y_{gr}}, \qquad \log_2 \mathrm{TMM}_j = \frac{\sum_g M_g / v_g}{\sum_g 1 / v_g},$$
+
+and the resulting factors are rescaled to multiply to one across samples, so that no sample's depth is privileged by the choice of reference.
 
 Median-of-ratios (Anders and Huber, *Genome Biol.* 2010) takes
 
 $$s_j = \mathrm{median}_g \frac{K_{gj}}{\left(\prod_{v=1}^{m} K_{gv}\right)^{1/m}},$$
 
 the median ratio of each gene's count to its geometric mean across samples. Genes with a zero in any sample have a geometric mean of zero and drop out, which removes most of the transcriptome in a sparse dataset; DESeq2's `type="poscounts"` substitutes a geometric mean over non-zero entries to recover them.
+
+```python
+import numpy as np
+
+def median_of_ratios(counts: np.ndarray) -> np.ndarray:
+    """DESeq2 size factors. counts: (genes, samples).
+    Geometric-mean reference; genes with any zero are excluded."""
+    with np.errstate(divide="ignore"):
+        log_counts = np.log(counts)
+    ref = log_counts.mean(axis=1)                       # log geometric mean
+    usable = np.isfinite(ref)
+    ratios = log_counts[usable] - ref[usable, None]
+    return np.exp(np.median(ratios, axis=0))
+
+def tmm(counts: np.ndarray, ref_col: int | None = None,
+        logratio_trim: float = 0.3, sum_trim: float = 0.05) -> np.ndarray:
+    """edgeR trimmed mean of M-values. Factors are centred to a geometric
+    mean of one, so they scale library sizes rather than replace them."""
+    lib = counts.sum(axis=0)
+    if ref_col is None:
+        p75 = np.percentile(counts / lib, 75, axis=0)
+        ref_col = int(np.argmin(np.abs(p75 - p75.mean())))
+    f = np.ones(counts.shape[1])
+    ref = counts[:, ref_col] / lib[ref_col]
+    for j in range(counts.shape[1]):
+        obs = counts[:, j] / lib[j]
+        keep = (counts[:, j] > 0) & (counts[:, ref_col] > 0)
+        M = np.log2(obs[keep] / ref[keep])               # log fold change
+        A = 0.5 * np.log2(obs[keep] * ref[keep])         # average abundance
+        v = ((lib[j] - counts[keep, j]) / (lib[j] * counts[keep, j])
+             + (lib[ref_col] - counts[keep, ref_col])
+             / (lib[ref_col] * counts[keep, ref_col]))   # delta-method variance
+        lo, hi = np.quantile(M, [logratio_trim, 1 - logratio_trim])
+        slo, shi = np.quantile(A, [sum_trim, 1 - sum_trim])
+        sel = (M >= lo) & (M <= hi) & (A >= slo) & (A <= shi)
+        if sel.sum():
+            f[j] = 2 ** (np.sum(M[sel] / v[sel]) / np.sum(1 / v[sel]))
+    return f / np.exp(np.mean(np.log(f)))
+```
+
+The two outputs are not interchangeable. `tmm` returns a factor *on* the library size, so the model offset is $\log(f_j N_j)$; `median_of_ratios` returns a size factor that already absorbs depth, and the offset is $\log(s_j)$. Passing one where the other is expected rescales every sample by its depth twice or not at all, and the model still fits, so the mistake surfaces as unexplained fold changes rather than as an error.
 
 Both estimators assume that most genes are not differentially expressed and that the non-DE majority is captured by the trimmed or median-selected set. The assumption fails in exactly the situations where normalization matters most: a global transcriptional amplification (MYC-driven, or any change in RNA content per cell), a sample dominated by one lineage, or a comparison across tissues where more than half the transcriptome differs. Nothing in the count data distinguishes "all genes doubled" from "the library was sequenced twice as deeply", so detecting global shifts requires spike-ins (ERCC, SIRVs) or a per-cell RNA-content measurement, and no software-only normalization can supply it.
 

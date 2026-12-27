@@ -116,73 +116,7 @@ Time-dependent inhibition deserves separate attention because its magnitude is s
 
 ## 3. PBPK
 
-A physiologically based pharmacokinetic model represents the body as compartments corresponding to real organs, connected by blood flow, each with its own volume, composition and clearance processes. For a perfusion-limited tissue $i$:
-
-$$V_i \frac{\mathrm{d}C_i}{\mathrm{d}t} = Q_i\left(C_{art} - \frac{C_i}{K_{p,i}/R_{bp}}\right) - \mathrm{CL}_{int,i} \cdot f_{u} \cdot \frac{C_i}{K_{p,i}}$$
-
-The appeal over compartmental PK is that the parameters are physiological and therefore transferable: changing from an adult to a child, or from a healthy subject to a cirrhotic patient, means changing organ volumes, blood flows and enzyme abundances, all of which are tabulated, rather than refitting the model.
-
-```python
-import numpy as np
-from scipy.integrate import solve_ivp
-
-# Simplified adult male: volumes (L) and flows (L/h)
-TISSUES = {
-    "lung":    {"V": 0.5,  "Q": 312.0},
-    "liver":   {"V": 1.8,  "Q": 90.0},    # total hepatic (portal + arterial)
-    "kidney":  {"V": 0.31, "Q": 66.0},
-    "gut":     {"V": 1.2,  "Q": 60.0},
-    "muscle":  {"V": 29.0, "Q": 45.0},
-    "adipose": {"V": 14.5, "Q": 15.0},
-    "brain":   {"V": 1.45, "Q": 42.0},
-    "rest":    {"V": 10.0, "Q": 54.0},
-}
-V_ART, V_VEN, CO = 1.7, 3.4, 312.0
-
-def pbpk_iv(dose_mg, mw, kp, fu_plasma, clint_liver_L_per_h,
-            cl_renal_L_per_h=0.0, bp_ratio=1.0, t_end_h=24.0):
-    """Perfusion-limited whole-body PBPK, IV bolus.
-    kp: tissue:plasma partition coefficients, one per tissue in TISSUES."""
-    names = list(TISSUES)
-    idx = {n: i for i, n in enumerate(names)}
-    n_t = len(names)
-    dose_umol = dose_mg * 1e3 / mw
-
-    def rhs(t, y):
-        C = y[:n_t]
-        C_art, C_ven = y[n_t], y[n_t + 1]
-        dC = np.zeros(n_t)
-        venous_return = 0.0
-        for name in names:
-            i = idx[name]
-            Q, V = TISSUES[name]["Q"], TISSUES[name]["V"]
-            c_out = C[i] / (kp[name] / bp_ratio)
-            inflow = C_art if name != "liver" else (
-                # liver receives arterial blood plus gut venous outflow
-                (TISSUES["gut"]["Q"] * C[idx["gut"]] / (kp["gut"] / bp_ratio)
-                 + (Q - TISSUES["gut"]["Q"]) * C_art) / Q)
-            elim = 0.0
-            if name == "liver":
-                elim = clint_liver_L_per_h * fu_plasma * C[i] / kp[name]
-            if name == "kidney":
-                elim = cl_renal_L_per_h * fu_plasma * C[i] / kp[name]
-            dC[i] = (Q * (inflow - c_out) - elim) / V
-            if name != "gut":                       # gut drains to liver
-                venous_return += Q * c_out
-        dC_art = CO * (C[idx["lung"]] / (kp["lung"] / bp_ratio) - C_art) / V_ART
-        dC_ven = (venous_return - CO * C_ven) / V_VEN
-        return np.r_[dC, dC_art, dC_ven]
-
-    y0 = np.zeros(n_t + 2)
-    y0[n_t + 1] = dose_umol / V_VEN                 # IV bolus into venous blood
-    sol = solve_ivp(rhs, (0, t_end_h), y0, rtol=1e-8, atol=1e-12,
-                    t_eval=np.linspace(0, t_end_h, 400))
-    plasma = sol.y[n_t + 1] / bp_ratio
-    return {"t": sol.t, "plasma_uM": plasma,
-            "auc_uM_h": float(np.trapezoid(plasma, sol.t)),
-            "cmax_uM": float(plasma.max()),
-            "tissue_uM": {n: sol.y[idx[n]] for n in names}}
-```
+A physiologically based pharmacokinetic model represents the body as compartments corresponding to real organs, connected by blood flow, each with its own volume, composition and clearance processes. The perfusion-limited balance equation, the whole-body forward solve, and what predicted rather than measured drug parameters do to its output are (Ch. 291). What it buys a drug programme over compartmental PK is that extrapolation to a new population is a change of tabulated system parameters rather than a refit — which also bounds where it is credible.
 
 **Where PBPK is accepted regulatorily.** Enzyme-mediated DDI prediction is the established use: PBPK-predicted DDIs have supported label claims and, in multiple cases, replaced dedicated clinical DDI studies. Paediatric first-dose selection is the second accepted use. Both have in common that the mechanism is well characterized and the extrapolation is across parameters that are tabulated.
 

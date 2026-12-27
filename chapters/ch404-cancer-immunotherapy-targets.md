@@ -42,10 +42,12 @@ The consortium then derived an integrated model from the pooled data, identifyin
 | MHC binding affinity | < 34 nM | presentation |
 | Tumour abundance | > 33 TPM | presentation |
 | Binding stability | > 1.4 h | presentation |
-| Agretopicity (mutant/wild-type binding ratio) | low | recognition |
-| Foreignness (dissimilarity to self, similarity to pathogen epitopes) | high | recognition |
+| Agretopicity (mutant/wild-type affinity ratio) | < 0.1 | recognition |
+| Foreignness (dissimilarity to self, similarity to pathogen epitopes) | $> 10^{-16}$ | recognition |
 
-Peptide hydrophobicity and mutation position were **not** useful for optimal filtering, contrary to several prior reports. The integrated filter removed 98% of non-immunogenic peptides at precision above 0.70 while retaining about 45% of immunogenic ones, and the authors state that the features account for roughly 50% of immunogenic tumour epitopes.
+Peptide hydrophobicity and mutation position were **not** useful for optimal filtering, contrary to several prior reports. The gain from the two filter stages is reported as a precision–recall ladder: ranking by measured binding affinity alone held precision below 20%; ranking presented peptides first and then by affinity gave optimal precision near 50% at 55% recall; adding the recognition criterion — agretopicity below 0.1 **or** foreignness above $10^{-16}$, an odds ratio of 14.3 for immunogenicity — gave precision above 70% at 45% recall, filtering out 98% of non-immunogenic peptides. The authors state that the features account for roughly 50% of immunogenic tumour epitopes.
+
+Both recognition features carry structural limitations. Agretopicity requires a wild-type affinity prediction as well as a mutant one, so it inherits the predictor's error on both, and it is undefined for frameshift, fusion and splice-derived neoantigens that have no wild-type counterpart, the frameshift and indel classes flagged below as disproportionately immunogenic among them. Tumour abundance was the most common reason a genuinely immunogenic peptide was discarded, so the 33 TPM threshold trades recall for precision in both directions.
 
 Read that carefully. The improved filter is a genuine advance — a 98% reduction in false positives is what makes a 20-peptide vaccine feasible — and it still retains under half of the real epitopes and explains about half the immunogenicity. **Binding affinity thresholds in the field are commonly set at 500 nM; TESLA's data puts the useful threshold at 34 nM**, more than an order of magnitude tighter, which alone reframes how most published neoantigen lists should be read.
 
@@ -55,10 +57,11 @@ The three presentation parameters are measurable or predictable; the two recogni
 import numpy as np
 
 def agretopicity(mutant_affinity_nM, wildtype_affinity_nM):
-    """Differential agretopicity index: ratio of WT to mutant binding.
-    Low agretopicity (mutant binds much better than WT) means the epitope is
-    newly presented, so the repertoire was not tolerized against it."""
-    return float(wildtype_affinity_nM / max(mutant_affinity_nM, 1e-9))
+    """TESLA's agretopicity: mutant over wild-type binding affinity, in nM.
+    Below 0.1 the mutant binds more than ten-fold more tightly than the
+    wild-type peptide, so the epitope is newly presented and the repertoire
+    was not tolerized against it. Undefined without a wild-type peptide."""
+    return float(mutant_affinity_nM / max(wildtype_affinity_nM, 1e-9))
 
 def foreignness(peptide, pathogen_epitope_db, blosum, gap_open=11, gap_extend=1,
                 k=4.86876, a=26.0):
@@ -74,7 +77,7 @@ def foreignness(peptide, pathogen_epitope_db, blosum, gap_open=11, gap_extend=1,
     return float(1.0 - np.prod(1.0 - binding_probs))
 
 def tesla_filter(candidates, aff_cut=34.0, tpm_cut=33.0, stability_cut=1.4,
-                 agret_cut=10.0, foreign_cut=1e-16):
+                 agret_cut=0.1, foreign_cut=1e-16):
     """The TESLA-derived filter. Presentation criteria are conjunctive;
     recognition requires either low agretopicity or high foreignness."""
     kept = []
@@ -82,7 +85,7 @@ def tesla_filter(candidates, aff_cut=34.0, tpm_cut=33.0, stability_cut=1.4,
         presented = (c["affinity_nM"] < aff_cut
                      and c["tpm"] > tpm_cut
                      and c["stability_h"] > stability_cut)
-        recognized = (c["agretopicity"] > agret_cut
+        recognized = (c["agretopicity"] < agret_cut
                       or c["foreignness"] > foreign_cut)
         if presented and recognized:
             kept.append(c)

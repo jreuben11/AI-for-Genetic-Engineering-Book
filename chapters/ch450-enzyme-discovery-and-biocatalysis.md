@@ -6,39 +6,11 @@ A pathway is a sequence of chemical transformations; an enzyme is required for e
 
 Given a target molecule and a host's native metabolites, find a sequence of enzymatic reactions connecting them. The structure is identical to retrosynthesis in Track C, with the reaction vocabulary replaced by enzymatic reaction rules.
 
-**Reaction rules** are generalized transformations extracted from known enzymatic reactions — a SMARTS-level pattern describing a bond change, abstracted from the specific substrates. Rule sets differ in generality: tight rules reproduce known reactions and propose few novel ones; loose rules propose many, most of which no enzyme performs. RetroRules, and the rule sets behind RetroPath2.0 and novoStoic, span this range, and the generality parameter is the main thing to tune.
+**Reaction rules** are generalized transformations extracted from known enzymatic reactions, and their generality is the parameter that decides whether the search proposes few known reactions or many that no enzyme performs. The rule systems and their construction are Ch. 202; what matters for a production host is that a loose rule set shifts the burden onto the enzyme-matching step below, because most of what it proposes has no catalyst.
 
 **Search.** Apply rules in reverse from the target, expanding a retrosynthetic tree until reaching host metabolites. The branching factor is large, so the search needs a heuristic: enzyme availability, thermodynamic feasibility, pathway length, and the number of non-native steps.
 
-**Thermodynamics as a filter.** A proposed pathway must be thermodynamically feasible under physiological concentrations. eQuilibrator supplies group-contribution-based ΔG°′ estimates and the max-min driving force (MDF) analysis computes, over feasible metabolite concentrations, the maximum of the minimum driving force across a pathway's steps — a single number that identifies the thermodynamic bottleneck. Pathways with an MDF below a few kJ/mol per step are not operable regardless of enzyme quality, and filtering on MDF removes a large fraction of rule-generated proposals at negligible cost.
-
-```python
-import numpy as np
-from scipy.optimize import linprog
-
-def max_min_driving_force(dg0: np.ndarray, S: np.ndarray,
-                          lnc_lo: float = np.log(1e-6), lnc_hi: float = np.log(1e-2),
-                          RT: float = 2.479):
-    """MDF: maximise the smallest -dG across a pathway over feasible concentrations.
-
-    dg0: (n_reactions,) standard transformed Gibbs energies, kJ/mol
-    S:   (n_metabolites, n_reactions) pathway stoichiometry
-    Variables: [ln c (n_met), B]; maximise B s.t. -dG_i >= B for all i.
-      dG_i = dg0_i + RT * (S^T ln c)_i
-    """
-    n_met, n_rxn = S.shape
-    c = np.zeros(n_met + 1); c[-1] = -1.0                       # maximise B
-    # -dg0_i - RT*(S^T lnc)_i - B >= 0   ->   RT*(S^T lnc)_i + B <= -dg0_i
-    A = np.hstack([RT * S.T, np.ones((n_rxn, 1))])
-    b = -dg0
-    bounds = [(lnc_lo, lnc_hi)] * n_met + [(None, None)]
-    res = linprog(c, A_ub=A, b_ub=b, bounds=bounds, method="highs")
-    if not res.success:
-        return {"mdf_kJ_mol": None, "feasible": False}
-    return {"mdf_kJ_mol": float(-res.fun),
-            "feasible": bool(-res.fun > 0),
-            "ln_concentrations": res.x[:n_met]}
-```
+**Thermodynamics as a filter.** A proposed pathway must be thermodynamically feasible at physiological concentrations. Component-contribution $\Delta_r G'^\circ$ estimates and max-min driving force analysis, which returns the maximum achievable value of the smallest driving force across a pathway's steps and the reactions that sit at it, are Ch. 249. A route whose MDF is below a few kJ/mol per step is not operable however good the enzymes are, so the filter runs before enzyme matching and removes a large fraction of rule-generated proposals at negligible cost.
 
 ## Enzyme-reaction matching
 

@@ -4,7 +4,7 @@ Chapter 198 controlled gene expression with small molecules. This chapter covers
 
 ## 1. Chemogenetics
 
-A chemogenetic receptor is an engineered receptor activated by a synthetic ligand and insensitive to its native one, so expressing it in a defined cell population makes that population addressable by systemic drug administration.
+A chemogenetic receptor is an engineered receptor activated by a synthetic ligand and insensitive to its native one, so expressing it in a defined cell population makes that population addressable by systemic drug administration. The control is pharmacokinetic, so its onset and offset follow the ligand's distribution and clearance — minutes to hours for a G-protein-coupled receptor — which is the resolution given up in exchange for needing no implanted hardware and for addressing every expressing cell at once.
 
 **DREADDs** (designer receptors exclusively activated by designer drugs) are muscarinic acetylcholine receptors mutated to lose acetylcholine responsiveness while gaining responsiveness to clozapine-N-oxide:
 

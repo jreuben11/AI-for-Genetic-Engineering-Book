@@ -12,9 +12,7 @@ Design must supply all of these. Current methods supply the second reliably, the
 
 ## Theozymes
 
-A theozyme is a minimal quantum-chemical model of the catalytic arrangement: the transition-state structure plus the functional groups that stabilise it, optimised by quantum chemistry (DFT or higher, Ch. 192) to give the geometry those groups must occupy. It is the specification that a scaffolding method consumes.
-
-Two sources. **Extraction from a natural enzyme**: take a characterised active site from the PDB or M-CSA and keep the catalytic residues' functional-group atoms — the route used for RFdiffusion2's retroaldolase (from PDB 5AN7) and cysteine hydrolase (from 1PPN) designs (Ch. 138). **Construction by quantum chemistry**: compute the transition state for the desired reaction, place candidate catalytic groups, and optimise, which is the only route for a reaction no natural enzyme performs — used for RFdiffusion2's zinc hydrolases.
+A theozyme is a minimal quantum-chemical model of the catalytic arrangement — the transition-state structure plus the functional groups that stabilise it — reduced to a geometric specification with tolerances, and it is what a scaffolding method consumes (its construction, Ch. 201). Which provenance a campaign uses — extraction from a characterised natural site, or construction by quantum chemistry — follows from the reaction: RFdiffusion2's retroaldolase and cysteine hydrolase sites were extracted from natural enzymes (PDB 5AN7 and 1PPN, Ch. 138), while its zinc hydrolases required construction because no natural enzyme performs the reaction.
 
 The theozyme is the design's binding constraint, and the clearest evidence is the glutamate experiment: adding a glutamate general base to the zinc hydrolase theozyme raised functional designs from a handful to 11 of 96 and best $k_{\mathrm{cat}}/K_M$ to 53,000 M$^{-1}$s$^{-1}$, with no change to the generative model. The authors' own conclusion is that theozymes may omit interactions needed for high activity. Scaffolding a 3-atom specification perfectly produces a protein that holds 3 atoms; the remaining $10^2$-$10^5$-fold of rate enhancement lives in interactions nobody specified.
 
@@ -83,18 +81,6 @@ THEOZYME = {
     ],
     "ligand_burial": 0.8,                      # RASA control; trades access for geometry
 }
-
-def constraint_violations(coords, theozyme, name_to_idx):
-    """Check a predicted structure against the theozyme. Report per-constraint
-    deviation, not a single RMSD: one violated hydrogen bond kills catalysis while
-    leaving an aggregate RMSD acceptable."""
-    import numpy as np
-    out = []
-    for c in theozyme["constraints"]:
-        d = float(np.linalg.norm(coords[name_to_idx[c["a"]]] - coords[name_to_idx[c["b"]]]))
-        out.append({"pair": (c["a"], c["b"]), "target": c["dist"],
-                    "observed": round(d, 2), "ok": abs(d - c["dist"]) <= c["tol"]})
-    return out
 ```
 
-Reporting per-constraint satisfaction rather than an aggregate RMSD is the practical point. A design meeting a 1.5 Å mean catalytic RMSD can have one 2.5 Å error in the general-base geometry, which is the difference between a catalyst and a binder.
+The tolerances are the design's error budget, and a filter checks them individually rather than as a mean over the catalytic atoms (Ch. 201). `ligand_burial` is the one entry that is a design choice rather than a chemical constraint, and it is the place where the specification trades substrate access against the geometry a scaffold can hold.

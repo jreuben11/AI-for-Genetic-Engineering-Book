@@ -61,6 +61,10 @@ Given a posterior with mean μ(**x**) and standard deviation σ(**x**):
 
 **Knowledge gradient and entropy search.** Target the value of information about the optimum rather than the value at a point. Better in principle, substantially more expensive, and the advantage is hard to demonstrate at budgets of a hundred evaluations.
 
+**Greedy exploitation.** Maximize μ(**x**) and ignore σ(**x**) entirely. This is the baseline every acquisition function should be compared against, and it is harder to beat than the literature implies: with a surrogate that is decent in the region already sampled and a budget of tens of evaluations, exploration has too few rounds to pay for itself. The regime where an exploration term earns its cost is a budget long enough that the information bought in early rounds can be spent in later ones.
+
+The choice between these is secondary to what the campaign is for. Acquisition functions that target the optimum (EI, UCB, Thompson) and acquisition functions that target model accuracy (pure σ-maximization, committee disagreement, expected model change) select different points, and a campaign that wants the best design should not be running the latter (Ch. 455).
+
 ```python
 from botorch.acquisition import qExpectedImprovement, qUpperConfidenceBound
 from botorch.sampling.normal import SobolQMCNormalSampler
