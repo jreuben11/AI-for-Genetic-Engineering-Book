@@ -59,6 +59,14 @@ Evo 2 trained on 9.3T nucleotides across OpenGenome2 (Brixi et al., 2025, bioRxi
 
 Preprints carry the server and DOI suffix. Tools are named with their paper on first use in a chapter. No bibliography section and no footnotes.
 
+Identifiers must be well formed, because a reader follows them. An arXiv id is numeric (`arXiv:2403.03234`); a bioRxiv DOI is `10.64898/` plus a dated suffix. Literature search tools return their own internal handles, and some are not arXiv ids — alphaXiv hosts native preprints under slug identifiers such as `2612.genomic-benchmark-leak-detection`. Cite those as what they are, naming the author and the server, never prefixed with `arXiv:`:
+
+```markdown
+(Tomar, alphaXiv preprint `2612.genomic-benchmark-leak-detection`)
+```
+
+Before pushing, grep for identifiers that cannot resolve: `grep -noE "arXiv:[0-9]{4}\.[A-Za-z][A-Za-z0-9-]*" chapters/*.md` should return nothing.
+
 Datasets are pinned by accession (`GSE164736`, `PRJNA1092001`, `PDB 7XYZ`), releases by version (`gnomAD v4.1`, `GENCODE v47`, `T2T-CHM13v2.0`).
 
 ## Figures and numbers
