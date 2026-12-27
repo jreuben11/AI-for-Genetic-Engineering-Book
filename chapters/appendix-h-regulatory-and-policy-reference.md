@@ -1,5 +1,31 @@
 # Appendix H - Regulatory and Policy Reference
 
+- [Nucleic acid synthesis screening](#nucleic-acid-synthesis-screening)
+  - [United States](#united-states)
+  - [Industry and voluntary mechanisms](#industry-and-voluntary-mechanisms)
+  - [Elsewhere](#elsewhere)
+- [Dual-use research and pathogens with enhanced pandemic potential](#dual-use-research-and-pathogens-with-enhanced-pandemic-potential)
+  - [Current US policy](#current-us-policy)
+  - [The superseded scheme, and why its vocabulary persists](#the-superseded-scheme-and-why-its-vocabulary-persists)
+- [Genome editing and agricultural biotechnology, by jurisdiction](#genome-editing-and-agricultural-biotechnology-by-jurisdiction)
+  - [United States](#united-states-1)
+  - [European Union](#european-union)
+  - [United Kingdom](#united-kingdom)
+  - [Other jurisdictions](#other-jurisdictions)
+- [Heritable human genome editing](#heritable-human-genome-editing)
+- [Chemical controls](#chemical-controls)
+  - [Chemical Weapons Convention](#chemical-weapons-convention)
+  - [Australia Group](#australia-group)
+  - [US controlled substances and the analogue provision](#us-controlled-substances-and-the-analogue-provision)
+  - [EU dual-use export control](#eu-dual-use-export-control)
+- [ICH guidelines bounding computational evidence](#ich-guidelines-bounding-computational-evidence)
+  - [M7(R2) — where a prediction can close a question](#m7r2--where-a-prediction-can-close-a-question)
+  - [S7B and the E14/S7B Q&As — where in-silico evidence actually comes from](#s7b-and-the-e14s7b-qas--where-in-silico-evidence-actually-comes-from)
+  - [M12 — modelling in place of a clinical study](#m12--modelling-in-place-of-a-clinical-study)
+  - [E9(R1) — the estimand framework](#e9r1--the-estimand-framework)
+  - [AI and machine learning specifically](#ai-and-machine-learning-specifically)
+- [What to check before relying on this appendix](#what-to-check-before-relying-on-this-appendix)
+
 Every date below is the date of the version read, on 27 December 2026. All of these instruments are revisable, and four of the five regimes here were superseded between 2025 and 2026, so a statement about any of them should be checked against the issuing body's own page before it is relied on. Where a primary document could not be read and the facts come from the issuing body's summary page instead, the entry says so.
 
 ## Nucleic acid synthesis screening
