@@ -51,6 +51,8 @@ Nearly all structures are collected at 100 K, and cryocooling is not a neutral o
 - About **67%** stay in one rotamer well at all temperatures.
 - About **6%** keep multiple states only at or below 180 K.
 
+Those four classes are the paper's rounded figures and sum to 92%, so a residual of a few percent falls outside them.
+
 So cryocooling **remodels** the ensemble heterogeneously rather than collapsing it uniformly. A cryo structure is not a conservative low-information version of the room-temperature one; it is a differently biased sample. The damage-free XFEL data confirm that room-temperature alternate conformers are not radiation-damage artefacts, which was the obvious competing explanation.
 
 A frequently quoted figure attributes roughly 35% of side chains, or 18.9% hidden conformers, to an earlier room-temperature study (Fraser et al., *PNAS* 2011, 108:16247). Those numbers could not be verified for this chapter and should be checked against the paper; the Keedy multitemperature classification above carries the same argument and is verifiable.

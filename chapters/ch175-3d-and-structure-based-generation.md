@@ -152,7 +152,7 @@ The additional axes that recent work has opened:
 
 ## Where this belongs in practice
 
-A fair summary of the state as of late 2026: the geometry problem that PoseCheck exposed has been substantially addressed by the flow-matching generation with explicit geometric supervision — FLOWR.root's 0.97 PoseBusters validity and ~50 kcal mol⁻¹ strain energy against the first generation's 1240 kcal mol⁻¹ medians is a real two-orders-of-magnitude improvement, not a metric change. What has not been established is that pocket-conditioned de novo generation finds better molecules than screening a $10^{11}$-compound catalogue, because almost nobody has run the comparison prospectively (Ch. 181).
+A fair summary of the state as of late 2026: the geometry problem that PoseCheck exposed has been substantially addressed by the flow-matching generation with explicit geometric supervision — FLOWR.root's 0.97 PoseBusters validity and ~50 kcal mol⁻¹ strain energy against the first generation's 1240 kcal mol⁻¹ medians is a real twenty-five-fold improvement, not a metric change. What has not been established is that pocket-conditioned de novo generation finds better molecules than screening a $10^{11}$-compound catalogue, because almost nobody has run the comparison prospectively (Ch. 181).
 
 The uses that are defensible now:
 

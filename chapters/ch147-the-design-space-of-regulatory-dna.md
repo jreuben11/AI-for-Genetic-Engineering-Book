@@ -90,4 +90,4 @@ A regulatory design specification is a set of quantitative targets rather than a
 | Size | Base pairs, bounded by delivery vector capacity |
 | Orthogonality | Non-interaction with host regulation and with other parts |
 
-Size is a hard constraint that is easy to overlook. AAV has a ~4.7 kb packaging limit including ITRs, promoter, transgene and polyA, so a 1 kb enhancer is a tenth of the payload. Compactness is therefore a first-class design objective for gene therapy applications, and it is one of the arguments for synthetic elements over natural ones: a designed 200 bp element matching a 2 kb natural enhancer's specificity is worth the design effort on size grounds alone (Ch. 430).
+Size is a hard constraint that is easy to overlook. AAV has a ~4.7 kb packaging limit including ITRs, promoter, transgene and polyA, so a 1 kb enhancer is a fifth of the payload. Compactness is therefore a first-class design objective for gene therapy applications, and it is one of the arguments for synthetic elements over natural ones: a designed 200 bp element matching a 2 kb natural enhancer's specificity is worth the design effort on size grounds alone (Ch. 430).

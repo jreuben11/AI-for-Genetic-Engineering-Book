@@ -56,7 +56,7 @@ Targeted fine-tuning can teach ligand-induced conformational states (bioRxiv 10.
 
 **No pocket definition required.** Docking needs a binding site. Co-folding takes sequence and SMILES. This is a genuine operational advantage for targets with no structure and no obvious site, and a liability when the model places the ligand at a surface site that happens to resemble a training complex — the Mac1 and 3CLPro evaluations both report substantial fractions of ligands placed away from the native site (Ch. 167).
 
-**Cost.** Co-folding runs at roughly $10^1$–$10^2$ seconds per complex per GPU, against $10^{-2}$–$10^0$ CPU-seconds for docking. Three to five orders of magnitude slower, which excludes it from primary screening and admits it for hit-list rescoring at the $10^3$–$10^4$ scale (Ch. 169 discusses the hybrid designs, e.g. BoltzDock, that combine docking-generated poses with co-folding scoring).
+**Cost.** Co-folding runs at roughly $10^1$–$10^2$ seconds per complex per GPU, against $10^{-2}$–$10^0$ CPU-seconds for docking. One to four orders of magnitude slower depending where in each range the comparison falls, which excludes it from primary screening and admits it for hit-list rescoring at the $10^3$–$10^4$ scale (Ch. 169 discusses the hybrid designs, e.g. BoltzDock, that combine docking-generated poses with co-folding scoring).
 
 ## The generalization audit: Runs N' Poses
 

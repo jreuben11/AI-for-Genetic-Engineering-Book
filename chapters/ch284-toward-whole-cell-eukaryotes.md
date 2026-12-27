@@ -36,7 +36,7 @@ The parameter-to-constraint ratio therefore worsens, which is the condition Ch. 
 
 ## The compute gap
 
-Scaling the spatial models of Ch. 280 to a yeast cell illustrates the problem arithmetically. A 20 nm voxel on a *Prochlorococcus* cell of 0.7 µm diameter gives a 64³ lattice. A yeast cell of 4 µm diameter at the same resolution needs roughly 200³ voxels — a 30-fold increase in lattice sites — and a mammalian cell of 15 µm needs about 750³, a factor of 1,600. Particle counts scale with volume: a 1,000-fold larger cell holds proportionally more molecules.
+Scaling the spatial models of Ch. 280 to a yeast cell illustrates the problem arithmetically. A 20 nm voxel spans about 35³ lattice sites across a *Prochlorococcus* cell of 0.7 µm diameter. A yeast cell of 4 µm diameter at the same resolution needs roughly 200³ voxels — a 190-fold increase in lattice sites — and a mammalian cell of 15 µm needs about 750³, nearly 10,000-fold. Particle counts scale with volume: a 1,000-fold larger cell holds proportionally more molecules.
 
 Against the measured baseline of roughly 80 GPU-hours for two simulated hours of a sub-micron bacterium with 15 spatially resolved gene products, and six GPU-days for one 105-minute minimal-cell cycle, a spatially resolved eukaryotic cell cycle at comparable resolution and coverage is three to four orders of magnitude beyond current practice. That is not closed by hardware improvement on any near timescale, and it is why the realistic path is selective resolution — resolve the nucleus, the ER, or one organelle in space, keep the rest well-mixed — rather than uniform treatment.
 

@@ -87,7 +87,7 @@ A cryptic pocket is absent or sub-critical in the apo structure and formed upon 
 
 Detection requires sampling the conformational ensemble: long MD with enhanced sampling, mixed-solvent MD where co-solvent probes open and stabilize transient cavities, Markov state models to estimate the population of the open state, and more recently generative ensemble models conditioned on apo structure. The methods and their validation are Part XXIV; the consequence for target assessment is that a druggability verdict must state which conformational ensemble it was computed over, and an apo-crystal verdict is a lower bound.
 
-The decision-relevant quantity is not whether an open state exists but its equilibrium population $p_{\text{open}}$, because the effective affinity penalty for conformational selection is $\Delta G_{\text{conf}} = -RT \ln p_{\text{open}}$ — roughly 2.7 kcal/mol at $p_{\text{open}} = 1\%$, which is about 2.5 log units of potency that the binding interaction must pay for before any net affinity appears.
+The decision-relevant quantity is not whether an open state exists but its equilibrium population $p_{\text{open}}$, because the effective affinity penalty for conformational selection is $\Delta G_{\text{conf}} = -RT \ln p_{\text{open}}$ — roughly 2.7 kcal/mol at $p_{\text{open}} = 1\%$, which is about 2 log units of potency that the binding interaction must pay for before any net affinity appears.
 
 ## Ensemble tractability prediction
 

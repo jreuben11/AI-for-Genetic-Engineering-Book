@@ -12,7 +12,7 @@ A heterologous pathway has several genes; each can be driven by one of several p
 
 ## The design space
 
-A typical space: five pathway genes, each with a choice from seven promoters, four terminators and copy numbers from one to three, gives 7⁵ × 4⁵ × 3⁵ ≈ 10⁹ designs. Real libraries are smaller because construction constrains them — a documented yeast p-coumaric acid study defined libraries of 3,024 designs (7 × 4 × 4 × 3 × 3 × 3 over expression-element choices), reduced to 672 per library after cassette construction failures.
+A typical space: five pathway genes, each with a choice from seven promoters, four terminators and copy numbers from one to three, gives 7⁵ × 4⁵ × 3⁵ ≈ 4.2 × 10⁹ designs. Real libraries are smaller because construction constrains them — a documented yeast p-coumaric acid study defined libraries of 3,024 designs (7 × 4 × 4 × 3 × 3 × 3 over expression-element choices), reduced to 672 per library after cassette construction failures.
 
 That reduction is characteristic and important: the realized design space is not the designed one. Construction failure is not random with respect to design — GC-rich promoters, repeated terminators and high copy numbers fail together — so the measured library is a biased sample of the intended one, and a model fitted to it inherits the bias.
 

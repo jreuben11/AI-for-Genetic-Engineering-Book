@@ -8,7 +8,7 @@
 
 A tissue simulation spends its time in three places, and which one dominates depends on the cell count, the domain size and the number of substrates, not on which is conceptually hardest. Knowing the split for a given model is the precondition for making it faster, because every optimization in this chapter addresses exactly one of the three and Amdahl's law applies ruthlessly to the other two.
 
-*Diffusion* scales with domain volume and substrate count, independent of cell number. A $120\,000\ \mu\text{m}$ cube at $10\ \mu\text{m}$ resolution is $1.7\times10^9$ voxels; the cells in it are irrelevant to the cost of a diffusion step.
+*Diffusion* scales with domain volume and substrate count, independent of cell number. A $12\,000\ \mu\text{m}$ cube at $10\ \mu\text{m}$ resolution is $1.7\times10^9$ voxels; the cells in it are irrelevant to the cost of a diffusion step.
 
 *Mechanics* scales with cell number times neighbours per cell, or with element number for a subcellular element model (Ch. 285), and it runs on a short time step, typically 0.1 min against 0.01 min for diffusion (Ch. 285).
 

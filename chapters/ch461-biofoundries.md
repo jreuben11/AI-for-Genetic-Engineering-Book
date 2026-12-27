@@ -129,7 +129,7 @@ class Measurement:
     verified: bool = False               # sequence-confirmed, not merely built
 ```
 
-`construct_hash` versus `design_id` is the distinction that catches the field's most common silent error: the design that was intended and the construct that was built differ often enough — assembly errors, point mutations, partial inserts — that a model trained on intent rather than on sequence-verified reality is fitting noise. In the p-coumaric acid campaign (Ch. 448), of 440 screened strains per library, sequencing confirmed 189 correct in one library and 30 in the other, representing 91 and 24 unique designs. A pipeline keyed on intended design would have trained on several times more rows than it had distinct verified designs.
+`construct_hash` versus `design_id` is the distinction that catches the field's most common silent error: the design that was intended and the construct that was built differ often enough — assembly errors, point mutations, partial inserts — that a model trained on intent rather than on sequence-verified reality is fitting noise. In the p-coumaric acid campaign of Ch. 448, of 440 screened strains per library, sequencing confirmed 189 correct in one library and 30 in the other, representing 91 and 24 unique designs. A pipeline keyed on intended design would have trained on 2.1 and 1.25 times more rows than it had distinct verified designs, with the duplication concentrated in whichever designs happened to assemble.
 
 ## Cloud labs
 
