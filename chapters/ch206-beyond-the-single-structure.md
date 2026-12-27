@@ -125,10 +125,13 @@ import MDAnalysis as mda
 from MDAnalysis.analysis import align, rms
 
 def rmsf_per_residue(topology, trajectory, selection="name CA"):
-    """Per-residue RMSF (Angstrom) after removing global translation and rotation."""
+    """Per-residue RMSF (Angstrom) after removing global translation and rotation.
+
+    Superposition is required: RMSF of an unaligned trajectory measures the
+    molecule's diffusion through the box, not its internal fluctuation.
+    """
     u = mda.Universe(topology, trajectory)
-    average = rms.RMSF(u.select_atoms(selection))  # placeholder-free: needs aligned traj
-    aligner = align.AlignTraj(u, u, select=selection, in_memory=True).run()
+    align.AlignTraj(u, u, select=selection, in_memory=True).run()
     atoms = u.select_atoms(selection)
     rmsf = rms.RMSF(atoms).run()
     return atoms.resids, rmsf.results.rmsf
