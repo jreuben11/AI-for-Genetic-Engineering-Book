@@ -105,4 +105,4 @@ PROTACs typically have molecular weights of 800–1,100 Da, high heavy-atom coun
 - **Cooperativity** measured, not inferred from a structure.
 - **Proteome-wide selectivity**, since off-target degradation is the modality's characteristic risk.
 - For a predictor, **leave-one-target-out** performance and a statement of where it sits relative to the inter-laboratory ceiling.
-- For a generative model, **what was synthesized and measured**, distinguished from what was scored. A validity-and-novelty table is a property of the sampler (Ch. 181).
+- For a generative model, **what was synthesized and measured**, distinguished from what was scored. A validity-and-novelty table is a property of the sampler (Ch. 173).

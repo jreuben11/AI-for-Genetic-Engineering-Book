@@ -1,6 +1,6 @@
 # Chapter 169 - Ultra-Large Virtual Screening
 
-Make-on-demand chemical space passed $10^{11}$ compounds (Ch. 156), and docking costs $10^{-4}$–$10^{-3}$ CPU-hours per compound (Ch. 164). The product is $10^7$–$10^8$ CPU-hours to dock the whole space once, which is affordable to a national lab and not to a project. Every method in this chapter exists to avoid paying it.
+Make-on-demand chemical space passed $10^{11}$ compounds (Ch. 156), and conventional docking costs on the order of one CPU-core-minute per compound (Ch. 164). The product is around $10^9$ CPU-hours to dock the whole space once, which no project can pay. Every method in this chapter exists to avoid paying it.
 
 ## 1. Exhaustive docking and what it bought
 

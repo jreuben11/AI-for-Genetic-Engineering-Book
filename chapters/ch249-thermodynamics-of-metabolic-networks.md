@@ -129,7 +129,7 @@ A positive $B^\ast$ of less than about $1\ \mathrm{kJ\,mol^{-1}}$ should be read
 
 ## Routes that pass stoichiometry and fail thermodynamics
 
-Retrosynthetic pathway enumeration over reaction-rule databases (Ch. 367) returns many routes per target, and thermodynamics eliminates a large fraction of them for recurring structural reasons.
+Retrosynthetic pathway enumeration over reaction-rule databases (Ch. 202) returns many routes per target, and thermodynamics eliminates a large fraction of them for recurring structural reasons.
 
 - **Unassisted carboxylation.** Fixing CO$_2$ onto a carbon skeleton without coupling to ATP hydrolysis or a high-energy intermediate is strongly uphill. Natural carboxylases are either ATP-coupled (acetyl-CoA carboxylase), coupled to an enol/enolate intermediate (PEP carboxylase), or reductive and NAD(P)H-driven.
 - **Alcohol-to-alkane and other deep reductions** at NAD(P)H potential. NAD(P)H sets a reduction potential near $-320\ \mathrm{mV}$; a step requiring more reducing power needs reduced ferredoxin ($\approx -420\ \mathrm{mV}$) and therefore an electron-bifurcating or ATP-driven source.

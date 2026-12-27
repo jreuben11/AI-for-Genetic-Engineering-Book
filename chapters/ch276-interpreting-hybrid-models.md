@@ -41,7 +41,7 @@ The profile likelihood extends naturally: for mechanistic parameter $p_i$, fix i
 
 $$l_i(p_i \mid \hat{X}) = \sup_{p_{-i},\, \theta} \ell(p_i, p_{-i}, \theta \mid \hat{X}),$$
 
-with the normalized profile crossing $-1.92$ bounding an approximate 95% interval. The interpretation of the three shapes is unchanged from Ch. 253: flat means structural non-identifiability, a broad plateau means practical non-identifiability, a sharp maximum means identifiability.
+with the normalized profile crossing $-1.92$ bounding an approximate 95% interval. The interpretation of the profile shape is unchanged from Ch. 253: flat means structural non-identifiability, closing on one side only means practical non-identifiability, and closing on both sides means the parameter is identified.
 
 The cost is the difference. Each grid point now requires re-optimizing a network as well, in a landscape that Ch. 273 established is multimodal and needs multi-start. Profiles for hybrid models are substantially more expensive than for ODE models, and that is why they are usually skipped — which is also why published hybrid models routinely report mechanistic parameter values that are not supported.
 

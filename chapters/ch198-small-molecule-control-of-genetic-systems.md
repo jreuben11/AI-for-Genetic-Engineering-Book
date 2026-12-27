@@ -1,6 +1,6 @@
 # Chapter 198 - Small-Molecule Control of Genetic Systems
 
-A genetic circuit (Part XVII) becomes an instrument only when something external can set its state. Small molecules are the usual input: they diffuse, they are dosable, they act on timescales from seconds to hours, and they can be withdrawn. The engineering problem is that the inducer and the genetic part are one system — the chemistry determines the kinetics, the toxicity, and the orthogonality, and the protein or RNA determines the dynamic range.
+A genetic circuit (Part XL) becomes an instrument only when something external can set its state. Small molecules are the usual input: they diffuse, they are dosable, they act on timescales from seconds to hours, and they can be withdrawn. The engineering problem is that the inducer and the genetic part are one system — the chemistry determines the kinetics, the toxicity, and the orthogonality, and the protein or RNA determines the dynamic range.
 
 ## 1. What a chemical input has to satisfy
 
@@ -109,7 +109,7 @@ Co-design means the following are specified jointly:
 
 1. **The ligand's properties as a drug**, not just as a binder: permeability, stability, selectivity against host targets, and — for anything *in vivo* — pharmacokinetics setting the achievable concentration-time profile (Ch. 161).
 2. **The mechanism of coupling**: does binding change oligomerization, conformation, degradation, or RNA structure? This determines the achievable dynamic range and the kinetics before any sequence is chosen.
-3. **The circuit architecture** the part sits in (Part XVII), since the same part gives different behaviour in different topologies.
+3. **The circuit architecture** the part sits in (Part XL), since the same part gives different behaviour in different topologies.
 4. **The measurement**, including what counts as leak, over the dose range and timescale the application needs.
 
 Orthogonal channels compose only if each has been characterized against the others. Doxycycline, abscisic acid, 5-Ph-IAA, and cumate are a workable four-input set in mammalian cells because they act through unrelated mechanisms with no shared host pathway; adding a fifth is a research project, not a parts-list lookup.

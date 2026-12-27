@@ -44,7 +44,7 @@ The prediction that decides whether a biocatalytic step is real. Formulations:
 
 **Classification over (enzyme, substrate) pairs.** Protein language model embedding (ESM-2) for the enzyme, molecular representation for the substrate, a joint head — the same architecture as the drug–target models of Ch. 172 §3, and with the same evaluation trap: a warm split where both the enzyme and the substrate appear elsewhere in training measures matrix completion. Cold-enzyme and cold-substrate splits are the informative ones, and performance drops on both.
 
-**EC-number prediction** from sequence assigns function to an uncharacterized enzyme. Useful for mining genomes and metagenomes (Ch. 202) for candidate catalysts; it predicts the native reaction class, not substrate scope.
+**EC-number prediction** from sequence assigns function to an uncharacterized enzyme. Useful for mining genomes and metagenomes (Ch. 89) for candidate catalysts; it predicts the native reaction class, not substrate scope.
 
 **Enzyme retrieval for a given reaction** is the practically useful direction: given a transformation, find enzymes that might catalyse it. RIVER (arXiv:2611.07757) does this with evidence-guided multi-agent retrieval, on the observation that existing methods handle enzyme function annotation and candidate-enzyme identification for a given reaction poorly. The evidence requirement is the right design: a candidate enzyme with its supporting precedent can be checked.
 

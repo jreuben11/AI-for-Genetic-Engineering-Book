@@ -108,7 +108,7 @@ def region_convergence(barriers_by_size: dict[int, float], tolerance: float = 1.
 
 ## Level of theory and its cost
 
-The QM method sets the barrier's accuracy ceiling, and the hierarchy is the one in Ch. 192: coupled cluster as the reference, DFT as the workhorse, semi-empirical and tight-binding methods where sampling dominates.
+The QM method sets the barrier's accuracy ceiling, and the hierarchy runs from coupled cluster as the reference through DFT as the workhorse (both Ch. 192) to the semi-empirical and tight-binding methods used where sampling dominates.
 
 For enzyme reactions the practical constraint is that a free-energy calculation needs $10^5$-$10^6$ energy evaluations, which rules out anything above DFT and, for DFT, restricts basis sets to double-zeta plus polarization. The resulting systematic error is examined in Ch. 227, where functional sensitivity and sampling error are compared directly.
 

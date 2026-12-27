@@ -156,7 +156,7 @@ Read the accuracy honestly. Thirty to forty-five percent within two-fold and six
 
 ## Whole-body metabolism
 
-The third organ-scale family models metabolism rather than disposition: a whole-body network in which organs exchange metabolites through the circulation, with each organ's internal metabolism represented at some level of detail. Physiology-based whole-body models of human metabolism built on a generalized formalism for writing large metabolic networks systematically are the current form, and they sit between the constraint-based organ models of Chapter 264 and the kinetic models of Chapter 248: large enough to carry inter-organ exchange, small enough to be dynamic.
+The third organ-scale family models metabolism rather than disposition: a whole-body network in which organs exchange metabolites through the circulation, with each organ's internal metabolism represented at some level of detail. Physiology-based whole-body models of human metabolism built on a generalized formalism for writing large metabolic networks systematically are the current form, and they sit between the constraint-based formulations of Chapter 264 and the kinetic models of Chapter 248: large enough to carry inter-organ exchange, small enough to be dynamic.
 
 Circadian metabolism is where the scale problem bites, because existing whole-body models are either too large to integrate over a day with time-varying inputs or too coarse to carry organ-specific regulation. Thermodynamic flux balance analysis — adding thermodynamic feasibility constraints (Ch. 249) to a time-resolved constraint-based formulation — is one route to simulating time-dependent interactions across organs without a full kinetic model.
 

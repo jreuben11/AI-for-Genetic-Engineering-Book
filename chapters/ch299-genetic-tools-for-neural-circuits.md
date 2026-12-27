@@ -116,7 +116,7 @@ def select_designs(clf, reg, X_candidates, p_functional=0.4, n_select=28):
     return keep[np.argsort(mu)[::-1][:n_select]]
 ```
 
-What the model contributed is specific and worth naming: it predicted *protein-level* properties — does this chimera fold and reach the membrane, how large is its photocurrent — from a library whose structure it could represent. Those are the properties sequence models handle well. It did not predict what light intensity at depth would recruit which circuit, and that gap is the subject of Ch. 300.
+What the model contributed is specific and worth naming: it predicted *protein-level* properties — does this chimera fold and reach the membrane, how large is its photocurrent — from a library whose structure it could represent. Those are the properties sequence models handle well. It did not predict what light intensity at depth would recruit which circuit, which is not a property a sequence model can represent.
 
 ## Designing sensors
 

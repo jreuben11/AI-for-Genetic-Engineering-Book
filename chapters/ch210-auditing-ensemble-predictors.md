@@ -22,7 +22,7 @@ Both failures share a cause the authors name: BioEmu does not model side-chain o
 
 ### Comparative and boundary cases
 
-Gibbs reports BioEmu as about 2 Å less accurate on ATLAS W-RMSD, and BioEmu2 as worse than Gibbs on multimers (Ch. 209); these are developer comparisons and should be read as such.
+Gibbs reports BioEmu2 as worse than Gibbs on multimers (Ch. 209); this is a developer comparison and should be read as such.
 
 Fold-switching proteins are the boundary case for the whole class. Across roughly 300,000 structures generated for 92 fold switchers whose alternative conformations were in the training set, AlphaFold-based sampling succeeded in about 35%; outside the training set, 1 of 7. CFold, an AF2 architecture retrained on a conformational split, reached 57%. SimpleFold failed KaiB and Mad2; AF2 and AF3 failed pro-IL-18, MP20 and BCCIP$\alpha$ (Lee and Porter, arXiv:2601.01740). On the physics side the same review reports a roughly 3 kcal/mol barrier between PopP2 conformations from metadynamics — a barrier that size is why generative models conditioned on one fold do not cross it.
 

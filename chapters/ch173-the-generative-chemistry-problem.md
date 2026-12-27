@@ -120,7 +120,7 @@ def generative_report(mols, scores, retro_planner, pocket=None, ref_mols=None,
 
 ## 6. Where generative chemistry earns its place
 
-Screening a $10^{11}$-compound catalogue (Ch. 169) already covers a large, synthesizable, diverse region of chemical space at a hit rate of 10–40%. A generative model must beat that, and the honest cases where it does are specific:
+Screening a $10^{11}$-compound catalogue (Ch. 169) already covers a large, synthesizable, diverse region of chemical space at hit rates of 11 to 22% in the published campaigns. A generative model must beat that, and the honest cases where it does are specific:
 
 - **Constrained design** where the answer is not in any catalogue: linkers for a specific fragment pair with a specific geometry, a macrocyclization, a degrader linker (Ch. 200), a scaffold hop that preserves a pharmacophore while escaping an IP position.
 - **Modalities with no catalogue**: macrocycles, peptidomimetics, lipids (Ch. 203), oligonucleotide modification patterns (Ch. 204).

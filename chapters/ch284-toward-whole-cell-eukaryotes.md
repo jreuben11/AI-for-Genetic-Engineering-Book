@@ -25,7 +25,7 @@ The bacterial models were possible because the organisms chosen had near-complet
 - **Chromatin state** is measured in bulk and increasingly in single cells (Ch. 3, Track A), but the mapping from state to transcription rate is statistical, not mechanistic.
 - **Turnover numbers** are the same problem as in bacteria, over a larger enzyme set (Ch. 247).
 
-The parameter-to-constraint ratio therefore worsens, which is exactly the condition Ch. 283 identifies as the one under which models stop being interpretable. A eukaryotic whole-cell model built on current data would sit further into the regime where free parameters outrun the measurements available to constrain them.
+The parameter-to-constraint ratio therefore worsens, which is the condition Ch. 283 identifies as the one under which identifiability is lost. A eukaryotic whole-cell model built on current data would sit further into the regime where free parameters outrun the measurements available to constrain them.
 
 ## The compute gap
 
@@ -35,7 +35,7 @@ Against the measured baseline of roughly 80 GPU-hours for two simulated hours of
 
 ## What has been attempted
 
-Eukaryotic modelling has advanced in pieces rather than as whole cells. Genome-scale metabolic reconstructions of yeast and of human cell types are mature and compartmentalized (Ch. 445). Spatially resolved models of individual processes — nucleocytoplasmic transport, mitochondrial network dynamics, ER morphology, synaptic vesicle cycling in MCell — are well developed within their scope. Cell-cycle models with checkpoint structure are among the best-validated dynamical models in biology (Ch. 265, Ch. 283). Virtual Cell has supported compartmental and image-derived eukaryotic geometry for two decades.
+Eukaryotic modelling has advanced in pieces rather than as whole cells. Genome-scale metabolic reconstructions of yeast and of human cell types are mature and compartmentalized (Ch. 445). Spatially resolved models of individual processes — nucleocytoplasmic transport, mitochondrial network dynamics, ER morphology, synaptic vesicle cycling in MCell — are well developed within their scope. Cell-cycle models with checkpoint structure are among the best-validated dynamical models in biology (Ch. 283). Virtual Cell has supported compartmental and image-derived eukaryotic geometry for two decades.
 
 What does not exist is the integration: no model couples a compartmentalized metabolic network, a chromatin-dependent expression layer, organelle dynamics and the cell cycle in one simulation with declared parameter provenance. The engineering to do it is the composition problem of Ch. 281, which is tractable; the parameters are not.
 

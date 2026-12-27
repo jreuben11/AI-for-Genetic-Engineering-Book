@@ -94,7 +94,7 @@ Two capabilities distinguish it:
 A Petri net is places (species) holding tokens, transitions (reactions), and weighted arcs. The incidence matrix is the stoichiometric matrix, and the classical invariant analysis is the same linear algebra as metabolic network analysis under different names:
 
 - **P-invariants** are non-negative left null vectors $y^\top N = 0$: conserved moieties (Ch. 248).
-- **T-invariants** are non-negative right null vectors $N x = 0$: steady-state flux modes, the same objects as elementary flux modes (Ch. 264).
+- **T-invariants** are non-negative right null vectors $N x = 0$: steady-state flux modes, the same objects as elementary flux modes.
 
 Computing the non-negative basis, rather than any null-space basis, is the content: biological invariants must have non-negative coefficients to be interpretable as conserved pools or realizable flux modes.
 

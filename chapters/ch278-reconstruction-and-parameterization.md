@@ -33,13 +33,13 @@ The pattern: abundances are measured, rates are not. A whole-cell model's kineti
 
 **Diffusion coefficients** are worth a note because the estimation chain is explicit and reproducible. Compute the hydrodynamic radius from a predicted structure, obtain the free-solution diffusion coefficient (HYDROPRO or equivalent), then apply a crowding correction that reduces the effective rate in proportion to hydrodynamic radius, since larger molecules are more strongly impeded. The autotroph model follows exactly this chain, and transcript diffusion is scaled by the cube root of transcript length. Every step is an approximation and the whole chain is auditable, which is more than can be said for most of the kinetics.
 
-**Turnover numbers** are increasingly filled by learned predictors — the autotroph model used DLKcat for enzyme parameters alongside literature values. This is the pragmatic choice at proteome scale and it imports the predictor's held-out error, which is not the error on a novel enzyme (Ch. 251).
+**Turnover numbers** are increasingly filled by learned predictors — the autotroph model used DLKcat for enzyme parameters alongside literature values. This is the pragmatic choice at proteome scale and it imports the predictor's held-out error, which is not the error on a novel enzyme (Ch. 228).
 
 ## Parameter balancing
 
 Independently sourced parameters are mutually inconsistent: equilibrium constants violate Wegscheider cycle conditions, fitted rates contradict measured thermodynamics, abundances contradict synthesis and degradation rates. Parameter balancing resolves this by treating the whole parameter set as a Bayesian estimation problem, with measured values as observations, thermodynamic relations as hard constraints, and priors on unmeasured quantities. The output is a consistent set with posterior uncertainties, which is both more defensible and less precise than the inconsistent set it replaces.
 
-The same logic applies at the whole-cell scale and is applied less often, because the constraint structure is harder to write down. Where it is not applied, the inconsistencies surface as simulation artefacts (Ch. 283).
+The same logic applies at the whole-cell scale and is applied less often, because the constraint structure is harder to write down. Where it is not applied, the inconsistencies surface as simulation artefacts (Ch. 277).
 
 ```python
 import numpy as np

@@ -56,7 +56,7 @@ $$C^S = -\left(S_{\mathrm{red}} \varepsilon L\right)^{-1} S_{\mathrm{red}}, \qqu
 
 Two theorems follow. The **summation theorem**, $\sum_j C^{J}_j = 1$, says control is a shared and conserved quantity: there is no rate-limiting step in general, only a distribution. The **connectivity theorem**, $\sum_j C^{J}_j \varepsilon^j_i = 0$, ties systemic control to local kinetics.
 
-The practical content for strain engineering (Ch. 365, Part LVI): overexpressing a single enzyme with a flux control coefficient of 0.1 raises flux by about 10% of the fractional enzyme increase, and control redistributes as soon as you do it, so sequential single-target engineering has diminishing returns that MCA predicts quantitatively. The coefficients are also strictly local — they describe the response to infinitesimal perturbation around one steady state, and a tenfold overexpression is not infinitesimal.
+The practical content for strain engineering (Ch. 446, Part LVI): overexpressing a single enzyme with a flux control coefficient of 0.1 raises flux by about 10% of the fractional enzyme increase, and control redistributes as soon as you do it, so sequential single-target engineering has diminishing returns that MCA predicts quantitatively. The coefficients are also strictly local — they describe the response to infinitesimal perturbation around one steady state, and a tenfold overexpression is not infinitesimal.
 
 ```python
 import jax

@@ -136,7 +136,7 @@ def uncertainty_triage(y_true, y_pred, uncertainty, quantile=0.25):
 
 ## Downstream use
 
-Predicted kinetic parameters feed proteome allocation and genome-scale models. Enzyme-constrained flux balance analysis (Ch. 258 in Track E) adds a constraint that the total enzyme mass allocated to a flux distribution cannot exceed the proteome budget:
+Predicted kinetic parameters feed proteome allocation and genome-scale models. Enzyme-constrained flux balance analysis (Ch. 251) adds a constraint that the total enzyme mass allocated to a flux distribution cannot exceed the proteome budget:
 
 $$\sum_i \frac{v_i}{k_{\text{cat},i}} \cdot \text{MW}_i \le P_{\text{total}}$$
 

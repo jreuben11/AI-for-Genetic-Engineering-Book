@@ -1,6 +1,6 @@
 # Chapter 290 - Microbial Communities and Ecosystems
 
-A microbial community is the one multicellular system where genome-scale metabolism is tractable for every member. Each species has a reconstruction (Ch. 264), the interactions are mediated by diffusible metabolites rather than by mechanics, and the observable — who is present at what abundance, and what the community secretes — is measurable by sequencing and metabolomics. That combination makes community modelling the best-instrumented topic in this part and the one where a specific failure of identifiability has been quantified most precisely.
+A microbial community is the one multicellular system where genome-scale metabolism is tractable for every member. Each species has a reconstruction (Ch. 445), the interactions are mediated by diffusible metabolites rather than by mechanics, and the observable — who is present at what abundance, and what the community secretes — is measurable by sequencing and metabolomics. That combination makes community modelling the best-instrumented topic in this part and the one where a specific failure of identifiability has been quantified most precisely.
 
 ## Dynamic flux balance analysis in space
 

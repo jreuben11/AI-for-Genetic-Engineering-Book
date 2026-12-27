@@ -80,7 +80,7 @@ What ME-models buy over enzyme-constrained FBA: they predict gene expression lev
 
 ## Turnover numbers as the dominant uncertainty
 
-Every formalism in this chapter takes $k_{\mathrm{cat}}$ as input, and Ch. 247 established that $k_{\mathrm{cat}}$ is the least reliable number in biochemistry. The consequences are specific.
+Every formalism in this chapter takes $k_{\mathrm{cat}}$ as input, and Ch. 247 established how unreliable $k_{\mathrm{cat}}$ is: curated corpora aggregate incompatible assay conditions, and *in vitro* values systematically overestimate the apparent in vivo rate. The consequences are specific.
 
 - **Coverage.** Direct measurements exist for a minority of reactions in a genome-scale model. The remainder are filled by homology transfer, by organism-level medians, or by learned predictors (DLKcat, TurNuP and successors). Each fill strategy introduces a different error structure; median-filling in particular biases the model toward treating all unmeasured reactions as equally cheap.
 - **Direction of error.** *In vitro* $k_{\mathrm{cat}}$ exceeds the *in vivo* apparent maximum $k_{\mathrm{app}}^{\max}$ for most enzymes, so an enzyme-constrained model built from *in vitro* values underestimates enzyme demand and overestimates achievable flux.
@@ -97,7 +97,7 @@ For an engineered strain, the question is how much the construct costs and where
 
 **Metabolic burden** is precursor and cofactor drain: amino acids, ATP for peptide-bond formation (4 ATP equivalents per residue), NAD(P)H for the pathway's own chemistry. Enzyme-constrained or ME-models compute this directly once the construct's reactions are added.
 
-**Machinery sequestration.** Ribosomes bound to heterologous mRNA, tRNAs depleted by rare codons, chaperones occupied by a folding-challenged protein. This is not captured by mass accounting and shows up as a growth defect larger than the mass fraction predicts. Codon-usage mismatch is the most tractable component (Ch. 310).
+**Machinery sequestration.** Ribosomes bound to heterologous mRNA, tRNAs depleted by rare codons, chaperones occupied by a folding-challenged protein. This is not captured by mass accounting and shows up as a growth defect larger than the mass fraction predicts. Codon-usage mismatch is the most tractable component (Ch. 133).
 
 **Toxicity** — membrane insertion stress, protein aggregation, a product that inhibits a native enzyme, a pathway intermediate that is reactive. This is specific, not generic, and no allocation model predicts it.
 

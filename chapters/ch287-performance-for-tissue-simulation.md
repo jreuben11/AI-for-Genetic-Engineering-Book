@@ -4,7 +4,7 @@ A tissue simulation spends its time in three places, and which one dominates dep
 
 *Diffusion* scales with domain volume and substrate count, independent of cell number. A $120\,000\ \mu\text{m}$ cube at $10\ \mu\text{m}$ resolution is $1.7\times10^9$ voxels; the cells in it are irrelevant to the cost of a diffusion step.
 
-*Mechanics* scales with cell number times neighbours per cell, or with element number for a subcellular element model (Ch. 285), and it runs on the shortest time step of the three.
+*Mechanics* scales with cell number times neighbours per cell, or with element number for a subcellular element model (Ch. 285), and it runs on a short time step, typically 0.1 min against 0.01 min for diffusion (Ch. 285).
 
 *Phenotype and intracellular state* scales with cell number times the cost of one intracellular update, which for a Boolean network inside every agent (Ch. 286) is a Gillespie walk and not a trivial cost.
 
