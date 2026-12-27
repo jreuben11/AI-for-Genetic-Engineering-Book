@@ -28,7 +28,7 @@ Hallucination is compute-hungry: reported campaigns consume 10³–10⁴ GPU-hou
 **Diffusion / flow matching.** Generate CDR backbone (and sometimes sequence) by a learned denoising process conditioned on the antigen and epitope, then design or refine the sequence.
 
 - **IgDiff** (Exscientia, arXiv:2405.07622) — SE(3) diffusion on antibody variable domains, extended from a general protein backbone diffusion framework to multiple chains. The first antibody-specific backbone diffusion model with experimental follow-up.
-- **RFantibody / RFdiffusion for antibodies** — RFdiffusion backbone generation with an antibody-specific fine-tune, ProteinMPNN sequence design, RosettaFold2 filtering. Reported VHH hit rates of 0–2% across targets.
+- **RFantibody / RFdiffusion for antibodies** (Bennett et al., *Nature* 2025, doi:10.1038/s41586-025-09721-5) — RFdiffusion backbone generation with an antibody-specific fine-tune, ProteinMPNN sequence design, RoseTTAFold2 filtering. AbGround's survey of the field puts its reported VHH hit rates at 0–2% across tested targets.
 - **BoltzGen** — all-atom diffusion of the CDR backbone on a fixed framework, inverse folding for sequence, Boltz-2 cofold scoring, with a flexible binding-site specification language. Open-source.
 - **RFD4-Proteina** — all-atom flow matching of CDR backbone and sequence jointly.
 - **AbsciDiff** (within Origin-1) — diffusion fine-tuned from Boltz-1 for epitope-conditioned antibody design, with antibody- and docking-specific feature masking and template support.

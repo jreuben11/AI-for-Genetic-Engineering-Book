@@ -114,7 +114,9 @@ Orthogonality is the discipline that makes a validation package credible. Four a
 
 ## 5. The genetic–pharmacological discordance
 
-The recurring observation, documented most cleanly in Lin et al. (*Science Translational Medicine* 2019), who examined ten cancer drugs in clinical trials and found that the proteins they were reported to target were not required for the cancer cell killing the drugs produced. CRISPR knockout of the nominal target did not confer resistance to the drug, and did not reproduce the drug's effect; the compounds were acting through other mechanisms. The implicated targets included MELK, HDAC6, MAPK14/p38α, PAK4, PBK and CASP3.
+The recurring observation, documented most cleanly in Lin et al. (*Sci Transl Med* 2019;11:eaaw8412), who examined **10 anti-cancer drugs in clinical trials, directed at 6 proteins** — CASP3 (1541B, PAC-1), HDAC6 (citarinostat, ricolinostat), MAPK14/p38α (ralimetinib, SCIO-469), PAK4 (PF-3758309), PBK/TOPK (OTS514, OTS964) and PIM1 (SGI-1776). CRISPR knockout of the nominal target left cells at wild-type sensitivity to the corresponding inhibitor in every case: PF-3758309 had a GI₅₀ of ~9 nM in both control and PAK4-knockout melanoma cells. The targets were not required for the killing the drugs produced.
+
+The paper also shows what the correct follow-up looks like. The authors selected OTS964-resistant HCT116 clones, found heterozygous mutations in *CDK11B* including a G579S substitution at the xDFG motif, introduced that mutation to confirm it conferred resistance, and measured direct binding of OTS964 to CDK11B at K_D 40 nM. A resistance-selection experiment identified the real target where the knockout experiment had only excluded the nominal one. The earlier MELK case (Lin et al., *eLife* 2017) established the same pattern for a different target.
 
 Mechanisms of discordance, each with a different remedy:
 

@@ -38,7 +38,7 @@ An intracellular transcription factor that must be inhibited, has no pocket, and
 
 ## 4. The historical record of confident target calls that failed
 
-Target invalidation is the dominant cause of Phase II failure. Analyses of pipeline attrition consistently attribute the largest single share of Phase II and Phase III terminations to insufficient efficacy rather than to safety, formulation or commercial factors; AstraZeneca's internal review of 142 projects (2005–2010), published as the "5R" framework, and Pfizer's and AstraZeneca's subsequent retrospectives both located the dominant failure mode in the link between target and disease rather than in molecule quality. The molecules in these failures were generally fine: potent, selective, well-exposed, with demonstrated target engagement.
+Target invalidation is the dominant cause of Phase II failure. Analyses of pipeline attrition consistently attribute the largest single share of Phase II and Phase III terminations to insufficient efficacy rather than to safety, formulation or commercial factors. AstraZeneca's longitudinal review of its own small-molecule projects from 2005 to 2010 (Cook et al., *Nat Rev Drug Discov* 2014;13:419–431) distilled the determinants of success into five, of which the first is "the right target"; the framework exists because the link between target and disease, rather than molecule quality, was where their projects failed. The molecules in these failures were generally fine: potent, selective, well-exposed, with demonstrated target engagement.
 
 Canonical examples, each instructive for a different reason:
 
@@ -56,13 +56,13 @@ $p_{\text{mol}}$ is attacked by every method in Track C: generative design, affi
 
 $p_{\text{target}}$ is attacked by human genetics (Ch. 363), functional genomics (Ch. 366), and evidence aggregation (Ch. 364), all of which are slower, noisier, and much harder to industrialize. This asymmetry is why the measured gains from AI-enabled discovery so far concentrate in preclinical timeline compression and not in clinical success rates (Ch. 415, Ch. 416).
 
-A simple sensitivity calculation makes the point. Taking the industry phase-transition probabilities compiled from Citeline/Pharmaprojects — roughly 0.52 for Phase I→II, 0.29 for II→III, 0.58 for III→filing and 0.91 for filing→approval, giving ~8% from Phase I to approval — and asking what each lever buys:
+A simple sensitivity calculation makes the point. The reference phase-transition probabilities are those of BIO/Informa/QLS Advisors, *Clinical Development Success Rates 2011–2020*, computed over 12,728 phase transitions in 9,704 development programmes across 1,779 companies between January 2011 and November 2020: Phase I→II 52.0% (n = 4,414), II→III 28.9% (n = 4,933), III→filing 57.8% (n = 1,928), filing→approval 90.6% (n = 1,453), giving an overall 7.9% likelihood of approval from Phase I. Asking what each lever buys:
 
 ```python
 import numpy as np
 
-# Phase transition probabilities, Phase I entry to approval
-BASE = {"I_II": 0.52, "II_III": 0.29, "III_NDA": 0.58, "NDA_APP": 0.91}
+# BIO/Informa/QLS 2011-2020, all diseases, all modalities
+BASE = {"I_II": 0.520, "II_III": 0.289, "III_NDA": 0.578, "NDA_APP": 0.906}
 
 def pos(p):
     return float(np.prod(list(p.values())))
@@ -83,9 +83,9 @@ for name, p in [("base", BASE), ("better molecules", mol), ("better targets", tg
 ```
 
 ```
-              base: PoS = 0.080
-   better molecules: PoS = 0.128  (1.60x)
-    better targets: PoS = 0.207  (2.60x)
+              base: PoS = 0.079  (1.00x)
+  better molecules: PoS = 0.126  (1.60x)
+    better targets: PoS = 0.205  (2.60x)
 ```
 
 The multipliers here are illustrative, not measured, and the Phase I multiplier in particular is generous — Phase I failures are mostly not molecule-quality failures. The structural point survives any plausible reparameterization: the efficacy transitions carry most of the attrition, and only target evidence touches them.
