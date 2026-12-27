@@ -1,4 +1,4 @@
-# Chapter 163 — Uncertainty and Active Learning in Chemistry
+# Chapter 163 - Uncertainty and Active Learning in Chemistry
 
 A molecular property model's point prediction is only half the output a project can use. The other half is how much to trust it, because the decision it feeds — synthesize or not, measure or not — is a decision under a budget. This chapter covers calibrated uncertainty, the distribution-free guarantees available, and the acquisition strategies that turn uncertainty into a compound-selection policy.
 

@@ -1,4 +1,4 @@
-# Chapter 158 — Graph Neural Networks for Molecules
+# Chapter 158 - Graph Neural Networks for Molecules
 
 A molecular graph neural network learns the featurization that Ch. 155 hand-codes. Atoms carry hidden states, messages pass along bonds, and a readout pools atom states into a molecular vector. The architecture is a natural fit to the data and its practical advantage over a fingerprint baseline is narrower than the literature suggests; this chapter covers both the mechanics and the conditions.
 

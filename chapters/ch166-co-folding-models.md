@@ -1,4 +1,4 @@
-# Chapter 166 — Co-Folding Models
+# Chapter 166 - Co-Folding Models
 
 Docking (Ch. 164) places a ligand into a fixed receptor. Co-folding predicts the protein and the ligand together from sequence and SMILES, so both reorganize. The architecture is AlphaFold's, extended to arbitrary chemical components; the open question is whether the resulting predictions carry information about *this* complex or reproduce complexes seen in training.
 

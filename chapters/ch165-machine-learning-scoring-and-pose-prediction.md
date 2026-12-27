@@ -1,4 +1,4 @@
-# Chapter 165 — Machine-Learning Scoring and Pose Prediction
+# Chapter 165 - Machine-Learning Scoring and Pose Prediction
 
 Learned models replaced the hand-fitted terms of Ch. 164's scoring functions, and then replaced the search algorithm too. The reported results were large; the subsequent audits were larger. This chapter covers the architectures, the benchmarks that exposed their failure modes, and what survives.
 
@@ -38,7 +38,7 @@ The defects are structural, not incidental:
 - **Affinities are heterogeneous.** PDBbind mixes $K_d$, $K_i$ and IC₅₀ from different assays, labs and decades. The label noise is ~1 log unit, setting a hard ceiling.
 - **Protein redundancy.** A handful of target families (HIV protease, carbonic anhydrase, trypsin, kinases) dominate. A random split puts the same protein on both sides.
 - **The size shortcut.** Affinity correlates with ligand size in the dataset, so a model that counts heavy atoms achieves respectable $R^2$. Published ablations have shown networks trained on PDBbind whose predictions are nearly unchanged when the protein is removed entirely or scrambled — the model learned a ligand-only QSAR.
-- **Systematic leakage across the standard splits.** A 2026 analysis identified and quantified systematic data leakage in protein–ligand affinity benchmarks and showed that corrected splits substantially reduce reported performance (bioRxiv 10.64898/2026.06.29.735309). MIRAGE (arXiv:2609.14491) measures interpolation and redundancy directly, and finds that co-folding affinity results reported as approaching FEP accuracy sit largely inside the interpolation regime.
+- **Systematic leakage across the standard splits.** A 2026 analysis identified and quantified systematic data leakage in protein–ligand affinity benchmarks and showed that corrected splits substantially reduce reported performance (bioRxiv 10.64898/2026.06.29.735309). MIRAGE (arXiv:2609.14491) measures interpolation and redundancy directly, and finds that co-folding affinity results reported as approaching FEP accuracy sit largely inside the interpolation regime. PLABench (Wang and Cheng, bioRxiv 10.64898/2026.09.17.752433) supplies the controlled measurement: with PDBbind v2020 refined as the training corpus (CASF and CSAR-HiQ overlaps removed) and a ChEMBL35 test set stripped of every ligand within ECFP4 Tanimoto 0.85 of training, the best of nine methods reaches Pearson $r = 0.392$ (Ch. 167 §2).
 
 The diagnostic every reader should demand, and every developer should run:
 

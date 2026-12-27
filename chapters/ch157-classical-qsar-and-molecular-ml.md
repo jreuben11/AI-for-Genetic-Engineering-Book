@@ -1,4 +1,4 @@
-# Chapter 157 — Classical QSAR and Molecular ML
+# Chapter 157 - Classical QSAR and Molecular ML
 
 Quantitative structure–activity relationship modelling predicts a measured property from a structural representation. The modern form is supervised learning on fingerprints or descriptors (Ch. 155), and its defining empirical fact is that the simple version is hard to beat: a count ECFP4 fingerprint with a gradient-boosted tree or random forest remains the baseline that learned representations are measured against, and frequently fail to beat.
 

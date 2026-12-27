@@ -1,4 +1,4 @@
-# Chapter 171 — Fragment-Based and Covalent Design
+# Chapter 171 - Fragment-Based and Covalent Design
 
 Two strategies that start from weak binding and engineer it into potency by different means: fragments start small and grow; covalent inhibitors start reversible and add a bond. Both change what the modelling problem is — fragments because affinity is below the detection limit of most assays and below the resolution of any scoring function, covalent inhibitors because the quantity to predict is a rate rather than an equilibrium constant.
 

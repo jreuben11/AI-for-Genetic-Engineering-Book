@@ -1,4 +1,4 @@
-# Chapter 159 — Chemical Language and Molecular Foundation Models
+# Chapter 159 - Chemical Language and Molecular Foundation Models
 
 A chemical language model treats a molecule as a token sequence (Ch. 155) and applies the transformer recipe: pretrain on $10^7$–$10^9$ unlabelled SMILES, fine-tune on labelled endpoints. The architectural transfer is clean. The empirical transfer is not, and the gap between the two is the substance of this chapter.
 

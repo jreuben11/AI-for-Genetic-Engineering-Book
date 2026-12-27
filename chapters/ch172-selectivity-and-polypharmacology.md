@@ -1,4 +1,4 @@
-# Chapter 172 — Selectivity and Polypharmacology
+# Chapter 172 - Selectivity and Polypharmacology
 
 Potency against one target is the easy half. Most clinical failures that are not efficacy failures are selectivity failures, and most approved drugs hit more than one target. This chapter covers how off-target activity is measured, how it is predicted, and the two opposite design problems: engineering selectivity out of a promiscuous chemotype, and engineering a specific combination of activities on purpose.
 

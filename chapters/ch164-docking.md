@@ -1,4 +1,4 @@
-# Chapter 164 — Docking
+# Chapter 164 - Docking
 
 Docking predicts how a small molecule sits in a protein binding site and scores how well it fits. It is the oldest structure-based method still in production, the computational engine behind every ultra-large virtual screen (Ch. 169), and the method whose limitations are most consistently misreported. This chapter covers search, scoring, and the specific sense in which docking works and does not.
 

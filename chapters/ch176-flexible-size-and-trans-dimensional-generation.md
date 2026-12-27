@@ -1,4 +1,4 @@
-# Chapter 176 — Flexible-Size and Trans-Dimensional Generation
+# Chapter 176 - Flexible-Size and Trans-Dimensional Generation
 
 Diffusion and flow models over atom coordinates operate on a fixed-dimensional state space, so the number of atoms must be decided before generation begins. Standard practice samples it from a pocket-size-conditioned empirical distribution and then holds it fixed. This is a modelling artefact with real consequences: the optimal ligand size for a pocket is not known in advance, and fixing it forecloses the part of the design space where size is the decision.
 

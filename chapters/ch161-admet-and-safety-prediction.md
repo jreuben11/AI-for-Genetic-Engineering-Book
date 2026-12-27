@@ -1,4 +1,4 @@
-# Chapter 161 — ADMET and Safety Prediction
+# Chapter 161 - ADMET and Safety Prediction
 
 ADMET — absorption, distribution, metabolism, excretion, toxicity — is where most drug candidates die, and where computational prediction has the clearest economic argument: the endpoints are measured in assays costing $10$–$10^3$ per compound, there are decades of accumulated data, and a model that defers even a fraction of the measurements pays for itself. It is also where benchmark performance diverges most from deployed performance, because ADMET datasets are small, heterogeneous, and structurally clustered.
 

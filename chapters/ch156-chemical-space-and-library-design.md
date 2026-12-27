@@ -1,4 +1,4 @@
-# Chapter 156 — Chemical Space and Library Design
+# Chapter 156 - Chemical Space and Library Design
 
 Chemical space is the set of possible molecules. For organic molecules up to 500 Da the usual estimate is $10^{33}$ to $10^{60}$, a number produced by combinatorial counting and useful only as a statement that exhaustive enumeration is impossible. The operational question is narrower and answerable: which molecules can be obtained, at what cost, on what timescale, and how do you search the obtainable set.
 

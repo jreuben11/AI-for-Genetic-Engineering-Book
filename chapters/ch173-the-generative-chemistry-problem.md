@@ -1,4 +1,4 @@
-# Chapter 173 — The Generative Chemistry Problem
+# Chapter 173 - The Generative Chemistry Problem
 
 Generative chemistry proposes molecules rather than selecting them. The shift from screening a library to sampling a distribution changes what the computational problem is, and it changes the evaluation problem completely: a screening method can be measured by whether its hits are active, while a generative method can produce $10^6$ molecules that satisfy every published metric and none that anyone can make.
 

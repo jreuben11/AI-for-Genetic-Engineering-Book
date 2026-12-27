@@ -1,4 +1,4 @@
-# Chapter 167 — The Affinity Prediction Problem
+# Chapter 167 - The Affinity Prediction Problem
 
 Predicting binding affinity from structure is the field's central unsolved problem and, in 2025–26, the site of its most contested claim. A co-folding backbone with an affinity head reportedly approaches free-energy-perturbation accuracy at a thousandth of the cost. A sequence of independent evaluations has pushed back hard. This chapter lays out what was claimed, what was measured, and what the evidence supports.
 
@@ -39,6 +39,22 @@ The structural half of the same study found that for 3CLPro, a substantial fract
 MIRAGE (arXiv:2609.14491) measures interpolation and redundancy in affinity benchmarks directly and finds that co-folding affinity results reported as approaching FEP accuracy sit largely within the interpolation regime — the test complexes are close to training complexes under the relevant similarity measures. A separate analysis identified and corrected systematic data leakage in protein–ligand affinity benchmarks, with performance dropping on corrected splits (bioRxiv 10.64898/2026.06.29.735309).
 
 Runs N' Poses (Ch. 166 §3) adds the scaling evidence: Boltz-2, trained on more than 25,000 additional PDB entries relative to Boltz-1, did not generalize better.
+
+### PLABench: the leakage-controlled measurement
+
+The sharpest available number comes from PLABench (Wang and Cheng, bioRxiv 10.64898/2026.09.17.752433), which evaluates nine methods — six structure-based (Boltz-2, FLOWR.root, Graph_RG, LCDD-team, FlowDock, MFE) and three sequence-based (DeepDTA, LLF, MixingDTA) — under splits built to remove leakage.
+
+Its construction is the part to copy. The training corpus is PDBbind v2020 refined with CASF-2013/2016 and CSAR-HiQ overlaps excluded (4,962 of 5,316 complexes retained; 4,465 train, 497 validation). Its leakage-controlled test set is drawn from ChEMBL35 with **every test ligand at ECFP4 Tanimoto ≥ 0.85 to any training molecule removed, regardless of target**, EC₅₀ records excluded and targets with fewer than 10 ligands dropped — leaving 4,862 complexes across 71 targets. Davis (25,772 pairs, 379 proteins, 68 ligands) and KIBA (117,657 pairs, 229 proteins, 2,068 ligands) are evaluated under random, cold-target and cold-drug splits. Where no experimental complex exists, structures come from AlphaFold3.
+
+On the leakage-controlled ChEMBL35 set, the best method is FLOWR.root at **Pearson $r = 0.392$, Kendall $\tau = 0.264$, RMSE 0.928**; Boltz-2 is second at $r = 0.321$, $\tau = 0.211$. An ensemble of the two reaches $r = 0.410$. For comparison, FLOWR.root's reported Pearson on the FEP+/OpenFE industry benchmark is 0.86 and Boltz-2's reported FEP+ figure is 0.62 (§1, Ch. 175 §3). The gap between 0.86 and 0.392 is the measurement of what leakage control costs.
+
+Two further findings matter as much as the headline:
+
+- **Family-level blind spots.** Cytochrome P450 was failed by every model — FLOWR.root at $r = -0.373$, the ensemble at $-0.514$. Transcription factors were poor for Boltz-2 ($r = -0.188$) and for the ensemble ($-0.113$). Negative correlation on a whole target family is worse than no prediction, and an aggregate figure averaged across families conceals it.
+- **Contamination is live even in blind challenges.** A cross-corpus audit of the CASP16 affinity targets found test ligands present in the models' training data: 19 of 123 Autotaxin (L3000) ligands in Boltz-2's training set and 14 of 123 in FLOWR.root's, plus 1 of 17 Chymase (L1000) ligands in each.
+- **Better input poses did not give better affinity.** On L3000 ($n = 93$), native interactions recovered rose from 35.4% to 52.0% to 73.1% as ligand RMSD improved from 6.96 Å to 3.72 Å to 0.76 Å, while total interaction counts stayed at 97.0–103.6% of the crystal complex's — and higher pose accuracy did not consistently improve affinity correlation. The affinity head is not reading the pose in the way the architecture implies.
+
+The authors' conclusion is the correct summary of the whole subfield: "training scale and structural input alone cannot guarantee cross-target generalization."
 
 ### Structure-free models match structure-based ones
 
@@ -114,7 +130,7 @@ The mandatory comparisons, in order of how often they are omitted:
 2. **Within-series Spearman**, not pooled correlation. Pooled correlation across targets is dominated by between-target differences in typical potency, which a model can get from target identity alone.
 3. **Against the assay noise floor.** ~0.5–0.7 log units (0.7–1.0 kcal mol⁻¹) for pooled public data.
 4. **Prediction spread versus measurement spread.** A model whose predictions span 1 kcal mol⁻¹ over data spanning 6 cannot rank anything, whatever its correlation.
-5. **Training-set similarity stratification.** Report performance binned by ligand and pocket similarity to training, as Runs N' Poses does.
+5. **Training-set similarity stratification**, and performance per target family. Report binned by ligand and pocket similarity to training, as Runs N' Poses does, and per family, since PLABench shows whole families at negative correlation behind a positive aggregate.
 6. **Protein ablation** (Ch. 165 §1).
 7. **Run-to-run reproducibility**, and whether the prediction spread in the decision-relevant subset exceeds it.
 

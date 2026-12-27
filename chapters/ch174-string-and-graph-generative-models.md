@@ -1,4 +1,4 @@
-# Chapter 174 — String and Graph Generative Models
+# Chapter 174 - String and Graph Generative Models
 
 Two-dimensional generative models operate on SMILES strings or molecular graphs and produce a connectivity, leaving conformation to a separate step (Ch. 160). They are older than the 3D methods of Ch. 175, simpler, faster by orders of magnitude, and — on the oracle-budget benchmarks that matter — not clearly worse.
 

@@ -1,4 +1,4 @@
-# Chapter 175 — 3D and Structure-Based Generation
+# Chapter 175 - 3D and Structure-Based Generation
 
 Pocket-conditioned generation produces atoms and coordinates inside a binding site, so the model proposes a molecule and its pose together. The appeal is that the generator reasons about complementarity directly rather than through a docking surrogate. The difficulty is that it must produce physically real geometry, which is a much harder output constraint than chemical validity, and which the first three generations of these models did not satisfy (Ch. 178).
 
@@ -121,6 +121,8 @@ FLOWR (Pfizer/AstraZeneca, arXiv:2504.10564) combines continuous and categorical
 *Reported results*: PoseBusters validity 0.97 ± 0.22 on CrossDocked2020 and 0.97 ± 0.10 on SPINDR (test-set reference 0.99 ± 0.04), mean strain energies of 67 and 50 kcal mol⁻¹ against FLOWR's 88 and PILOT's 110; unconditional GEOM-DRUGS validity 0.94 ± 0.02 with a median relaxation energy of 3.65 kcal mol⁻¹ and median relaxation RMSD 0.07 Å. On the FEP+/OpenFE industry benchmark the affinity head reports RMSE 0.93 ± 0.05 kcal mol⁻¹ and Pearson 0.86 ± 0.02, above FEP+ (0.76), OpenFE (0.66) and Boltz-2 (0.62).
 
 *The result that matters most*: **in a zero-shot setting on four proprietary pharmaceutical projects, FLOWR.root and Boltz-2 both showed negligible or negative correlation.** LoRA fine-tuning on project data recovered strong performance (Project 1: $R^2 = 0.73 \pm 0.11$, Pearson $0.86 \pm 0.05$); on the PDE10A benchmark, LoRA-fine-tuned FLOWR.root reached RMSE 0.31 and Spearman 0.96 on a random split. Read against Ch. 167, this is the same conclusion from a different direction: these models are priors that project data calibrates, not zero-shot potency predictors, and a public-benchmark correlation above FEP+ does not transfer to an unseen project. The authors state this themselves and design for it.
+
+Independent leakage-controlled evaluation puts a number on the gap. On PLABench's ChEMBL35 set, built by removing every test ligand within ECFP4 Tanimoto 0.85 of any training molecule, FLOWR.root's affinity head reaches Pearson $r = 0.392$ against the 0.86 it reports on the FEP+/OpenFE benchmark, and the same audit found 14 of 123 CASP16 Autotaxin ligands already present in its training data (Ch. 167 §2). FLOWR.root is still the best method in that evaluation; the point is the size of the correction.
 
 ## 4. Bayesian flow networks
 

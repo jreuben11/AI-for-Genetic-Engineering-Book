@@ -1,4 +1,4 @@
-# Chapter 160 — Conformers and 3D Structure
+# Chapter 160 - Conformers and 3D Structure
 
 A molecular graph has no geometry. Any 3D model must first choose one, and that choice is usually the dominant error term — larger than the architecture, larger than the training-set size. This chapter covers how conformers are generated, how ensembles are weighted, how generators are scored, and the narrow conditions under which 3D information improves a property model.
 

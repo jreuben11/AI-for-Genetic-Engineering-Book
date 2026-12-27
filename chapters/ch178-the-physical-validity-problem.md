@@ -1,4 +1,4 @@
-# Chapter 178 — The Physical Validity Problem
+# Chapter 178 - The Physical Validity Problem
 
 A generated 3D molecule must be a molecule that can exist in that geometry. The first three generations of structure-based generative models produced geometries that could not, and the field did not notice for several years because the standard evaluation discarded the generated pose and redocked it before measuring anything. PoseCheck removed that cover, and its findings reorganized the subfield.
 

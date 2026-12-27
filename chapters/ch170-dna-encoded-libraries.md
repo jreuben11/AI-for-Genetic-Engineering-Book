@@ -1,4 +1,4 @@
-# Chapter 170 — DNA-Encoded Libraries
+# Chapter 170 - DNA-Encoded Libraries
 
 A DNA-encoded library attaches a unique DNA barcode to every member of a combinatorial chemical library, so that $10^8$–$10^{10}$ compounds can be screened in one tube and the binders identified by sequencing. For machine learning it is the only source of binding data generated at scale under a single protocol, which makes it the most interesting training set in the field and the most structurally peculiar.
 

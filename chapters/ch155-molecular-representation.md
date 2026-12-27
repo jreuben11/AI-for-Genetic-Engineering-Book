@@ -1,4 +1,4 @@
-# Chapter 155 — Molecular Representation
+# Chapter 155 - Molecular Representation
 
 A small molecule is a labelled graph embedded in three-dimensional space, subject to quantum mechanics. Every computational representation discards some of that and keeps the rest. The choice of what to discard determines which hypotheses a downstream model can express, and it is the single largest source of silent failure in molecular machine learning: a model cannot learn stereochemistry from a representation that does not encode it, and it cannot be blamed for failing to.
 

@@ -1,4 +1,4 @@
-# Chapter 168 — Physics-Based Free Energy
+# Chapter 168 - Physics-Based Free Energy
 
 Alchemical free energy calculation is the reference against which every learned affinity model is measured (Ch. 167). It computes binding free energy from statistical mechanics by simulating an unphysical path between two chemical states, and in favourable conditions reaches ~1 kcal mol⁻¹ accuracy — enough to rank analogues in a series. This chapter covers the theory, the two production methods, the convergence problems, and the honest accuracy figures.
 
