@@ -37,7 +37,7 @@ Reported experimental results across 12 targets:
 
 Average success rate 46.3% across the 12 targets, range 10-100%, with most affinities nanomolar. Functional consequences were demonstrated beyond binding: CLDN1 binders blocked *C. perfringens* enterotoxin cytotoxicity; a Bet v1 binder blocked IgE binding in patient sera by up to 50% in two of three donors; SpCas9 REC1 binders reduced genome editing in cells; a CbAgo binder occupied the guide DNA channel and inhibited cleavage; designed binders re-targeted AAV vectors to HER2 and PD-L1. A crystal structure of a BBF-14 binder matched the design at 1.7 Å backbone RMSD.
 
-The authors' own caveats are the important part: current in-silico metrics do not predict affinity well, and AF2 monomer filtering may miss true binders. The 46.3% figure is a *binding* success rate at the tested concentration, and the affinity range spans three orders of magnitude within it, so a high hit rate does not imply useful affinity. The Cas9 and Argonaute results are directly relevant to this book — a designed binder that inhibits a nuclease is a genome-editing control element (Ch. 318).
+The authors' own caveats are the important part: current in-silico metrics do not predict affinity well, and AF2 monomer filtering may miss true binders. The 46.3% figure is a *binding* success rate at the tested concentration, and the affinity range spans three orders of magnitude within it, so a high hit rate does not imply useful affinity. The Cas9 and Argonaute results are directly relevant to this book — a designed binder that inhibits a nuclease is a genome-editing control element (Ch. 198).
 
 ## Universal binder design: BoltzGen
 
@@ -102,7 +102,7 @@ Combining individually-favourable mutations is where this fails, for the reason 
 
 ## Closed-loop campaigns
 
-Nanomolar-to-picomolar binders now come from iterating design, measurement and retraining rather than from a single generative pass. One round yields binders in the 10 nM-1 µM range; measuring a few hundred of them gives a target-specific dataset; a fitness model fitted to that data (Ch. 135) proposes the next library; two or three rounds reach picomolar. This is the esmGFP pattern (Ch. 131) and the ProGen pattern (Ch. 140) applied to affinity, and Ch. 442 covers the automation.
+Nanomolar-to-picomolar binders now come from iterating design, measurement and retraining rather than from a single generative pass. One round yields binders in the 10 nM-1 µM range; measuring a few hundred of them gives a target-specific dataset; a fitness model fitted to that data (Ch. 135) proposes the next library; two or three rounds reach picomolar. This is the esmGFP pattern (Ch. 131) and the ProGen pattern (Ch. 140) applied to affinity, and Ch. 462 covers the automation.
 
 The seeding problem for hard targets — polar, solvent-exposed epitopes and small flexible ligands, where surface-complementarity design fails because the surface is hydrated and mobile — is addressed by latent generative search (bioRxiv 10.64898/2026.09.12.751118) and by reusable molecular-surface seed platforms (BindSeed, arXiv:2612.31412). For these targets the limitation is not the generator but the premise that a rigid complementary surface exists to design against.
 

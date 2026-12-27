@@ -91,7 +91,7 @@ This is the clearest case of protein design producing something outside biology'
 
 ## Applications
 
-**Vaccines.** Multivalent antigen display on a nanoparticle elicits stronger B-cell responses than monomeric antigen, through avidity-driven B-cell receptor crosslinking. The two-component architecture is the standard platform because antigen is fused to one component and the assembly occurs in vitro. mRNA-launched protein nanoparticles (bioRxiv 10.64898/2026.12.16.774315) extend this by encoding the nanoparticle rather than manufacturing it, with reported superior B-cell activation and protection against viral disease relative to monomeric or small oligomeric forms (Ch. 406).
+**Vaccines.** Multivalent antigen display on a nanoparticle elicits stronger B-cell responses than monomeric antigen, through avidity-driven B-cell receptor crosslinking. The two-component architecture is the standard platform because antigen is fused to one component and the assembly occurs in vitro. mRNA-launched protein nanoparticles (bioRxiv 10.64898/2026.12.16.774315) extend this by encoding the nanoparticle rather than manufacturing it, with reported superior B-cell activation and protection against viral disease relative to monomeric or small oligomeric forms (Ch. 401).
 
 **Cryo-EM scaffolds.** A small protein is hard to solve by single-particle cryo-EM because it provides too little signal for alignment. Rigidly fusing it to a large designed cage through a designed helical binder, stabilised by disulfide bonds, makes it tractable (bioRxiv 10.64898/2026.11.26.769080) — a generalisable strategy and an inversion of the usual direction, where structural biology serves design.
 

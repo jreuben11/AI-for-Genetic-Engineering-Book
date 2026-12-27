@@ -4,7 +4,7 @@
 
 Evo (Nguyen et al., *Science* 2024, doi:10.1126/science.ado9336) is a 7B-parameter autoregressive model over raw nucleotides built on StripedHyena: 29 data-controlled convolution layers interleaved with 3 rotary multi-head attention layers, attention therefore about 10% of the stack. Tokenization is byte-level, one token per nucleotide, with no $k$-merisation and no annotation of any kind in the training signal — the objective is next-token prediction on raw sequence.
 
-The corpus, OpenGenome, is ~300 billion nucleotide tokens: over 80,000 bacterial and archaeal genomes from GTDB plus millions of predicted prokaryotic phage and plasmid sequences from IMG/PR and IMG/VR. Viruses infecting eukaryotic hosts were excluded on biosecurity grounds (Ch. 285). Eukaryotic genomes were excluded entirely, which the authors identify as the reason Evo does not predict human protein fitness well. Training ran at 8k tokens, then a context-extension stage to 131k.
+The corpus, OpenGenome, is ~300 billion nucleotide tokens: over 80,000 bacterial and archaeal genomes from GTDB plus millions of predicted prokaryotic phage and plasmid sequences from IMG/PR and IMG/VR. Viruses infecting eukaryotic hosts were excluded on biosecurity grounds (Ch. 502). Eukaryotic genomes were excluded entirely, which the authors identify as the reason Evo does not predict human protein fitness well. Training ran at 8k tokens, then a context-extension stage to 131k.
 
 The results establish the central claim of the genomic-LM programme: one model trained only on nucleotides scores molecules at three levels of organisation.
 
@@ -38,7 +38,7 @@ The pattern to carry forward: a general nucleotide model loses to specialists in
 
 ## Mechanistic interpretability
 
-Sparse autoencoders trained on layer 26 activations recover features with clean biological identities (Ch. 268): prophage regions and CRISPR spacers; a mutation-sensitivity feature responding to frameshifts and premature stop codons; human promoter motifs resembling transcription factor binding sites; and exon, intron and exon-boundary features that transfer to the woolly mammoth genome, a species absent from training. Protein secondary-structure features — $\alpha$-helix and $\beta$-sheet — appear in a model that has only ever seen nucleotides.
+Sparse autoencoders trained on layer 26 activations recover features with clean biological identities (Ch. 477): prophage regions and CRISPR spacers; a mutation-sensitivity feature responding to frameshifts and premature stop codons; human promoter motifs resembling transcription factor binding sites; and exon, intron and exon-boundary features that transfer to the woolly mammoth genome, a species absent from training. Protein secondary-structure features — $\alpha$-helix and $\beta$-sheet — appear in a model that has only ever seen nucleotides.
 
 This is the strongest available evidence that a genomic LM learns biology rather than sequence statistics, and it should be read with its limits. SAE features are found by searching a large dictionary for units that correlate with annotations one already has, so the method confirms that recognisable concepts are linearly decodable; it does not establish that those features are causally used in the model's predictions, and the gap between structure and mechanism in genomic foundation models is an active target of criticism (Ch. 122).
 

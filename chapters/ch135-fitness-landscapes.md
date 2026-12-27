@@ -86,7 +86,7 @@ Reporting practice to insist on: per-assay and per-category results, not only th
 
 ## Few-shot and supervised prediction
 
-Once any measurements of the target exist, supervised methods dominate. The standard architecture is a small head on frozen pLM embeddings (Ch. 117, Ch. 121), with three refinements that matter.
+Once any measurements of the target exist, supervised methods dominate. The standard architecture is a small head on frozen pLM embeddings (Ch. 121, Ch. 127), with three refinements that matter.
 
 **Augmented models.** Concatenate the zero-shot score as an additional input feature to the supervised model. With few labels the zero-shot term carries the prediction; as labels accumulate the learned term takes over. This dominates both pure zero-shot and pure supervised in the low-data regime and costs nothing.
 

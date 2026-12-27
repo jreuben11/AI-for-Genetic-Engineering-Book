@@ -61,7 +61,7 @@ The layer sweep costs one forward pass over the probe set and a logistic regress
 
 ## DNABERT-S: making the embedding space species-aware
 
-Masked-LM pretraining optimises reconstruction, not geometry. Nothing in the objective requires that two sequences from the same genome embed near each other, and in practice they frequently do not — which breaks the main application of DNA embeddings in metagenomics, where reads of unknown origin must be clustered into species-level bins (Ch. 71).
+Masked-LM pretraining optimises reconstruction, not geometry. Nothing in the objective requires that two sequences from the same genome embed near each other, and in practice they frequently do not — which breaks the main application of DNA embeddings in metagenomics, where reads of unknown origin must be clustered into species-level bins (Ch. 85).
 
 DNABERT-S (Zhou et al., arXiv:2402.08777) fixes the geometry with a two-phase contrastive curriculum, initialised from DNABERT-2 (117M). Positive pairs are two non-overlapping 10 kb sequences from the same reference genome, so the only shared label is species identity.
 
@@ -71,7 +71,7 @@ DNABERT-S (Zhou et al., arXiv:2402.08777) fixes the geometry with a two-phase co
 
 Training used ~2M pairs from viral, fungal and bacterial GenBank reference genomes, Adam at 3e-6, batch 48, ~48 hours on 8 A100-80GB. The result is a K-means ARI of 53.80 averaged across datasets against 26.47 for the strongest baseline (tetranucleotide frequency), roughly twice the clustering quality; about twice as many species recovered at F1 > 0.5 in metagenomic binning, over 80% of species on synthetic datasets and ~40% on the realistic Marine and Plant sets; and few-shot classification with 2 labelled examples per species that beats the best baseline given 10.
 
-Two conclusions follow. First, the tetranucleotide-frequency baseline at ARI 26.47 is not negligible — composition alone carries much of the species signal, which is the recurring theme of the audit literature (Ch. 122). Second, the embedding geometry a model produces is a function of the objective, and if an application needs a particular geometry, the objective must ask for it. Masked-LM pretraining plus a contrastive post-training stage is the standard recipe for this, and it recurs in protein models (Ch. 127) and in single-cell models (Ch. 177).
+Two conclusions follow. First, the tetranucleotide-frequency baseline at ARI 26.47 is not negligible — composition alone carries much of the species signal, which is the recurring theme of the audit literature (Ch. 122). Second, the embedding geometry a model produces is a function of the objective, and if an application needs a particular geometry, the objective must ask for it. Masked-LM pretraining plus a contrastive post-training stage is the standard recipe for this, and it recurs in single-cell models (Ch. 437).
 
 ## Alignment-based encoders: GPN and GPN-MSA
 

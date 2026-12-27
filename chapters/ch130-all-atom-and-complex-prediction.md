@@ -28,7 +28,7 @@ Weighting intra-assay pairwise differences above absolute values is the right re
 
 *Reported affinity results.* Average Pearson $r = 0.66$ on the FEP+ 4-target subset (CDK2, TYK2, JNK1, P38), described as beating inexpensive physics methods and ML baselines and approaching FEP accuracy; approaching OpenFE performance on the 876-measurement OpenFE hit-to-lead set; outperforming all top-ranking CASP16 affinity participants out of the box on 140 pairs across two targets; $r > 0.55$ on 3 of 8 Recursion internal assays and limited on the other 5; over 1000$\times$ faster than FEP. On virtual screening, average precision nearly doubles against prior ML, ipTM and docking on MF-PCBA, with an enrichment factor of 18.4 at 0.5%; on a TYK2 screen, 8 of the top 10 hit-to-lead compounds and all 10 kinase-library compounds are predicted binders by ABFE estimates, with screen scores correlating with ABFE at $|R| = 0.74$.
 
-The 3-of-8 result on internal assays is the one to weight. Public benchmarks are enriched for well-studied targets with abundant training data; a prospective internal series is the honest test, and there the model works for some targets and not others with no advance indication of which (Ch. 388).
+The 3-of-8 result on internal assays is the one to weight. Public benchmarks are enriched for well-studied targets with abundant training data; a prospective internal series is the honest test, and there the model works for some targets and not others with no advance indication of which (Ch. 167).
 
 *Structure accuracy.* Boltz-2 matches or moderately improves on Boltz-1 while lagging behind AlphaFold3 on the unseen PDB set and on antibodies; it beats Boltz-1 and the top challenge entries on Polaris-ASAP without fine-tuning or relaxation, and improves most on RNA and protein-DNA complexes.
 
@@ -71,7 +71,7 @@ def consensus_report(predictions: dict[str, dict]):
 
 ## Cost
 
-Diffusion structure heads run ~200 denoising steps, which dominates inference. Few-step distilled samplers (Blitz, arXiv:2610.23703, for the AlphaFold3 and Boltz-2 diffusion modules) compress this substantially, and the distinction matters for screening: ranking $10^5$ ligands with a 200-step diffusion model is infeasible, which is why practical pipelines use docking to generate poses and reserve co-folding for rescoring a shortlist (BoltzDock, bioRxiv 10.64898/2026.12.18.775133; Ch. 384).
+Diffusion structure heads run ~200 denoising steps, which dominates inference. Few-step distilled samplers (Blitz, arXiv:2610.23703, for the AlphaFold3 and Boltz-2 diffusion modules) compress this substantially, and the distinction matters for screening: ranking $10^5$ ligands with a 200-step diffusion model is infeasible, which is why practical pipelines use docking to generate poses and reserve co-folding for rescoring a shortlist (BoltzDock, bioRxiv 10.64898/2026.12.18.775133; Ch. 164).
 
 ## Consequences for engineering protein-nucleic acid interfaces
 

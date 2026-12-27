@@ -64,7 +64,7 @@ A circuit designed by composing characterised parts works only if the characteri
 
 **Retroactivity.** Connecting a downstream module loads the upstream one: a transcription factor bound to downstream operator sites is sequestered from its own dynamics, which changes the upstream module's response time and amplitude. The effect is a function of downstream binding-site concentration and affinity, so a module's behaviour depends on what is connected to it — the circuit analogue of the loading problem in electronics, and the reason insulation devices exist.
 
-**Resource competition.** RNA polymerase, ribosomes, tRNAs, degradation machinery and ATP are shared. Expressing one gene strongly reduces the output of every other, producing apparent couplings between nominally independent parts, and in extreme cases growth-rate reduction that feeds back on everything through dilution (Ch. 350).
+**Resource competition.** RNA polymerase, ribosomes, tRNAs, degradation machinery and ATP are shared. Expressing one gene strongly reduces the output of every other, producing apparent couplings between nominally independent parts, and in extreme cases growth-rate reduction that feeds back on everything through dilution (Ch. 313).
 
 **Context effects.** Transcriptional read-through from upstream, mRNA structure formed between an RBS and the preceding sequence, and plasmid copy number all shift a part's apparent strength (Ch. 147).
 
@@ -76,7 +76,7 @@ The engineering responses are insulation (ribozyme-based 5' UTR cleavage to a de
 
 Circuit design is a composition problem rather than a sequence-generation problem, so the methods differ from those in Ch. 149 and Ch. 150.
 
-**Part selection and property prediction.** Choosing from a library of characterised parts to meet a specification is combinatorial search over a discrete catalogue, with learned models supplying the part properties — promoter strength, RBS strength, repressor $K_d$ and Hill coefficient, terminator efficiency. The RBS Calculator's thermodynamic model (Salis et al., *Nat. Biotechnol.* 2009) is the longstanding example and remains competitive with learned alternatives because its mechanism is computable (Ch. 310).
+**Part selection and property prediction.** Choosing from a library of characterised parts to meet a specification is combinatorial search over a discrete catalogue, with learned models supplying the part properties — promoter strength, RBS strength, repressor $K_d$ and Hill coefficient, terminator efficiency. The RBS Calculator's thermodynamic model (Salis et al., *Nat. Biotechnol.* 2009) is the longstanding example and remains competitive with learned alternatives because its mechanism is computable (Ch. 311).
 
 **Part generation to specification.** Where the library lacks a part with the required strength, the methods of Ch. 149-151 generate one, which turns an infeasible composition into a feasible one. This is the main contribution of generative regulatory design to circuit engineering: not designing circuits, but filling gaps in the part catalogue.
 

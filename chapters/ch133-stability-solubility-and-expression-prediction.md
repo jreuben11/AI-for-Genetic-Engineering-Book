@@ -89,7 +89,7 @@ Learned expression predictors exist but are weaker than the stability models, fo
 
 ## Developability
 
-For therapeutic proteins the property set widens to what the manufacturing and clinical pipeline requires: thermal stability, aggregation under concentration and freeze-thaw, viscosity at high concentration, chemical liabilities (unpaired cysteines, N-glycosylation sequons, deamidation at NG motifs, oxidation at exposed methionines), isoelectric point, polyreactivity, and immunogenicity from MHC-II presented epitopes (Ch. 404). The Therapeutic Antibody Profiler defines threshold ranges from approved antibodies for five such metrics, and the modern practice is to compute the full panel at design time and filter rather than discover the liability after a lead is selected.
+For therapeutic proteins the property set widens to what the manufacturing and clinical pipeline requires: thermal stability, aggregation under concentration and freeze-thaw, viscosity at high concentration, chemical liabilities (unpaired cysteines, N-glycosylation sequons, deamidation at NG motifs, oxidation at exposed methionines), isoelectric point, polyreactivity, and immunogenicity from MHC-II presented epitopes (Ch. 403). The Therapeutic Antibody Profiler defines threshold ranges from approved antibodies for five such metrics, and the modern practice is to compute the full panel at design time and filter rather than discover the liability after a lead is selected.
 
 The liabilities worth screening for in any designed protein, regardless of application, are cheap to detect by pattern:
 

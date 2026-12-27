@@ -12,7 +12,7 @@ Design must supply all of these. Current methods supply the second reliably, the
 
 ## Theozymes
 
-A theozyme is a minimal quantum-chemical model of the catalytic arrangement: the transition-state structure plus the functional groups that stabilise it, optimised by quantum chemistry (DFT or higher, Ch. 206) to give the geometry those groups must occupy. It is the specification that a scaffolding method consumes.
+A theozyme is a minimal quantum-chemical model of the catalytic arrangement: the transition-state structure plus the functional groups that stabilise it, optimised by quantum chemistry (DFT or higher, Ch. 192) to give the geometry those groups must occupy. It is the specification that a scaffolding method consumes.
 
 Two sources. **Extraction from a natural enzyme**: take a characterised active site from the PDB or M-CSA and keep the catalytic residues' functional-group atoms — the route used for RFdiffusion2's retroaldolase (from PDB 5AN7) and cysteine hydrolase (from 1PPN) designs (Ch. 138). **Construction by quantum chemistry**: compute the transition state for the desired reaction, place candidate catalytic groups, and optimise, which is the only route for a reaction no natural enzyme performs — used for RFdiffusion2's zinc hydrolases.
 

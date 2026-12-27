@@ -39,7 +39,7 @@ def contribution(ism_matrix, seq):
     return -delta.sum(axis=1) / 3.0
 ```
 
-ISM costs $3L$ forward passes for a sequence of length $L$, which is prohibitive at megabase scale; gradient-times-input and DeepLIFT/DeepSHAP approximations are the standard substitutes, with ISM reserved for validating them on a subset. The collapsed contribution scores are what TF-MoDISco clusters into motifs, converting a trained model into a motif catalogue with syntax (Ch. 148).
+ISM costs $3L$ forward passes for a sequence of length $L$, which is prohibitive at megabase scale; gradient-times-input and DeepLIFT/DeepSHAP approximations are the standard substitutes, with ISM reserved for validating them on a subset. The collapsed contribution scores are what TF-MoDISco clusters into motifs, converting a trained model into a motif catalogue with syntax (Ch. 477).
 
 ## Cell-type-specific accessibility and single-cell models
 

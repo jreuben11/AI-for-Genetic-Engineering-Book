@@ -91,7 +91,7 @@ Three mitigations are available and all are partial.
 
 **Architectural independence.** Filter with a predictor whose architecture and training differ from the generator's — ESMFold (single-sequence pLM trunk) against RFdiffusion (RoseTTAFold-derived), or a co-folding model from a different lineage (Ch. 130). Model-disagreement estimates across co-folding models (arXiv:2609.15552) show these error modes are genuinely partially independent.
 
-**Physics.** Molecular dynamics stability and free-energy calculations (Ch. 206, Ch. 231) share no training data with any of the learned models. They are expensive and apply only to the shortlist, which is the right place for them.
+**Physics.** Molecular dynamics stability and free-energy calculations (Ch. 206, Ch. 222) share no training data with any of the learned models. They are expensive and apply only to the shortlist, which is the right place for them.
 
 **Experiment.** The only non-circular filter. The design of a campaign should be read as the allocation of a fixed number of wet-lab slots, and the role of the in-silico stack is to improve the hit rate within those slots — not to replace them.
 

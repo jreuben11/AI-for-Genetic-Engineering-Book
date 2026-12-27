@@ -10,7 +10,7 @@ Regulatory DNA controls when, where and how much a gene is expressed. The design
 
 **Silencer and insulator.** Silencers reduce transcription; insulators block enhancer-promoter communication, in vertebrates largely through CTCF-bound boundaries that constrain which enhancer can reach which promoter (Ch. 3).
 
-**Ribosome binding site** (prokaryotes, ~20-30 bp) is the Shine-Dalgarno sequence and its spacing to the start codon, plus the local mRNA secondary structure that determines whether the ribosome can access it. RBS strength is the most predictable regulatory part in biology, because the mechanism — base pairing to 16S rRNA, modulated by folding free energy — is simple enough to compute (Ch. 310).
+**Ribosome binding site** (prokaryotes, ~20-30 bp) is the Shine-Dalgarno sequence and its spacing to the start codon, plus the local mRNA secondary structure that determines whether the ribosome can access it. RBS strength is the most predictable regulatory part in biology, because the mechanism — base pairing to 16S rRNA, modulated by folding free energy — is simple enough to compute (Ch. 311).
 
 **Kozak context** (eukaryotes, ~10 bp around the start codon) sets translation initiation efficiency, with the purine at -3 and the G at +4 the dominant positions.
 
@@ -66,7 +66,7 @@ A regulatory part's measured behaviour depends on its context, which is the main
 
 **Host and state.** A promoter characterised in one strain, at one growth rate, in one medium behaves differently in another, because the transcription factor and $\sigma$-factor pools differ.
 
-**Copy number and resource competition.** Strong parts on high-copy plasmids draw down shared polymerase and ribosome pools, coupling nominally independent units (Ch. 350).
+**Copy number and resource competition.** Strong parts on high-copy plasmids draw down shared polymerase and ribosome pools, coupling nominally independent units (Ch. 313).
 
 The practical consequence for design: a part's characterisation is valid only in the context in which it was measured, and a designed element should be validated in the construct and cell type in which it will be used. The in-vivo validations in Ch. 149 — zebrafish and mouse embryo — exist precisely because activity in a transfected cell line does not establish activity in a tissue.
 
@@ -84,4 +84,4 @@ A regulatory design specification is a set of quantitative targets rather than a
 | Size | Base pairs, bounded by delivery vector capacity |
 | Orthogonality | Non-interaction with host regulation and with other parts |
 
-Size is a hard constraint that is easy to overlook. AAV has a ~4.7 kb packaging limit including ITRs, promoter, transgene and polyA, so a 1 kb enhancer is a tenth of the payload. Compactness is therefore a first-class design objective for gene therapy applications, and it is one of the arguments for synthetic elements over natural ones: a designed 200 bp element matching a 2 kb natural enhancer's specificity is worth the design effort on size grounds alone (Ch. 420).
+Size is a hard constraint that is easy to overlook. AAV has a ~4.7 kb packaging limit including ITRs, promoter, transgene and polyA, so a 1 kb enhancer is a tenth of the payload. Compactness is therefore a first-class design objective for gene therapy applications, and it is one of the arguments for synthetic elements over natural ones: a designed 200 bp element matching a 2 kb natural enhancer's specificity is worth the design effort on size grounds alone (Ch. 430).

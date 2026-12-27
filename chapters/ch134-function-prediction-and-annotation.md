@@ -4,7 +4,7 @@
 
 UniProtKB contains hundreds of millions of sequences; UniProtKB/Swiss-Prot, the manually reviewed subset, contains roughly 570,000. Everything else carries annotation transferred by automated homology inference, and a substantial fraction — larger in metagenomic data than in genomic — has no informative annotation at all. Metagenomic protein catalogues contain tens of millions of families with no characterised member.
 
-The engineering motivation is direct. A designed enzyme needs a starting scaffold with the right chemistry; a biosynthetic pathway needs an enzyme for a specific step (Ch. 328); a metagenomic survey for a novel thermostable polymerase needs to identify candidates among sequences nobody has studied. All three are function prediction problems where homology to a characterised protein is weak or absent.
+The engineering motivation is direct. A designed enzyme needs a starting scaffold with the right chemistry; a biosynthetic pathway needs an enzyme for a specific step (Ch. 450); a metagenomic survey for a novel thermostable polymerase needs to identify candidates among sequences nobody has studied. All three are function prediction problems where homology to a characterised protein is weak or absent.
 
 ## What "function" means, operationally
 
@@ -86,7 +86,7 @@ For a de novo designed protein the question inverts: not "what does this do" but
 
 *Novelty verification.* A design claimed to be novel must be checked against the training corpus by alignment, not by model likelihood, because a memorised natural sequence scores as highly likely and a novelty metric based on likelihood will not catch it (Ch. 122, Ch. 154). The esmGFP campaign's 58% identity to tagRFP is exactly this measurement (Ch. 131).
 
-*Unintended function screening.* A designed protein resembling a toxin, a virulence factor or a known allergen is a biosecurity and safety concern regardless of intent, and sequence and structure search against the relevant databases is a standard pre-synthesis gate (Ch. 285, Ch. 465). Post-hoc detection of AI-generated proteins from sequence alone (arXiv:2612.38435) is an emerging capability on the other side of the same problem.
+*Unintended function screening.* A designed protein resembling a toxin, a virulence factor or a known allergen is a biosecurity and safety concern regardless of intent, and sequence and structure search against the relevant databases is a standard pre-synthesis gate (Ch. 500, Ch. 501). Post-hoc detection of AI-generated proteins from sequence alone (arXiv:2612.38435) is an emerging capability on the other side of the same problem.
 
 ```python
 import subprocess, json, tempfile, os

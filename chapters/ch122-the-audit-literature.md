@@ -65,11 +65,11 @@ The epistasis point is the one that most directly limits Part XVII. A design pip
 
 ## Interpretability claims
 
-Sparse autoencoders recover recognisable features from Evo 2 (Ch. 119), and the woolly-mammoth transfer is a genuinely strong result. The audit counterpoint is that feature recovery and mechanism are different claims: high-gain gated-FFN rows recur across text and genomic foundation models (arXiv:2609.17599), and structural regularity of this kind does not establish that the structures are mechanistically used in predictions. SAE analysis finds units correlating with annotations one already possesses; it does not show those units are causally load-bearing, which requires intervention (ablation, activation patching) and a measured change in the model's behaviour on the corresponding task (Ch. 268).
+Sparse autoencoders recover recognisable features from Evo 2 (Ch. 119), and the woolly-mammoth transfer is a genuinely strong result. The audit counterpoint is that feature recovery and mechanism are different claims: high-gain gated-FFN rows recur across text and genomic foundation models (arXiv:2609.17599), and structural regularity of this kind does not establish that the structures are mechanistically used in predictions. SAE analysis finds units correlating with annotations one already possesses; it does not show those units are causally load-bearing, which requires intervention (ablation, activation patching) and a measured change in the model's behaviour on the corresponding task (Ch. 477).
 
 ## Memorisation
 
-Because generation is one of the headline capabilities, what a generative gLM reproduces from training matters. Outputs from short prefixes can be traced back to training sequences through the generation interface (arXiv:2610.15396), which bears on two separate concerns: a designed sequence that is actually a memorised natural sequence is not a design, and a model trained on restricted or consented sequence can emit it. Any generative design campaign should therefore screen outputs against the training corpus by alignment, not only by model likelihood (Ch. 154, Ch. 285).
+Because generation is one of the headline capabilities, what a generative gLM reproduces from training matters. Outputs from short prefixes can be traced back to training sequences through the generation interface (arXiv:2610.15396), which bears on two separate concerns: a designed sequence that is actually a memorised natural sequence is not a design, and a model trained on restricted or consented sequence can emit it. Any generative design campaign should therefore screen outputs against the training corpus by alignment, not only by model likelihood (Ch. 154).
 
 ## How to read a capability claim
 
