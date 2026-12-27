@@ -4,7 +4,7 @@ Given reactants and conditions, predict the product. Forward prediction is the e
 
 ## The Molecular Transformer
 
-Schwaller et al.'s Molecular Transformer (2019) treats the reaction as translation: tokenize `reactants.agents` as the source sequence, the product as the target, and train a standard encoder–decoder transformer with the tokenizer of Ch. 155 No templates, no atom mapping, no graph machinery.
+Schwaller et al.'s Molecular Transformer (2019) treats the reaction as translation: tokenize `reactants.agents` as the source sequence, the product as the target, and train a standard encoder–decoder transformer with the tokenizer of Ch. 155. No templates, no atom mapping, no graph machinery.
 
 It works well — top-1 accuracy above 90% on USPTO-MIT with reagents given, and it remains the production baseline for forward prediction seven years on. Three reasons it is hard to beat:
 

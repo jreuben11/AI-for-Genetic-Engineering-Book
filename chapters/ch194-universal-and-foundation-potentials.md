@@ -25,7 +25,7 @@ from ase.optimize import LBFGS
 atoms = read("ligand.xyz")
 # Pick the model by chemistry, not by recency: MACE-OFF is trained at a molecular
 # level of theory, MACE-MP-0 at a materials one, and their energies are not
-# comparable (Ch. 192 section 5).
+# comparable (Ch. 192).
 atoms.calc = mace_off(model="medium", default_dtype="float64", device="cuda")
 LBFGS(atoms).run(fmax=0.01)
 print(atoms.get_potential_energy())          # eV, at the wB97M-D3(BJ) reference

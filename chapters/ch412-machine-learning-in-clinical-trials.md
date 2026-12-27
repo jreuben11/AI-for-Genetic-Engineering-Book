@@ -11,7 +11,7 @@ Six distinct applications, with very different regulatory status. The distinctio
 | Automated eligibility determination | yes | requires credibility assessment |
 | Endpoint adjudication or measurement | yes | requires validation; often a device |
 | Dropout and enrolment forecasting | no | operational |
-| Covariate adjustment and prognostic score in the analysis | yes | prespecified in the SAP; accepted (Section 4) |
+| Covariate adjustment and prognostic score in the analysis | yes | prespecified in the SAP; accepted, as the regulatory expectations below set out |
 | Digital endpoint derivation | yes | requires full endpoint validation |
 
 ## Site and patient selection

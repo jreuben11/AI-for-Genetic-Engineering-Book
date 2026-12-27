@@ -153,10 +153,10 @@ Each of these computes something. What they jointly establish about whether the 
 The evaluations that do carry information at this stage, and that are run far less often:
 
 - **Expression and solubility prediction**, followed by actual expression. A construct that cannot be expressed solubly is not a candidate, and this is the most frequent practical failure.
-- **Junctional epitope scanning** (Section 2).
+- **Junctional epitope scanning**, as in the construct design above.
 - **Human proteome cross-reactivity**: BLASTP of every epitope and every junction against the human proteome, with hits above the FAO/WHO-style identity criteria reported.
 - **Aggregation prediction** on the assembled construct.
-- **Population coverage stratified by ancestry** (Section 3).
+- **Population coverage stratified by ancestry**, as in the coverage analysis above.
 - **Immunopeptidomics confirmation** that the selected epitopes are actually presented by the relevant cells.
 
 ## What a construct design establishes

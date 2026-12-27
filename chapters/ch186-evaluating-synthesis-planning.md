@@ -70,7 +70,7 @@ def canon(smiles: str) -> str | None:
 
 def route_metrics(route, forward_model, catalogue, reaction_db=None):
     """Automatable route-quality dimensions. The non-automatable ones are the
-    reason expert assessment (section 4) remains necessary."""
+    reason expert assessment remains necessary."""
     steps = route.reactions
     fwd = [forward_model.predict(r.precursors, return_confidence=True) for r in steps]
     confidences = [c for _, c in fwd]

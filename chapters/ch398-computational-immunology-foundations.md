@@ -107,7 +107,7 @@ def population_coverage(epitope_alleles, allele_frequencies,
                                           in per_locus_uncovered.items()}}
 ```
 
-Reported "95% population coverage" figures in the multi-epitope vaccine literature are usually computed this way and should be read as an upper bound: they assume that every predicted binder is presented and immunogenic, which Section 4 and Ch. 399 show it is not.
+Reported "95% population coverage" figures in the multi-epitope vaccine literature are usually computed this way and should be read as an upper bound: they assume that every predicted binder is presented and immunogenic, which the data biases below, and Ch. 399, show it is not.
 
 A coverage figure is meaningless without the reference population, because allele frequencies differ substantially across ancestries: an epitope presented only by an allele at 0.5% frequency carries a different risk, and a different clinical relevance, from one presented by a common allele. Reporting coverage against a convenient population rather than the intended one is one of the concrete routes by which representation in reference datasets becomes unequal performance (Ch. 505).
 

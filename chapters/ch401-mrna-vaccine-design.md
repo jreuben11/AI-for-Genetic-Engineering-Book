@@ -155,7 +155,7 @@ def start_codon_accessibility(mrna: str, start_index: int, window: int = 15):
 
 ## Antigen design within the construct
 
-The mRNA encodes a protein, and the protein-engineering decisions dominate the immunogenicity outcome (Ch. 399, Section 5):
+The mRNA encodes a protein, and the protein-engineering decisions dominate the immunogenicity outcome (Ch. 399):
 
 - **Conformational stabilization.** The 2P substitutions (K986P/V987P) in the SARS-CoV-2 spike lock the prefusion conformation and were carried into both approved vaccines; the same strategy stabilized RSV F as DS-Cav1. This has had a larger effect on neutralizing titres than any sequence-optimization decision.
 - **Trafficking signals.** A signal peptide directs secretion; a transmembrane anchor retains the antigen at the surface for B-cell recognition; MHC class II targeting signals (LAMP1, Ii/CD74, DC-LAMP) route the antigen into the endosomal pathway and enhance CD4⁺ responses. The choice sets which arm of the response is favoured.

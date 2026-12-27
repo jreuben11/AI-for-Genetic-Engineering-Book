@@ -150,7 +150,7 @@ Rational prioritization, in order of evidential strength:
 2. **Synthetic lethality.** A genetic interaction mapped by CRISPR screening (Ch. 366) translated into a pharmacological pair. PARP inhibitors in *BRCA*-mutant tumours is the validated instance, and the translation rate from genetic synthetic lethality to pharmacological synergy is lower than the enthusiasm for it implies — the usual reasons are partial inhibition versus knockout and the need for both agents' exposures to coincide in the same cell.
 3. **Resistance mechanism anticipation.** Identify the escape route to agent A and pair it with an agent blocking that route. The EGFR/MET combinations in lung cancer follow this logic.
 4. **Transcriptional complementarity.** Pair agents whose single-agent signatures reverse different parts of the disease signature. Weak, and the basis of most computational combination predictions.
-5. **Model-based search over the screen.** Active learning over the pair × cell-line matrix, measuring a fraction and predicting the rest. Appropriate where the screen is the only option, and subject to the reproducibility bounds of Section 3.
+5. **Model-based search over the screen.** Active learning over the pair × cell-line matrix, measuring a fraction and predicting the rest. Appropriate where the screen is the only option, and subject to the reproducibility bounds above.
 
 The honest ordering is that 1 and 3 have produced approved combinations, 2 has produced one major class, and 4 and 5 have produced publications. The asymmetry is informative: combinations that work are usually explicable mechanistically before they are tested, and the screening approaches have mostly rediscovered what pathway reasoning already indicated.
 

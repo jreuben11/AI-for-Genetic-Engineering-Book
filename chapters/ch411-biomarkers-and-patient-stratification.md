@@ -155,7 +155,7 @@ What a biomarker must carry before it guides a decision, by the magnitude of the
 | Trial enrichment (prognostic) | analytical validation, prognostic association in the relevant population |
 | Trial stratification (predictive) | the above plus a prespecified interaction test in a randomized trial |
 | Dose selection | exposure–biomarker–response relationship (Ch. 409) |
-| Primary endpoint surrogate | the full surrogacy criteria (Section 5) |
+| Primary endpoint surrogate | the full surrogacy criteria, below |
 | Companion diagnostic | the above plus device approval, assay bridging, lot-to-lot reproducibility |
 
 ## Surrogate endpoints

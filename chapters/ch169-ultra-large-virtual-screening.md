@@ -65,7 +65,7 @@ Understanding *when* it works has been analysed directly (arXiv:2406.12919): per
 
 Active learning reduces the number of docked compounds; synthon methods reduce the number of *enumerated* ones, which matters because at $10^{11}$ even enumeration is expensive.
 
-**V-SYNTHES** (Sadybekov, Katritch et al.) exploits the combinatorial structure of Ch. 156 Build minimal representative products — one synthon in a slot, the others capped with a small placeholder — dock those, keep the synthons whose minimal products score well, then enumerate only full products from the surviving synthon combinations. The enumerated and docked count drops by three to four orders of magnitude.
+**V-SYNTHES** (Sadybekov, Katritch et al.) exploits the combinatorial structure of make-on-demand space (Ch. 156). Build minimal representative products — one synthon in a slot, the others capped with a small placeholder — dock those, keep the synthons whose minimal products score well, then enumerate only full products from the surviving synthon combinations. The enumerated and docked count drops by three to four orders of magnitude.
 
 The assumption is that a synthon's score in a minimal product predicts its contribution to the full product's score. This is a fragment-additivity assumption and it is violated whenever a substituent's contribution depends on the rest of the molecule — which is often. In practice the method retains enough true positives to work, with the understood cost that it discards products whose quality comes from the combination rather than from any one part.
 

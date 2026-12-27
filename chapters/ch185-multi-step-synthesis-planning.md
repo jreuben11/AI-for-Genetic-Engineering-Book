@@ -72,7 +72,7 @@ Proof-number search is natively AND–OR and has been applied with neural guidan
 A 2026 cluster of work puts a language model in the search loop:
 
 - **AOT\*** uses LLM-empowered AND–OR tree search, with the model proposing and evaluating.
-- **RetroAgent** (arXiv:2607.14512, UCLA/MIT/Amazon/Penn) searches over *structured memory*: the agent accumulates and retrieves prior planning experience rather than re-deriving it, which is the agentic version of the precedent-retrieval argument of Ch. 184
+- **RetroAgent** (arXiv:2607.14512, UCLA/MIT/Amazon/Penn) searches over *structured memory*: the agent accumulates and retrieves prior planning experience rather than re-deriving it, which is the agentic version of the precedent-retrieval argument of Ch. 184.
 - **RetroPlanner** (arXiv:2610.16391) adds multi-route expansion and multi-objective reasoning, on the premise that a route to purchasable materials is not the same as a practical route.
 - **ReTRACE** (arXiv:2610.24744) adds feedback-guided iteration in a chemistry harness; **RetroGraft** (arXiv:2612.17986) adds verifier-guided multi-scale repair; **verification-guided retrosynthesis** (arXiv:2610.38245) studies when in the search the reaction feedback should arrive.
 - **Reinforced reasoning for end-to-end planning** (arXiv:2603.29723) trains the planner as a reasoning model rather than assembling a hybrid framework.

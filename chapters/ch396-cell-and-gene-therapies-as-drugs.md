@@ -130,8 +130,8 @@ The three-order-of-magnitude spread in expansion from the same infused dose is t
 
 The models that have to exist for a cell or gene therapy to become a product, and which are the computational deliverables of this stage:
 
-1. **A potency–outcome model** linking release assays to clinical benefit, built as soon as outcomes exist (Section 2).
-2. **A dose–expansion–response model** that explains the between-patient variance, not merely the mean (Section 3).
+1. **A potency–outcome model** linking release assays to clinical benefit, built as soon as outcomes exist, from the release assays above.
+2. **A dose–expansion–response model** that explains the between-patient variance, not merely the mean.
 3. **An immunogenicity risk model** for the transgene, the capsid, the CAR's non-human components and the editing nuclease (Ch. 403).
 4. **An off-target editing assessment** where editing is involved: GUIDE-seq, CIRCLE-seq or DISCOVER-seq nomination followed by targeted deep sequencing, with the nomination assay's sensitivity stated. This is the best-characterized prediction problem in the whole modality.
 5. **A vector-copy-number and integration-site analysis** for integrating vectors, with clonal-expansion monitoring. The X-SCID insertional-oncogenesis cases established this requirement, and the analysis is a clonality calculation on integration-site sequencing data.

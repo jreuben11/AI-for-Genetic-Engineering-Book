@@ -105,7 +105,7 @@ The practical procedure: identify substitutions that remove the anchor residue a
 
 Prediction is weak enough that experimental assessment is required, and a tiered cascade exists:
 
-1. **In silico epitope scan** (Section 3). Cheap; moderate predictive value; best used to localize risk rather than to score molecules.
+1. **In silico epitope scan**, as above. Cheap; moderate predictive value; best used to localize risk rather than to score molecules.
 2. **MHC-associated peptide proteomics (MAPPs).** Pulse monocyte-derived dendritic cells from HLA-typed donors with the therapeutic, immunoprecipitate MHC class II, and identify the eluted peptides by LC-MS/MS. **This measures presentation directly** rather than predicting it, and it is the single most informative assay in the cascade. It identifies which peptides from the therapeutic are actually presented, by which donors' alleles.
 3. **In vitro T-cell proliferation / DC:T-cell assay.** PBMCs or purified CD4⁺ T cells from 50+ HLA-diverse donors, stimulated with the therapeutic or with overlapping peptides, read out by CFSE dilution, thymidine incorporation or cytokine ELISPOT. Reported as the fraction of donors responding, which correlates with clinical ADA incidence across molecules well enough to rank candidates.
 4. **HLA-binding assays.** Direct measurement of peptide binding to recombinant MHC class II, confirming the predictions for specific peptides.

@@ -83,7 +83,7 @@ Established senolytic classes:
 - **FOXO4-DRI peptide.** A retro-inverso peptide disrupting the FOXO4–p53 interaction, releasing p53 to the cytoplasm and triggering apoptosis.
 - **Cardiac glycosides.** Ouabain and digoxin are broadly senolytic, exploiting the depolarized membrane potential and acidified cytoplasm of senescent cells.
 
-Computational contribution is largely in screening and in the dependency mapping that identifies which anti-apoptotic node a given senescent population uses. The screening problem is unusual in that the assay — selective killing of senescent over non-senescent cells of the same type — requires paired populations, which makes high-throughput screens expensive and makes the senescence call (Section 1) load-bearing.
+Computational contribution is largely in screening and in the dependency mapping that identifies which anti-apoptotic node a given senescent population uses. The screening problem is unusual in that the assay — selective killing of senescent over non-senescent cells of the same type — requires paired populations, which makes high-throughput screens expensive and makes the senescence call, which has no marker, load-bearing.
 
 ## Distinguishing senescence from adjacent states
 
