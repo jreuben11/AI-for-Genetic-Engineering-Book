@@ -1,8 +1,8 @@
-# Chapter 255 — Network Inference from Data
+# Chapter 255 - Network Inference from Data
 
 The task: given expression measurements, output a ranked list of directed regulatory edges. Several hundred methods exist. The benchmark results are consistent and unflattering, and understanding why is more useful than learning the methods.
 
-## 1. What the data can identify
+## What the data can identify
 
 **Observational steady-state data.** With samples drawn from one steady state, the joint distribution over genes identifies conditional independences and therefore, at best, a Markov equivalence class of DAGs — a set of graphs sharing skeleton and v-structures, within which edge directions are indistinguishable. Three structural problems compound this:
 
@@ -14,7 +14,7 @@ The task: given expression measurements, output a ranked list of directed regula
 
 **Interventional data.** A perturbation of gene $X$ followed by measurement identifies $X$'s causal descendants directly, which is a qualitatively stronger signal. Perturb-seq (Ch. 8) provides this at scale. The limits are that knockdown effects propagate, so descendants include indirect ones; that compensation and buffering hide direct effects; and that only perturbed genes get a causal column, so the network is identified only out of the perturbed set.
 
-## 2. Method families
+## Method families
 
 **Correlation and partial correlation** (PPCOR, GeneNet). Undirected. Partial correlation controls for the measured genes and therefore inverts a covariance matrix that is rank-deficient when samples are fewer than genes, requiring shrinkage or graphical lasso regularization.
 
@@ -30,7 +30,7 @@ The task: given expression measurements, output a ranked list of directed regula
 
 **Deep generative and foundation-model approaches.** DeepSEM and successors learn a structural equation model with a VAE; attention maps from single-cell foundation models have been proposed as regulatory evidence. The latter claim requires care: attention weights are not causal quantities, and a model trained to reconstruct expression has every reason to attend to co-expressed genes.
 
-## 3. The benchmark results
+## The benchmark results
 
 **DREAM5** (Marbach et al.) evaluated 35 methods on *in silico*, *E. coli* and *S. cerevisiae* data. Findings that have held up: the community prediction formed by integrating methods outperformed every individual method; regression-based methods, GENIE3 foremost, were the best single family; performance was good on *in silico* and acceptable on *E. coli* but close to uninformative on yeast; and method rankings were not stable across the three datasets, so no method family dominated.
 
@@ -47,7 +47,7 @@ The task: given expression measurements, output a ranked list of directed regula
 
 The composite reading: on simulated data from the generative model a method assumes, that method does well. On real data evaluated against independent ground truth, the field's best methods are close to a correlation baseline, and the honest performance statement for a new method is its margin over GENIE3 and over plain correlation on the same split, not its absolute AUPRC.
 
-## 4. Evaluation
+## Evaluation
 
 The ground truth problem is the largest confound. ChIP-seq networks certify binding, not regulation; a method that correctly recovers regulation will be scored wrong wherever binding and regulation diverge, which is often. Perturbation-derived ground truth certifies causal effect, including indirect. Curated regulons certify what has been published.
 
@@ -95,7 +95,7 @@ def degree_matched_null(true_edges, n_rep=100, seed=0):
 
 If the hub baseline's EPR is within noise of the method's, the method has recovered the ground truth's degree distribution and not its edges.
 
-## 5. When inference is worth doing
+## When inference is worth doing
 
 Network inference earns its place in three settings, and not as a general-purpose map-making exercise.
 

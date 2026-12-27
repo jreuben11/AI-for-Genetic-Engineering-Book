@@ -1,8 +1,8 @@
-# Chapter 259 — Pathway and Enrichment Analysis
+# Chapter 259 - Pathway and Enrichment Analysis
 
 Enrichment analysis converts a gene list or a ranked gene vector into statements about pathways. It is run on nearly every omics dataset produced, and it is run incorrectly on most of them. A survey of 186 open-access articles comprising 235 analyses found that 95% of over-representation analyses did not use or describe an appropriate background gene list — only 8 of 197 (4.1%) did — that 43% of analyses applied no multiple-testing correction, that 11 analyses drew conclusions with no statistical test at all, and that only 35 analyses (15%) avoided every one of these problems (Wijesooriya et al., *PLoS Computational Biology* 2022). The methods are not hard; the defaults are wrong.
 
-## 1. Over-representation analysis
+## Over-representation analysis
 
 Given a selected gene set $S$ (differentially expressed, say) of size $n$, a pathway $P$ of size $K$, a background universe of size $N$, and overlap $k = |S \cap P|$, the one-sided Fisher exact test gives
 
@@ -49,7 +49,7 @@ def ora(selected, gene_sets, background, min_size=10, max_size=500):
 
 The restriction `P = set(members) & set(background)` is the second thing usually omitted: a pathway's annotated size must be its size *within the testable universe*, or $K$ counts genes that could never have been selected.
 
-## 2. GSEA and threshold-free methods
+## GSEA and threshold-free methods
 
 GSEA ranks all genes by a statistic (signed $t$, log fold change, signed $-\log p$), walks the ranked list, and accumulates a running sum that increases on set members — weighted by $|r_i|^p$, with $p=1$ the default — and decreases on non-members. The enrichment score is the maximum deviation from zero, and the leading edge is the subset of members before that maximum.
 
@@ -93,15 +93,15 @@ def gsea_preranked(ranks, members, weight=1.0, n_perm=10000, seed=0):
     return obs, nes, p
 ```
 
-**Single-sample scoring.** ssGSEA, GSVA and AUCell project each sample onto a pathway score, turning enrichment into a per-sample feature usable in downstream models. These scores are rank-based within sample and are therefore comparable across samples only to the extent that the rank distributions are; they are also strongly correlated with each other across related pathways, which matters when they are used as features (Ch. 258 §4).
+**Single-sample scoring.** ssGSEA, GSVA and AUCell project each sample onto a pathway score, turning enrichment into a per-sample feature usable in downstream models. These scores are rank-based within sample and are therefore comparable across samples only to the extent that the rank distributions are; they are also strongly correlated with each other across related pathways, which matters when they are used as features (Ch. 258).
 
-## 3. Topology-aware methods
+## Topology-aware methods
 
 ORA and GSEA treat a pathway as an unordered set, discarding the structure that makes it a pathway. Topology-aware methods use it: SPIA (Tarca et al., *Bioinformatics* 2009) combines an over-representation $p$-value with a perturbation score propagated through the pathway's signed, directed topology, giving both significance and an inferred direction of activation. CePa weights genes by centrality; other methods score paths or use the topology to define the null.
 
 The honest assessment from the benchmarking literature is that topology-aware methods do not consistently outperform ORA or GSEA on the standard evaluation — recovery of the known target pathway in disease datasets — despite using strictly more information. The reasons are informative: pathway topologies in databases are incomplete and context-free, the same gene appears with opposite signs in different pathways, and the propagation models are sensitive to the hand-chosen attenuation parameters. Topology methods are worth using when the pathway's structure is well curated and the direction of activation is the question; they are not a general upgrade.
 
-## 4. Gene-set sources and their problems
+## Gene-set sources and their problems
 
 MSigDB organizes sets into collections: H (hallmark, 50 refined sets designed to reduce redundancy), C2:CP (curated canonical pathways: Reactome, KEGG, WikiPathways, BioCarta), C5 (GO), C7 (immunologic signatures) and others. Choosing a collection is choosing a hypothesis space; running all of them and reporting the significant hits is multiple testing across collections without accounting for it.
 
@@ -111,7 +111,7 @@ Remedies: report the leading-edge gene overlap between significant sets and clus
 
 **Version drift.** Pathway and GO definitions change between releases, and a re-analysis against a newer version gives different results from the same data. Record the collection version in the methods.
 
-## 5. What an enrichment result supports
+## What an enrichment result supports
 
 A properly conducted enrichment analysis establishes that the selected or top-ranked genes overlap a curated gene set more than the background predicts. That is a statement about annotation, and its interpretation is limited by three things the test cannot see.
 

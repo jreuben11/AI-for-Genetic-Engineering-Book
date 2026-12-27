@@ -1,8 +1,8 @@
-# Chapter 251 — Proteome Allocation and Resource Constraints
+# Chapter 251 - Proteome Allocation and Resource Constraints
 
 A cell has a finite protein budget. Every enzyme expressed to run an engineered pathway is protein not spent on growth, and every pathway's maximum flux is bounded by the mass of catalyst the cell can afford to make. Proteome-allocation models turn this accounting into a constraint on metabolic models, and they are the formalism that connects heterologous expression to measured growth defects.
 
-## 1. The growth laws
+## The growth laws
 
 The empirical foundation is bacterial growth physiology. Across nutrient conditions, the ribosomal protein mass fraction of the proteome is linear in growth rate:
 
@@ -21,7 +21,7 @@ where $R$ is ribosome-affiliated protein, $P$ is the metabolic (catabolic plus a
 
 Eukaryotic equivalents are less clean — yeast shows an analogous ribosomal law with a different offset, and mammalian cells have large non-allocatable sectors — but the accounting logic is identical.
 
-## 2. Enzyme-constrained genome-scale models
+## Enzyme-constrained genome-scale models
 
 An FBA model (Ch. 264) has the constraint $S v = 0$ with flux bounds. Enzyme-constrained formulations add that each flux consumes enzyme at rate $v_j / k_{\mathrm{cat},j}$ and that total enzyme mass is bounded.
 
@@ -68,7 +68,7 @@ def add_protein_pool(model, kcats, mws, p_total=0.26, f=0.5, sigma=0.5):
 
 The unit arithmetic above is where these models are usually broken: $k_{\mathrm{cat}}$ in s$^{-1}$, flux in mmol gDW$^{-1}$ h$^{-1}$, molecular weight in kDa = g mmol$^{-1}$, so enzyme demand per unit flux is $\mathrm{MW}/(3600\,k_{\mathrm{cat}})$ grams per mmol h$^{-1}$. A factor of 3600 error is invisible in the solution's shape and fatal to its magnitude.
 
-## 3. ME-models and resource balance analysis
+## ME-models and resource balance analysis
 
 Enzyme-constrained models charge for enzyme but do not model its synthesis. Models of metabolism *and* gene expression (ME-models) do: transcription, translation, complex formation, tRNA charging, rRNA synthesis and macromolecule degradation become explicit reactions with their own stoichiometry and enzyme requirements (O'Brien et al., *Molecular Systems Biology* 2013; COBRAme as the reusable framework).
 
@@ -78,9 +78,9 @@ Resource balance analysis (Goelzer and Fromion) is the same idea organized aroun
 
 What ME-models buy over enzyme-constrained FBA: they predict gene expression levels, not just enzyme capacity; they capture the cost of the expression machinery itself, which is what makes burden quantitative; and they predict proteome reallocation under stress and nutrient shift without a separate regulatory model. What they cost: hundreds of additional parameters, principally the effective rates of the expression machinery, and a solve that takes minutes rather than milliseconds.
 
-## 4. Turnover numbers as the dominant uncertainty
+## Turnover numbers as the dominant uncertainty
 
-Every formalism in this chapter takes $k_{\mathrm{cat}}$ as input, and §7 of Ch. 247 established that $k_{\mathrm{cat}}$ is the least reliable number in biochemistry. The consequences are specific.
+Every formalism in this chapter takes $k_{\mathrm{cat}}$ as input, and Ch. 247 established that $k_{\mathrm{cat}}$ is the least reliable number in biochemistry. The consequences are specific.
 
 - **Coverage.** Direct measurements exist for a minority of reactions in a genome-scale model. The remainder are filled by homology transfer, by organism-level medians, or by learned predictors (DLKcat, TurNuP and successors). Each fill strategy introduces a different error structure; median-filling in particular biases the model toward treating all unmeasured reactions as equally cheap.
 - **Direction of error.** *In vitro* $k_{\mathrm{cat}}$ exceeds the *in vivo* apparent maximum $k_{\mathrm{app}}^{\max}$ for most enzymes, so an enzyme-constrained model built from *in vitro* values underestimates enzyme demand and overestimates achievable flux.
@@ -89,7 +89,7 @@ Every formalism in this chapter takes $k_{\mathrm{cat}}$ as input, and §7 of Ch
 
 Saturation is the second-order version of the same problem. The pool constraint's $\sigma$ lumps all enzymes' fractional saturation into one number, typically 0.5. Saturation actually varies by orders of magnitude across the network, is set by metabolite concentrations relative to $K_M$, and is in principle computable from the thermodynamic and kinetic layers of Ch. 248–249. Models that compute it per reaction (enzyme-cost minimization, and kinetic-hybrid formulations) are more defensible and need more parameters.
 
-## 5. Quantifying burden
+## Quantifying burden
 
 For an engineered strain, the question is how much the construct costs and where the cost falls. Four components, separable experimentally.
 
@@ -118,7 +118,7 @@ print(np.round(allocation_burden(phi), 3))
 # not allocation; above it is an artefact of the mass-fraction measurement.
 ```
 
-## 6. Allocation as a design variable
+## Allocation as a design variable
 
 Once burden is quantified, expression level becomes an optimization variable rather than a thing to maximize. Three standing design patterns follow.
 

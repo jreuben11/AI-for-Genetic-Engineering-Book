@@ -1,8 +1,8 @@
-# Chapter 250 — Stochastic and Spatial Biochemistry
+# Chapter 250 - Stochastic and Spatial Biochemistry
 
 The ODE models of Ch. 248 assume concentrations are continuous and the compartment is well mixed. Both assumptions fail at copy numbers of tens, which is the regime of transcription factors, plasmids, promoters and most signalling complexes, and at length scales where diffusion is slower than reaction. This chapter covers the formalisms that replace them and the computational cost of each.
 
-## 1. The chemical master equation
+## The chemical master equation
 
 For a well-mixed system with molecule-count state $n \in \mathbb{N}^m$ and reactions with stoichiometric vectors $s_j$ and propensities $a_j(n)$, the probability $P(n,t)$ evolves by
 
@@ -20,7 +20,7 @@ Analytic solutions exist for a handful of cases: birth-death gives a Poisson sta
 
 **Moment closure** derives ODEs for $\langle n \rangle$, $\langle n n^\top \rangle$ and higher moments. For nonlinear propensities the hierarchy does not close: the mean equation depends on the covariance, the covariance on the third moment. Closure assumes a form (normal, lognormal, derivative matching) for the moment being discarded. It is cheap and it fails, sometimes dramatically, for bimodal distributions — exactly the systems where stochasticity is the point. Check closure against SSA before trusting it.
 
-## 2. Exact and approximate simulation
+## Exact and approximate simulation
 
 **The direct method** (Gillespie's SSA) draws a waiting time $\tau \sim \mathrm{Exp}(a_0)$ with $a_0 = \sum_j a_j$ and a reaction index with probability $a_j/a_0$. It is exact in the sense that trajectories are drawn from the CME's path measure. Cost is one step per reaction *event*, so it scales with the number of firings, not with simulated time — a system with a fast equilibrated pair can consume the entire budget on reactions that cancel.
 
@@ -119,7 +119,7 @@ pub fn nrm(
 
 The time-rescaling branch is the whole point of the method and the usual place a reimplementation goes wrong: a reaction whose propensity changed keeps its *remaining* time, scaled by the propensity ratio, rather than drawing a fresh exponential.
 
-## 3. Noise in gene expression
+## Noise in gene expression
 
 Two decompositions organize the measurements.
 
@@ -137,7 +137,7 @@ so a Fano factor above one is the signature of bursting and a Fano factor of one
 
 For circuit design this fixes the achievable precision: an output at 100 copies with Poissonian statistics has a 10% coefficient of variation before any regulatory noise is added, and bursty expression at the same mean has considerably more. Designs requiring tight analogue output use high-copy, low-burst expression or explicit feedback (Ch. 266), and designs exploiting noise — bet-hedging, stochastic differentiation — do the opposite.
 
-## 4. Space
+## Space
 
 Three levels of spatial model, in increasing cost.
 
@@ -155,7 +155,7 @@ The RDME has a well-characterized pathology. As $h \to 0$, the probability that 
 
 Choose by the question: PDE for patterning at tissue scale, RDME for whole-cell with thousands of species, particle methods when geometry at the tens-of-nanometres scale or single-molecule trajectories are the object.
 
-## 5. Crowding
+## Crowding
 
 The cytoplasm is 20–40% macromolecule by volume. Three consequences, all measurable and all absent from dilute-solution models.
 

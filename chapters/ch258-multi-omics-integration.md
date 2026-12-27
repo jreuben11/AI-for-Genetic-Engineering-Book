@@ -1,8 +1,8 @@
-# Chapter 258 — Multi-Omics Integration
+# Chapter 258 - Multi-Omics Integration
 
 Integration combines measurements of different molecular layers on the same samples into a representation that supports a task the layers cannot support separately. The representations themselves — count matrices, normalization, compositionality, modality alignment — are Ch. 12; this chapter is about what to do with several of them at once, and about the gap between reported benchmark gains and transferable performance.
 
-## 1. The three integration points
+## The three integration points
 
 **Early (feature-level).** Concatenate features from all modalities and fit one model. Simple, and dominated by whichever modality has the most features or the largest variance. Requires all modalities present for every sample. Scaling per modality mitigates the dominance problem and does not solve it, because the number of features differs by orders of magnitude between, say, methylation arrays and metabolomics.
 
@@ -12,7 +12,7 @@ Integration combines measurements of different molecular layers on the same samp
 
 The choice is usually made by what the data permit rather than by what the biology requires. Late integration with unequal missingness is the honest default for clinical cohorts where modality availability correlates with site and with patient characteristics.
 
-## 2. Matrix factorization
+## Matrix factorization
 
 **MOFA and MOFA+** (Argelaguet et al.) fit a multi-view, multi-group factor model: each view $m$ is approximated as $Y^m \approx Z W^{m\top} + \varepsilon^m$ with a shared factor matrix $Z$ and view-specific loadings $W^m$. Automatic relevance determination operates at two levels — per view per factor, and per feature — so a factor can be active in one view and inactive in another, and the model discovers which. Likelihoods are per-view (Gaussian, Bernoulli, Poisson), which handles mixed data types without forcing everything into a Gaussian.
 
@@ -43,7 +43,7 @@ print(r2.pivot_table(index="Factor", columns="View", values="R2"))
 
 A factor explaining under about 1% of variance in every view is noise; MOFA's ARD usually prunes these, and factors surviving at low variance should be checked against technical covariates (batch, sequencing depth, sample age) before they are interpreted.
 
-## 3. Graph-based intermediate integration
+## Graph-based intermediate integration
 
 Two distinct graph constructions appear under the same name and should not be confused.
 
@@ -59,27 +59,27 @@ Reported results across eleven cancer and Alzheimer's datasets place it above th
 
 Two things in the ablation deserve more attention than the headline numbers. Adding a reverse connection that is *not* biologically supported — lipidomics back to genomics in the ADNI configuration — collapsed macro F1 from 0.973 to 0.395, and removing cross-omics information sharing entirely gave 0.422. A model whose performance swings from 0.97 to 0.40 on the choice of one edge in the regulatory schema is extremely sensitive to a hand-specified prior, which is simultaneously the method's main contribution and its main fragility: the prior does the work, and specifying it wrongly is worse than not using it. The baseline figures were also taken from the prior publications rather than rerun, so the comparison inherits those papers' splits and preprocessing.
 
-## 4. Pathway- and biodomain-grounded integration
+## Pathway- and biodomain-grounded integration
 
 A second family constrains integration by biological structure on the feature side rather than the sample side: features are mapped onto pathways, gene modules or disease biodomains, and the model's architecture mirrors that hierarchy so that intermediate activations are pathway activities rather than arbitrary latents. Instances include biologically informed deep networks whose hidden units correspond to pathways, pathway-centric modular GNNs for survival prediction, and frameworks that attach a patient-similarity branch to a pathway-structured encoder so that both sample-level and feature-level structure enter.
 
 The claimed advantage is interpretability without a post-hoc explainer: a high-weight unit *is* a named pathway. The limits are that pathway databases are incomplete and overlapping (Ch. 259), so a pathway unit's activation reflects gene membership decisions made by curators; that genes in multiple pathways couple units in ways that complicate attribution; and that constraining the architecture to known pathways precludes discovering structure outside them. Interpretability of this kind buys a vocabulary, not a mechanism.
 
-## 5. Unpaired and partially paired data
+## Unpaired and partially paired data
 
 Much multi-omics data is not jointly measured on the same cells or samples. Three regimes:
 
 - **Paired across samples, same assay batch.** The easy case; everything above applies.
 - **Unpaired, same cell type, different cells.** Requires anchoring in a shared space. Seurat's anchor-based transfer and weighted nearest neighbours, Harmony for batch correction, and scvi-tools' multi-modal models (totalVI for protein plus RNA, MultiVI for RNA plus ATAC) are the standard tooling. GLUE (Cao and Gao, *Nature Biotechnology* 2022) uses an explicit *guidance graph* encoding prior regulatory relations between features of different modalities — ATAC peaks to the genes they may regulate — and learns a shared embedding with adversarial alignment, which makes the prior explicit rather than implicit in the anchoring heuristic.
-- **Missing modalities per sample.** Imputation of a whole modality is prediction from the modalities present, and its accuracy is bounded by the cross-modality predictability, which is low for weakly coupled layers. Methods that impute and then analyse without propagating imputation uncertainty will report confidence the data do not support. Masking-based approaches that keep the missing modality's slot and propagate from observed ones, as in §3, are preferable because they do not manufacture values.
+- **Missing modalities per sample.** Imputation of a whole modality is prediction from the modalities present, and its accuracy is bounded by the cross-modality predictability, which is low for weakly coupled layers. Methods that impute and then analyse without propagating imputation uncertainty will report confidence the data do not support. Masking-based approaches that keep the missing modality's slot and propagate from observed ones, as in the graph-based integration above, are preferable because they do not manufacture values.
 
-## 6. Evaluating an integration method
+## Evaluating an integration method
 
 The literature's reported gains are frequently not reproducible as transferable performance, for reasons that are structural rather than accidental.
 
 - **Compare against single-modality baselines.** The relevant question is not whether an integrated model beats another integrated model, but whether integration beats the best single modality. In many cancer-subtype benchmarks, mRNA alone is close to the integrated result, and the headline comparison omits it.
 - **Compare against concatenation plus a regularized linear model.** On small-$n$, large-$p$ clinical cohorts this is a strong baseline and frequently within noise of deep integration.
-- **Hold out a centre or a cohort, not random samples.** The TCGA-LIHC centre-held-out drop from 0.976 to 0.912 in §3 is the informative number; a random split overstates performance because batch and centre structure is shared between train and test.
+- **Hold out a centre or a cohort, not random samples.** The TCGA-LIHC centre-held-out drop from 0.976 to 0.912 above is the informative number; a random split overstates performance because batch and centre structure is shared between train and test.
 - **Report per-modality ablations.** Which modality carries the signal, and does removing each one hurt? If removing a modality does not hurt, the integration is not using it.
 - **State whether baselines were rerun.** Numbers copied from prior papers import those papers' preprocessing and splits, and a comparison across copied numbers is not a controlled experiment.
 - **Check sensitivity to the biological prior.** Where the method embeds a regulatory order, pathway mapping or guidance graph, perturb it and report the result. A method that collapses under a wrong prior is reporting the prior's quality, and a method that is unaffected by the prior is not using it.

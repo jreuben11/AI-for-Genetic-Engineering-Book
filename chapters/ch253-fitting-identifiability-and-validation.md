@@ -1,8 +1,8 @@
-# Chapter 253 — Fitting, Identifiability, and Validation
+# Chapter 253 - Fitting, Identifiability, and Validation
 
 A parameter estimate without an identifiability analysis is a number with no error bar and often no meaning. This chapter is the quality standard for everything in Part XXIX and, by extension, for the hybrid models of Part XXXII, where the same pathologies appear in a form that is harder to detect.
 
-## 1. Two kinds of non-identifiability
+## Two kinds of non-identifiability
 
 **Structural non-identifiability** is a property of the model and observation function alone, independent of data quality or quantity. Two parameter vectors $\theta_1 \neq \theta_2$ produce identical output trajectories for all inputs and all times. The classic case: a model observing only $y = c \cdot x$ where $x$ is produced at rate $k$ cannot identify $c$ and $k$ separately, only the product. No amount of data fixes this; the model must be reparameterized.
 
@@ -10,7 +10,7 @@ A parameter estimate without an identifiability analysis is a number with no err
 
 The distinction matters because the remedies differ: reparameterize versus measure. Conflating them leads to the common failure of collecting more data for a structurally non-identifiable model, which cannot help.
 
-## 2. Testing structural identifiability
+## Testing structural identifiability
 
 The output and its time derivatives generate the observable information. For $\dot{x} = f(x,\theta,u)$, $y = h(x,\theta)$, the successive Lie derivatives
 
@@ -77,7 +77,7 @@ The null-space rows name the problem. A null direction supported on $\{c, A_0\}$
 
 The rank test is local and generic: it holds at the evaluation point, and a parameter vector sitting on a measure-zero degenerate set (a rate constant at exactly zero, two rates exactly equal) can show spurious rank deficiency. Evaluate at two or three random points in the plausible region and take the maximum rank.
 
-## 3. Profile likelihood
+## Profile likelihood
 
 For practical identifiability the instrument is the profile likelihood. For parameter $\theta_i$, fix it on a grid and re-optimize all others:
 
@@ -93,7 +93,7 @@ Profiles are expensive — one optimization per grid point per parameter — and
 
 Bayesian posteriors give the same information when sampling has converged, and the marginal posterior of a non-identifiable parameter is the prior reshaped by the likelihood along identifiable directions. The failure mode is specific: an improper or very broad prior on a non-identifiable parameter gives a sampler that never mixes, and a well-chosen prior gives a tight posterior that is reporting the prior. Always run prior sensitivity on parameters whose posterior is tight and whose profile is flat.
 
-## 4. Prediction, not parameters
+## Prediction, not parameters
 
 The quantity of interest is usually a prediction, not a parameter, and predictions can be identifiable when parameters are not. A model with an unconstrained $k_{\mathrm{cat}}/K_M$ split may predict the time course exactly, because only the ratio enters.
 
@@ -105,7 +105,7 @@ and applies the same $\chi^2$ threshold. This is the correct uncertainty band fo
 
 Report predictions with PPL bands. A model whose parameter intervals span orders of magnitude and whose prediction bands are narrow is useful; the reverse — tight parameters from a regularized fit, wide or unreported prediction bands — is the signature of a model that has been over-constrained by priors.
 
-## 5. Designing experiments that identify
+## Designing experiments that identify
 
 Once the profiles are in hand, they say what to measure. The formal machinery: the Fisher information matrix
 
@@ -121,7 +121,7 @@ Three design levers in order of typical effect size for biochemical models:
 2. **Perturbation.** A dose-response or a knockdown breaks correlations that a single trajectory cannot. Perturbations that move the system between dynamical regimes are the informative ones.
 3. **Sampling schedule.** Concentrate points where the sensitivity trajectories differ, which is around transients, not at steady state. Evenly spaced sampling over a long trajectory spends most of its budget on the plateau.
 
-## 6. The standard of evidence
+## The standard of evidence
 
 A kinetic or signalling model offered as support for a mechanistic claim should carry the following; anything missing is a gap the reader has to fill by assumption.
 
@@ -135,4 +135,4 @@ A kinetic or signalling model offered as support for a mechanistic claim should 
 - **Where each fixed parameter came from**, with its assay conditions. "Taken from the literature" is not a provenance; BRENDA entry, organism, temperature and pH is.
 - **Sensitivity analysis** that is global if parameters are uncertain over orders of magnitude, local only if they are not.
 
-The honest negative result is worth stating explicitly: a model that fits, whose parameters are mostly practically non-identifiable, and whose predictions have wide bands, has established that the data are consistent with the proposed mechanism and nothing more. That is a legitimate and useful conclusion. Reporting the same model as having "determined" rate constants is the error, and it propagates — those values get mined into databases, reused as fixed parameters in the next model, and acquire a false provenance (Ch. 247 §7).
+The honest negative result is worth stating explicitly: a model that fits, whose parameters are mostly practically non-identifiable, and whose predictions have wide bands, has established that the data are consistent with the proposed mechanism and nothing more. That is a legitimate and useful conclusion. Reporting the same model as having "determined" rate constants is the error, and it propagates — those values get mined into databases, reused as fixed parameters in the next model, and acquire a false provenance (Ch. 247).

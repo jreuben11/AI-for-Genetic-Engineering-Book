@@ -1,8 +1,8 @@
-# Chapter 247 — Enzyme Kinetics Formalism
+# Chapter 247 - Enzyme Kinetics Formalism
 
 Every dynamical model of a cell is built from rate laws, and almost every rate law in the literature is a Michaelis–Menten form or a decorated variant of it. The formalism is a set of approximations to mass-action kinetics, each with a validity domain, and the parameters it exposes are not all identifiable from the assays that are routinely used to measure them. Both facts propagate into every downstream model in this track.
 
-## 1. Mass action and elementary steps
+## Mass action and elementary steps
 
 A reaction network is a set of species $X_i$ with concentrations $x_i$ and reactions $R_j$ with stoichiometric column $s_j$. Under mass action, an elementary reaction with reactants consumed at multiplicities $\alpha_{ij}$ proceeds at
 
@@ -16,7 +16,7 @@ $$E + S \underset{k_{-1}}{\overset{k_1}{\rightleftharpoons}} ES \overset{k_{\mat
 
 with conservation $e_T = [E] + [ES]$. In full this is a two-dimensional nonlinear system; the reductions below collapse it to one.
 
-## 2. The two Michaelis–Menten derivations
+## The two Michaelis–Menten derivations
 
 **Rapid equilibrium** (Michaelis and Menten, 1913) assumes $k_{\mathrm{cat}} \ll k_{-1}$, so $ES$ equilibrates with free enzyme and substrate at dissociation constant $K_S = k_{-1}/k_1$. Then $v = k_{\mathrm{cat}} e_T [S]/(K_S + [S])$.
 
@@ -46,7 +46,7 @@ $$K_{\mathrm{eq}} = \frac{V_f K_{MP}}{V_r K_{MS}},$$
 
 which ties four kinetic parameters to one thermodynamic quantity (Ch. 249). Imposing Haldane relations removes one free parameter per reaction and is the cheapest way to stop a fitted model from manufacturing free energy.
 
-## 3. Generic rate laws for networks
+## Generic rate laws for networks
 
 Measuring a mechanism-specific rate law for every reaction in a pathway is not feasible. Three generic families are in production use.
 
@@ -60,7 +60,7 @@ with $\tilde{s}_i = [S_i]/K_{M,i}$. It is thermodynamically consistent when para
 
 **Modular rate laws** (common modular, direct binding, simultaneous binding, power-law modular) differ in the denominator's treatment of partially saturated states. The common modular rate law is the default in parameter-balancing workflows and in the SBtab/parameter-balancing toolchain, which takes heterogeneous literature parameters plus thermodynamic constraints and returns a consistent parameter set with posterior uncertainties.
 
-## 4. Cooperativity
+## Cooperativity
 
 The Hill equation
 
@@ -78,7 +78,7 @@ MWC produces positive homotropic cooperativity only; it cannot generate negative
 
 For circuit design (Ch. 266), what matters is the achievable effective Hill coefficient and the dynamic range, both of which are measurable; the mechanism is secondary.
 
-## 5. Inhibition and activation
+## Inhibition and activation
 
 With inhibitor $I$ at concentration $i$, define $\alpha = 1 + i/K_i$ (effect on free enzyme) and $\alpha' = 1 + i/K_i'$ (effect on the ES complex). Then
 
@@ -96,7 +96,7 @@ $$K_i = \frac{\mathrm{IC}_{50}}{1 + [S]/K_M},$$
 
 requires knowing the mode; applying it to an uncompetitive inhibitor gives the wrong answer in the wrong direction. Tight-binding inhibitors with $K_i$ at or below $e_T$ violate the free-inhibitor approximation entirely and require the Morrison quadratic.
 
-## 6. Identifiability from standard assays
+## Identifiability from standard assays
 
 The initial-rate assay measures $v$ at a handful of $[S]$. What it can constrain depends on the range covered.
 
@@ -157,7 +157,7 @@ prof = profile(S, P, v_obs, sigma, e_T, K_eq, fit.x, grid)
 
 The threshold $\Delta \mathrm{NLL} = \chi^2_{1,0.95}/2 = 1.92$ defines the confidence interval; an interval that does not close on one side is the signature of practical non-identifiability, treated systematically in Ch. 253.
 
-## 7. Where the parameters come from
+## Where the parameters come from
 
 BRENDA (curated from primary literature, with assay conditions) and SABIO-RK (reaction kinetics with explicit experimental context) are the two standing repositories. Both are heterogeneous in temperature, pH, ionic strength, construct and substrate analogue, and aggregating them without covariates produces a parameter distribution whose spread is mostly assay variance.
 
@@ -165,6 +165,6 @@ Across the curated corpus the median enzyme is unimpressive: $k_{\mathrm{cat}} \
 
 *In vitro* $k_{\mathrm{cat}}$ also systematically overestimates *in vivo* apparent catalytic rate $k_{\mathrm{app}}^{\max}$, computed as flux per enzyme copy across conditions; the two correlate but with substantial scatter, and the discrepancy is attributed to incomplete substrate saturation, post-translational modification, inactive fractions and unmodelled regulation. Learned $k_{\mathrm{cat}}$ predictors (DLKcat, TurNuP, and successors trained on sequence plus substrate structure) reach correlations useful for filling gaps in genome-scale reconstructions but do not resolve the *in vitro*/*in vivo* gap, because their training labels are *in vitro*.
 
-## 8. What this formalism cannot represent
+## What this formalism cannot represent
 
 The rate laws above assume a well-mixed compartment, no molecular crowding, no channelling between sequential active sites, and parameters constant in time. Each assumption fails somewhere: crowding changes effective rate constants and association equilibria (Ch. 250), metabolons channel intermediates past the bulk pool, and covalent modification changes $V_{\max}$ on the timescale of the simulation. A kinetic model that fits a time course under one condition and fails under another has usually hit one of these, not a parameter error, and no amount of refitting will fix it.

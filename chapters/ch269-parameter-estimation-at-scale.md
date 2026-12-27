@@ -1,12 +1,12 @@
-# Chapter 269 — Parameter Estimation at Scale
+# Chapter 269 - Parameter Estimation at Scale
 
 Ch. 252 covered fitting a signalling model and Ch. 253 the identifiability analysis that must accompany it. This chapter is the computational problem: hundreds of parameters, stiff dynamics, a loss landscape that defeats naive optimization, and the methods that make inference possible when the likelihood is not available at all.
 
-## 1. Gradients
+## Gradients
 
 Everything scales through the gradient. For $L(\theta) = \sum_k \lVert y_k - h(x(t_k,\theta))\rVert^2_{\Sigma}$ with $\dot{x} = f(x,\theta)$:
 
-**Forward sensitivities.** Integrate the $n_x \times n_\theta$ sensitivity system $\dot{s}_j = \partial_x f\, s_j + \partial_{\theta_j} f$ alongside the state. Cost scales with $n_\theta$; gives sensitivities at every time point, which the Fisher information of Ch. 253 §5 needs. Use below roughly 20 parameters, or whenever the FIM is wanted.
+**Forward sensitivities.** Integrate the $n_x \times n_\theta$ sensitivity system $\dot{s}_j = \partial_x f\, s_j + \partial_{\theta_j} f$ alongside the state. Cost scales with $n_\theta$; gives sensitivities at every time point, which the Fisher information of Ch. 253 needs. Use below roughly 20 parameters, or whenever the FIM is wanted.
 
 **Adjoint sensitivities.** Integrate the adjoint $\dot{\lambda} = -(\partial_x f)^\top \lambda$ backwards with jumps at data points, then recover $\nabla_\theta L$ by quadrature. Cost scales with $n_x$ and is independent of $n_\theta$. This is what makes a 500-parameter model tractable.
 
@@ -14,7 +14,7 @@ Two correctness traps. The **continuous adjoint** solves the adjoint ODE and giv
 
 AMICI implements forward and adjoint sensitivities for SBML models with CVODES/IDAS and is the production tool for this in the SBML ecosystem; `diffrax` provides the equivalent inside JAX with `RecursiveCheckpointAdjoint` as the default and correct choice.
 
-## 2. The landscape problem, and multiple shooting
+## The landscape problem, and multiple shooting
 
 Fitting by integrating from $t_0$ to $t_{\mathrm{end}}$ and comparing to all data — *single shooting* — has a pathology that is independent of the optimizer. Sensitivity to the initial condition grows like $e^{\lambda t}$ for the system's largest Lyapunov exponent, so over a long horizon the loss becomes an extremely rough function of the parameters: a small parameter change moves the late trajectory enormously, and the gradient at the start of training points nowhere useful.
 
@@ -103,9 +103,9 @@ def fit_curriculum(rhs, theta0, y_data, t_data, sigma, n_x,
 
 The continuity residual at the end of the last stage ($M=1$) is the diagnostic: if it is not at solver tolerance, the fit is to a discontinuous trajectory and the parameters are not the parameters of the ODE. Report it.
 
-## 3. Global search
+## Global search
 
-The empirical result from the benchmark collections (Ch. 252 §4) is that **multi-start local optimization with exact gradients outperforms metaheuristics** on these problems. Practical configuration:
+The empirical result from the benchmark collections (Ch. 252) is that **multi-start local optimization with exact gradients outperforms metaheuristics** on these problems. Practical configuration:
 
 - Sample starts by Latin hypercube in log-parameter space over the physiologically plausible box.
 - Refine each with an interior-point or trust-region-reflective method using adjoint gradients.
@@ -114,17 +114,17 @@ The empirical result from the benchmark collections (Ch. 252 §4) is that **mult
 
 Scaling: fit in log space, estimate error-model parameters jointly, and use hierarchical optimization for parameters that enter linearly. Observable scalings and offsets can be profiled out analytically — for a Gaussian error model the optimal scaling is available in closed form given the trajectory — which removes them from the search space entirely and typically reduces dimension by one or two parameters per observable at no cost in fit quality.
 
-## 4. Bayesian inference
+## Bayesian inference
 
-Posteriors give what optimization does not: the full uncertainty structure, including the correlations that make predictions tight when parameters are loose (Ch. 253 §4).
+Posteriors give what optimization does not: the full uncertainty structure, including the correlations that make predictions tight when parameters are loose (Ch. 253).
 
-**Gradient-based samplers.** HMC and NUTS need the gradient of the log posterior, which the adjoint supplies; Stan, Turing.jl and pyPESTO's samplers are the implementations. Mixing is the problem: non-identifiable directions produce long, curved ridges and funnel geometries that NUTS traverses slowly. Reparameterizing to the identifiable combinations found in Ch. 253 §2 fixes this directly and is more effective than any sampler tuning.
+**Gradient-based samplers.** HMC and NUTS need the gradient of the log posterior, which the adjoint supplies; Stan, Turing.jl and pyPESTO's samplers are the implementations. Mixing is the problem: non-identifiable directions produce long, curved ridges and funnel geometries that NUTS traverses slowly. Reparameterizing to the identifiable combinations found in Ch. 253 fixes this directly and is more effective than any sampler tuning.
 
 **Parallel tempering** runs chains at a ladder of inverse temperatures with swaps, which is the practical default for multimodal biochemical posteriors — and these are routinely multimodal, because distinct mechanisms can fit the same data.
 
 **Convergence.** $\hat{R}$ below 1.01 across chains, effective sample size in the hundreds per parameter, and divergent-transition counts of zero. A chain that has not converged on a non-identifiable parameter is indistinguishable from a wide posterior, which is why the profile likelihood remains worth computing even when sampling: it is a deterministic check on what the data constrain.
 
-## 5. Likelihood-free and simulation-based inference
+## Likelihood-free and simulation-based inference
 
 When the model is stochastic (Ch. 250), spatial (Ch. 282) or agent-based (Ch. 285), the likelihood is an intractable integral over trajectories and none of the above applies.
 
@@ -174,7 +174,7 @@ Three cautions specific to this family.
 
 **Non-identifiability appears as a broad posterior**, which is correct behaviour and is easy to mistake for insufficient training. Distinguish them by the convergence of the posterior as the simulation budget grows: a non-identifiable direction stays broad, an undertrained estimator sharpens.
 
-## 6. Identifiability, again
+## Identifiability, again
 
 Every method above returns something whether or not the data determine the parameters. Optimization returns a point, sampling returns a posterior shaped by the prior, SBI returns a density. None of them reports non-identifiability as an error.
 

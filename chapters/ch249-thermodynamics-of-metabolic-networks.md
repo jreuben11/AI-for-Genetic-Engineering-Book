@@ -1,8 +1,8 @@
-# Chapter 249 — Thermodynamics of Metabolic Networks
+# Chapter 249 - Thermodynamics of Metabolic Networks
 
 Stoichiometry says a pathway balances. Thermodynamics says whether it can run. A route that is stoichiometrically perfect and thermodynamically marginal will require enzyme concentrations that the cell cannot afford, or will not carry net flux at all. Thermodynamic screening is the cheapest filter in pathway design, and it is applied before any kinetic parameter is assigned.
 
-## 1. Transformed Gibbs energies
+## Transformed Gibbs energies
 
 Biochemical reactions are written over *reactant pools* — "ATP" is the sum of ATP$^{4-}$, HATP$^{3-}$, MgATP$^{2-}$ and so on — at fixed pH, ionic strength and free Mg$^{2+}$. The thermodynamic quantity for such a pool is Alberty's transformed Gibbs energy $\Delta_f G'^\circ$, which absorbs the proton and magnesium binding equilibria into the standard state. Consequences:
 
@@ -20,7 +20,7 @@ $$\frac{J^+}{J^-} = \exp\left(\frac{-\Delta_r G'}{RT}\right).$$
 
 A reaction at $\Delta_r G' = -2.5\ \mathrm{kJ\,mol^{-1}}$ runs backwards about 37% of the time, so its net flux requires roughly $1/(1 - e^{\Delta_r G'/RT}) \approx 2.7$ times the enzyme that the same net flux would need if it were far from equilibrium. This factor is the thermodynamic penalty term in enzyme-cost models and is the quantitative reason marginal pathways are expensive.
 
-## 2. Estimating $\Delta_r G'^\circ$
+## Estimating $\Delta_r G'^\circ$
 
 Direct measurements exist for a few hundred reactions. Estimation fills the rest.
 
@@ -55,7 +55,7 @@ dgp = cc.dg_prime(rxn, {"kegg:C00031": Q_("1mM"), "kegg:C00002": Q_("3mM"),
 
 Learned estimators trained on the same measured corpus plus quantum-chemical descriptors report lower held-out error than group contribution on compounds outside the additive regime, but they inherit the corpus's coverage: the measured set is concentrated in central metabolism, and error on a novel heterocycle from a designed pathway is not bounded by the reported test error.
 
-## 3. Feasibility constraints in network models
+## Feasibility constraints in network models
 
 Flux balance alone permits two thermodynamic violations.
 
@@ -67,9 +67,9 @@ and a binary $z_j$ with big-$M$ coupling so that $v_j > 0 \Rightarrow \Delta_r G
 
 **Loop violations.** A set of reactions forming a cycle with zero net stoichiometry can carry arbitrary flux in FBA while satisfying mass balance — a Type III extreme pathway. Physically these are perpetual motion: around a closed cycle $\sum_j \Delta_r G'_j = 0$, so not all steps can be negative. Loopless FBA (Schellenberger, Lewis and Palsson, *Biophysical Journal* 2011) enforces this with the null-space condition on internal reactions and binaries, or more cheaply by `loopless_solution` post-processing in COBRApy, which finds a loop-free flux vector with the same objective and exchange fluxes.
 
-The same cycle condition applied to *parameters* rather than fluxes is the Wegscheider condition: equilibrium constants around any cycle must multiply to one. Independently fitting $K_{\mathrm{eq}}$ per reaction violates it; parameter balancing imposes it by construction, which is the structural reason to parameterize rate laws through Gibbs energies rather than through $K_{\mathrm{eq}}$ directly (Ch. 247 §3).
+The same cycle condition applied to *parameters* rather than fluxes is the Wegscheider condition: equilibrium constants around any cycle must multiply to one. Independently fitting $K_{\mathrm{eq}}$ per reaction violates it; parameter balancing imposes it by construction, which is the structural reason to parameterize rate laws through Gibbs energies rather than through $K_{\mathrm{eq}}$ directly (Ch. 247).
 
-## 4. Max-min driving force
+## Max-min driving force
 
 MDF (Noor et al., *PLoS Comput Biol* 2014) asks the design question: given a pathway and concentration bounds, what is the best achievable worst case? Maximize $B$ subject to
 
@@ -83,7 +83,7 @@ Interpretation requires care on three points.
 - **Fixed cofactor ratios dominate.** ATP/ADP/P$_\mathrm{i}$ and NAD(P)H/NAD(P)$^+$ should be pinned at measured values, not left free, or the LP will buy driving force by setting the cell's energy charge to whatever the pathway needs.
 - **MDF is a bound, not a prediction.** It establishes that no concentration profile does better. It says nothing about whether the cell adopts that profile, and the optimizing profile frequently pushes several intermediates to a bound simultaneously, which is not a physiological state.
 
-Enzyme-cost minimization generalizes MDF by replacing the min-driving-force objective with total enzyme mass, where each reaction's enzyme demand is the product of a capacity term $v/k_{\mathrm{cat}}$, a saturation term and the thermodynamic term $1/(1 - e^{\Delta_r G'/RT})$ above. It answers the better question — what does this route cost in protein — at the price of needing $k_{\mathrm{cat}}$ values with all the uncertainty of Ch. 247 §7.
+Enzyme-cost minimization generalizes MDF by replacing the min-driving-force objective with total enzyme mass, where each reaction's enzyme demand is the product of a capacity term $v/k_{\mathrm{cat}}$, a saturation term and the thermodynamic term $1/(1 - e^{\Delta_r G'/RT})$ above. It answers the better question — what does this route cost in protein — at the price of needing $k_{\mathrm{cat}}$ values with all the uncertainty of Ch. 247.
 
 ```python
 import numpy as np
@@ -127,7 +127,7 @@ print(f"MDF = {B:.2f} kJ/mol; concentrations = {np.exp(y)}")
 
 A positive $B^\ast$ of less than about $1\ \mathrm{kJ\,mol^{-1}}$ should be read as infeasible in practice: it sits inside the component-contribution uncertainty on $\Delta_r G'^\circ$, which is commonly several kJ/mol per reaction, and it implies a forward/backward ratio near unity at the bottleneck.
 
-## 5. Routes that pass stoichiometry and fail thermodynamics
+## Routes that pass stoichiometry and fail thermodynamics
 
 Retrosynthetic pathway enumeration over reaction-rule databases (Ch. 367) returns many routes per target, and thermodynamics eliminates a large fraction of them for recurring structural reasons.
 

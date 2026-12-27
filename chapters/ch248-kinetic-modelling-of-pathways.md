@@ -1,8 +1,8 @@
-# Chapter 248 — Kinetic Modelling of Pathways
+# Chapter 248 - Kinetic Modelling of Pathways
 
 A pathway kinetic model is a system of ODEs over metabolite concentrations with rate laws from Ch. 247. It predicts transients, control distribution and the response to enzyme-level perturbation — things constraint-based models (Ch. 264) cannot predict — at the cost of requiring parameters that are mostly unmeasured. The engineering question is how to get useful answers from a model whose parameters are unknown by one to two orders of magnitude.
 
-## 1. Assembling the system
+## Assembling the system
 
 With stoichiometric matrix $S \in \mathbb{R}^{m \times n}$ and rate vector $v(x, p)$,
 
@@ -18,17 +18,17 @@ integrate only $\dot{x}_{\mathrm{ind}} = S_{\mathrm{red}} v$, and recover the re
 
 **Stiffness.** Biochemical networks span enzymatic turnovers at $10^{-1}$–$10^{2}\ \mathrm{s^{-1}}$ and binding events at $10^{6}$–$10^{9}\ \mathrm{M^{-1}s^{-1}}$. Condition numbers of $10^{6}$ and above are routine. Explicit solvers are unusable; use an implicit stiff solver (Kvaerno5, Rodas, CVODE/IDA) with absolute tolerances set per species, because concentrations span nanomolar to millimolar and a single `atol` either wastes work on abundant species or ignores scarce ones entirely.
 
-## 2. Rate law selection
+## Rate law selection
 
 Three regimes, in decreasing order of evidence:
 
 1. **Mechanistically characterized reaction.** Use the measured mechanism with its measured parameters, with Haldane relations imposed.
-2. **Known stoichiometry and regulation, unknown mechanism.** Use a modular or convenience rate law (Ch. 247 §3) with allosteric modifiers appended multiplicatively. This is the common case in central carbon metabolism.
+2. **Known stoichiometry and regulation, unknown mechanism.** Use a modular or convenience rate law (Ch. 247) with allosteric modifiers appended multiplicatively. This is the common case in central carbon metabolism.
 3. **Reaction known only from annotation.** Use reversible mass action or a convenience law with default $K_M$; recognize that this reaction is now a free parameter block, not a constraint.
 
 The number of kinetic parameters grows roughly as the number of substrates plus products plus modifiers per reaction, so a 50-reaction model carries several hundred parameters against, typically, a handful of measured time courses in tens of metabolites. The model is underdetermined by construction. Two responses are legitimate — ensemble modelling and targeted identifiability analysis — and one is not, which is to fit a single parameter vector by global optimization and report its predictions as the model's.
 
-## 3. Ensemble modelling
+## Ensemble modelling
 
 The ensemble approach samples parameter vectors consistent with everything that *is* known, then asks which predictions are shared across the ensemble.
 
@@ -40,7 +40,7 @@ Generative models address exactly that bottleneck. REKINDLE (Choudhury et al., *
 
 The caution this literature does not always state: a generative model trained on accepted samples reproduces the *acceptance region*, which is a statement about stability and reference-state consistency, not about the true parameters. An ensemble that is unanimous about a prediction is unanimous given those constraints; if the constraints omit a regulatory interaction, the unanimity is an artefact. Ensemble agreement is a necessary condition for a robust prediction, not evidence of correctness.
 
-## 4. Metabolic control analysis
+## Metabolic control analysis
 
 MCA quantifies how steady-state flux and concentration respond to infinitesimal changes in enzyme activity. Define the scaled elasticity of reaction $j$ to metabolite $i$,
 
@@ -110,13 +110,13 @@ eps = jax.jacfwd(lambda x: jnp.log(rates(x, e0)))(x_ss) * x_ss
 
 Differentiating through the steady-state solve is wasteful; the implicit-function route is to solve $S_{\mathrm{red}} \varepsilon L\, C^S = -S_{\mathrm{red}}$ directly from the elasticity matrix, which costs one $r \times r$ linear solve. Use autodiff through the solver as the cross-check on an analytic implementation, since the summation theorem gives a free correctness test.
 
-## 5. Sensitivity beyond the local limit
+## Sensitivity beyond the local limit
 
 Local sensitivities are first derivatives at one point in parameter space. With parameters uncertain over orders of magnitude, that is the wrong object. Global sensitivity analysis — Sobol indices from a quasi-random design, or Morris screening when the budget is tight — attributes output variance to parameters across the plausible region. In kinetic models the result is almost always that a small number of parameters dominate and the rest are irrelevant to the output of interest, which is also the answer to "which parameter should I measure next".
 
 Morris screening costs $O(k)$ model evaluations for $k$ parameters and reliably separates negligible from non-negligible; Sobol costs $O(k \cdot N)$ with $N$ in the thousands and additionally quantifies interaction. For a stiff 100-parameter model at seconds per simulation, Morris first, Sobol on the survivors.
 
-## 6. Interface with the other formalisms
+## Interface with the other formalisms
 
 Kinetic and constraint-based models answer different questions over the same stoichiometry, and the interfaces matter.
 

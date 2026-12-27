@@ -1,8 +1,8 @@
-# Chapter 264 — Constraint-Based Modelling Revisited
+# Chapter 264 - Constraint-Based Modelling Revisited
 
 Reconstruction, the base FBA formulation and model quality control are Ch. 445. This chapter is the modelling-practice view: which variant answers which question, what each one assumes beyond stoichiometry, and where the formalism is used to produce numbers it cannot support.
 
-## 1. The base problem and its degeneracy
+## The base problem and its degeneracy
 
 $$\max_v\ c^\top v \quad \text{s.t.}\quad S v = 0,\ \ l \leq v \leq u.$$
 
@@ -38,9 +38,9 @@ samples = sample(model, 5000, method="achr", thinning=100, processes=4)
 print(samples[["PGI", "PFK", "G6PDH2r"]].describe())
 ```
 
-`loopless=True` in FVA is not optional on a genome-scale model: without it, internal cycles (Ch. 249 §3) give reactions unbounded variability that is thermodynamically impossible and that dominates the width statistic.
+`loopless=True` in FVA is not optional on a genome-scale model: without it, internal cycles (Ch. 249) give reactions unbounded variability that is thermodynamically impossible and that dominates the width statistic.
 
-## 2. Perturbation: relaxing optimality
+## Perturbation: relaxing optimality
 
 Wild-type cells plausibly sit near an optimum; a freshly constructed knockout does not, because its regulation has not adapted. Two formulations encode this.
 
@@ -50,7 +50,7 @@ Wild-type cells plausibly sit near an optimum; a freshly constructed knockout do
 
 Empirically, MOMA and ROOM predict immediately-after-knockout phenotypes better than FBA, and FBA predicts evolved-knockout phenotypes better than either — which is consistent with adaptive laboratory evolution moving a mutant toward the optimum, and is one of the cleaner validations in the field. Choose the formulation by whether the strain has been evolved.
 
-## 3. Dynamic FBA
+## Dynamic FBA
 
 When the extracellular environment changes on a timescale comparable to the experiment, couple an outer ODE to an inner LP:
 
@@ -64,7 +64,7 @@ That tie-breaking is the correctness issue. LP degeneracy means the solution can
 
 Diauxic growth is the canonical validated application: the model reproduces sequential substrate consumption with a lag, from stoichiometry and uptake kinetics alone, without encoding the regulatory switch.
 
-## 4. Adding constraints that are not stoichiometric
+## Adding constraints that are not stoichiometric
 
 Each layer narrows the feasible set and adds parameters.
 
@@ -74,9 +74,9 @@ Each layer narrows the feasible set and adds parameters.
 
 **Regulatory.** rFBA imposes Boolean regulatory rules as time-varying bounds, which requires a Boolean regulatory model (Ch. 262) and makes the result as good as that model. SR-FBA encodes the regulatory logic in the MILP itself. PROM (Chandrasekaran and Price) replaces Boolean rules with conditional probabilities estimated from an expression compendium, so that a regulator's effect on a target is a probability that scales the target's bound — which is the pragmatic version, because it needs expression data rather than curated logic.
 
-**Expression-derived.** GIMME, iMAT, INIT/tINIT and E-Flux map transcript levels onto reaction bounds or onto an objective penalizing flux through low-expression reactions. A systematic evaluation (Machado and Herrgård, *PLoS Computational Biology* 2014) found that these methods frequently fail to outperform the unconstrained parsimonious model on gene-essentiality and flux prediction, that their relative performance depends strongly on the dataset and the thresholding choices, and that different methods applied to the same data give substantially different flux distributions. Transcript abundance is a weak proxy for flux — it predicts enzyme abundance imperfectly, and enzyme abundance predicts flux imperfectly (Ch. 247 §7) — and these methods cannot manufacture the missing information. Use them when the question is which reactions are *off* in a tissue, which is the signal they capture best; do not use them to predict flux magnitudes.
+**Expression-derived.** GIMME, iMAT, INIT/tINIT and E-Flux map transcript levels onto reaction bounds or onto an objective penalizing flux through low-expression reactions. A systematic evaluation (Machado and Herrgård, *PLoS Computational Biology* 2014) found that these methods frequently fail to outperform the unconstrained parsimonious model on gene-essentiality and flux prediction, that their relative performance depends strongly on the dataset and the thresholding choices, and that different methods applied to the same data give substantially different flux distributions. Transcript abundance is a weak proxy for flux — it predicts enzyme abundance imperfectly, and enzyme abundance predicts flux imperfectly (Ch. 247) — and these methods cannot manufacture the missing information. Use them when the question is which reactions are *off* in a tissue, which is the signal they capture best; do not use them to predict flux magnitudes.
 
-## 5. Communities
+## Communities
 
 Microbial community models compartmentalize each member's network and connect them through a shared extracellular pool. The question is what the community optimizes, and the formulations differ precisely there.
 
@@ -149,7 +149,7 @@ def max_community_growth(members, medium, lo=0.0, hi=2.0, tol=1e-4):
 
 The standing conceptual problem is that community members do not optimize a shared objective and are not individually at their own optima either; SteadyCom's assumption — equal growth rates — is a consequence of steady-state coexistence rather than an optimality claim, which is why it is the most defensible of the three.
 
-## 6. What constraint-based models determine
+## What constraint-based models determine
 
 The feasible set is determined by stoichiometry, the uptake bounds and whatever additional constraints have been imposed. Everything inside it is permitted; nothing inside it is predicted without an objective, and the objective is an assumption.
 

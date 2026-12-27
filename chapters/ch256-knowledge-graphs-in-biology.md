@@ -1,8 +1,8 @@
-# Chapter 256 — Knowledge Graphs in Biology
+# Chapter 256 - Knowledge Graphs in Biology
 
 A biomedical knowledge graph is a typed, directed multigraph whose nodes are biological entities and whose edges are assertions drawn from curated resources. Unlike the inferred networks of Ch. 255, its edges carry provenance. That provenance is what makes the graph a usable substrate for representation learning (Ch. 257) and agentic interpretation (Ch. 261), and it is also where the graph's liabilities are recorded.
 
-## 1. Ontologies as the node vocabulary
+## Ontologies as the node vocabulary
 
 **Gene Ontology** is a DAG over three aspects — molecular function, biological process, cellular component — with `is_a` and `part_of` relations. Two properties govern its use. The *true path rule*: an annotation to a term implies annotation to all its ancestors, so counting annotations without propagating is wrong and propagating twice double-counts. *Evidence codes*: IEA (inferred from electronic annotation) dominates the corpus by volume and is not experimental; EXP, IDA, IMP, IGI and IPI are. An enrichment analysis over all annotations is largely an analysis of homology-transferred annotations, which means it recovers whatever the sequence similarity already told you.
 
@@ -10,7 +10,7 @@ A biomedical knowledge graph is a typed, directed multigraph whose nodes are bio
 
 **Identifier mapping is the recurring practical failure.** Gene symbols are not stable identifiers: they are renamed, reused and, famously, corrupted by spreadsheet software that converts `SEPT1` and `MARCH1` to dates — a problem documented at a measurable rate in published supplementary files and eventually addressed by HGNC renaming the affected gene families. Use stable accessions (Ensembl gene IDs, UniProt accessions, Entrez IDs) internally and map symbols only for display. Mapping is many-to-many and version-dependent; use a service that reports ambiguity (UniProt ID mapping, MyGene.info, BridgeDb) rather than a static dictionary, and record the mapping version in the graph.
 
-## 2. Pathway and interaction resources
+## Pathway and interaction resources
 
 | Resource | Content | Signed/directed | Licence |
 |---|---|---|---|
@@ -25,7 +25,7 @@ The licensing column is operationally decisive. KEGG cannot be redistributed ins
 
 **OmniPath** is the pragmatic default for signalling, because it aggregates with per-edge records of which source asserted it, which references support it, whether the direction and sign are agreed across sources, and whether the interaction was curated from literature or derived from high-throughput data. Its `pypath`/`omnipath` Python clients expose these as columns, and filtering on them is the substitute for trusting a graph wholesale.
 
-## 3. Integrative graphs
+## Integrative graphs
 
 **Hetionet** (Himmelstein et al., *eLife* 2017) is the reference design: 47,031 nodes of 11 types and 2,250,197 edges of 24 types, assembled from 29 public resources, with the Project Rephetio drug-repurposing analysis built on it by learning weights over metapaths. Its value is as much methodological as empirical — it established typed metapath features as an interpretable alternative to opaque embeddings.
 
@@ -33,7 +33,7 @@ The licensing column is operationally decisive. KEGG cannot be redistributed ins
 
 **SPOKE**, the **Clinical Knowledge Graph** and **Bioteque** extend in different directions: SPOKE toward linkage with electronic health records, CKG toward proteomics and clinical trial data, Bioteque toward precomputed embeddings over many metapaths. More recent work assembles graphs with schema-level constraints derived from structured sources rather than text mining, on the argument that text-derived graphs lack type discipline and accumulate unverifiable assertions.
 
-## 4. Sign and direction
+## Sign and direction
 
 Most knowledge graphs collapse heterogeneous relations into `interacts_with`. For any mechanistic question this is fatal: an activation and an inhibition have opposite consequences and identical representation. The specific tasks that fail are mechanism-of-action prediction (does this drug activate or inhibit the pathway?), directionality of perturbation response, and anything involving propagation over more than one hop, where sign composition determines the result.
 
@@ -86,7 +86,7 @@ def signed_paths(G, src, dst, cutoff=3, min_refs=1):
 
 The `min_refs` filter is the cheapest quality control available and it discards a large fraction of edges, which is the point: an edge asserted by one source from one high-throughput experiment is weaker evidence than an edge curated from five papers, and treating them identically is what makes a knowledge graph's apparent coverage exceed its real coverage.
 
-## 5. Provenance and curation debt
+## Provenance and curation debt
 
 Every integrative graph inherits problems from its sources and adds its own.
 
@@ -102,7 +102,7 @@ Every integrative graph inherits problems from its sources and adds its own.
 
 **Versioning.** A knowledge graph without a pinned version is not a reproducible input. Record source versions, the build date, the identifier-mapping version and the filters applied, and release the build script. Downstream models trained on different snapshots are not comparable, and much of the apparent variation in published benchmark numbers on these graphs is snapshot variation.
 
-## 6. Using a knowledge graph honestly
+## Using a knowledge graph honestly
 
 The design question is whether the task needs the graph's structure or only its node features. Graph structure helps when the signal is relational — repurposing by shared mechanism, prioritization by proximity to a seed set, mechanism inference over signed paths. It helps less than reported when node degree alone predicts the label, which it frequently does, because degree encodes how much an entity has been studied and well-studied entities are enriched for every positive label in the graph.
 

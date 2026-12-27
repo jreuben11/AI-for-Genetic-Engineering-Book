@@ -1,8 +1,8 @@
-# Chapter 254 — Biological Networks as Objects
+# Chapter 254 - Biological Networks as Objects
 
 A biological network is a data structure built from an assay, and the assay determines what the edges mean. Most errors in network biology are category errors: treating a co-expression edge as a regulatory edge, a graph projection of a metabolic hypergraph as a metabolic network, or a literature-curated interactome as a sample of the true one.
 
-## 1. What each network's edges are
+## What each network's edges are
 
 **Protein–protein interaction.** Yeast two-hybrid reports binary, direct, pairwise binding in a nuclear context with both proteins as fusions. Affinity purification with mass spectrometry reports co-complex membership, not binary contact: a bait pulls a complex, and the naive spoke or matrix models convert that into pairwise edges that may not physically touch. Proximity labelling (BioID, TurboID, APEX) reports being within tens of nanometres for the labelling window, which includes transient and compartment-level proximity. These three assays measure three different relations, and merging them into one "interactome" produces a graph whose edges are not commensurable.
 
@@ -16,7 +16,7 @@ A biological network is a data structure built from an assay, and the assay dete
 
 **Co-expression.** A correlation over samples. It is not a network in the mechanistic sense at all, and calling it one is the most consequential category error in the field.
 
-## 2. Representation choices that change the answer
+## Representation choices that change the answer
 
 - **Directed versus undirected.** Centrality measures, path lengths and community structure all change. Undirected analysis of a directed network silently assumes reciprocity.
 - **Signed versus unsigned.** An activation and an inhibition are opposite in function and identical in an unsigned adjacency matrix. Message passing on an unsigned graph propagates influence without regard to sign, which is why downstream prediction of mechanism of action requires sign-aware architectures (Ch. 257).
@@ -24,7 +24,7 @@ A biological network is a data structure built from an assay, and the assay dete
 - **Hypergraph versus graph.** Metabolic reactions and protein complexes are hyperedges. Projection loses the constraint that a reaction's participants act jointly.
 - **Multilayer.** Genes, proteins, metabolites and phenotypes form distinct layers with distinct intra-layer and inter-layer edge semantics. Collapsing layers into one graph makes "distance" a mixture of incommensurable relations.
 
-## 3. Topology measures and their routine overinterpretation
+## Topology measures and their routine overinterpretation
 
 Degree, betweenness, closeness, eigenvector centrality, clustering coefficient, assortativity and $k$-core are cheap to compute and almost always reported. Three standing problems.
 
@@ -61,7 +61,7 @@ def degree_preserving_null(G, statistic, n_rep=1000, n_swap_mult=10, seed=0):
 
 For directed or signed networks the swap must preserve in-degree, out-degree and sign separately; `nx.directed_edge_swap` handles the first two and sign must be handled by stratifying swaps within sign classes.
 
-## 4. Incompleteness and ascertainment bias
+## Incompleteness and ascertainment bias
 
 Every published network is a biased sample. The biases are known and partly correctable.
 
@@ -75,7 +75,7 @@ Every published network is a biased sample. The biases are known and partly corr
 
 **Correction strategies.** Restrict to systematic screens where the question is topological; stratify by evidence type and report per-stratum results; include publication count as a covariate when degree is a predictor; and when evaluating a link predictor, use a temporal split on curation date (train on edges known before year $T$, test on edges added after) rather than a random split, which is the network analogue of the leakage problem of Ch. 14.
 
-## 5. What a network analysis can and cannot establish
+## What a network analysis can and cannot establish
 
 Sound: identifying that a gene set is more densely interconnected than degree-matched random sets; prioritizing candidates by proximity to a known seed set for experimental follow-up; detecting that two conditions have different network structure when the networks were built from matched assays.
 

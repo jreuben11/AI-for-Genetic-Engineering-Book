@@ -1,14 +1,14 @@
-# Chapter 263 — Rule-Based and Compositional Formalisms
+# Chapter 263 - Rule-Based and Compositional Formalisms
 
 Writing a reaction network by hand fails for systems with combinatorial state. A receptor with four phosphosites, two adaptor binding sites and a dimerization interface has more distinguishable states than a modeller will enumerate, and most of them are never populated. Rule-based languages specify the *rules* a reaction obeys and let the reaction network be generated, or never generated at all.
 
-## 1. Combinatorial complexity
+## Combinatorial complexity
 
 A protein with $n$ independently modifiable sites has $2^n$ internal states; a complex of $k$ such proteins has up to $\prod 2^{n_k}$ states, multiplied again by bond configurations. Published EGFR and FcεRI models reach $10^6$–$10^{23}$ distinct species from a few dozen rules. The point is not that the number is large but that it is mostly irrelevant: at any moment a tiny fraction of species has non-zero copy number, and the reachable set depends on the initial condition.
 
 Three responses: enumerate the network and accept the size (feasible to $10^4$–$10^6$ species), restrict the model by hand to the states believed relevant (introduces an unstated assumption at every omission), or simulate without ever building the network.
 
-## 2. BioNetGen
+## BioNetGen
 
 BNGL declares molecule types with named components and allowed component states, then rules as transformations on *patterns* — partial specifications matched against the species present.
 
@@ -79,7 +79,7 @@ Two semantics matter. `!+` means "bound to anything", `!?` means "bound or not",
 
 **Network-free simulation.** NFsim (Sneddon, Faeder and Emonet, *Nature Methods* 2011) never builds the network: it maintains a population of molecule instances, indexes them by the patterns that match, and fires rules on sampled instances. Cost scales with molecule count rather than species count, so it handles models whose network is unenumerable. The trade-off is that cost now scales with copy number, so a model with $10^8$ molecules of a simple species is cheaper to run by network generation.
 
-## 3. Kappa
+## Kappa
 
 Kappa is a site-graph rewriting language with the same purpose and tighter semantics: agents have sites, sites bear internal states and at most one bond, and rewriting is on graphs rather than on strings. Rules are rigid — a rule's left-hand side must be matched exactly as a connected pattern — which makes the rewriting theory clean and supports static analysis.
 
@@ -89,11 +89,11 @@ Two capabilities distinguish it:
 
 **Causal analysis.** Kappa can extract the causal history of a chosen event — the minimal set of prior rule applications necessary for it, compressed into a "story". This answers "why did this complex form in this trajectory", which no concentration time course does, and is the formalism's unique contribution. For a signalling model it produces the mechanistic narrative that would otherwise be asserted.
 
-## 4. Petri nets
+## Petri nets
 
 A Petri net is places (species) holding tokens, transitions (reactions), and weighted arcs. The incidence matrix is the stoichiometric matrix, and the classical invariant analysis is the same linear algebra as metabolic network analysis under different names:
 
-- **P-invariants** are non-negative left null vectors $y^\top N = 0$: conserved moieties (Ch. 248 §1).
+- **P-invariants** are non-negative left null vectors $y^\top N = 0$: conserved moieties (Ch. 248).
 - **T-invariants** are non-negative right null vectors $N x = 0$: steady-state flux modes, the same objects as elementary flux modes (Ch. 264).
 
 Computing the non-negative basis, rather than any null-space basis, is the content: biological invariants must have non-negative coefficients to be interpretable as conserved pools or realizable flux modes.
@@ -148,7 +148,7 @@ print(minimal_p_invariants(N))
 
 Extensions in use: stochastic Petri nets (transitions with rates, equivalent to the CME of Ch. 250), continuous Petri nets (equivalent to the ODE system), hybrid nets mixing both, and coloured Petri nets, where tokens carry data so that one net describes a family of structurally similar subsystems — the natural representation for a pathway replicated across compartments or cell types. Snoopy and Charlie are the standard tools; the practical value is that one coloured hybrid net can be unfolded into Boolean, stochastic and continuous instances for comparison, which is otherwise three separate models.
 
-## 5. Process algebras and bigraphs
+## Process algebras and bigraphs
 
 Process algebras (π-calculus and its biological variants, Bio-PEPA) model molecules as communicating processes, with binding as channel communication. They brought compositional reasoning and bisimulation equivalence into systems biology and have largely been superseded for modelling practice by rule-based languages, which express the same things more directly.
 
@@ -186,7 +186,7 @@ composite = {
 
 The `["cytoplasm", "metabolites"]` paths are place-graph addresses; two processes writing the same address are coupled by construction, and the engine's update semantics (apply, then reconcile) decide what happens when both write in one step. That reconciliation policy — absolute set versus delta accumulation versus a custom updater per type — is the part that determines whether a composition is correct, and it is a declared property of the schema rather than a convention in the solver.
 
-## 6. Choosing
+## Choosing
 
 | Situation | Formalism |
 |---|---|

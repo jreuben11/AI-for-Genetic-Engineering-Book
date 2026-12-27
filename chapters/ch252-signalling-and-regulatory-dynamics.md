@@ -1,8 +1,8 @@
-# Chapter 252 — Signalling and Regulatory Dynamics
+# Chapter 252 - Signalling and Regulatory Dynamics
 
 Signalling networks compute. The vocabulary of that computation is a small set of motifs whose dynamical behaviour is understood analytically, and the engineering problem is to select motifs that produce a required input–output behaviour and to parameterize them from time-course data that usually cannot distinguish them.
 
-## 1. Motifs and what each one does
+## Motifs and what each one does
 
 Network motifs are subgraphs over-represented relative to a degree-preserving random graph null (Milo, Alon and colleagues). Over-representation alone is weak evidence of function, but each motif's dynamics is a theorem.
 
@@ -18,11 +18,11 @@ Network motifs are subgraphs over-represented relative to a degree-preserving ra
 
 For design, these are the standing results: NAR for precision, PAR for memory, C1-FFL for noise rejection on the input, I1-FFL for pulses and for fold-change detection, delayed negative feedback for oscillation.
 
-## 2. Ultrasensitivity
+## Ultrasensitivity
 
 Most interesting dynamics requires an input–output relation steeper than hyperbolic. The local steepness is the logarithmic gain $n_{\mathrm{eff}} = d\ln(\text{output})/d\ln(\text{input})$, evaluated at half-maximal output; a Hill-like response with apparent coefficient $n$ has $n_{\mathrm{eff}} \approx n$. Five mechanisms produce $n_{\mathrm{eff}} > 1$ and they are experimentally distinguishable.
 
-**Cooperative binding** (Ch. 247 §4). Bounded by the number of sites.
+**Cooperative binding** (Ch. 247). Bounded by the number of sites.
 
 **Zero-order ultrasensitivity** (Goldbeter and Koshland). In a covalent modification cycle where both the kinase and the phosphatase are saturated by their substrate, the fraction modified is
 
@@ -38,7 +38,7 @@ with $G$ the Goldbeter–Koshland function. As $J_1, J_2 \to 0$ the response app
 
 $$G(v_1, v_2, J_1, J_2) = \frac{2 v_1 J_2}{B + \sqrt{B^2 - 4(v_2 - v_1)v_1 J_2}}, \quad B = v_2 - v_1 + v_1 J_2 + v_2 J_1.$$
 
-## 3. Bistability and oscillation
+## Bistability and oscillation
 
 Two structural theorems (Thomas conjectures, proved under conditions by Soulé and others) constrain which topologies can do what:
 
@@ -103,7 +103,7 @@ print("fold points at s =", branch[folds, 1])   # the hysteresis window
 
 The sign change of $\partial F/\partial x$ along the branch locates the folds exactly; the distance between them is the predicted hysteresis width, which is the quantity to compare against a measured hysteresis experiment. For systems beyond two dimensions, use AUTO-07p, MatCont, or `BifurcationKit.jl`; hand-rolled continuation stops being worth it once the Jacobian has to be deflated at branch points.
 
-## 4. Estimating parameters from time courses
+## Estimating parameters from time courses
 
 The standard problem: observables $y(t_k) = h(x(t_k, \theta)) + \varepsilon$ with $\varepsilon$ normal or lognormal, unknown offsets and scalings per experiment, and 10–100 parameters against tens of data points.
 
@@ -115,7 +115,7 @@ The standard problem: observables $y(t_k) = h(x(t_k, \theta)) + \varepsilon$ wit
 
 **Error model.** Estimating noise parameters jointly with dynamics is standard and necessary; fixing $\sigma$ to a guess biases the fit toward whichever observable the guess favours. Lognormal errors are usually the better default for concentration data.
 
-## 5. Model selection among topologies
+## Model selection among topologies
 
 Multiple network topologies typically fit a given dataset. The selection problem is to decide whether the data discriminate at all.
 
@@ -193,6 +193,6 @@ for topo in ("ffl", "nfb"):
 
 A plateau fraction near zero means the reported NLL is an artefact of one lucky start; the comparison is then between an optimum and a non-optimum, and the BIC difference means nothing.
 
-## 6. What a fitted signalling model supports
+## What a fitted signalling model supports
 
-A model fitted to one time course, with a closed profile likelihood on the parameters that matter and a successful held-out perturbation prediction, supports claims about the dynamics in the regime measured. It does not establish the topology, because of §5; it does not extrapolate to perturbations of a different kind (a knockdown model fitted on inhibitor data frequently fails, because the inhibitor also had off-target effects the model absorbed into parameters); and it does not establish the mechanism of ultrasensitivity, because all five mechanisms of §2 produce the same sigmoid. Claims at those levels need the experiments that discriminate — substrate dilution for zero-order, hysteresis for bistability, phospho-site mutants for multisite — and no amount of fitting substitutes for them.
+A model fitted to one time course, with a closed profile likelihood on the parameters that matter and a successful held-out perturbation prediction, supports claims about the dynamics in the regime measured. It does not establish the topology, because of the model-selection problem above; it does not extrapolate to perturbations of a different kind (a knockdown model fitted on inhibitor data frequently fails, because the inhibitor also had off-target effects the model absorbed into parameters); and it does not establish the mechanism of ultrasensitivity, because all five ultrasensitivity mechanisms above produce the same sigmoid. Claims at those levels need the experiments that discriminate — substrate dilution for zero-order, hysteresis for bistability, phospho-site mutants for multisite — and no amount of fitting substitutes for them.

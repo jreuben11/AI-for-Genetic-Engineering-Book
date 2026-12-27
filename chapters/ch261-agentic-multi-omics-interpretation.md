@@ -1,8 +1,8 @@
-# Chapter 261 — Agentic Multi-Omics Interpretation
+# Chapter 261 - Agentic Multi-Omics Interpretation
 
 The analysis of an omics dataset is largely automated; the interpretation is not. An LLM agent with tool access can run the pipeline, and the open question is whether it can produce interpretations that are traceable to evidence rather than fluent and ungrounded. The current architectural answer couples a continuously updated knowledge graph to a modular toolchain and a multi-agent planner. This chapter covers what that design fixes, what it does not, and how to evaluate it.
 
-## 1. The problem being solved
+## The problem being solved
 
 Two failure modes bracket the design space.
 
@@ -12,7 +12,7 @@ Two failure modes bracket the design space.
 
 Grounding against a knowledge graph is the standard remedy: every assertion in the interpretation must be backed by a retrieved path, and the path is reported. This converts the hallucination problem into a retrieval problem, which is tractable, and into a graph-quality problem, which is Ch. 256's.
 
-## 2. The BiOmics architecture
+## The BiOmics architecture
 
 BiOmics (Cao, Li, Qin, Shang et al., BGI Research) is the fullest published instance and a useful reference design. It is organized as three components under a "Retrieving–Reasoning–Predicting" paradigm, with a dual representation: an explicit reasoning space over the graph for traceable logical inference, and a latent embedding space in which omics features and retrieved knowledge entities are jointly embedded for link prediction.
 
@@ -22,7 +22,7 @@ BiOmics (Cao, Li, Qin, Shang et al., BGI Research) is the fullest published inst
 
 **BiOmics-Agent.** The orchestration layer, built on LangGraph: requirement parsing, scheme generation by retrieval-augmented assembly of BRICK components, planning and stepwise code execution in a dockerized sandbox with a Jupyter kernel gateway, report compilation, multi-turn interaction, and a dual memory — long-term holding the vectorized graph, past successful analyses and the toolchain; short-term holding current data features and intermediate state. Human-in-the-loop checkpoints at data inspection, initial report and analysis plan make the workflow intervenable rather than fully autonomous.
 
-## 3. Reported results
+## Reported results
 
 On the Biomix QA benchmark: **91.32% on true/false questions**, a 6.43 point gain over the vanilla LLM, and **66.01% on multiple-choice questions**, rising to **76.44% for queries whose relevant information was indexed in the knowledge graph**. Benchmarking spanned eleven biological categories covering retrieval, reasoning-driven analysis and association prediction, with comparisons to GPT-4o and Biomni.
 
@@ -30,7 +30,7 @@ On analysis tasks: cell annotation without a reference, with subpopulation refin
 
 On genotype-to-phenotype reasoning: applied to a type 2 diabetes GWAS with 290 significant variants, it retrieved 37 with previously reported direct T2D links, mapped a further 151 to genes essential for T2D (recovering JAZF1, CDKAL1, ADCY5, KCNQ1, TCF7L2), and ranked T2D as the top phenotype for the dataset without supervision — which is the right sanity check for an unsupervised prioritization claim.
 
-## 4. What grounding fixes
+## What grounding fixes
 
 **Provenance per assertion.** An interpretation backed by a retrieved path can be audited: the path, its edge types and its source records are in the report. This is the central gain, and it is real.
 
@@ -40,19 +40,19 @@ On genotype-to-phenotype reasoning: applied to a type 2 diabetes GWAS with 290 s
 
 **Breadth of interpretation.** Retrieval across a graph with tissue, cell-type, phenotype and chemical node classes produces interpretations spanning scales that a single enrichment analysis cannot reach. The reported move from pathway enrichment to multi-category phenotypic profiling is a consequence of the schema, not of the reasoning.
 
-## 5. What grounding does not fix
+## What grounding does not fix
 
 **The graph's own edges.** Every limitation in Ch. 256 propagates. Specifically here: the literature layer is built by a **sentence-level co-occurrence paradigm** — two entities co-occurring in one sentence instantiate a `co-mentioned` relation, with the sentence preserved for traceability. With roughly 6 million articles feeding a 356-million-relation graph, co-mention is necessarily a large share of the edges. Co-mention is traceable and it is not mechanism: two genes named in one sentence may be contrasted, one may be a negative control, the sentence may be a hypothesis or a refutation. A traceable path through co-mention edges certifies that someone wrote the two things near each other. The provenance is real and the biology is not established, and that distinction has to survive into the report.
 
 **Retrieval coverage determines accuracy.** The 76.44% figure is conditioned on the query's information being indexed; the unconditional 66.01% is the number that describes the system's behaviour on an arbitrary question. The gap is the cost of queries the graph cannot answer, and on those the agent is operating ungrounded — which is the regime the architecture was built to avoid. Report both numbers; a system that is accurate when it has the answer and unconstrained when it does not has a routing problem, not a reasoning solution.
 
-**Reasoning over a correct path can still be wrong.** Path retrieval is sound; the synthesis step is an LLM summarizing paths into a mechanism, and that step can over-read a weak path, ignore sign (Ch. 256 §4), or compose hops whose composition is not valid. A three-hop path from a variant to a phenotype through co-expression and co-mention edges is not a causal chain.
+**Reasoning over a correct path can still be wrong.** Path retrieval is sound; the synthesis step is an LLM summarizing paths into a mechanism, and that step can over-read a weak path, ignore sign (Ch. 256), or compose hops whose composition is not valid. A three-hop path from a variant to a phenotype through co-expression and co-mention edges is not a causal chain.
 
 **Code generation is a failure surface.** The authors note that data processing relies on LLM-generated code against Scanpy and Stereopy, effective for standard tasks and liable to break on complex ones. A silently wrong preprocessing step invalidates everything downstream of it, and the grounding layer does not check it.
 
 **Evaluation gaps the authors state.** No systematic evaluation for metabolomics or epigenomics; the platform is cell-omics-focused, and generalization requires expanding graph coverage and accumulating cross-omics cases.
 
-## 6. Evaluating an interpretation agent
+## Evaluating an interpretation agent
 
 The benchmarks that exist measure retrieval accuracy and task performance. Neither measures interpretation quality, which is the thing being claimed. Four criteria that do:
 
@@ -63,6 +63,6 @@ The benchmarks that exist measure retrieval accuracy and task performance. Neith
 
 Frameworks for evaluating agentic bioinformatics on function, evidence and validation separately have begun to appear, on the argument that fluent output, successful tool calls and benchmark scores do not establish scientific credibility. That is the right decomposition: tool-call success is engineering, benchmark accuracy is retrieval, and whether the interpretation would survive an expert audit is the question nobody's benchmark currently answers.
 
-## 7. Where this sits
+## Where this sits
 
-An interpretation agent of this design is a literature-and-database analyst with a current index and an audit trail. That is genuinely useful and it is not a mechanistic reasoner, because its substrate is curation and co-mention rather than measurement. The appropriate use is to generate a ranked, sourced set of hypotheses that an expert then reads, with the paths in front of them — which is also why the human-in-the-loop checkpoints are a feature rather than an incomplete automation. Claims that such a system produces mechanistic insight should be read against §5: the mechanism in a grounded report is as good as the edges it traverses, and the edge-type composition is the number to ask for.
+An interpretation agent of this design is a literature-and-database analyst with a current index and an audit trail. That is genuinely useful and it is not a mechanistic reasoner, because its substrate is curation and co-mention rather than measurement. The appropriate use is to generate a ranked, sourced set of hypotheses that an expert then reads, with the paths in front of them — which is also why the human-in-the-loop checkpoints are a feature rather than an incomplete automation. Claims that such a system produces mechanistic insight should be read against what grounding does not fix: the mechanism in a grounded report is as good as the edges it traverses, and the edge-type composition is the number to ask for.

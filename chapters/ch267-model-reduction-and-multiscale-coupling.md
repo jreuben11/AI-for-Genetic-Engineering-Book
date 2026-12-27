@@ -1,8 +1,8 @@
-# Chapter 267 — Model Reduction and Multiscale Coupling
+# Chapter 267 - Model Reduction and Multiscale Coupling
 
 Two inverse operations. Reduction removes detail that does not affect the output of interest, producing a cheaper model with a stated error. Coupling joins models at different scales or in different formalisms, producing a model that is more expensive than either and whose error comes from the interface rather than from either component.
 
-## 1. Timescale separation
+## Timescale separation
 
 The dominant reduction in biochemistry. Write the system in the singularly perturbed form
 
@@ -16,25 +16,25 @@ Three practical points this makes precise.
 
 **Stability of the fast subsystem is a condition, not a formality.** Applying QSSA to a fast subsystem that is itself bistable or oscillatory produces a reduced model that silently selects one branch. Check the fast Jacobian's eigenvalues along the slow trajectory.
 
-**The small parameter must be identified, not assumed.** Michaelis–Menten's validity condition is $e_T/(K_M + s_T) \ll 1$, not $e_T \ll s_T$ (Ch. 247 §2), and this distinction decides whether a signalling cascade's reduction is sound.
+**The small parameter must be identified, not assumed.** Michaelis–Menten's validity condition is $e_T/(K_M + s_T) \ll 1$, not $e_T \ll s_T$ (Ch. 247), and this distinction decides whether a signalling cascade's reduction is sound.
 
 **Computational singular perturbation** and **intrinsic low-dimensional manifolds** automate the identification: diagonalize the Jacobian, separate eigenmodes by timescale, and project onto the slow subspace, iteratively refining the manifold. These find the separation when it is not obvious from the structure, at the cost of a Jacobian eigendecomposition along the trajectory, and they return the reduced system in a basis that is a linear combination of species rather than a subset — which is accurate and hard to interpret.
 
-## 2. Lumping
+## Lumping
 
 Replace $n$ species by $m < n$ pseudo-species through $\hat{x} = M x$ with $M \in \mathbb{R}^{m \times n}$. The reduction is **exact** if there exists $\hat{f}$ with $M f(x) = \hat{f}(Mx)$ for all $x$, which requires the dynamics to be invariant on the lumping's level sets. Exact lumpings exist for monomolecular networks and essentially nowhere else, so practice uses *proper* lumping — $M$ has one non-zero per column, so each species belongs to exactly one group — and accepts an error.
 
 The natural lumpings in biochemistry: combine phospho-forms that are kinetically equivalent, combine isozymes, combine a metabolite pool across compartments when transport is fast. Each is a hypothesis that the lumped members are indistinguishable to the retained dynamics, testable by simulating both and comparing the retained output.
 
-## 3. Sensitivity-based and projection-based reduction
+## Sensitivity-based and projection-based reduction
 
-**Sensitivity pruning.** Compute global sensitivities (Ch. 248 §5) of the output of interest to each reaction's rate constant, remove reactions below a threshold, re-fit the remainder, and verify against the full model across the parameter range of interest. This is the most commonly used reduction and the most commonly misapplied: pruning on local sensitivities at one parameter point removes reactions that matter elsewhere in parameter space, so the reduced model is valid only in a neighbourhood that is rarely stated.
+**Sensitivity pruning.** Compute global sensitivities (Ch. 248) of the output of interest to each reaction's rate constant, remove reactions below a threshold, re-fit the remainder, and verify against the full model across the parameter range of interest. This is the most commonly used reduction and the most commonly misapplied: pruning on local sensitivities at one parameter point removes reactions that matter elsewhere in parameter space, so the reduced model is valid only in a neighbourhood that is rarely stated.
 
 **Balanced truncation.** For a linear system, compute the controllability and observability Gramians, balance them so that states are equally controllable and observable, and truncate the states with small Hankel singular values. The error is bounded: $\lVert G - \hat{G} \rVert_\infty \leq 2\sum_{k>m}\sigma_k$. This is the only reduction in the chapter with an a priori error bound, and it applies to the linearization — which is useful for a circuit operating near a setpoint (Ch. 266) and not for a switch or an oscillator.
 
 **Proper orthogonal decomposition.** Collect snapshots of the full system's trajectories, take the leading left singular vectors as a reduced basis, and Galerkin-project. Accuracy depends on whether the snapshots span the regime the reduced model will be used in; POD extrapolates badly by construction. For nonlinear systems the projected residual still requires evaluating the full nonlinearity, so POD must be paired with hyper-reduction (DEIM) to actually be cheaper.
 
-## 4. Surrogates
+## Surrogates
 
 When the model is a simulator rather than a system of equations — a whole-cell model (Ch. 283), an agent-based tissue model (Ch. 287) — reduction means learning an input–output map.
 
@@ -47,7 +47,7 @@ Design considerations that determine whether a surrogate is usable:
 
 Operator-learning surrogates for repeated PDE solves are Ch. 272.
 
-## 5. Coupling patterns
+## Coupling patterns
 
 **Operator splitting.** Given $\dot{u} = (A + B)u$ with $A$ and $B$ separately easy, alternate the solves. Lie splitting ($e^{hB}e^{hA}$) is first-order; Strang splitting ($e^{(h/2)A}e^{hB}e^{(h/2)A}$) is second-order and costs essentially the same, since consecutive half-steps of $A$ merge across iterations. The splitting error is $O(h^2[A,B])$ for Lie and $O(h^3)$ for Strang, so it vanishes when the operators commute and is largest where reaction and transport are strongly coupled — exactly at a reaction front.
 
@@ -111,17 +111,17 @@ Running the order check is the point. A splitting implemented with the half-step
 
 | Coupling | Pattern | Main error source |
 |---|---|---|
-| ODE ↔ stochastic (Ch. 250 §2) | Dynamic partition by abundance | Species crossing the partition threshold |
-| ODE ↔ FBA (dFBA, Ch. 264 §3) | Outer ODE, inner LP per step | LP degeneracy causing flux discontinuities |
+| ODE ↔ stochastic (Ch. 250) | Dynamic partition by abundance | Species crossing the partition threshold |
+| ODE ↔ FBA (dFBA, Ch. 264) | Outer ODE, inner LP per step | LP degeneracy causing flux discontinuities |
 | Boolean ↔ agent-based (Ch. 286) | Per-cell Boolean state, shared environment | Boolean update rate vs. agent timestep |
-| Kinetic ↔ spatial (Ch. 282) | Reaction operator plus transport operator | Splitting error at fronts; voxel size (Ch. 250 §4) |
-| Process composition (Ch. 263 §5) | Typed ports over shared stores | Update reconciliation policy |
+| Kinetic ↔ spatial (Ch. 282) | Reaction operator plus transport operator | Splitting error at fronts; voxel size (Ch. 250) |
+| Process composition (Ch. 263) | Typed ports over shared stores | Update reconciliation policy |
 
-## 6. Interface correctness
+## Interface correctness
 
 Most multiscale model failures are interface bugs, not physics errors. The checks that catch them:
 
-**Units and types at the boundary.** Declare them and check them programmatically. A metabolic process emitting mmol gDW$^{-1}$ h$^{-1}$ into a store a growth process reads as mM is the archetypal failure, and it produces a plausible-looking wrong answer rather than a crash. Typed schemas (Ch. 263 §5) make this a load-time error.
+**Units and types at the boundary.** Declare them and check them programmatically. A metabolic process emitting mmol gDW$^{-1}$ h$^{-1}$ into a store a growth process reads as mM is the archetypal failure, and it produces a plausible-looking wrong answer rather than a crash. Typed schemas (Ch. 263) make this a load-time error.
 
 **Conservation across the coupling.** Total mass, charge or molecule count should be conserved across the interface to solver tolerance. Instrument it and assert on it during development: a slow drift in a conserved total is the signature of a coupling that double-counts or drops a flux.
 
@@ -131,7 +131,7 @@ Most multiscale model failures are interface bugs, not physics errors. The check
 
 **Stability of the coupled system.** The coupling can destabilize two stable components — an explicit exchange between two stiff subsystems has its own stability limit on the coupling interval, independent of each solver's internal step. Reducing the internal tolerances will not fix it; reducing the coupling interval will.
 
-## 7. Choosing a reduction
+## Choosing a reduction
 
 | Goal | Method | Error statement |
 |---|---|---|

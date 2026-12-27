@@ -1,8 +1,8 @@
-# Chapter 260 — Module Detection and Network Medicine
+# Chapter 260 - Module Detection and Network Medicine
 
 Network medicine rests on one hypothesis: the molecular determinants of a disease are not scattered at random over the interactome but cluster in a connected neighbourhood, the disease module. If true, the module is a target set, proximity to it predicts drug efficacy, and overlap between two modules predicts comorbidity. The hypothesis has measurable support, bounded by interactome incompleteness and by study bias in a way that most applications do not control.
 
-## 1. Community detection
+## Community detection
 
 **Modularity maximization.** Modularity
 
@@ -14,11 +14,11 @@ Modularity has a **resolution limit** (Fortunato and Barthélemy): communities s
 
 **Stochastic block models.** Degree-corrected SBMs fit a generative model with group-to-group connection probabilities and select the number of groups by minimum description length, which gives a principled answer to "how many communities" and detects assortative and disassortative structure alike. Modularity methods can only find assortative structure, so a functional group defined by connecting *to the same things* rather than to each other is invisible to them.
 
-**WGCNA** is the dominant method for co-expression modules: soft-threshold the correlation matrix by a power $\beta$ chosen for approximate scale-free topology, compute the topological overlap measure, cluster hierarchically, and cut the dendrogram dynamically. Its modules are summarized by eigengenes (first principal component), which are then correlated with traits. The caution is that WGCNA modules are co-expression modules — Ch. 254 §1 — and the standard pipeline's $\beta$ selection criterion rests on the scale-free assumption that Ch. 254 §3 shows is usually unsupported; in practice $\beta$ is a smoothing parameter and the modules are robust to it over a reasonable range.
+**WGCNA** is the dominant method for co-expression modules: soft-threshold the correlation matrix by a power $\beta$ chosen for approximate scale-free topology, compute the topological overlap measure, cluster hierarchically, and cut the dendrogram dynamically. Its modules are summarized by eigengenes (first principal component), which are then correlated with traits. The caution is that WGCNA modules are co-expression modules — Ch. 254 — and the standard pipeline's $\beta$ selection criterion rests on the scale-free assumption that Ch. 254 shows is usually unsupported; in practice $\beta$ is a smoothing parameter and the modules are robust to it over a reasonable range.
 
 **Overlapping and local methods.** Proteins participate in several complexes, so hard partitions are structurally wrong for PPI networks. Clique percolation (CFinder), MCL (Markov clustering, long the default for complex detection), and seed-and-expand local methods return overlapping modules. For the specific task of recovering known protein complexes, MCL and its derivatives remain competitive with far more elaborate methods.
 
-## 2. Disease modules, measured
+## Disease modules, measured
 
 Menche et al. (*Science* 2015) quantified the hypothesis on an interactome of 13,460 proteins and 141,296 physical interactions, with 299 MeSH-defined diseases each having at least 20 associated genes from OMIM and GWAS. Results:
 
@@ -32,7 +32,7 @@ distinguishes overlapping ($s_{AB} < 0$) from separated ($s_{AB} > 0$) module pa
 
 - Overlapping pairs show higher GO similarity, co-expression, symptom similarity and comorbidity, with relative risk of 10 or more against approximately 1 for separated pairs. The relation holds for 717 overlapping pairs that share no genes at all, which is the result that makes the module concept more than a restatement of shared-gene annotation.
 
-## 3. Proximity-based repurposing
+## Proximity-based repurposing
 
 Guney et al. (*Nature Communications* 2016) formalized drug–disease proximity. Given drug targets $T$ and disease genes $S$, define a distance and compare it to a degree-preserving null:
 
@@ -95,7 +95,7 @@ def proximity_z(G, drug_targets, disease_genes, n_perm=1000, seed=0, sp=None):
 
 Precomputing all-pairs shortest paths is $O(nm)$ and memory-heavy on a full interactome; for repeated screening, compute single-source BFS from the disease gene set only and cache, which is what makes a genome-scale screen tractable.
 
-## 4. Network propagation
+## Network propagation
 
 Guilt-by-association generalizes from "neighbours of known genes" to a diffusion over the whole network. Random walk with restart solves
 
@@ -103,9 +103,9 @@ $$p = (1 - \alpha)\, W p + \alpha\, p_0,$$
 
 with $W$ the column-normalized adjacency, $p_0$ the seed distribution and $\alpha$ the restart probability; the closed form $p = \alpha (I - (1-\alpha)W)^{-1} p_0$ is practical for networks up to tens of thousands of nodes and otherwise iterated. Related kernels: the heat kernel $e^{-tL}$ and the regularized Laplacian. Cowen et al. (*Nature Reviews Genetics* 2017) surveyed the family and its applications; the empirical regularity is that propagation amplifies weak genetic association signal by aggregating it over network neighbourhoods and consistently outperforms ranking by single-gene statistics for gene prioritization.
 
-$\alpha$ controls locality: high restart keeps mass near the seeds, low restart spreads it over the network and makes the ranking converge toward degree. At $\alpha \to 0$ the stationary distribution *is* degree-proportional, so a propagation result with a small restart probability and no degree correction is a degree ranking. Normalize scores against a degree-matched seed permutation, exactly as in §3.
+$\alpha$ controls locality: high restart keeps mass near the seeds, low restart spreads it over the network and makes the ranking converge toward degree. At $\alpha \to 0$ the stationary distribution *is* degree-proportional, so a propagation result with a small restart probability and no degree correction is a degree ranking. Normalize scores against a degree-matched seed permutation, exactly as for drug-disease proximity above.
 
-## 5. Failure modes
+## Failure modes
 
 **Study bias, again.** Disease genes are genes studied in that disease, drug targets are proteins studied as targets, and curated interactions are concentrated in studied proteins. Proximity between two well-studied sets in a curated network is partly an artefact of co-study. The degree-matched null controls for degree and not for study intensity; a stronger control is to additionally match on publication count per node, which is cheap to compute from PubMed gene2pubmed and is rarely done.
 
@@ -115,7 +115,7 @@ $\alpha$ controls locality: high restart keeps mass near the seeds, low restart 
 
 **Module as target set.** A statistically significant module is evidence of topological clustering, not evidence that perturbing the module's members treats the disease. The step from proximity to efficacy is a prediction requiring validation, and the reported enrichment of known indications among proximal pairs is a retrospective statistic on drugs that were developed for reasons including their network context.
 
-## 6. What to use when
+## What to use when
 
 For protein complexes from a PPI network: MCL or an overlapping method, evaluated against CORUM.
 
