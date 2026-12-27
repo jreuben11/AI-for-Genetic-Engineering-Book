@@ -71,8 +71,10 @@ def allele_space(protospacer: str, editor: str, target_pos: int):
 
 def is_silent(cds: str, pos: int, new_base: str, frame_offset: int = 0) -> bool:
     """Whether a substitution at `pos` in a coding sequence is synonymous."""
-    from textwrap import wrap
-    CODON = {}  # standard table; populate from Appendix B
+    from Bio.Data.CodonTable import unambiguous_dna_by_id
+    CODON = dict(unambiguous_dna_by_id[1].forward_table)  # NCBI table 1
+    for stop in unambiguous_dna_by_id[1].stop_codons:
+        CODON[stop] = "*"
     mut = cds[:pos] + new_base + cds[pos + 1:]
     c = (pos - frame_offset) // 3
     a, b = cds[frame_offset:][c * 3:c * 3 + 3], mut[frame_offset:][c * 3:c * 3 + 3]

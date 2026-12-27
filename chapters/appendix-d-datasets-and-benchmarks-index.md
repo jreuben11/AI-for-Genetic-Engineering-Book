@@ -41,7 +41,7 @@ A quantification is defined by its annotation release as much as by its reads, a
 | T2T-CHM13v2.0 | `GCA_009914755.4` | Open | Adds previously unassembled satellite and acrocentric sequence, which no chromosome-holdout protocol designed on GRCh38 accounts for | Ch. 29, Ch. 31, Ch. 35 |
 | HPRC release assemblies | Per-sample `GCA_` accessions; graph releases by version | Open | Sample is the grouping variable for pangenome models | Ch. 25, Ch. 34, Ch. 35 |
 | GENCODE | Release number (`v47`-style); GTF/GFF3 | Open | Gene is the grouping variable for variant-effect and expression tasks | Ch. 13, Ch. 27, Ch. 57 |
-| RefSeq | `NM_`/`NR_` curated transcripts, `XM_`/`XR_` predicted, `NP_` proteins, `NC_` genomic | Open | The predicted prefixes are model-derived annotation, not measurement | Ch. 13, Ch. 37 |
+| RefSeq | `NM_`/`NR_` curated transcripts, `XM_`/`XR_` predicted, `NP_` proteins, `NC_` genomic | Open | The predicted prefixes are model-derived annotation, not measurement | Ch. 13, Ch. 35 |
 | Ensembl | `ENSG`/`ENST`/`ENSP` plus version suffix, release-numbered | Open | Identifier versions retire; an unversioned identifier is not a stable key | Ch. 13, Ch. 27 |
 | Model organism assemblies | SGD, FlyBase, WormBase, MGI release identifiers | Open | Cross-species transfer splits by clade, not by gene | Ch. 37, Ch. 95 |
 
@@ -68,7 +68,7 @@ UniProt applies CC BY 4.0 to all copyrightable parts of its databases, with the 
 | gnomAD | Release version (`v4.1`); variants by `chr-pos-ref-alt` on the stated build | 807,162 samples at v4.1 (Ch. 13) | Open for summary data; individual data not released | Frequency filters leak into any benchmark built from clinical labels | Ch. 13, Ch. 43, Ch. 48 |
 | ClinVar | `VCV`/`RCV` accessions, release-dated; review status in stars | | Open | Hold out by gene *and* submission date; check the assertion criteria for computational support | Ch. 13, Ch. 14, Ch. 121, Ch. 489 |
 | 1000 Genomes | Sample identifiers (`NA12878`-style), phase and release version | | Open | Population is a grouping variable; the panel is also a reference panel, so imputation evaluation on it is circular | Ch. 38, Ch. 46, Ch. 96 |
-| HGDP, Simons Genome Diversity Project | Sample identifiers per release | | Open | Population and region | Ch. 26, Ch. 46, Ch. 99 |
+| HGDP, Simons Genome Diversity Project | Sample identifiers per release | | Open | Population and region | Ch. 26, Ch. 29, Ch. 46 |
 | UK Biobank | Application identifier; fields by numeric field ID | ~500,000 participants (Ch. 13) | TRE (Research Analysis Platform) | Relatedness is pervasive; kinship-aware splitting is mandatory, and cross-biobank combination is restricted to summary statistics | Ch. 13, Ch. 100, Ch. 111 |
 | *All of Us* | Workbench workspace; tiered data access | | TRE (Researcher Workbench) | Same constraints; ancestry composition differs from UK Biobank by design | Ch. 13, Ch. 497 |
 | FinnGen, Biobank Japan, Million Veteran Program, Estonian Biobank | Per-cohort application | | Controlled or TRE | Fill ancestry and phenotype gaps; founder-population structure changes the effective sample size | Ch. 13, Ch. 100 |
@@ -135,7 +135,7 @@ PDB archive files and the data returned by RCSB programmatic APIs are released u
 | GNPS | Library spectrum identifiers (`CCMSLIB`); networking jobs | Open | Spectral library membership is the leakage channel for annotation tasks | Ch. 80, Ch. 91 |
 | MassSpecGym | Released splits per task | Open | Ships a split designed against structural similarity rather than random partition | Ch. 80, Ch. 513 |
 | MetaboLights, Metabolomics Workbench | `MTBLS`, `ST`/`AN` accessions | Open | Study and platform | Ch. 13, Ch. 91 |
-| Human Protein Atlas | Ensembl gene identifier per entry | Open | Antibody-based localization depends on antibody specificity | Ch. 8, Ch. 13 |
+| Human Protein Atlas | Ensembl gene identifier per entry | Open | Antibody-based localization depends on antibody specificity | Ch. 13, Ch. 367 |
 
 ## Chemical, bioactivity and reaction data
 
@@ -228,7 +228,7 @@ Ch. 472 treats what each major benchmark measures and when one should be retired
 | LIT-PCBA | Virtual screening with experimentally confirmed inactives | Target-wise, unbalanced as the assay found it | Ch. 164, Ch. 165 |
 | MassSpecGym | Spectrum-to-structure annotation | Structural-similarity-aware | Ch. 80 |
 | NovoBench | De novo peptide sequencing | Species and instrument holdout | Ch. 77, Ch. 472 |
-| VCBench | Virtual cell model evaluation | Perturbation holdout | Ch. 436, Ch. 472 |
+| VCBench | Virtual cell model evaluation | Perturbation holdout | Ch. 439, Ch. 472 |
 | DREAM challenges | Community prediction challenges across many tasks | Prospective, with a held-back test phase | Ch. 472 |
 | OmicsBench | Multi-omics analysis agents | Task suite over curated datasets; the task and subtask counts differ from some secondary descriptions, so read the paper's own table | Ch. 467 |
 

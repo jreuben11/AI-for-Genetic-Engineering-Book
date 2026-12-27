@@ -81,7 +81,7 @@ Because MD is expensive even as a filter, learned surrogates for the dynamics ar
 
 ## Ligands: strain, pose, and residence
 
-For small molecules the cheapest meaningful physics is strain (Ch. 178), and foundation potentials have made it accurate: UMA-M (Ch. 194) reports ligand-strain errors approaching the DFT reference, which is enough to reject a generated pose whose internal energy is implausible without running any dynamics.
+For small molecules the cheapest meaningful physics is strain (Ch. 178), and foundation potentials have made it accurate: a universal potential (Ch. 194) evaluates the internal energy of a pose at a cost that permits screening, which is enough to reject a generated pose whose internal energy is implausible without running any dynamics.
 
 Above that, short MD of the complex tests pose stability — whether the docked or co-folded pose (Ch. 165, Ch. 166) survives solvation and thermal motion, measured as ligand RMSD from the docked pose and persistence of the key contacts. This rejects poses that score well and are not minima, which is a large fraction of them.
 

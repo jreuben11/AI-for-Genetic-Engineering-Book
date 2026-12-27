@@ -14,7 +14,7 @@
   - [Sigmoni](#sigmoni)
 - [Adaptive sampling](#adaptive-sampling)
 
-Nanopore sequencing does not read bases. It reads an electrical current, and a neural network infers bases from it. Every error mode downstream of a nanopore run (Ch. 26, Ch. 31) traces back to properties of that current and to the inductive biases of the network that transduces it. The signal is the primary datum; the base sequence is a lossy, model-dependent projection of it, and recalling the same signal with a better model changes the answer.
+Nanopore sequencing does not read bases. It reads an electrical current, and a neural network infers bases from it. Every error mode downstream of a nanopore run (Ch. 26, Ch. 33) traces back to properties of that current and to the inductive biases of the network that transduces it. The signal is the primary datum; the base sequence is a lossy, model-dependent projection of it, and recalling the same signal with a better model changes the answer.
 
 ## The measurement
 

@@ -100,7 +100,7 @@ The same machinery controls editing: anti-CRISPR proteins placed under proteasom
 
 Riboswitches put the sensor in the transcript, which removes the need for a protein regulator and makes the part small enough to fit in a viral vector.
 
-Natural aptamer classes (TPP, guanine, lysine, c-di-GMP) sense metabolites and are most useful where the metabolite is the signal, as in a pathway-feedback circuit (Ch. 202). Synthetic riboswitches built on the theophylline or tetracycline aptamers work in bacteria, yeast, and mammalian cells; **aptazymes** fuse an aptamer to a self-cleaving ribozyme, so ligand binding switches transcript cleavage.
+Natural aptamer classes (TPP, guanine, lysine, c-di-GMP) sense metabolites and are most useful where the metabolite is the signal, as in a circuit that feeds a pathway intermediate back onto its own expression. Synthetic riboswitches built on the theophylline or tetracycline aptamers work in bacteria, yeast, and mammalian cells; **aptazymes** fuse an aptamer to a self-cleaving ribozyme, so ligand binding switches transcript cleavage.
 
 Two persistent problems and the current approaches:
 

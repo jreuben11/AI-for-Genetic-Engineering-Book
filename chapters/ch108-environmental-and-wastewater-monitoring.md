@@ -18,7 +18,7 @@ Clinical genomic surveillance measures the people who present for testing (Ch. 1
 
 That property is why wastewater surveillance survived the collapse of clinical testing after 2022, and why the CDC National Wastewater Surveillance System and WastewaterSCAN now run dozens of assays across hundreds of US sites. Its cost is that the measurement sits several transformations away from the quantity of interest.
 
-Metagenomic assembly, binning and classifier internals are Part X (Ch. 86-92); the tools below are invoked, not re-derived. Environmental DNA for biodiversity, primer design and reference-database gaps are Ch. 101, whose multi-scale occupancy decomposition — site occupancy, capture given occupancy, detection given capture — transfers directly here, with the catchment as the site and the composite as the biological sample. Lineage nomenclature is Ch. 103, phylodynamics Ch. 104, transmission reconstruction Ch. 105, resistance genotype-to-phenotype Ch. 107.
+Metagenomic assembly, binning and classifier internals are Part X (Ch. 84, Ch. 85); the tools below are invoked, not re-derived. Environmental DNA for biodiversity, primer design and reference-database gaps are Ch. 101, whose multi-scale occupancy decomposition — site occupancy, capture given occupancy, detection given capture — transfers directly here, with the catchment as the site and the composite as the biological sample. Lineage nomenclature is Ch. 103, phylodynamics Ch. 104, transmission reconstruction Ch. 105, resistance genotype-to-phenotype Ch. 107.
 
 ## What a wastewater measurement actually is
 

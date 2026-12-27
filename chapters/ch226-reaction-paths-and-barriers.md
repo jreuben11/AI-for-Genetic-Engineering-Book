@@ -19,7 +19,7 @@ Plain NEB converges to a path that straddles the saddle without any image sittin
 
 **The string method** replaces springs with periodic reparameterization: evolve images under the true perpendicular force, then redistribute them along the path at equal arclength. The growing string variant builds the path outward from both endpoints, which avoids wasting optimization on a bad initial guess.
 
-For enzymes, the relevant variant works in free energy rather than potential energy: the **adaptive string method** evolves the string on the free-energy surface defined by a set of collective variables, with the perpendicular force obtained from restrained sampling (Zinovjev and Tuñón, *J. Phys. Chem. A* 2017, 121:9764). This is what the Kemp eliminase reference paths in Ch. 225 used.
+For enzymes, the relevant variant works in free energy rather than potential energy: the **adaptive string method** evolves the string on the free-energy surface defined by a set of collective variables, with the perpendicular force obtained from restrained sampling (Zinovjev and Tuñón, *J. Phys. Chem. A* 2017, 121:9764). The machine-learned Kemp eliminase work of Ch. 225 used umbrella sampling instead, which is the more common choice when the collective variables are known in advance.
 
 The limitation shared by all chain-of-states methods is that they require both endpoints and converge to a path in the space of the coordinates provided. A saddle reachable only by a mechanism not represented in the initial chain will not be found, which is why these methods test hypotheses rather than discover mechanisms.
 

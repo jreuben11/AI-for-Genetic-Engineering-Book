@@ -88,6 +88,6 @@ An ADC is an antibody, a linker and a cytotoxic payload, and the design problem 
 - *Linker stability*: the plasma half-life of the linker is the quantity that sets off-target exposure, and it is predicted poorly; measurement is the route.
 - *Payload physicochemistry*: permeability and efflux-substrate status determine the bystander effect, and these are standard small-molecule ADMET predictions (Track C).
 - *Target selection*: the dominant determinant of ADC success is internalization rate and lysosomal trafficking, not affinity. An antibody against a non-internalizing antigen makes a poor ADC regardless of its binding properties, and internalization is measurable but not reliably predictable.
-- *PK modelling*: an ADC has at least three species to track — conjugated antibody, total antibody, free payload — and a PBPK model with payload deconjugation is the standard framework (Ch. 408).
+- *PK modelling*: an ADC has at least three species to track — conjugated antibody, total antibody, free payload — and the standard framework is a PBPK model (Ch. 408) extended with a payload-deconjugation term.
 
 The recurring lesson from ADC programme failures is that the therapeutic index is set by payload release in circulation and by target expression in normal tissue, not by the antibody's selectivity. Gemtuzumab ozogamicin's withdrawal and subsequent re-approval at a fractionated dose is the clearest example: the molecule did not change, the dosing schedule did.

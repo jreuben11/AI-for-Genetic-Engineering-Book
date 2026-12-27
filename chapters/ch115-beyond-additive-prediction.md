@@ -320,7 +320,7 @@ training set          chip   annotated panel
 
 On the chip, 200 animals of B predict better than 600 of A, and pooling is worse than using the 200 alone. The pooled model assumes that a marker has the same effect in both populations, and the larger set imposes the wrong one. With the annotated panel the assumption holds and pooling is the best option by a wide margin.
 
-The general remedy is to model the two populations as correlated traits (Ch. 109). The genomic covariance between individuals of A and B is multiplied by an estimated marker effect correlation, $r_m$:
+The general remedy is to model the two populations as correlated traits (Ch. 112). The genomic covariance between individuals of A and B is multiplied by an estimated marker effect correlation, $r_m$:
 
 $$\mathrm{Var}\begin{pmatrix}\mathbf g_A\\ \mathbf g_B\end{pmatrix}=\begin{pmatrix}\sigma_A^2\mathbf G_{AA}& r_m\sigma_A\sigma_B\mathbf G_{AB}\\ r_m\sigma_A\sigma_B\mathbf G_{BA}&\sigma_B^2\mathbf G_{BB}\end{pmatrix}.$$
 

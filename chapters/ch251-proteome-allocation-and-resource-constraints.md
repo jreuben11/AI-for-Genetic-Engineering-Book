@@ -129,7 +129,7 @@ print(np.round(allocation_burden(phi), 3))
 
 Once burden is quantified, expression level becomes an optimization variable rather than a thing to maximize. Three standing design patterns follow.
 
-**Dynamic regulation.** Express the pathway only after biomass has accumulated, using a quorum-sensing, nutrient-responsive or inducible switch, so that allocation cost is paid in a phase where growth is no longer the objective (Ch. 356). This converts a growth–production trade-off into a two-phase schedule and is the single most effective burden mitigation in practice.
+**Dynamic regulation.** Express the pathway only after biomass has accumulated, using a quorum-sensing, nutrient-responsive or inducible switch, so that allocation cost is paid in a phase where growth is no longer the objective. This converts a growth–production trade-off into a two-phase schedule and is the single most effective burden mitigation in practice; closing the loop from a burden sensor onto the construct's promoter is the related mechanism (Ch. 313), and the stability argument for both is Ch. 356.
 
 **Growth coupling.** Design the network so that product formation is required for growth, making the allocation cost self-limiting; the strain-design algorithms of Part LVI search for knockout sets that enforce this.
 

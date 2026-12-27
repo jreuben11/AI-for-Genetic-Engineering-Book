@@ -23,7 +23,7 @@ Three facts shape everything downstream:
 
 1. **The number of minima grows roughly exponentially in rotatable bonds.** A ligand with 8 rotatable bonds can have $10^3$–$10^5$ distinct minima. Enumerating them is not the goal; covering the populated ones is.
 2. **The bioactive conformer is often not the global minimum.** Strain energies of 1–5 kcal mol⁻¹ relative to the free-ligand minimum are routine in crystal structures, and strain up to ~9 kcal mol⁻¹ has been reported for high-affinity ligands. A model using only the lowest-energy conformer is using the wrong one for binding.
-3. **Energies depend on the method.** MMFF94, GFN2-xTB, ωB97X-D/6-31G* and DLPNO-CCSD(T) rank conformers differently, and the disagreement between a force field and DFT on relative conformer energies is routinely 1–3 kcal mol⁻¹ — the entire range that matters. Ch. 192 covers what each level of theory encodes.
+3. **Energies depend on the method.** MMFF94, GFN2-xTB, ωB97X-D/6-31G* and DLPNO-CCSD(T) rank conformers differently, and the disagreement between a force field and DFT on relative conformer energies is routinely 1–3 kcal mol⁻¹ — the entire range that matters. Ch. 190 covers the force-field and semi-empirical levels and Ch. 192 the ab initio ones.
 
 ## Distance-geometry generation: ETKDG
 

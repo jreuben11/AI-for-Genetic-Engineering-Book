@@ -131,4 +131,4 @@ The $T_1$ value must be read before quoting a CCSD(T) number as a reference. For
 | Non-covalent interaction | 0.1–0.5 kcal mol⁻¹ | CCSD(T)/CBS with counterpoise; SAPT for decomposition |
 | Lattice energy / formation enthalpy | ~1–2 kcal mol⁻¹ (20–40 meV atom⁻¹) | r²SCAN, RPA; PBE insufficient |
 
-A 2 kcal mol⁻¹ error in a barrier is a factor of 30 in rate at 298 K, which is the difference between an enzyme mechanism that works and one that does not. This is why enzyme-mechanism work (Ch. 196) uses QM/MM with a hybrid or double-hybrid functional on the active site rather than a semi-local functional on everything, and why the reference level is the first thing to state when reporting a computed barrier.
+A 2 kcal mol⁻¹ error in a barrier is a factor of 30 in rate at 298 K, which is the difference between an enzyme mechanism that works and one that does not. This is why enzyme-mechanism work (Ch. 224) uses QM/MM with a hybrid or double-hybrid functional on the active site rather than a semi-local functional on everything, and why the reference level is the first thing to state when reporting a computed barrier.

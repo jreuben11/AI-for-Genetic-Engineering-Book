@@ -19,7 +19,7 @@
 
 A fish in a lake is not an observation. The observation is a sequence read that a classifier assigns to that species, and between the fish and the read sit at least eight conditional events: the animal sheds mucus, scales, faeces or gametes; the shed material survives nuclease activity, UV and microbial attack; water movement carries it to where a bottle is dipped or a filter pumped; the filter retains it; extraction releases DNA without co-eluting enough humic acid to poison the polymerase; the primers anneal to that species' template well enough to amplify it against the competing templates of everything else present; the sequencer reads the amplicon; and the bioinformatics assigns it to a reference that exists and is correctly labelled. Each event has probability below one, several are strongly species-specific, and the product is what a survey measures. Occupancy modelling decomposes that product; everything else in eDNA practice raises one factor at the risk of silently lowering another.
 
-Shotgun eDNA shares the read-level machinery of metagenomics (Ch. 84, Ch. 86); eDNA metabarcoding is amplicon-based, and its distinctive failure modes come from the PCR. Pathogen-directed environmental surveillance is Ch. 108, sedimentary DNA Ch. 99.
+Shotgun eDNA shares the read-level machinery of metagenomics (Ch. 84, Ch. 86); eDNA metabarcoding is amplicon-based, and its distinctive failure modes come from the PCR. Pathogen-directed environmental surveillance is Ch. 108; the damage signature and authentication criteria that sedimentary DNA inherits from ancient DNA are Ch. 99.
 
 ## Markers and the resolution–conservation tradeoff
 

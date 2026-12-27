@@ -106,7 +106,7 @@ def compatibility_report(pathway, host):
     return issues
 
 def codon_adaptation_index(cds: str, usage: dict) -> float:
-    """CAI against a host's codon usage table (Appendix B)."""
+    """CAI against a host's codon usage table (Kazusa codon usage database)."""
     import numpy as np
     codons = [cds[i:i+3] for i in range(0, len(cds) - 2, 3)]
     w = [usage[c] for c in codons if c in usage]

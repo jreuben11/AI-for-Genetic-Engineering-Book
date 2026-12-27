@@ -34,7 +34,7 @@ Two features of that dataset deserve emphasis. First, hit rate tracked docking s
 
 **DEL.** Hit rates are not reported in the same units, because selection output is enrichment rather than activity. The relevant figures are: fraction of enriched barcodes that yield active off-DNA resynthesized compounds (commonly 10–50%, strongly target-dependent), and the number of distinct chemotypes recovered (typically several to dozens). DELs excel at targets with a clean immobilization and a real binding site, and fail on targets where immobilization perturbs the site or where the chemistry compatible with DNA (amide couplings, SNAr, Suzuki, reductive amination, click) cannot reach the required pharmacophore.
 
-**Fragment screening.** Hit rates of 1–10% by crystallography at high fragment concentration — far higher than HTS, because the potency bar is 0.1–10 mM. The high hit rate is the point: a target with a fragment hit rate below ~0.5% across a diverse library is probably not ligandable (Ch. 365), making fragment screening the most informative druggability assay available.
+**Fragment screening.** Hit rates of 1–10% by crystallography at high fragment concentration — far higher than HTS, because the potency bar is 0.1–10 mM. The high hit rate is the point: a target with a fragment hit rate below ~0.5% across a diverse library is probably not ligandable, making fragment screening the most informative druggability assay available. The ligand-efficiency argument for why that follows is Ch. 365.
 
 ## The axes that actually differentiate the methods
 

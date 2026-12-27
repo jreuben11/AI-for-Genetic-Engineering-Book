@@ -15,7 +15,7 @@ In November 2018 He Jiankui announced the birth of twin girls from embryos in wh
 
 **The edits were not the intended variant.** The naturally occurring protective allele is *CCR5*-Δ32, a specific 32-base-pair deletion. The embryos carried novel indels at the target site whose functional consequences were unknown and uncharacterized, so even on its own terms the experiment did not reproduce the protective genotype.
 
-**Mosaicism and off-target effects were present or inadequately excluded.** Editing at the zygote stage produces embryos in which different cells carry different edits, and the available data did not exclude mosaicism or off-target modification (Ch. 488). The children cannot be followed up under any public protocol.
+**Mosaicism and off-target effects were present or inadequately excluded.** Editing at the zygote stage produces embryos in which different cells carry different edits, and the available data did not exclude mosaicism, nor off-target modification of the kind Ch. 488 assesses in somatic programmes. The children cannot be followed up under any public protocol.
 
 **Consent and oversight were defective.** Consent documents described the work as an AIDS vaccine development programme; ethical approval was later disputed by the named hospital; and the pregnancies were established without regulatory authorization.
 

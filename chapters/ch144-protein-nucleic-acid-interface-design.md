@@ -16,7 +16,7 @@ Affinity and specificity also come from different sources: most of the affinity 
 
 ## Designed sequence-specific DNA-binding proteins
 
-The reference result (*Nat. Struct. Mol. Biol.* 2025, s41594-025-01669-4) designs small, sequence-specific DNA-binding proteins of about 50-65 residues — deliberately small, because the stated goal is readily deliverable DNA-binding domains for gene regulation and editing (Ch. 427, Ch. 420).
+The reference result (*Nat. Struct. Mol. Biol.* 2025, s41594-025-01669-4) designs small, sequence-specific DNA-binding proteins of about 50-65 residues — deliberately small, because the stated goal is readily deliverable DNA-binding domains for gene regulation and editing (Ch. 427, Ch. 429).
 
 **Method.** A library of ~26,000 small (<65 aa) helix-turn-helix scaffolds was assembled from metagenomic sequences with structures predicted by AlphaFold2. RIFdock, extended to protein-DNA interactions, docked these scaffolds onto target DNA so that side chains could contact major-groove bases while main-chain groups hydrogen-bonded to phosphates. Interfaces were designed with Rosetta or with LigandMPNN, whose DNA-atom context raises median sequence recovery near nucleotides from ~34% to 50.5% (Ch. 132), and loops were resampled by motif grafting and RoseTTAFold inpainting. DNA was modelled as ideal B-DNA of the target sequence, or taken from cocrystal structures. RFdiffusion was not used for the primary design — it built the linkers, homodimers and heterodimers that position multiple binding modules along DNA.
 

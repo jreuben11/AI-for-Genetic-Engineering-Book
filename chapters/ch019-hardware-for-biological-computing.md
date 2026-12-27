@@ -25,7 +25,7 @@ The deployed path. GPUs suit the parts of the pipeline with regular parallelism 
 
 GPUs are a poor fit for FM-index backward search (Ch. 17): each step is a dependent, irregular memory access, so the warp stalls and occupancy collapses. This is the structural reason index-based read mapping has resisted GPU acceleration while DP-based alignment has not.
 
-**Illumina DRAGEN** is the commercially dominant counterexample to "FPGAs are research": an FPGA-based platform implementing mapping, alignment, variant calling and compression in hardware, deployed clinically at scale, and competitive in accuracy benchmarks (Ch. 47) rather than merely in speed.
+**Illumina DRAGEN** is the commercially dominant counterexample to "FPGAs are research": an FPGA-based platform implementing mapping, alignment, variant calling and compression in hardware, deployed clinically at scale, and competitive on accuracy rather than merely on speed. Its pair-HMM engine and the DRAGEN-GATK filter set are Ch. 38; the benchmarking protocol that would settle the accuracy comparison is Ch. 47.
 
 ## Pre-alignment filtering
 

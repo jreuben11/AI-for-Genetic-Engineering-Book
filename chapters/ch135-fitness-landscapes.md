@@ -90,6 +90,8 @@ ProteinGym (Notin et al., NeurIPS 2023) is the standard evaluation: about 2.7M m
 
 Three durable conclusions from the leaderboard's history rather than from any single number. Alignment-based and alignment-free methods are close in aggregate and differ by protein, with alignment-based methods winning where the family is deep and pLMs winning on shallow families and non-standard proteins (Ch. 128). Ensembling heterogeneous methods beats any single one. And aggregate Spearman conceals the stratification that matters: performance varies widely across functional categories, and a method that is best on stability assays need not be best on binding assays.
 
+FLIP (Dallago et al., NeurIPS 2021 Datasets and Benchmarks, bioRxiv 10.1101/2021.11.09.467890) covers the complementary supervised case over three landscapes — GB1 at four positions, a 28-residue window of the AAV VP-1 capsid, and Meltome Atlas thermostability across 13 species — and its contribution is the splits rather than the data: one-versus-rest and two- and three-versus-rest by mutation count, and low-versus-high by fitness, which ask whether a model extrapolates to higher-order combinations and to variants fitter than anything it trained on. A random split on the same data answers neither question.
+
 Reporting practice to insist on: per-assay and per-category results, not only the mean, and the indel benchmark separately, since indel handling is where tokenization choices break (Ch. 10).
 
 ## Few-shot and supervised prediction

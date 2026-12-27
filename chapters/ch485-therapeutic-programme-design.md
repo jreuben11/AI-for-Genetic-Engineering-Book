@@ -72,7 +72,7 @@ Four model classes with distinct roles, and the common error is using one to ans
 
 **Humanized mice.** Carrying the human target sequence, so a human-targeting guide has a cognate site. Necessary for any guide whose site is not conserved, and they do not model human delivery or human immunology.
 
-**Non-human primates.** The only model informative about AAV and LNP biodistribution in a primate (Ch. 432), about immune responses to capsid and editor, and about liver and CNS dosing. Expensive, small-*n*, and the step where many programmes discover that mouse efficacy did not transfer.
+**Non-human primates.** The only model informative about AAV (Ch. 432) and LNP (Ch. 430) biodistribution in a primate, about immune responses to capsid and editor, and about liver and CNS dosing. Expensive, small-*n*, and the step where many programmes discover that mouse efficacy did not transfer.
 
 **Large-animal disease models.** Pigs and dogs for specific indications where the disease phenotype requires organ scale.
 

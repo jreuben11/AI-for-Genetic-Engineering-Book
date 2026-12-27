@@ -53,7 +53,7 @@ In quasi-steady state the free species obeys $\dot{X} = (k(t) - \delta X)\,/\,(1
 
 $$R(X) = \frac{N K_d}{(K_d + X)^2}, \qquad K_d = k_{\text{off}}/k_{\text{on}}.$$
 
-The factor $1/(1+R)$ slows the upstream device without changing its steady state. For a circuit whose function is static logic this is tolerable; for an oscillator or a pulse generator it is not, and $R$ scales with downstream operator copy number, so adding a second downstream gate to the same output changes the first gate's dynamics. Insulating devices — high-gain amplification with strong negative feedback, or phosphorylation-based buffers — attenuate $R$ at the cost of additional expression and therefore additional burden (Ch. 331).
+The factor $1/(1+R)$ slows the upstream device without changing its steady state. For a circuit whose function is static logic this is tolerable; for an oscillator or a pulse generator it is not, and $R$ scales with downstream operator copy number, so adding a second downstream gate to the same output changes the first gate's dynamics. Insulating devices — high-gain amplification with strong negative feedback, or phosphorylation-based buffers — attenuate $R$ at the cost of additional expression and therefore additional burden (Ch. 313). The negative feedback such an insulator relies on is the subject of Ch. 331.
 
 ## A quantitative demonstration
 

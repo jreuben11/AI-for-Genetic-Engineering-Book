@@ -113,7 +113,7 @@ The `is_primary_data` filter matters: the corpus contains the same cells in mult
 
 ## Proteomics, metabolomics, communities
 
-**PRIDE** (EBI) and **MassIVE** (UCSD) are the mass-spectrometry repositories, federated under **ProteomeXchange**; **PeptideAtlas** and **MassIVE-KB** provide reprocessed spectral libraries. Raw vendor formats require conversion (msconvert to mzML) and reanalysis, because submitted identifications depend on the search engine, database and FDR procedure used, which differ across submissions. **Human Protein Atlas** provides antibody-based and transcript-based localization and tissue expression, widely used and dependent on antibody specificity (Ch. 8).
+**PRIDE** (EBI) and **MassIVE** (UCSD) are the mass-spectrometry repositories, federated under **ProteomeXchange**; **PeptideAtlas** and **MassIVE-KB** provide reprocessed spectral libraries. Raw vendor formats require conversion (msconvert to mzML) and reanalysis, because submitted identifications depend on the search engine, database and FDR procedure used, which differ across submissions. **Human Protein Atlas** provides antibody-based and transcript-based localization and tissue expression, widely used and dependent on antibody specificity (Ch. 367).
 
 **MetaboLights** and **Metabolomics Workbench** hold metabolomics data; **GNPS/MassIVE** hosts the MS/MS molecular-networking ecosystem and community spectral libraries (Ch. 91).
 

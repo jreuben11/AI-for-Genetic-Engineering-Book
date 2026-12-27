@@ -17,7 +17,7 @@ A signalling pathway converts an extracellular condition into a change in gene e
 
 **Design principles that recur.** Amplification (one receptor activates many kinase molecules); ultrasensitivity from zero-order kinetics and multisite phosphorylation; negative feedback producing adaptation, so the output tracks the *change* in input rather than its level; positive feedback producing bistability and hysteresis; incoherent feedforward loops producing fold-change detection and pulse generation; scaffolds enforcing specificity among shared components; and spatial compartmentalization, including condensate formation, as a specificity mechanism. These are the same motifs synthetic biology reuses when building circuits (Track F), and the reason the circuit literature and the signalling literature read alike.
 
-Signalling is the most frequently mutated layer in cancer: RTK-RAS-MAPK and PI3K-AKT alterations dominate driver catalogues (Ch. 51), because mutations that make a node constitutively active convert a conditional growth signal into an unconditional one.
+Signalling is the most frequently mutated layer in cancer: RTK-RAS-MAPK and PI3K-AKT alterations dominate driver catalogues, whose construction is Ch. 51, because mutations that make a node constitutively active convert a conditional growth signal into an unconditional one.
 
 ## Metabolism
 

@@ -54,7 +54,7 @@ If configurations are drawn from a tractable distribution $q(\mathbf{x})$ rather
 
 $$\text{ESS} = \frac{\left(\sum_i w_i\right)^2}{\sum_i w_i^2}$$
 
-A relative ESS of a few percent means that almost all of the statistical weight sits on a handful of samples. This number is the honest accuracy report for any method that claims to sample a Boltzmann distribution, and Ch. 212 shows that for transferable generators it is typically single-digit percent.
+A relative ESS of a few percent means that almost all of the statistical weight sits on a handful of samples. This number is the honest accuracy report for any method that claims to sample a Boltzmann distribution, and Ch. 212 gives the figures: single-digit percent for backbone-conditioned and non-transferable generators, and 15.29 ± 9.27% for the fully transferable variant on unseen dipeptides.
 
 Reweighting requires a tractable $q$ — a model with an explicit likelihood. Generative models that emit structures without one (AlphaFlow, BioEmu, most diffusion ensembles) cannot be reweighted and therefore cannot be corrected toward the Boltzmann distribution. That distinction, between a Boltzmann *generator* and a Boltzmann *emulator*, organizes the rest of this Part.
 
