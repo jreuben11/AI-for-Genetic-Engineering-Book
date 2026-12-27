@@ -31,7 +31,7 @@ The prediction task is the change in stability on mutation, $\Delta\Delta G = \D
 
 Two structural facts about this table matter more than the ranking.
 
-**The out-of-distribution gain costs in-distribution performance.** The same method's Megascale-test Spearman falls from 0.749 to 0.713 as the OOD metrics improve. This is the characteristic signature of a method that has traded fitting the training distribution for generalizing off it, and it means a single headline number cannot summarize a stability predictor.
+**The out-of-distribution gain costs in-distribution performance.** The same method's Megascale-test Spearman falls from 0.749 to 0.713 as the OOD metrics improve. This is the characteristic signature of a method that has traded fitting the training distribution for generalizing off it, and it means a single headline number cannot summarize a stability predictor. Which split produced a reported figure therefore decides what it means (Ch. 14).
 
 **Stabilizing mutations are rare in every benchmark.** Mutations with $\Delta\Delta G < -0.5$ kcal/mol are 4.2% of the Megascale training set, 12.7% of S669, 5.0% of S461 and 11.4% of Ssym-direct. A predictor optimized on overall correlation is dominated by destabilizing mutations, which is the opposite of the engineering use case: finding the few substitutions that stabilize.
 

@@ -34,7 +34,7 @@ Comparators as CatPred reports them: DLKcat, trained on 16,838 $k_{\text{cat}}$ 
 
 ## The leakage critique
 
-An independent evaluation on a held-out set (KcatTIE) and its 64-point subset at under 0.5 identity to each model's training data gives the sharpest available picture (Zhang et al., Research Square, doi 10.21203/rs.3.rs-9154046/v1, April 2026):
+Homology-aware splitting is the general requirement (Ch. 14), and this field supplies the clearest measurement of what ignoring it costs. An independent evaluation on a held-out set (KcatTIE) and its 64-point subset at under 0.5 identity to each model's training data gives the sharpest available picture (Zhang et al., Research Square, doi 10.21203/rs.3.rs-9154046/v1, April 2026):
 
 | Model | Spearman, full | Spearman, <0.5 identity | Pearson, full → subset | MAE, full → subset |
 |---|---|---|---|---|
