@@ -1,5 +1,11 @@
 # Chapter 303 - Digital Twins in Practice
 
+- [Immuno-oncology: what the twin inherits from the population model](#immuno-oncology-what-the-twin-inherits-from-the-population-model)
+- [Imaging-driven forecasting: the closest published case](#imaging-driven-forecasting-the-closest-published-case)
+- [Rare disease and dose–response](#rare-disease-and-doseresponse)
+- [Scoring a claimed twin](#scoring-a-claimed-twin)
+- [The accounting](#the-accounting)
+
 Ch. 302 set out three criteria — identity, assimilation, prospective use. The engineering literature states the first two more precisely. Wright and Davidson (*Adv. Model. Simul. Eng. Sci.* 7:13, 2020) require of a digital twin that it carry enough mechanistic detail for its parameters to be updated from new measurements, that it remain accurate under those updated parameters, and that it run fast enough to answer before the answer is needed. An and Cockrell (*Front. Syst. Biol.* 2:928387, 2022) add the medical constraints: biology is incompletely understood, quantitative data for periodic updating are hard to obtain, and biological measurement uncertainty is large. Laubenbacher, Mehrad, Shmulevich and Trayanova (*Nat. Comput. Sci.* 4:184–191, 2024) survey where that leaves medicine. This chapter applies the criteria to the published work.
 
 ## Immuno-oncology: what the twin inherits from the population model

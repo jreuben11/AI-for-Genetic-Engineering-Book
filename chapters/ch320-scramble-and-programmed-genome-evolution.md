@@ -1,5 +1,12 @@
 # Chapter 320 - SCRaMbLE and Programmed Genome Evolution
 
+- [The mechanism](#the-mechanism)
+- [What SCRaMbLE is used for](#what-scramble-is-used-for)
+- [Making SCRaMbLE usable: selection and reporters](#making-scramble-usable-selection-and-reporters)
+- [Analysing outcomes](#analysing-outcomes)
+- [Limits and costs](#limits-and-costs)
+- [Beyond loxPsym](#beyond-loxpsym)
+
 ## The mechanism
 
 SCRaMbLE (Synthetic Chromosome Rearrangement and Modification by LoxP-mediated Evolution) is a diversity generator built into the Sc2.0 genome design. A loxPsym site is placed 3 bp downstream of the stop codon of every non-essential gene. loxPsym is a symmetrical variant of loxP: its 8 bp spacer is palindromic, so Cre recombinase has no orientation preference, and recombination between two sites produces deletion, inversion, duplication or translocation with roughly equal probability depending on the relative orientation and position of the pair.

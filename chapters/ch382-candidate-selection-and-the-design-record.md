@@ -1,5 +1,12 @@
 # Chapter 382 - Candidate Selection and the Design Record
 
+- [Preclinical candidate criteria](#preclinical-candidate-criteria)
+- [Backup series](#backup-series)
+- [The information a programme should hold at nomination](#the-information-a-programme-should-hold-at-nomination)
+- [Audit trails for computationally designed molecules](#audit-trails-for-computationally-designed-molecules)
+- [Reconciling prediction with outcome](#reconciling-prediction-with-outcome)
+- [What nomination should not be](#what-nomination-should-not-be)
+
 ## Preclinical candidate criteria
 
 Nomination commits the organization to roughly 12–18 months and a seven- to eight-figure spend on IND-enabling work before any human data. The criteria are the TPP (Ch. 376) plus a set of development-readiness requirements that do not appear in the TPP because they are not pharmacology.

@@ -1,5 +1,11 @@
 # Chapter 300 - Interfaces and Decoding
 
+- [The decoding stack](#the-decoding-stack)
+- [What the numbers mean](#what-the-numbers-mean)
+- [Nonstationarity](#nonstationarity)
+- [Closed-loop stimulation](#closed-loop-stimulation)
+- [What bounds these systems](#what-bounds-these-systems)
+
 A brain–computer interface is a supervised learning problem with three properties that distinguish it from the rest of this book: the input distribution shifts every day, the output is published as the user's own words or actions, and the system has to work in real time with a human adapting to it at the same time. The models are modest; the engineering around them is not.
 
 ## The decoding stack

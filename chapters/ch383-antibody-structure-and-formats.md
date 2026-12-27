@@ -1,5 +1,11 @@
 # Chapter 383 - Antibody Structure and Formats
 
+- [IgG architecture](#igg-architecture)
+- [Alternative formats](#alternative-formats)
+- [Bispecifics and multispecifics](#bispecifics-and-multispecifics)
+- [Fc engineering](#fc-engineering)
+- [Format choice as a design constraint](#format-choice-as-a-design-constraint)
+
 ## IgG architecture
 
 An IgG is a ~150 kDa heterotetramer: two identical heavy chains (VH–CH1–hinge–CH2–CH3, ~50 kDa) and two identical light chains (VL–CL, ~25 kDa), held by interchain disulfides. The Fab arms carry the antigen-binding sites; the Fc stem carries the effector functions and the FcRn-mediated half-life.

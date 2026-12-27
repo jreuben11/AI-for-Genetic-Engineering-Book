@@ -1,5 +1,13 @@
 # Chapter 313 - Burden, Load, and Resource Competition
 
+- [Three distinct couplings](#three-distinct-couplings)
+- [The isocost line](#the-isocost-line)
+- [A host-aware model](#a-host-aware-model)
+- [Winner-take-all](#winner-take-all)
+- [Growth feedback](#growth-feedback)
+- [Burden biosensors and load-aware design](#burden-biosensors-and-load-aware-design)
+- [What a design tool would need](#what-a-design-tool-would-need)
+
 ## Three distinct couplings
 
 "Context dependence" in a living host decomposes into three mechanisms with different signatures and different remedies.

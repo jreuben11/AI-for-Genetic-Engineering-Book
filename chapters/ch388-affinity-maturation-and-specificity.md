@@ -1,5 +1,12 @@
 # Chapter 388 - Affinity Maturation and Specificity
 
+- [The maturation problem](#the-maturation-problem)
+- [Epistasis and the limits of additivity](#epistasis-and-the-limits-of-additivity)
+- [Polyreactivity and off-target binding](#polyreactivity-and-off-target-binding)
+- [Epitope binning](#epitope-binning)
+- [Species cross-reactivity for toxicology](#species-cross-reactivity-for-toxicology)
+- [Escape resistance for anti-infectives](#escape-resistance-for-anti-infectives)
+
 ## The maturation problem
 
 A primary hit at 1 μM must usually reach 0.1–10 nM. That is 2–4 log units of affinity, or 3–5.5 kcal/mol, obtained by mutating a handful of interface residues. The search space for even 10 mutable positions over 19 alternatives is $20^{10}$; the experimental budget is 10²–10⁴ variants.

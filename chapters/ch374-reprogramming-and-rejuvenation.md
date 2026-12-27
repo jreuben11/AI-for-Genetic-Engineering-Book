@@ -1,5 +1,12 @@
 # Chapter 374 - Reprogramming and Rejuvenation
 
+- [The two axes](#the-two-axes)
+- [Trajectory modelling](#trajectory-modelling)
+- [Delivery and control regimes](#delivery-and-control-regimes)
+- [Safety modelling](#safety-modelling)
+- [In-silico screening of reprogramming regimes](#in-silico-screening-of-reprogramming-regimes)
+- [Status](#status)
+
 Full reprogramming of a somatic cell to pluripotency by OSKM (Oct4, Sox2, Klf4, c-Myc) resets methylation clocks to an embryonic value and erases cell identity. Partial reprogramming is the attempt to capture the first effect without the second. The computational problem is to separate the two trajectories, which are entangled by construction.
 
 ## The two axes

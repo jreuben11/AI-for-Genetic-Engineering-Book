@@ -1,5 +1,11 @@
 # Chapter 302 - Virtual Patients and Virtual Populations
 
+- [Plausible patients](#plausible-patients)
+- [Selecting a population from plausible patients](#selecting-a-population-from-plausible-patients)
+- [Better sampling](#better-sampling)
+- [Matching a model to one patient](#matching-a-model-to-one-patient)
+- [Model versus twin](#model-versus-twin)
+
 A QSP model with one parameter vector predicts one trajectory. A trial produces a distribution of trajectories, and the questions worth asking — what fraction of patients respond, which ones fail, how wide is the exposure range at a fixed dose — are properties of that distribution. A **virtual population** (VPop) is a set of parameter vectors whose simulated outputs reproduce an observed distribution of outcomes. Constructing one is a sampling problem with an unusual structure: the constraint is on model outputs, not on parameters, and the mapping between them is the ODE system.
 
 ## Plausible patients

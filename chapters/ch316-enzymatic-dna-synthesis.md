@@ -1,5 +1,13 @@
 # Chapter 316 - Enzymatic DNA Synthesis
 
+- [The premise](#the-premise)
+- [Three control strategies](#three-control-strategies)
+- [Engineering TdT](#engineering-tdt)
+- [Modelling the cycle](#modelling-the-cycle)
+- [Secondary-structure stalling](#secondary-structure-stalling)
+- [Platform integration](#platform-integration)
+- [Where enzymatic synthesis stands against chemical synthesis](#where-enzymatic-synthesis-stands-against-chemical-synthesis)
+
 ## The premise
 
 Terminal deoxynucleotidyl transferase (TdT) is a template-independent DNA polymerase, discovered in the 1960s, that extends a single-stranded 3′ end with any dNTP. Biologically it generates junctional diversity during V(D)J recombination. For synthesis, it offers what phosphoramidite chemistry cannot: aqueous conditions at near-neutral pH, no acid detritylation and therefore no depurination (Ch. 315), no organic solvent waste, and in principle no length ceiling imposed by cumulative acid damage.

@@ -1,5 +1,13 @@
 # Chapter 322 - Structural DNA Nanotechnology
 
+- [Why DNA is a construction material](#why-dna-is-a-construction-material)
+- [Tile assembly](#tile-assembly)
+- [The origami method](#the-origami-method)
+- [Scaffold routing](#scaffold-routing)
+- [Staple design](#staple-design)
+- [The sequence design problem](#the-sequence-design-problem)
+- [Characterization](#characterization)
+
 ## Why DNA is a construction material
 
 Watson–Crick pairing makes nucleic acid the only polymer whose intermolecular binding specificity is programmable from sequence, with a predictable geometry: B-form duplex has a rise of 0.332–0.34 nm per base pair, a diameter of ~2 nm, and a helical twist of ~10.5 bp per turn. Those three numbers convert a sequence design into a geometric design. Persistence length is ~50 nm (≈150 bp) for duplex and ~1–2 nm for single strand, so duplex segments behave as rigid rods on the scale of tens of nanometres and single-stranded regions as flexible hinges.

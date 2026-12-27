@@ -1,5 +1,11 @@
 # Chapter 325 - Molecular Computing
 
+- [What a molecular computer is for](#what-a-molecular-computer-is-for)
+- [Logic circuits from strand displacement](#logic-circuits-from-strand-displacement)
+- [Molecular neural networks](#molecular-neural-networks)
+- [Computation embedded in diagnostics](#computation-embedded-in-diagnostics)
+- [Throughput and reusability](#throughput-and-reusability)
+
 ## What a molecular computer is for
 
 Not speed. A DNA circuit's gate delay is minutes to hours, against nanoseconds for silicon, and its energy per operation is worse by any measure. The argument for molecular computation rests on three properties silicon does not have: it operates in aqueous biochemical environments where electronics cannot, its inputs can be the molecules themselves rather than a transduced signal, and its output can be a molecular action — releasing a drug, cleaving a substrate, triggering a transcription event — rather than a number. A molecular classifier that reads a panel of nucleic acid markers directly from a sample and outputs a therapeutic strand is doing something no electronic classifier can, however fast.

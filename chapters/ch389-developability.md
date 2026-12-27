@@ -1,5 +1,12 @@
 # Chapter 389 - Developability
 
+- [The property set](#the-property-set)
+- [Chemical liability motifs](#chemical-liability-motifs)
+- [Aggregation and viscosity prediction](#aggregation-and-viscosity-prediction)
+- [Protein language models for developability](#protein-language-models-for-developability)
+- [Distribution shift at deployment](#distribution-shift-at-deployment)
+- [The screening cascade](#the-screening-cascade)
+
 Developability is whether a binder can become a drug product: expressed at titre, purified, formulated at concentration, stored for two years, and administered. It is assessed on properties that have nothing to do with binding, and a substantial fraction of otherwise excellent binders fail on them.
 
 ## The property set

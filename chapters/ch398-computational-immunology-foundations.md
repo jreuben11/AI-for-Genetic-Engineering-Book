@@ -1,5 +1,11 @@
 # Chapter 398 - Computational Immunology Foundations
 
+- [The antigen presentation pathway as a prediction cascade](#the-antigen-presentation-pathway-as-a-prediction-cascade)
+- [Binding and presentation prediction](#binding-and-presentation-prediction)
+- [HLA typing and population coverage](#hla-typing-and-population-coverage)
+- [TCR and BCR repertoire analysis](#tcr-and-bcr-repertoire-analysis)
+- [The data biases every epitope predictor carries](#the-data-biases-every-epitope-predictor-carries)
+
 ## The antigen presentation pathway as a prediction cascade
 
 A peptide becomes a T-cell epitope only by surviving a sequence of filters, and every prediction tool addresses one of them. Conflating them is the commonest error in this literature.

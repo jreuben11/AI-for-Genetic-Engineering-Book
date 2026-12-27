@@ -1,5 +1,13 @@
 # Chapter 378 - Hit Triage and Artefact Filtering
 
+- [Colloidal aggregation](#colloidal-aggregation)
+- [Reactive compounds](#reactive-compounds)
+- [PAINS and the limits of substructure filters](#pains-and-the-limits-of-substructure-filters)
+- [Assay-technology interference](#assay-technology-interference)
+- [Frequent hitters](#frequent-hitters)
+- [Dose–response quality](#doseresponse-quality)
+- [The triage cascade](#the-triage-cascade)
+
 Most primary screening hits are not inhibitors of the target. They are aggregators, reactive compounds, assay-technology interferents, redox cyclers, metal chelators, fluorescent compounds, or insoluble precipitates. Triage is the process of removing them before synthetic chemistry is committed, and the cost of failing at it is a lead series that cannot be optimized because the SAR is noise.
 
 ## Colloidal aggregation

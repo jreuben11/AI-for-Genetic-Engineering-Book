@@ -1,5 +1,12 @@
 # Chapter 355 - Living Therapeutics and Diagnostics
 
+- [What a living device is](#what-a-living-device-is)
+- [Chassis for living therapeutics](#chassis-for-living-therapeutics)
+- [Sensing in vivo](#sensing-in-vivo)
+- [Tumour-targeting strains](#tumour-targeting-strains)
+- [Gut-resident recorders](#gut-resident-recorders)
+- [The clinical and regulatory path](#the-clinical-and-regulatory-path)
+
 ## What a living device is
 
 An engineered organism administered as a therapy or a diagnostic. The properties that distinguish it from a drug: it replicates, so dose is not fixed; it senses its environment and responds, so its activity is conditional; it persists or is cleared on its own schedule; and it can transfer genetic material to the resident microbiota.

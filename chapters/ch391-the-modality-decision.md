@@ -1,5 +1,11 @@
 # Chapter 391 - The Modality Decision
 
+- [The decision is made at target selection, not after](#the-decision-is-made-at-target-selection-not-after)
+- [Perturbation type](#perturbation-type)
+- [Tissue reach](#tissue-reach)
+- [The computational question each modality poses](#the-computational-question-each-modality-poses)
+- [A worked decision procedure](#a-worked-decision-procedure)
+
 ## The decision is made at target selection, not after
 
 Modality determines where a drug can act, what perturbation it can perform, and which tissues it reaches. Choosing it after a target is nominated inverts the dependency: a target that requires intracellular inhibition of a pocketless protein in the kidney is not a target with a modality problem, it is a target that no current modality addresses, and that should be known before capital is committed (Ch. 362).

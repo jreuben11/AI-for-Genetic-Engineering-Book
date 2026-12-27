@@ -1,5 +1,12 @@
 # Chapter 331 - Feedback Control in Cells
 
+- [Why integral action is the target](#why-integral-action-is-the-target)
+- [The antithetic integral controller](#the-antithetic-integral-controller)
+- [Leaky integration: the implementation's central problem](#leaky-integration-the-implementations-central-problem)
+- [Stability, performance and their trade-off](#stability-performance-and-their-trade-off)
+- [What the controller costs](#what-the-controller-costs)
+- [Where it works and where it does not](#where-it-works-and-where-it-does-not)
+
 The control-theoretic formalism — transfer functions, stability margins, the internal model principle — is Part XXXI. This chapter is the genetic hardware that realizes it and the cost it imposes.
 
 ## Why integral action is the target

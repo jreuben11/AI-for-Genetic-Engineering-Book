@@ -1,5 +1,13 @@
 # Chapter 397 - Combination and Polypharmacology Strategies
 
+- [Why combinations](#why-combinations)
+- [Synergy: definitions and their disagreements](#synergy-definitions-and-their-disagreements)
+- [Reproducibility](#reproducibility)
+- [Dose–response surfaces](#doseresponse-surfaces)
+- [Resistance modelling](#resistance-modelling)
+- [Designing combinations rather than finding them](#designing-combinations-rather-than-finding-them)
+- [Polypharmacology as a single-molecule alternative](#polypharmacology-as-a-single-molecule-alternative)
+
 ## Why combinations
 
 Three distinct rationales, often conflated:

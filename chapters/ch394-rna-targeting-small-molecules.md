@@ -1,5 +1,12 @@
 # Chapter 394 - RNA-Targeting Small Molecules
 
+- [The premise and the record](#the-premise-and-the-record)
+- [Why RNA is a hard target](#why-rna-is-a-hard-target)
+- [Pocket definition in RNA](#pocket-definition-in-rna)
+- [Docking and scoring performance](#docking-and-scoring-performance)
+- [Screening artefacts](#screening-artefacts)
+- [Risdiplam: what the one success actually is](#risdiplam-what-the-one-success-actually-is)
+
 ## The premise and the record
 
 Roughly 1.5% of the human genome encodes protein, while the great majority is transcribed. If small molecules could bind RNA selectively, the addressable target space would expand by orders of magnitude, reaching transcripts of undruggable proteins, non-coding regulatory RNAs, and repeat expansions.

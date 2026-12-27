@@ -1,5 +1,11 @@
 # Chapter 396 - Cell and Gene Therapies as Drugs
 
+- [What the product is](#what-the-product-is)
+- [Potency assays and release criteria](#potency-assays-and-release-criteria)
+- [Dose–expression–response](#doseexpressionresponse)
+- [Durability and redosing](#durability-and-redosing)
+- [What sits between engineering and the clinic](#what-sits-between-engineering-and-the-clinic)
+
 A CAR-T cell or an AAV vector is engineered by the methods of Track F and regulated as a drug product. The computational problems in between — potency assays, release criteria, dose–expression–response, durability — have no small-molecule analogue, because the product replicates, persists, or integrates.
 
 ## What the product is

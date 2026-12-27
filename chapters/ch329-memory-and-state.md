@@ -1,5 +1,12 @@
 # Chapter 329 - Memory and State
 
+- [Two substrates for memory](#two-substrates-for-memory)
+- [Toggle switches](#toggle-switches)
+- [Recombinase memory](#recombinase-memory)
+- [State machines](#state-machines)
+- [DNA writing as a recording medium](#dna-writing-as-a-recording-medium)
+- [Lineage recorders](#lineage-recorders)
+
 ## Two substrates for memory
 
 A cell can hold state in protein concentrations or in DNA sequence, and the choice determines every property that matters.

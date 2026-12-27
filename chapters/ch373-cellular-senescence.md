@@ -1,5 +1,12 @@
 # Chapter 373 - Cellular Senescence
 
+- [Why senescence has no marker](#why-senescence-has-no-marker)
+- [Heterogeneity by inducer and cell type](#heterogeneity-by-inducer-and-cell-type)
+- [The SASP](#the-sasp)
+- [Senolytic target identification](#senolytic-target-identification)
+- [Distinguishing senescence from adjacent states](#distinguishing-senescence-from-adjacent-states)
+- [The trade-off that constrains the field](#the-trade-off-that-constrains-the-field)
+
 Senescence is a stable cell-cycle arrest accompanied by resistance to apoptosis and a secretory programme. It is the aging hallmark with the strongest intervention evidence in mice and the weakest definition — there is no single marker, and the computational problem is mostly a problem of defining the class.
 
 ## Why senescence has no marker

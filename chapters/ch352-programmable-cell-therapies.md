@@ -1,5 +1,12 @@
 # Chapter 352 - Programmable Cell Therapies
 
+- [The specificity problem](#the-specificity-problem)
+- [Logic gates over antigens](#logic-gates-over-antigens)
+- [Beyond killing: payload delivery](#beyond-killing-payload-delivery)
+- [Safety switches](#safety-switches)
+- [Manufacturing constraints shape the circuit](#manufacturing-constraints-shape-the-circuit)
+- [What is in clinical use versus what is demonstrated](#what-is-in-clinical-use-versus-what-is-demonstrated)
+
 ## The specificity problem
 
 A CAR directs a T cell to kill anything bearing its antigen. Tumour antigens are rarely tumour-specific — most are overexpressed self-antigens — so a single-input CAR has a therapeutic window set by the difference in antigen density between tumour and healthy tissue. On-target off-tumour toxicity is the direct consequence, and it is the reason CAR therapy has succeeded in B-cell malignancies, where ablating the healthy B-cell compartment along with the tumour is survivable, and has struggled in solid tumours, where the shared antigen is on an essential tissue.

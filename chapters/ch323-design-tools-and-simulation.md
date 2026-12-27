@@ -1,5 +1,12 @@
 # Chapter 323 - Design Tools and Simulation
 
+- [The tool stack](#the-tool-stack)
+- [caDNAno and scadnano](#cadnano-and-scadnano)
+- [Automated wireframe and polyhedral design](#automated-wireframe-and-polyhedral-design)
+- [Coarse-grained simulation with oxDNA](#coarse-grained-simulation-with-oxdna)
+- [Faster structure prediction](#faster-structure-prediction)
+- [Thermodynamic validation and yield](#thermodynamic-validation-and-yield)
+
 ## The tool stack
 
 | Layer | Tools | Input | Output |

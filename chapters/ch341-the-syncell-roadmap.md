@@ -1,5 +1,11 @@
 # Chapter 341 - The SynCell Roadmap
 
+- [The organized programmes](#the-organized-programmes)
+- [The standing assessment](#the-standing-assessment)
+- [Criteria for claiming a synthetic cell](#criteria-for-claiming-a-synthetic-cell)
+- [Where the effort is going](#where-the-effort-is-going)
+- [Why it is worth doing](#why-it-is-worth-doing)
+
 ## The organized programmes
 
 Synthetic cell construction is pursued by named, funded consortia rather than by isolated laboratories, because the component list exceeds what one group can build.

@@ -1,5 +1,13 @@
 # Chapter 308 - The Engineering Abstraction
 
+- [The hierarchy and the claim it makes](#the-hierarchy-and-the-claim-it-makes)
+- [The four assumptions, and how each fails](#the-four-assumptions-and-how-each-fails)
+- [Context dependence](#context-dependence)
+- [Load: composition changes the composed](#load-composition-changes-the-composed)
+- [A quantitative demonstration](#a-quantitative-demonstration)
+- [Why the abstraction is still used](#why-the-abstraction-is-still-used)
+- [Measuring composability](#measuring-composability)
+
 ## The hierarchy and the claim it makes
 
 Synthetic biology inherited its organizing metaphor from electronic design: a *part* is an atomic sequence element with a defined function (a promoter, a ribosome binding site, a coding sequence, a terminator); a *device* is a composition of parts with a defined input–output relation (an inverter, a sensor, an amplifier); a *system* is a composition of devices realizing a specification. Each level exposes an interface and hides an implementation.

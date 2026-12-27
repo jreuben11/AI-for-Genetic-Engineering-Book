@@ -1,5 +1,11 @@
 # Chapter 368 - What Validation Can and Cannot Establish
 
+- [The division of labour](#the-division-of-labour)
+- [Translational-potential prediction](#translational-potential-prediction)
+- [The model-organism gap](#the-model-organism-gap)
+- [What a target package should carry before capital is committed](#what-a-target-package-should-carry-before-capital-is-committed)
+- [Honest framing of a computational contribution](#honest-framing-of-a-computational-contribution)
+
 ## The division of labour
 
 Computational target discovery ranks thousands of candidate proteins by aggregated evidence weight in hours rather than the months a manual review of the same literature would take. That is the measured contribution, and it is real: breadth, speed and consistency across a space no team reads in full.

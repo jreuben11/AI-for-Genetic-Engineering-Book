@@ -1,5 +1,12 @@
 # Chapter 351 - Receptor Circuits and Feedback
 
+- [The missing regulation](#the-missing-regulation)
+- [Negative feedback on receptor expression](#negative-feedback-on-receptor-expression)
+- [Feedback architectures and what each delivers](#feedback-architectures-and-what-each-delivers)
+- [Antigen-density discrimination](#antigen-density-discrimination)
+- [Modelling as a design tool](#modelling-as-a-design-tool)
+- [The open problem](#the-open-problem)
+
 ## The missing regulation
 
 Natural receptors are regulated. A T-cell receptor engaging antigen triggers ubiquitination and internalization of itself, upregulation of inhibitory receptors (PD-1, CTLA-4), induction of SOCS proteins that damp the downstream cascade, and eventually activation-induced cell death. The result is a response that rises, peaks and resolves.

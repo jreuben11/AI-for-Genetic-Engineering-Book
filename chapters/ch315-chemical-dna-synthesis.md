@@ -1,5 +1,13 @@
 # Chapter 315 - Chemical DNA Synthesis
 
+- [The phosphoramidite cycle](#the-phosphoramidite-cycle)
+- [Why 200–300 nucleotides is the ceiling](#why-200300-nucleotides-is-the-ceiling)
+- [Error profile](#error-profile)
+- [Array synthesis and oligo pools](#array-synthesis-and-oligo-pools)
+- [Synthesizability constraints](#synthesizability-constraints)
+- [Cost, and where the curve flattened](#cost-and-where-the-curve-flattened)
+- [What this means for genome-scale design](#what-this-means-for-genome-scale-design)
+
 ## The phosphoramidite cycle
 
 Solid-phase synthesis, introduced in 1981, builds DNA 3′→5′ on a controlled-pore-glass or polystyrene support, one nucleotide per four-step cycle:

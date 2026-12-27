@@ -1,5 +1,11 @@
 # Chapter 364 - Computational Target Prioritization
 
+- [Problem formulation](#problem-formulation)
+- [GATher and the graph-attention family](#gather-and-the-graph-attention-family)
+- [Evidence aggregation platforms](#evidence-aggregation-platforms)
+- [Multi-modal frameworks and benchmarks](#multi-modal-frameworks-and-benchmarks)
+- [What AI contributes here](#what-ai-contributes-here)
+
 Target prioritization is a ranking problem over ~20,000 protein-coding genes, conditioned on a disease, where the label is whether the target–indication pair eventually succeeds clinically. The label is rare, delayed by a decade, censored, and confounded with the decision to pursue the target in the first place. Every methodological difficulty in this field follows from that label.
 
 ## Problem formulation

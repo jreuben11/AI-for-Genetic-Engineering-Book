@@ -1,5 +1,13 @@
 # Chapter 360 - Biosafety by Design
 
+- [Designing safety in rather than bolting it on](#designing-safety-in-rather-than-bolting-it-on)
+- [The design decisions that determine the hazard](#the-design-decisions-that-determine-the-hazard)
+- [Horizontal gene transfer](#horizontal-gene-transfer)
+- [Environmental release modelling](#environmental-release-modelling)
+- [Design review as a process](#design-review-as-a-process)
+- [What this chapter does not cover](#what-this-chapter-does-not-cover)
+- [The connection to the rest of this Part](#the-connection-to-the-rest-of-this-part)
+
 ## Designing safety in rather than bolting it on
 
 Ch. 359 treats containment as a mechanism with a measurable escape frequency. This chapter is about the design decisions upstream of that: choices made while the system is being specified that determine what failure modes exist at all.

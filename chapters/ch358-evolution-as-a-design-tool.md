@@ -1,5 +1,12 @@
 # Chapter 358 - Evolution as a Design Tool
 
+- [Beyond single parts](#beyond-single-parts)
+- [Diversification at system scale](#diversification-at-system-scale)
+- [Selections for multi-gene systems](#selections-for-multi-gene-systems)
+- [Compartmentalized partnered replication](#compartmentalized-partnered-replication)
+- [Combining design and evolution](#combining-design-and-evolution)
+- [Evolving circuits rather than enzymes](#evolving-circuits-rather-than-enzymes)
+
 ## Beyond single parts
 
 Classical directed evolution optimizes one protein against one assay. The circuits and pathways of this track are multi-gene systems whose performance depends on the relative activity, expression level and ordering of many components — a space that part-by-part optimization does not reach, because the optimum for each part in isolation is not the optimum in the system (Ch. 308, Ch. 334).

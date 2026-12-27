@@ -1,5 +1,12 @@
 # Chapter 340 - Top-Down Minimal Cells
 
+- [The programme and the result](#the-programme-and-the-result)
+- [Why the first design failed](#why-the-first-design-failed)
+- [What is in a minimal genome](#what-is-in-a-minimal-genome)
+- [Division in a minimal cell](#division-in-a-minimal-cell)
+- [The whole-cell model](#the-whole-cell-model)
+- [Complementarity with the bottom-up programme](#complementarity-with-the-bottom-up-programme)
+
 ## The programme and the result
 
 Start from an organism with a small genome and delete everything dispensable. The question is not "what is the smallest genome" but "which functions are necessary for autonomous life", and the answer is operational: a gene stays if removing it kills the cell or cripples it under the chosen conditions.

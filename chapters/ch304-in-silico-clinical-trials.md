@@ -1,5 +1,13 @@
 # Chapter 304 - In-Silico Clinical Trials
 
+- [The harness](#the-harness)
+- [Dose and regimen optimization](#dose-and-regimen-optimization)
+- [Virtual control arms, and what regulators have actually accepted](#virtual-control-arms-and-what-regulators-have-actually-accepted)
+- [Small and rare populations](#small-and-rare-populations)
+- [Multi-agent platforms](#multi-agent-platforms)
+- [The regulatory framework](#the-regulatory-framework)
+- [What makes a simulated trial believable](#what-makes-a-simulated-trial-believable)
+
 A trial simulation is a virtual population (Ch. 302) plus a protocol plus a decision rule. The protocol supplies eligibility criteria, randomization, dosing, a visit schedule, an endpoint definition and a dropout process; the decision rule supplies what the sponsor will do with the result. Running the combination many times produces a distribution over trial outcomes, and the output that matters is the *operating characteristics* — power, type I error, probability of a go decision, expected sample size — not a point estimate of the treatment effect. Confusing the two is the commonest error in reading this literature: a simulated trial does not tell you the drug works, it tells you whether a trial of that design would detect an effect of that size if the model is right.
 
 ## The harness

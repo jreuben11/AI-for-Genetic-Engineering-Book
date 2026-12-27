@@ -1,5 +1,12 @@
 # Chapter 343 - Genetic Code Expansion
 
+- [The machinery](#the-machinery)
+- [Amber suppression and its ceiling](#amber-suppression-and-its-ceiling)
+- [Raising efficiency](#raising-efficiency)
+- [Context dependence](#context-dependence)
+- [Mammalian cells](#mammalian-cells)
+- [Applications that depend on efficiency](#applications-that-depend-on-efficiency)
+
 ## The machinery
 
 Adding a noncanonical amino acid (ncAA) to a genetic code requires four things to hold simultaneously:

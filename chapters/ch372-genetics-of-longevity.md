@@ -1,5 +1,12 @@
 # Chapter 372 - Genetics of Longevity
 
+- [The power problem is intrinsic to the phenotype](#the-power-problem-is-intrinsic-to-the-phenotype)
+- [What has replicated](#what-has-replicated)
+- [Polygenic analyses](#polygenic-analyses)
+- [Mendelian randomization for aging traits](#mendelian-randomization-for-aging-traits)
+- [Comparative genomics of long-lived species](#comparative-genomics-of-long-lived-species)
+- [What the genetics supports as a target hypothesis](#what-the-genetics-supports-as-a-target-hypothesis)
+
 ## The power problem is intrinsic to the phenotype
 
 Human lifespan has a heritability of roughly 0.15–0.25 from classical twin studies, and recent pedigree analyses argue the true figure is lower still. Ruby et al. (*Genetics* 2018), analysing 54 million publicly available linked family trees from Ancestry.com, found that spousal correlations in lifespan were comparable to sibling correlations, and that correlations between relatives-in-law who share no genes were substantial. Correcting for assortative mating — people choose partners with correlated longevity-relevant traits — reduced the heritability estimate to below 10%, and plausibly to around 7%.

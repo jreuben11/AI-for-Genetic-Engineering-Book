@@ -1,5 +1,13 @@
 # Chapter 321 - Genome Writing Beyond Yeast
 
+- [The record](#the-record)
+- [Genome transplantation](#genome-transplantation)
+- [Viral genome synthesis and the dual-use boundary](#viral-genome-synthesis-and-the-dual-use-boundary)
+- [Mammalian synthetic chromosomes](#mammalian-synthetic-chromosomes)
+- [The Synthetic Human Genome programme](#the-synthetic-human-genome-programme)
+- [What a writing project needs that a reading project does not](#what-a-writing-project-needs-that-a-reading-project-does-not)
+- [The open questions](#the-open-questions)
+
 ## The record
 
 | Year | Genome | Size | Method | What it established |

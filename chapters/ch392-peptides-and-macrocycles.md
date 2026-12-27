@@ -1,5 +1,12 @@
 # Chapter 392 - Peptides and Macrocycles
 
+- [Why macrocycles](#why-macrocycles)
+- [Permeability is the central obstacle](#permeability-is-the-central-obstacle)
+- [The chameleonic regime](#the-chameleonic-regime)
+- [mRNA display and its pairing with design](#mrna-display-and-its-pairing-with-design)
+- [Generative macrocycle design](#generative-macrocycle-design)
+- [The other properties](#the-other-properties)
+
 ## Why macrocycles
 
 A macrocycle occupies the space between small molecules and biologics: 500–2,000 Da, enough surface area to engage a flat protein–protein interface, enough conformational restriction to pay a smaller entropic penalty than a linear peptide, and — in a minority of cases — enough passive permeability to reach intracellular targets and be dosed orally.

@@ -1,5 +1,13 @@
 # Chapter 344 - Multiple and Mutually Orthogonal Codes
 
+- [The requirement](#the-requirement)
+- [Mutually orthogonal pyrrolysyl pairs](#mutually-orthogonal-pyrrolysyl-pairs)
+- [Two noncanonical amino acids in an animal](#two-noncanonical-amino-acids-in-an-animal)
+- [Quadruplet codons](#quadruplet-codons)
+- [Unnatural base pairs](#unnatural-base-pairs)
+- [Blank codons by recoding](#blank-codons-by-recoding)
+- [Chimeric synthetase families](#chimeric-synthetase-families)
+
 ## The requirement
 
 Incorporating two distinct noncanonical amino acids at defined, different positions requires two synthetase/tRNA pairs that are orthogonal to the host *and to each other*: pair 1's synthetase must not charge pair 2's tRNA, and vice versa. It also requires two available codons, each read by one pair and not the other.

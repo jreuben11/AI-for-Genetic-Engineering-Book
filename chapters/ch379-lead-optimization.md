@@ -1,5 +1,11 @@
 # Chapter 379 - Lead Optimization
 
+- [Matched molecular pairs](#matched-molecular-pairs)
+- [Free–Wilson and QSAR in practice](#freewilson-and-qsar-in-practice)
+- [Scaffold hopping and bioisosterism](#scaffold-hopping-and-bioisosterism)
+- [Property-based design](#property-based-design)
+- [The medicinal chemist's actual objective function](#the-medicinal-chemists-actual-objective-function)
+
 Lead optimization is a constrained multi-objective search in which each evaluation costs one to four weeks of synthesis plus assay time, the objective is a dozen correlated properties, and the search space is the analogues a chemist can make. The methods below are the ones that survive contact with that regime.
 
 ## Matched molecular pairs

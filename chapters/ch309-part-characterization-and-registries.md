@@ -1,5 +1,13 @@
 # Chapter 309 - Part Characterization and Registries
 
+- [What a part datasheet has to contain](#what-a-part-datasheet-has-to-contain)
+- [Relative promoter units](#relative-promoter-units)
+- [Absolute units and what calibration actually buys](#absolute-units-and-what-calibration-actually-buys)
+- [Computing RPU and MEFL from raw plate-reader data](#computing-rpu-and-mefl-from-raw-plate-reader-data)
+- [The iGEM Registry and its data quality](#the-igem-registry-and-its-data-quality)
+- [SBOL and design-data exchange](#sbol-and-design-data-exchange)
+- [Interlaboratory reproducibility as a design constraint](#interlaboratory-reproducibility-as-a-design-constraint)
+
 ## What a part datasheet has to contain
 
 A part is usable in design automation only if its behaviour is expressed in units another laboratory can reproduce and another tool can compose. Arbitrary fluorescence units satisfy neither condition: they depend on instrument gain, filter set, optical path, cell density estimate and growth phase. The minimum datasheet for a transcriptional part is therefore a transfer function in calibrated units, plus the conditions under which it was measured.

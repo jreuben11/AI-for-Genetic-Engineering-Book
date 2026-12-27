@@ -1,5 +1,12 @@
 # Chapter 324 - Dynamic DNA Systems
 
+- [Toehold-mediated strand displacement](#toehold-mediated-strand-displacement)
+- [Leak](#leak)
+- [Seesaw gates](#seesaw-gates)
+- [Compiling chemical reaction networks to DNA](#compiling-chemical-reaction-networks-to-dna)
+- [Localized and spatially organized circuits](#localized-and-spatially-organized-circuits)
+- [Operating in biological environments](#operating-in-biological-environments)
+
 ## Toehold-mediated strand displacement
 
 The reaction that makes nucleic acid circuits possible. A duplex presents a short single-stranded overhang (the *toehold*, 0–10 nt). An invading strand complementary to toehold plus adjacent duplex region binds the toehold, then displaces the incumbent strand by a random walk of branch migration, releasing it:

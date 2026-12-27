@@ -1,5 +1,14 @@
 # Chapter 338 - Bottom-Up Synthetic Cells
 
+- [The programme](#the-programme)
+- [Compartments](#compartments)
+- [Fabrication](#fabrication)
+- [Encapsulated expression](#encapsulated-expression)
+- [Permeability and transport](#permeability-and-transport)
+- [Energy](#energy)
+- [Membrane growth](#membrane-growth)
+- [What the compartment buys](#what-the-compartment-buys)
+
 ## The programme
 
 Build a cell from defined components rather than minimize an existing one (Ch. 340). The target is a compartment that contains a genome, expresses it, maintains itself, grows and divides. The value of the approach is epistemic: every component is known, so any observed behaviour is attributable, and the list of what has to be added to reach a given capability is explicit.

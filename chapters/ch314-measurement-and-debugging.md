@@ -1,5 +1,12 @@
 # Chapter 314 - Measurement and Debugging
 
+- [The measurement determines what can be designed](#the-measurement-determines-what-can-be-designed)
+- [Calibration in practice](#calibration-in-practice)
+- [Reading distributions, not means](#reading-distributions-not-means)
+- [The debugging loop](#the-debugging-loop)
+- [Spectral and optical confounds](#spectral-and-optical-confounds)
+- [What gets reported and what should be](#what-gets-reported-and-what-should-be)
+
 ## The measurement determines what can be designed
 
 A design flow can only optimize what it can measure. Three measurement choices set the ceiling on circuit engineering: the units, the resolution (population mean versus single cell), and the time resolution (endpoint versus trajectory). Each choice eliminates a class of failure mode from view.

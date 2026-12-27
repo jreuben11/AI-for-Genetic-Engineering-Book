@@ -1,5 +1,13 @@
 # Chapter 353 - Multicellular Communication and Consortia
 
+- [Why distribute a circuit](#why-distribute-a-circuit)
+- [Bacterial consortia](#bacterial-consortia)
+- [Mammalian synthetic communication](#mammalian-synthetic-communication)
+- [Keeping a consortium together](#keeping-a-consortium-together)
+- [Spatial patterning](#spatial-patterning)
+- [Synthetic cells as senders](#synthetic-cells-as-senders)
+- [Division of labour](#division-of-labour)
+
 ## Why distribute a circuit
 
 A circuit split across cell types gains three things that a single-cell circuit cannot have: each cell carries a fraction of the total expression burden, so resource competition becomes competition between populations rather than within a cell (Ch. 313); parts can be reused in different cells without cross-talk, relaxing the orthogonal-part supply limit (Ch. 328); and the system acquires spatial structure, so position becomes a computational variable (Ch. 354).

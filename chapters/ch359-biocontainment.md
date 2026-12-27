@@ -1,5 +1,12 @@
 # Chapter 359 - Biocontainment
 
+- [Escape rate is the metric](#escape-rate-is-the-metric)
+- [Mechanisms and their measured performance](#mechanisms-and-their-measured-performance)
+- [Why Lon protease is the lesson](#why-lon-protease-is-the-lesson)
+- [Layering](#layering)
+- [Intrinsic versus extrinsic](#intrinsic-versus-extrinsic)
+- [What a containment claim should state](#what-a-containment-claim-should-state)
+
 ## Escape rate is the metric
 
 A containment mechanism is characterized by one number: the frequency with which a cell escapes it, per cell per generation or per colony-forming unit. Everything else — the mechanism's elegance, its layering, the number of redundant components — is argument. The number is measurable, and a containment claim without it is not a claim.

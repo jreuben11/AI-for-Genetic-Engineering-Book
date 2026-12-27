@@ -1,5 +1,14 @@
 # Chapter 332 - RNA Devices
 
+- [Why RNA](#why-rna)
+- [Riboswitches](#riboswitches)
+- [Toehold switches](#toehold-switches)
+- [Ribozymes and aptazymes](#ribozymes-and-aptazymes)
+- [Small RNA regulators and antisense](#small-rna-regulators-and-antisense)
+- [Guide RNA regulation](#guide-rna-regulation)
+- [Design-tool accuracy](#design-tool-accuracy)
+- [RNA circuits in cells versus in tubes](#rna-circuits-in-cells-versus-in-tubes)
+
 ## Why RNA
 
 RNA regulators have three structural advantages over protein regulators. Their specificity is base-pairing, so a new orthogonal regulator is a new sequence rather than a new protein — the same advantage CRISPRi has (Ch. 328) without the shared-protein bottleneck. They act within seconds to minutes rather than over a protein's synthesis-and-dilution timescale. And they impose much lower burden: a 100 nt RNA costs roughly two orders of magnitude less resource than a 300-residue protein.
