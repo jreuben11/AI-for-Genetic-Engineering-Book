@@ -2,7 +2,7 @@
 
 Developability is whether a binder can become a drug product: expressed at titre, purified, formulated at concentration, stored for two years, and administered. It is assessed on properties that have nothing to do with binding, and a substantial fraction of otherwise excellent binders fail on them.
 
-## 1. The property set
+## The property set
 
 | Property | Measured by | Failure consequence |
 |---|---|---|
@@ -19,7 +19,7 @@ Developability is whether a binder can become a drug product: expressed at titre
 
 Two thresholds set the ambition. Subcutaneous administration in a 1 mL autoinjector requires ~100–150 mg/mL, and at that concentration viscosity is the binding constraint — above roughly 20 cP the formulation cannot be injected through a standard needle. And a candidate must be stable for a two-year shelf life, which is assessed by accelerated studies whose extrapolation is itself a modelling assumption.
 
-## 2. Chemical liability motifs
+## Chemical liability motifs
 
 Sequence motifs that degrade, with the positions that matter being those in CDRs where modification affects binding:
 
@@ -86,7 +86,7 @@ def liability_scan(sequence, cdr_ranges, structure_path=None, chain_id="H",
 
 Remediation is a conservative substitution that removes the motif without losing binding: NG → QG, NG → NA, DG → EG, M → L, and removing a CDR glycosylation sequon by substituting the S/T. Each requires a binding re-test, and the single-mutant data from affinity maturation (Ch. 388) usually already contains the answer.
 
-## 3. Aggregation and viscosity prediction
+## Aggregation and viscosity prediction
 
 **Aggregation** proceeds by partial unfolding followed by association through exposed hydrophobic surface, or by native-state self-association through complementary surface patches. Predictors:
 
@@ -99,7 +99,7 @@ Remediation is a conservative substitution that removes the motif without losing
 
 AC-SINS and CSI-BLI are the measured proxies, available at microgram scale, and both have been shown to correlate with high-concentration viscosity across clinical-stage panels. They are the right early filter precisely because measuring viscosity requires 100 mg/mL material, which does not exist at hit stage.
 
-## 4. Protein language models for developability
+## Protein language models for developability
 
 Two distinct uses, with different evidence behind them.
 
@@ -111,13 +111,13 @@ Both approaches have been shown to support real industrial discovery pipelines. 
 
 A practical caution on the unsupervised route: perplexity under an antibody language model is dominated by framework regions (Ch. 384), so a de novo designed CDR grafted onto a clinical framework will score well on whole-sequence perplexity regardless of the CDR. Compute region-restricted perplexity, and compare CDR perplexity against the distribution for natural CDRs of the same length rather than against a global threshold.
 
-## 5. Distribution shift at deployment
+## Distribution shift at deployment
 
 Developability models are trained on an organization's historical molecules — mostly humanized murine and phage-derived antibodies — and deployed on de novo designed candidates whose CDR composition is outside that distribution. Both the sequence distribution and the class balance shift.
 
 Transductive and domain-adaptive approaches adapt the model to the unlabelled candidate pool at deployment, which is the correct framing of the problem: the candidate pool is available before any labels are, so its distribution can be used. The practical minimum, short of that, is to report the distance from each candidate to the training distribution and to withhold predictions outside it, exactly as in Ch. 367.
 
-## 6. The screening cascade
+## The screening cascade
 
 Ordered by material requirement, which is the binding constraint at early stages:
 

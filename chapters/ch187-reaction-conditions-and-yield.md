@@ -2,7 +2,7 @@
 
 A retrosynthesis gives a transformation; running it needs a catalyst, ligand, base, solvent, temperature, time and atmosphere. Condition selection is where synthesis planning meets the bench, where the data are worst, and where the one genuinely closed computational loop in chemistry exists — Bayesian optimization driving automated experiments.
 
-## 1. Condition recommendation
+## Condition recommendation
 
 Given reactants and a desired product, propose conditions. Formulations:
 
@@ -12,7 +12,7 @@ Given reactants and a desired product, propose conditions. Formulations:
 
 **Open-world variable spaces.** The vocabularies are the problem: a model trained to reproduce recorded conditions cannot propose a reagent absent from its training set, and the candidate sets keep expanding. ChemVD (arXiv:2612.12286) constructs compact high-value variable subspaces from expanding candidate sets by hierarchical contrastive alignment, which addresses the failure mode rather than working around it.
 
-**LLM-based reasoning.** From-what-to-why multi-agent systems retrieve evidence and reason about conditions (arXiv:2509.23768); RxnOptBench (arXiv:2610.02242) benchmarks LLMs on condition optimization — catalyst, ligand, solvent, reagent, temperature, time and atmosphere jointly maximizing yield and stereoselectivity — treating it as the judgement-heavy task it is. The most useful result in this line is the negative one: a 2026 EPFL analysis of LLM blind spots and strengths in predicting reaction conditions and incompatibilities (arXiv:2612.12524) addresses the specific thing a planner needs and a template cannot supply — **will these conditions destroy something else in the molecule** — and documents where the models fail at it. Functional-group incompatibility is the commonest reason a generated route fails at the bench (Ch. 186 §5), and it is a conditions question.
+**LLM-based reasoning.** From-what-to-why multi-agent systems retrieve evidence and reason about conditions (arXiv:2509.23768); RxnOptBench (arXiv:2610.02242) benchmarks LLMs on condition optimization — catalyst, ligand, solvent, reagent, temperature, time and atmosphere jointly maximizing yield and stereoselectivity — treating it as the judgement-heavy task it is. The most useful result in this line is the negative one: a 2026 EPFL analysis of LLM blind spots and strengths in predicting reaction conditions and incompatibilities (arXiv:2612.12524) addresses the specific thing a planner needs and a template cannot supply — **will these conditions destroy something else in the molecule** — and documents where the models fail at it. Functional-group incompatibility is the commonest reason a generated route fails at the bench (Ch. 186), and it is a conditions question.
 
 ```python
 def condition_recommendation(rxn_smiles, retrieval_db, k=25):
@@ -36,7 +36,7 @@ def condition_recommendation(rxn_smiles, retrieval_db, k=25):
     }
 ```
 
-## 2. Yield prediction and its ceiling
+## Yield prediction and its ceiling
 
 Yield is the most-requested and least-predictable reaction property.
 
@@ -49,9 +49,9 @@ Yield is the most-requested and least-predictable reaction property.
 
 ### What works, and where
 
-HTE datasets (Ch. 182 §5) are the exception and are where every credible yield result comes from: a defined substrate × ligand × base × additive matrix, run in one campaign under one protocol, with real zeros. On the Buchwald–Hartwig dataset (Ahneman et al., *Science* 2018), models with DFT-derived descriptors reach $R^2$ in the 0.8s **within that matrix**; extrapolating to held-out ligands or substrates is substantially worse, and that gap is the measurement of what yield prediction can and cannot do.
+HTE datasets (Ch. 182) are the exception and are where every credible yield result comes from: a defined substrate × ligand × base × additive matrix, run in one campaign under one protocol, with real zeros. On the Buchwald–Hartwig dataset (Ahneman et al., *Science* 2018), models with DFT-derived descriptors reach $R^2$ in the 0.8s **within that matrix**; extrapolating to held-out ligands or substrates is substantially worse, and that gap is the measurement of what yield prediction can and cannot do.
 
-Reported figures to calibrate against. Chemma (Ch. 159 §1) reports $R^2$ of 0.83 (Suzuki–Miyaura), 0.79 (Buchwald–Hartwig) and 0.74 (C–H arylation), with $R^2 \approx 0.8$ maintained on held-out substrate scopes where a random forest degrades substantially — the held-out-scope figure being the one that matters. Merck's RxnCLF (arXiv:2608.06259) states the problem precisely: labelled data are scarce and reaction space is combinatorially large and sparsely populated, limiting generalization; its answer is contrastive transformation-aware pretraining. RxnPFN (arXiv:2611.38505) takes the in-context-learning route for training-free prediction from enantioselectivity to yield, motivated by the fact that an asymmetric-catalysis screen rarely yields more than a few dozen measurements — which is the regime a prior-fitted tabular model is designed for.
+Reported figures to calibrate against. Chemma (Ch. 159) reports $R^2$ of 0.83 (Suzuki–Miyaura), 0.79 (Buchwald–Hartwig) and 0.74 (C–H arylation), with $R^2 \approx 0.8$ maintained on held-out substrate scopes where a random forest degrades substantially — the held-out-scope figure being the one that matters. Merck's RxnCLF (arXiv:2608.06259) states the problem precisely: labelled data are scarce and reaction space is combinatorially large and sparsely populated, limiting generalization; its answer is contrastive transformation-aware pretraining. RxnPFN (arXiv:2611.38505) takes the in-context-learning route for training-free prediction from enantioselectivity to yield, motivated by the fact that an asymmetric-catalysis screen rarely yields more than a few dozen measurements — which is the regime a prior-fitted tabular model is designed for.
 
 The practical rule: **yield prediction works within a reaction class with HTE data and does not transfer across classes.** A yield prediction for a novel transformation with no HTE data behind it is a guess, and should be reported as a class-level prior rather than a prediction.
 
@@ -59,7 +59,7 @@ The practical rule: **yield prediction works within a reaction class with HTE da
 
 Multiplying per-step yield estimates to get an overall route yield compounds the errors multiplicatively and assumes independence. A five-step route at 80% per step is 33% overall; at 70% it is 17%. Since the per-step estimates carry ±20 percentage points of uncertainty, the route-level number spans an order of magnitude and should be reported as a range, or as a rank among routes rather than a figure.
 
-## 3. Reaction optimization as Bayesian optimization
+## Reaction optimization as Bayesian optimization
 
 Once the reaction is chosen, finding its best conditions is a black-box optimization over a mixed discrete–continuous space: categorical (catalyst, ligand, base, solvent) and continuous (temperature, time, concentration, equivalents). Each evaluation is an experiment costing hours and material. This is the textbook Bayesian-optimization setting, and it is the clearest success of machine learning in experimental chemistry.
 
@@ -110,9 +110,9 @@ Two refinements that matter in practice:
 
 **Cold start.** With a large condition space and few initial observations, early BO is no better than random. Chemical priors for deciding where to search (arXiv:2509.08736) address this by using chemical knowledge to partition the space before any data exist; ORGANIC-BO (arXiv:2612.37281) learns a non-additive coupling-graph representation of the search space, since the standard additive assumption misrepresents how ligand and base interact.
 
-**Multiple objectives.** Yield alone is the wrong objective: selectivity, impurity profile, cost and safety matter. Dynamic language-model representations for multi-objective reaction optimization (arXiv:2609.11790, Roche and EPFL) make the case that representation choice is the critical factor, and multi-objective BO over yield, selectivity and safety is the right formulation (Ch. 180 §2).
+**Multiple objectives.** Yield alone is the wrong objective: selectivity, impurity profile, cost and safety matter. Dynamic language-model representations for multi-objective reaction optimization (arXiv:2609.11790, Roche and EPFL) make the case that representation choice is the critical factor, and multi-objective BO over yield, selectivity and safety is the right formulation (Ch. 180).
 
-## 4. Self-optimizing flow chemistry
+## Self-optimizing flow chemistry
 
 The closed loop. A continuous-flow reactor with programmable pumps, a heated reactor coil and an inline analytical detector (HPLC, IR, NMR, MS) runs a condition set, measures the outcome, and feeds it to an optimizer that chooses the next — with no human in the loop and a cycle time of minutes rather than hours.
 
@@ -122,16 +122,16 @@ Published systems have optimized yield, selectivity and throughput for Suzuki co
 
 The broader framing is self-driving laboratories, where Bayesian optimization is the decision layer. Physics-informed BO workflows for self-driving materials laboratories (arXiv:2608.26016, NTT) and multi-stage BO for dynamic decision-making in SDLs (arXiv:2512.15483, KIT) cover the algorithmic side; Ch. 189 covers the robotics.
 
-## 5. Extracting the data
+## Extracting the data
 
 Most condition data is in figures and tables rather than text, which is why the corpora of Ch. 182 lack it. Two 2026 tool lines attack this:
 
 - **MinerU.Chem** (arXiv:2608.03525) for optical chemical structure and reaction recognition — extracting structures, schemes and condition tables from papers and patents.
 - **RxnExBench** (arXiv:2610.32221) benchmarks vision-language models on structured reaction extraction from screen tables and substrate scopes, which are the information-dense figures where condition optimization data actually lives.
 
-If these work, the condition and yield datasets of the next few years will be substantially larger and better than ORD and ORDerly, and the limits described in §2 will need re-measuring.
+If these work, the condition and yield datasets of the next few years will be substantially larger and better than ORD and ORDerly, and the ceiling on yield prediction described below will need re-measuring.
 
-## 6. What to report
+## What to report
 
 For a condition-recommendation claim: top-$k$ accuracy per condition field against the recorded conditions, and — more informatively — whether a chemist judges the recommendation workable, since the recorded conditions are one choice among several that work. Include the precedents.
 

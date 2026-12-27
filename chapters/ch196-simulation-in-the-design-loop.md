@@ -2,7 +2,7 @@
 
 Generative models (Ch. 173–181, and Part XVI for proteins) propose; something has to dispose. Simulation is the only oracle in the loop that is grounded in physics rather than in a correlation learned from the same literature the generator was trained on, which makes it the natural filter — and its cost per candidate determines where in the funnel it can sit.
 
-## 1. Where simulation fits
+## Where simulation fits
 
 | Stage | Candidates | Budget per candidate | Method |
 |---|---|---|---|
@@ -14,7 +14,7 @@ Generative models (Ch. 173–181, and Part XVI for proteins) propose; something 
 
 A filter that is 10× more expensive and removes the same candidates as a cheaper one is worthless, so the question for each stage is what it rejects that the stage above does not.
 
-## 2. MD as a filter on designed proteins
+## MD as a filter on designed proteins
 
 A design model outputs one structure; a protein is an ensemble. Short MD tests whether the designed structure is a free-energy minimum rather than a plausible-looking single frame, and it rejects designs that unfold, that have a core packing defect, or whose designed loop is in fact disordered.
 
@@ -72,17 +72,17 @@ Design against a *target ensemble* rather than a single structure is the deeper 
 
 Because MD is expensive even as a filter, learned surrogates for the dynamics are being built: ProtWorld (arXiv:2612.18259) is an action-conditioned world model of protein MD aimed at the metastable-state transitions that femtosecond integration reaches only at great cost, and learned solvation models now replace the generalized-Born approximation with a trained Poisson–Boltzmann surrogate usable inside MD (arXiv:2612.14467).
 
-## 3. Ligands: strain, pose, and residence
+## Ligands: strain, pose, and residence
 
-For small molecules the cheapest meaningful physics is strain (Ch. 178 §2), and foundation potentials have made it accurate: UMA-M (Ch. 194) reports ligand-strain errors approaching the DFT reference, which is enough to reject a generated pose whose internal energy is implausible without running any dynamics.
+For small molecules the cheapest meaningful physics is strain (Ch. 178), and foundation potentials have made it accurate: UMA-M (Ch. 194) reports ligand-strain errors approaching the DFT reference, which is enough to reject a generated pose whose internal energy is implausible without running any dynamics.
 
 Above that, short MD of the complex tests pose stability — whether the docked or co-folded pose (Ch. 165, Ch. 166) survives solvation and thermal motion, measured as ligand RMSD from the docked pose and persistence of the key contacts. This rejects poses that score well and are not minima, which is a large fraction of them.
 
-Residence time and unbinding paths need rare-event machinery (Ch. 191 §8): weighted ensemble or infrequent metadynamics for rates, τ-RAMD for ranking. Enumerating transport pathways through a protein, rather than assuming a single channel, is itself a design-relevant question and is now addressed with dedicated tooling (bioRxiv 10.64898/2026.10.07.757317).
+Residence time and unbinding paths need rare-event machinery (Ch. 191): weighted ensemble or infrequent metadynamics for rates, τ-RAMD for ranking. Enumerating transport pathways through a protein, rather than assuming a single channel, is itself a design-relevant question and is now addressed with dedicated tooling (bioRxiv 10.64898/2026.10.07.757317).
 
 End-to-end thermodynamic observables are reachable: hydration free energies and crystalline solubility for drug-like molecules have been computed with MACE (arXiv:2611.33408), putting a learned potential directly on a property that formulation chemistry acts on.
 
-## 4. Reactive ML potentials and enzyme mechanism
+## Reactive ML potentials and enzyme mechanism
 
 Catalysis requires bond breaking, which classical force fields cannot represent, so this was QM/MM territory: a small quantum region, a classical remainder, and a boundary — each a modelling choice requiring expert judgement, with results sensitive to the quantum region's size and to whether solvent molecules are included in it, and trajectories limited to picoseconds.
 
@@ -92,13 +92,13 @@ For a design loop the operative question is which of its outputs survive systema
 
 Narrower routes exist and remain useful. ML potentials with explicit electrostatic embedding reproduce Kemp eliminase reactivity (bioRxiv 10.64898/2026.09.14.751485), the benchmark reaction for de novo enzyme design, and high-throughput physics-based enzyme engineering (bioRxiv 10.64898/2026.09.15.751901) targets the accuracy–cost trade-off that has kept physically grounded rational design out of screening-scale campaigns.
 
-## 5. Simulation as a generative oracle
+## Simulation as a generative oracle
 
 Three ways to put physics into the generator rather than after it:
 
 **Rejection and reranking.** Generate, filter by simulation, keep what survives. Trivially correct, wastes everything rejected, and is the default.
 
-**Active learning.** Use simulation on an informative subset to train a cheap surrogate, then generate against the surrogate and simulate again — the loop of Ch. 163 and Ch. 169 with a physics oracle in place of a docking score. Cost is dominated by how few simulations the surrogate needs, which is where uncertainty estimates (Ch. 195 §6) pay for themselves.
+**Active learning.** Use simulation on an informative subset to train a cheap surrogate, then generate against the surrogate and simulate again — the loop of Ch. 163 and Ch. 169 with a physics oracle in place of a docking score. Cost is dominated by how few simulations the surrogate needs, which is where uncertainty estimates (Ch. 195) pay for themselves.
 
 **Differentiable simulation.** Backpropagate through the trajectory to the design parameters. Correct in principle and unstable in practice: gradients through a chaotic dynamical system diverge with trajectory length, so the usable forms either truncate the window, differentiate a free-energy estimator rather than the trajectory, or use reweighting so that one ensemble serves many parameter values.
 
@@ -106,11 +106,11 @@ Three ways to put physics into the generator rather than after it:
 
 A related line learns kinetics rather than thermodynamics from MD: the committor — the probability of reaching products before reactants — is the exact reaction coordinate, and learning it from trajectory data (arXiv:2609.17736) gives a mechanistic quantity that a static score cannot.
 
-## 6. Failure modes of a simulation filter
+## Failure modes of a simulation filter
 
 - **Trusting absolute numbers.** Barriers, binding free energies, and solubilities carry systematic error from the force field or reference functional. Rank, differentiate, compare to a control in the same series.
-- **Insufficient sampling presented as a result.** A 10 ns trajectory that stays folded says the design did not unfold in 10 ns. Replicates and a convergence check (Ch. 191 §7) are the difference between evidence and anecdote.
-- **The force field outside its domain.** A non-canonical residue, a metal centre, an unusual protonation state — check parameters before interpreting the trajectory (Ch. 190 §2), and check the potential before interpreting a learned one (Ch. 195 §7).
+- **Insufficient sampling presented as a result.** A 10 ns trajectory that stays folded says the design did not unfold in 10 ns. Replicates and a convergence check (Ch. 191) are the difference between evidence and anecdote.
+- **The force field outside its domain.** A non-canonical residue, a metal centre, an unusual protonation state — check parameters before interpreting the trajectory (Ch. 190), and check the potential before interpreting a learned one (Ch. 195).
 - **Filtering on what the generator already optimized.** If the generator was trained with a strain or clash term, a strain filter removes nothing. The filter must be orthogonal to the generator's objective or it only measures the generator's compliance with itself.
 - **Protonation states.** Set by a predictor at pH 7 by default, wrong often enough to matter, and determinative for a mechanism. A catalytic histidine's tautomer changes the answer.
 - **Survivorship in the evaluation.** Reporting metrics only on the designs that passed makes every filter look good. Report the pass rate and what was rejected (Ch. 181).

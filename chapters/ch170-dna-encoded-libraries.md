@@ -2,7 +2,7 @@
 
 A DNA-encoded library attaches a unique DNA barcode to every member of a combinatorial chemical library, so that $10^8$–$10^{10}$ compounds can be screened in one tube and the binders identified by sequencing. For machine learning it is the only source of binding data generated at scale under a single protocol, which makes it the most interesting training set in the field and the most structurally peculiar.
 
-## 1. The experiment
+## The experiment
 
 **Synthesis** is split-and-pool. Divide the DNA-tagged starting material into $n_1$ wells, react each with a different building block, ligate a distinct DNA codon encoding that building block, pool, and repeat for cycles 2 and 3. After three cycles the library has $n_1 n_2 n_3$ members, each carrying a barcode that reads out its synthetic history. A 3-cycle library with 200 × 300 × 500 building blocks is 30 million members, built in a few hundred reactions.
 
@@ -12,7 +12,7 @@ The chemistry is constrained by the DNA: reactions must run in water or water/or
 
 Formats worth distinguishing: on-bead versus in-solution selection; affinity-based versus activity-based; and newer variants that screen in more native contexts — microfluidic agarose microdroplets allow DEL screening closer to intracellular conditions (bioRxiv 10.64898/2026.02.15.706034), and automation of the split-and-pool step on magnetic anion-exchange resin removes the last manual stage of the workflow (bioRxiv 10.64898/2026.10.21.760614).
 
-## 2. Counts are not affinities
+## Counts are not affinities
 
 The read count for a barcode is a noisy, non-linear function of affinity convolved with everything else in the experiment. The noise sources, in rough order of severity:
 
@@ -52,7 +52,7 @@ def disynthon_aggregate(counts, codon1, codon2, codon3):
 
 Normalization methods continue to be developed (bioRxiv 10.64898/2026.01.20.700605), and the reason is that the standard log-enrichment with a pseudo-count is known to be inadequate for low-count regimes, which is most of the library.
 
-## 3. Machine learning on DEL data
+## Machine learning on DEL data
 
 ### Loss functions for count data
 
@@ -116,7 +116,7 @@ The complementary question — how large a DEL must be to train a high-resolutio
 
 Independent assessment of generalizability for both ML and physics-based methods using DEL data (bioRxiv 10.64898/2026.04.18.719394) reaches a compatible position: generalization beyond the DEL's own chemistry is the limiting factor for every method class.
 
-## 4. From DEL hit to compound
+## From DEL hit to compound
 
 A DEL hit is a barcode, not a molecule you can assay. The path from one to the other:
 
@@ -127,7 +127,7 @@ A DEL hit is a barcode, not a molecule you can assay. The path from one to the o
 
 **JEDEL** (arXiv:2606.23745) runs the problem in reverse, generating synthesis-ready DELs from 3D pharmacophore representations of known actives — designing the library for the target rather than screening a general-purpose one.
 
-## 5. What DEL data is and is not good for
+## What DEL data is and is not good for
 
 **Good for:**
 - Finding binding motifs against a target with no known chemical matter, including targets refractory to conventional HTS.

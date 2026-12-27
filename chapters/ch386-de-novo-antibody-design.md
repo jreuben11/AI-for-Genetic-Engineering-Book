@@ -2,7 +2,7 @@
 
 Epitope-conditioned generation replaces library screening: instead of selecting a binder from a repertoire and discovering where it binds, specify the epitope and generate CDRs predicted to engage it. The methods below are the ones with experimental validation as of late 2026. Ch. 387 treats what those validations actually establish.
 
-## 1. The task
+## The task
 
 Given an antigen structure, a set of epitope residues, and an antibody framework with specified CDR lengths, produce CDR sequences whose folded complex binds the specified epitope. The output is a panel of 10–10³ sequences, of which a small fraction will bind.
 
@@ -14,7 +14,7 @@ Every pipeline has the same three stages, and the division of labour between the
 
 The large-scale benchmark in Ch. 387 found that selection and filtering choices were "often as important as [the generative] models in determining the final success rate", which is the single most useful empirical statement available about this field.
 
-## 2. Two algorithmic families
+## Two algorithmic families
 
 **Hallucination (gradient-based optimization through a structure predictor).** Initialize a sequence, predict the complex, define a loss on interface confidence, backpropagate to the sequence logits, iterate. The structure predictor is both generator and oracle.
 
@@ -35,7 +35,7 @@ Hallucination is compute-hungry: reported campaigns consume 10³–10⁴ GPU-hou
 
 Diffusion models generate much larger pools for the same compute (median ~24,500 designs per target for BoltzGen in the controlled benchmark, against 10²–10³ for hallucination methods) and produce sequences closer to the natural distribution, which shows up as better expression — 2% of BoltzGen designs captured below 50 RU on SPR against 21–26% for hallucination methods.
 
-## 3. Sequence-level and unified frameworks
+## Sequence-level and unified frameworks
 
 **IgCraft** — a generative framework over paired antibody sequence space, unifying several design tasks (unconditional generation, CDR infilling, inverse folding, humanization) in a single model rather than a task-specific one.
 
@@ -51,7 +51,7 @@ Diffusion models generate much larger pools for the same compute (median ~24,500
 
 **Latent-X3** (Latent Labs) and **Promera-2** (Divergence Labs) — commercial pipelines; Promera-2 was the top performer on target coverage in the controlled benchmark of Ch. 387.
 
-## 4. Origin-1 as a worked example
+## Origin-1 as a worked example
 
 The design problem Origin-1 set itself is the strictest published: ten human targets with **no antibody–antigen or protein–protein complex structures in the PDB**, and ≤60% sequence identity (by MMseqs2) to any protein with a solved complex. "Zero-prior epitopes" means the model had to select plausible binding-site residues itself, from surface geometry and chemistry, rather than being handed them from a known interface.
 
@@ -72,7 +72,7 @@ Results, with the denominators:
 
 The authors state plainly that their zero-shot hit rate — at most 4 from ~100 designs per target — was **lower than rates reported by others**, and locate the reason in the difficulty of the design challenge (zero-prior epitopes) and the stringency of the hit definition (multiple orthogonal assays plus specificity counter-screens). That trade-off between reported hit rate and what a hit means is the subject of Ch. 387.
 
-## 5. What distinguishes the pipelines
+## What distinguishes the pipelines
 
 Not the generative architecture. In the controlled benchmark, hallucination and diffusion methods both appear at the top and the bottom of the ranking. What correlates with success:
 
@@ -81,7 +81,7 @@ Not the generative architecture. In the controlled benchmark, hallucination and 
 - **Framework and CDR-length handling.** Methods differ in whether lengths are fixed, sampled, or generated, and the benchmark showed panel selection skews framework usage heavily relative to the design pool.
 - **Epitope specification.** Providing the epitope raises hit rates substantially. Origin-1's zero-prior setting is the hardest configuration and is the one that matters for novel targets.
 
-## 6. What the methods do not yet do
+## What the methods do not yet do
 
 - **Epitope-diverse panels.** The controlled benchmark found epitope diversity low among both selected panels and binders. A panel of 24 designs that all bind the same face is not a discovery campaign.
 - **Affinity.** Median apparent K_D of 310 nM across 178 binders in the benchmark; only 4 of 17 targets yielded a hit below 10 nM. De novo design currently produces starting points requiring maturation, not candidates.

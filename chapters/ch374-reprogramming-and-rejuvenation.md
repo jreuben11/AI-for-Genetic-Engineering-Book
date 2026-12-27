@@ -2,7 +2,7 @@
 
 Full reprogramming of a somatic cell to pluripotency by OSKM (Oct4, Sox2, Klf4, c-Myc) resets methylation clocks to an embryonic value and erases cell identity. Partial reprogramming is the attempt to capture the first effect without the second. The computational problem is to separate the two trajectories, which are entangled by construction.
 
-## 1. The two axes
+## The two axes
 
 Reprogramming moves a cell along two coupled coordinates:
 
@@ -13,7 +13,7 @@ If age reversal were strictly downstream of identity loss, partial reprogramming
 
 Both results are mouse, and in the first case progeroid mouse. Neither establishes separability as a general property; they establish that a regime exists in which rejuvenation markers improve before transformation occurs.
 
-## 2. Trajectory modelling
+## Trajectory modelling
 
 The analytic task: from time-course single-cell data during reprogramming, estimate separate identity and age coordinates and determine whether a window exists in which $\mathrm{d}(\text{age})/\mathrm{d}t$ is substantially negative while $\mathrm{d}(\text{identity loss})/\mathrm{d}t$ is near zero.
 
@@ -62,7 +62,7 @@ Two additional requirements for a credible separability claim:
 1. **Single-cell resolution.** Reprogramming is asynchronous and inefficient; a bulk measurement at day 6 is a mixture of unreprogrammed cells, partially reprogrammed cells and a few fully reprogrammed ones. A bulk clock shift can be produced entirely by a small fully reprogrammed subpopulation, with no change in the majority. Several early partial-reprogramming claims have this structure.
 2. **Functional readout.** Clock reversal is a change in the biomarker (Ch. 370). The claim of rejuvenation requires a functional measure — regenerative capacity, metabolic function, injury response — that improves alongside it.
 
-## 3. Delivery and control regimes
+## Delivery and control regimes
 
 The regimes in use, in order of clinical plausibility:
 
@@ -73,7 +73,7 @@ The regimes in use, in order of clinical plausibility:
 
 The dosing problem is the programme's central design question: expression level × duration × cycle frequency × fraction of cells transduced, against a response surface with teratoma formation at one end and no effect at the other. This is a four-dimensional optimization with an expensive, slow, animal-based readout, which is exactly the regime where surrogate models and active learning earn their place — provided the surrogate is validated against the oncogenic endpoint and not only against the clock.
 
-## 4. Safety modelling
+## Safety modelling
 
 The oncogenic risk is not incidental; OSKM are oncogenes. c-Myc is a canonical oncogene, Klf4 and Sox2 are amplified in multiple tumour types, and Ocampo et al. observed teratomas under continuous induction. The risk model needs three components:
 
@@ -85,7 +85,7 @@ The oncogenic risk is not incidental; OSKM are oncogenes. c-Myc is a canonical o
 
 The third point is the one most often omitted and the most consequential for translation. Every mouse reprogramming study is performed in animals with a far lower somatic mutational burden and far fewer expanded driver-mutant clones than a 70-year-old human.
 
-## 5. In-silico screening of reprogramming regimes
+## In-silico screening of reprogramming regimes
 
 Two framings are in use:
 
@@ -95,7 +95,7 @@ Two framings are in use:
 
 Both are fundamentally limited by the same gap as the rest of the field: there is no computational model of the oncogenic endpoint. A screen that optimizes a clock will return regimes that maximally reset the clock, and maximal clock reset is full reprogramming.
 
-## 6. Status
+## Status
 
 What is established: short, cyclic OSKM or OSK exposure improves aging markers and some functional measures in mice, including in wild-type aged mice for specific tissues (retina, muscle, liver), without immediate tumour formation under the regimes tested.
 

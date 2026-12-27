@@ -2,7 +2,7 @@
 
 A chemical language model treats a molecule as a token sequence (Ch. 155) and applies the transformer recipe: pretrain on $10^7$–$10^9$ unlabelled SMILES, fine-tune on labelled endpoints. The architectural transfer is clean. The empirical transfer is not, and the gap between the two is the substance of this chapter.
 
-## 1. The model families
+## The model families
 
 ### Encoder-only
 
@@ -34,7 +34,7 @@ Reaction representation and the downstream tasks are Ch. 182–Ch. 184; here the
 
 **ChemDFM-R**, **Chem-R** and **ChemVLM** extend this toward chemical reasoning and multimodal input (structure images, spectra). The reasoning-model direction is young enough that reported gains are mostly on exam-style benchmarks rather than on prospective chemistry.
 
-## 2. Pretraining objectives, ranked by what they deliver
+## Pretraining objectives, ranked by what they deliver
 
 | Objective | Signal | Downstream transfer |
 |---|---|---|
@@ -52,7 +52,7 @@ Two independent lines agree. The 25-model frozen-embedding benchmark (Ch. 155, C
 
 A related mechanical defect: equivalent SMILES for the same molecule can yield different predictions from a SMILES language model, because nothing in the architecture enforces invariance to traversal order. Structure-aligned tokenization schemes attack this directly (arXiv:2611.41215), and test-time augmentation over randomized SMILES mitigates it cheaply.
 
-## 3. Fine-tuning
+## Fine-tuning
 
 ### Standard recipe
 
@@ -117,7 +117,7 @@ def predict_tta(smiles: str, k: int = 10) -> float:
                             train=False).mean())
 ```
 
-## 4. What chemical language models are actually good for
+## What chemical language models are actually good for
 
 The negative results above concern *property prediction*, where a fingerprint plus a tree is the incumbent. Chemical LMs are the right tool for three things they are not competing with fingerprints on:
 
@@ -129,7 +129,7 @@ The negative results above concern *property prediction*, where a fingerprint pl
 
 **Few-shot transfer across assays** where no training data exists for the new assay but related assays appear in the pretraining or instruction-tuning mix.
 
-## 5. Evaluation hygiene for foundation-model claims
+## Evaluation hygiene for foundation-model claims
 
 Pretraining corpora are enormous and curated from public sources. The downstream benchmarks are drawn from the same public sources. Contamination is therefore the default assumption, not the exception, and it is rarely checked: a MolFormer pretrained on 1.1B PubChem and ZINC molecules has seen essentially every molecule in MoleculeNet. For classification this inflates nothing by itself — the pretraining is unlabelled — but for any model instruction-tuned on QA pairs built from USPTO or ChEMBL, label contamination is live and must be excluded by construction, not by assertion.
 

@@ -2,9 +2,9 @@
 
 Retrosynthesis over organic chemistry (Ch. 184, Ch. 185) searches reactions that a chemist can run. Retrobiosynthesis searches reactions that an enzyme can catalyze, in a cell, at physiological concentrations, without poisoning the host. The search machinery is similar; the feasibility criteria are not, and they are where most computationally proposed pathways fail.
 
-## 1. Reaction rules over metabolic space
+## Reaction rules over metabolic space
 
-Enzymatic reactions are encoded as SMARTS-like transformation rules abstracted from known biochemistry, so that a rule learned from one substrate can be applied to a different one — which is exactly the substrate promiscuity of Ch. 201 §3, used as a generative operator.
+Enzymatic reactions are encoded as SMARTS-like transformation rules abstracted from known biochemistry, so that a rule learned from one substrate can be applied to a different one — which is exactly the substrate promiscuity of Ch. 201, used as a generative operator.
 
 | Resource | What it holds |
 |---|---|
@@ -22,13 +22,13 @@ Learned search policies have arrived here as they did for organic retrosynthesis
 
 Two shifts in framing are worth noting. Systematic pathway comparison over the *powerset* of rule-based systems (arXiv:2608.23180) addresses the combinatorial question directly — which other enzyme subsets would also work — instead of evaluating a handful of hand-picked routes. And graph-diffusion generation of pathway candidates, validated against independent transcriptomic evidence (arXiv:2612.36060), treats metabolic reconstruction gaps as a generative problem with an external check, which is the right structure for a field where the reference network is known to be incomplete.
 
-## 2. Thermodynamic feasibility
+## Thermodynamic feasibility
 
 A proposed pathway is infeasible if no achievable set of metabolite concentrations makes every step proceed forward. Per-reaction screening on $\Delta_r G'^\circ$ alone is not that check, because consecutive mildly endergonic steps can each be rescued by a concentration profile that no single profile satisfies simultaneously; the pathway-level criterion is the max-min driving force, and both it and the component-contribution estimation of $\Delta_r G'^\circ$ with its covariance are developed in Ch. 249. A retrobiosynthetic enumeration should run MDF with cofactor ratios pinned before any route is costed or handed to an enzyme-selection step, because it is the cheapest filter available and it removes a large fraction of stoichiometrically valid routes.
 
 Several lines address the problem as combinatorial optimization rather than evaluation of given routes: mixed-integer linear programming over hypergraph flows finds thermodynamically favourable pathways in a reaction network directly (arXiv:2411.15900), and the same machinery extended with kinetic annotation finds pathways guided by energy barriers (arXiv:2504.10609). For a specific case, the systematic free-energy mapping of non-oxidative glycolysis variants (arXiv:2506.19841) shows what the output looks like when it is done exhaustively for one design problem. At the whole-cell level, the accessible Gibbs energy at metabolic activation has been shown to bound long-term growth (bioRxiv 10.64898/2026.04.30.722108) — the same constraint operating on the host rather than the pathway.
 
-## 3. Host constraints beyond thermodynamics
+## Host constraints beyond thermodynamics
 
 A thermodynamically feasible pathway with available enzymes still fails for reasons that belong to the host.
 
@@ -38,7 +38,7 @@ A thermodynamically feasible pathway with available enzymes still fails for reas
 - **Enzyme availability and expression burden.** Every heterologous enzyme is a proteome cost, and some do not fold, localize, or acquire their cofactor in the chosen host.
 - **Spontaneous side reactions.** Reactive intermediates do chemistry without an enzyme, and the products are often the observed major species.
 
-The honest ranking of candidate pathways therefore combines: number of steps, whether each step has a known enzyme (with homology-aware evidence, Ch. 201 §2), MDF with its uncertainty, net cofactor and ATP balance, maximum predicted intermediate concentration against a toxicity threshold, and whether any intermediate is a known reactive class.
+The honest ranking of candidate pathways therefore combines: number of steps, whether each step has a known enzyme (with homology-aware evidence, Ch. 201), MDF with its uncertainty, net cofactor and ATP balance, maximum predicted intermediate concentration against a toxicity threshold, and whether any intermediate is a known reactive class.
 
 ```python
 from dataclasses import dataclass, field
@@ -89,11 +89,11 @@ def screen(route, toxicity_mM, min_mdf=1.0, mdf_quantile=0.1):
 
 The weights are arbitrary and should be fitted to whatever outcome data a group has; what is not arbitrary is which criteria are hard rejections and which are costs, and the common error is to treat a rule-only step as a cost when no enzyme has ever been shown to perform that chemistry on any substrate. Multistep frameworks that integrate these rather than treating retrobiosynthesis as a graph search (arXiv:2604.13471) are the current direction, and carbon-fixation pathway design (bioRxiv 10.1101/2025.09.13.671265) is the canonical test case because the thermodynamic constraints are tight enough to dominate.
 
-## 4. Non-enzymatic transformation
+## Non-enzymatic transformation
 
 The same rule machinery predicts what happens to a compound in the environment or in a host it was not designed for. Biodegradation pathway prediction suffers from very sparse observed data, and the response is to generate synthetic reaction data from transformation rules and pretrain on it — enviGraph (arXiv:2610.19640) does exactly this, using rule-generated reactions for graph-to-sequence pretraining before fine-tuning on observed biodegradation. The pattern, using a rule engine as a data generator for a learned model rather than as the predictor, is applicable wherever the observed data is too thin to train on and the rules are trustworthy enough to pretrain on.
 
-## 5. Finding out what the cell actually made
+## Finding out what the cell actually made
 
 Pathway engineering is checked by metabolomics, and the limiting step there is identification, not detection. An untargeted LC-MS/MS run detects thousands of features; spectral libraries annotate a small minority of them, and the rest are unknowns.
 

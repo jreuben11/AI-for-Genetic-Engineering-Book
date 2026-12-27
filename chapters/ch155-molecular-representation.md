@@ -4,7 +4,7 @@ A small molecule is a labelled graph embedded in three-dimensional space, subjec
 
 This chapter covers the representations in production use. Graph representations in the abstract — node and edge tensors, adjacency, pooling — are Ch. 11; here the concern is chemistry-specific: what a bond order is, what a tautomer does to a canonical string, why a fingerprint collision is usually harmless and occasionally fatal.
 
-## 1. The molecular graph and its ambiguities
+## The molecular graph and its ambiguities
 
 The working abstraction is a graph $G = (V, E)$ with atoms as vertices and bonds as edges, decorated with element, formal charge, implicit hydrogen count, bond order, and stereo descriptors. This is a *valence bond* model: it asserts that electrons are localized into two-centre bonds with integer order. That assertion is a fiction maintained for convenience, and the places it breaks are where cheminformatics gets hard.
 
@@ -41,7 +41,7 @@ def standardize(smiles: str) -> str | None:
 
 `TautomerEnumerator.Canonicalize` enumerates the tautomer set under a transform catalogue and selects by a heuristic score (aromatic rings, carbonyls, methyl groups). It is deterministic, not correct. Record the standardization version alongside the dataset; a toolkit upgrade silently changes the canonical choice for a subset of compounds and therefore changes your train/test split.
 
-## 2. Line notations
+## Line notations
 
 ### SMILES
 
@@ -77,7 +77,7 @@ InChI is a layered canonical identifier computed by a single reference implement
 
 InChIKey is a 27-character hashed form: a 14-character skeleton block (connectivity), a 10-character block (remaining layers), a protonation flag and a version character. It is a hash, so collisions are possible and have been observed in the skeleton block for large structures; for datasets below ~$10^9$ compounds the practical collision rate is negligible. InChI does not handle organometallics, polymers or mixtures well, and will refuse or mangle them.
 
-## 3. Fingerprints
+## Fingerprints
 
 A fingerprint maps a molecule to a fixed-length vector, usually binary or count-valued, by enumerating substructural features and hashing them into bins.
 
@@ -126,7 +126,7 @@ Tanimoto (Jaccard) on binary fingerprints is the field's default similarity. Its
 
 For counts, use the generalized (MinMax) Tanimoto $\sum_i \min(a_i,b_i) / \sum_i \max(a_i,b_i)$. For asymmetric queries — "is this fragment contained in that molecule" — Tversky with tuned $\alpha,\beta$ is appropriate.
 
-## 4. Descriptors
+## Descriptors
 
 Descriptors are scalar functions of the molecule: molecular weight, cLogP, TPSA, rotatable bond count, ring counts, fraction of sp3 carbons, Balaban and Kier–Hall topological indices, charge-distribution and surface-area terms. RDKit exposes ~210 2D descriptors; Mordred computes ~1800 (2D and 3D). They are cheap, interpretable, and collectively weak: most are highly correlated, several are undefined or degenerate for some inputs, and 3D descriptors inherit all the conformer-dependence discussed in Ch. 160.
 
@@ -150,7 +150,7 @@ def core_descriptors(mol) -> dict[str, float]:
     }
 ```
 
-## 5. Atom and bond featurization for learned models
+## Atom and bond featurization for learned models
 
 A GNN consumes per-atom and per-bond feature vectors. The de facto standard, established by Chemprop and copied widely, is one-hot encodings of:
 
@@ -189,7 +189,7 @@ def atom_features(a) -> np.ndarray:
 
 Hydrogens are normally implicit: they appear only as the `GetTotalNumHs` count. For tasks where hydrogen position matters — quantum property prediction, hydrogen-bond geometry, NMR — add explicit hydrogens (`Chem.AddHs`) and accept the roughly doubled graph size.
 
-## 6. Tokenization for chemical language models
+## Tokenization for chemical language models
 
 Character-level tokenization of SMILES splits multi-character atom symbols (`Cl`, `Br`) and bracketed atoms (`[nH]`, `[C@@H]`) into meaningless pieces. The standard regex tokenizer from the Molecular Transformer handles atoms as units:
 
@@ -209,7 +209,7 @@ The assertion is not decorative: silently dropping characters is the most common
 
 Byte-pair encoding over SMILES merges frequent substrings into subword units (`c1ccccc1` becomes one or two tokens). This shortens sequences and improves throughput, and it is what MolFormer and ChemBERTa-2 use. The merges are statistical, not chemical: a BPE token can straddle a ring-closure boundary, which makes partial-sequence constraints harder to impose during generation. For constrained or grammar-guided generation, atom-level tokenization is easier to reason about.
 
-## 7. What each representation makes learnable
+## What each representation makes learnable
 
 | Representation | Encodes | Hides |
 |---|---|---|
@@ -227,7 +227,7 @@ The empirical bottom line, which Ch. 157 and Ch. 158 develop with numbers: on th
 
 This is not an argument against learned representations. It is an argument that the representation question is open, that the baseline is strong, and that any claim of representational progress must be measured against count ECFP on scaffold splits with a statistical test, not against a weakened baseline on random splits.
 
-## 8. Representation choice as an engineering decision
+## Representation choice as an engineering decision
 
 Decide from the data regime and the inference budget:
 

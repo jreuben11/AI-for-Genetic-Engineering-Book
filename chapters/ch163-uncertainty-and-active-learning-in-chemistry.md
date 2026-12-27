@@ -2,11 +2,11 @@
 
 A molecular property model's point prediction is only half the output a project can use. The other half is how much to trust it, because the decision it feeds — synthesize or not, measure or not — is a decision under a budget, and a compound selected on an overconfident prediction costs a synthesis slot that a better-calibrated model would have spent elsewhere.
 
-## 1. Decomposing the uncertainty
+## Decomposing the uncertainty
 
 Predictive variance splits into an aleatoric term, $\mathbb{E}_\theta[\sigma^2(x;\theta)]$, and an epistemic term, $\mathrm{Var}_\theta[\mu(x;\theta)]$ (Ch. 475). The chemistry-specific content is what each term is made of. Aleatoric uncertainty here is assay noise and label error, which for public bioactivity data runs at 0.5–0.7 log units (Ch. 157) and sets the floor on achievable RMSE; no amount of additional ChEMBL data moves it. Epistemic uncertainty is reducible by labelling the right compounds, and it is the only term active learning can exploit — acquiring compounds in a region with high aleatoric noise buys nothing, which is why the estimators below are judged on whether they separate the two rather than on whether they produce a number.
 
-## 2. Estimators
+## Estimators
 
 ### Deep ensembles
 
@@ -75,7 +75,7 @@ def gp_fit_predict(X_tr, y_tr, X_te, noise=0.25, jitter=1e-8):
 
 MC dropout is cheap and reliably under-estimates epistemic uncertainty; its variance depends on the dropout rate, which is a regularization hyperparameter, not a prior. A Bayesian last layer (exact Bayesian linear regression on frozen features) is better behaved, nearly free, and a good default when a single large model must be reused.
 
-## 3. Calibration
+## Calibration
 
 An uncertainty estimate is *calibrated* if its stated intervals cover at the stated rate. Raw ensemble variance never is.
 
@@ -104,13 +104,13 @@ def fit_variance_scaling(mu, sigma, y):
 
 A study of calibrated uncertainty across 22 TDC ADMET datasets (arXiv:2611.09373) asked which endpoints admit resolvable uncertainty at all, and found the answer endpoint-dependent — on some, no method separates confident from unconfident predictions better than chance. Reporting ECE without that stratification hides this.
 
-## 4. Conformal prediction
+## Conformal prediction
 
 Split conformal prediction converts any point predictor into intervals with a finite-sample marginal coverage guarantee under exchangeability, and the variance-normalized score $s_i = |y_i - \hat\mu(x_i)| / \hat\sigma(x_i)$ is the form to deploy, since constant-width intervals carry no triage information (Ch. 475). Mondrian stratification by scaffold, cluster or predicted-uncertainty bin is the chemistry-appropriate taxonomy, and it is where the minimum calibration size per stratum binds.
 
 The assumption is what chemistry breaks. A calibration set drawn from a screening library and a test set from a new series are not exchangeable, and the failure is not subtle: coverage on a novel scaffold can sit far below nominal while marginal coverage is exact. Conformal prediction under covariate and label shift requires reweighting, and the molecular-property formulation is developed in arXiv:2608.17678.
 
-## 5. Active learning
+## Active learning
 
 Active learning selects which compounds to measure. The chemistry-specific constraints that distinguish it from the textbook setting:
 
@@ -156,12 +156,12 @@ With per-compound cost $c(x)$ and budget $B$, the acquisition becomes a knapsack
 
 The evidence is mixed and endpoint-dependent. A multi-endpoint ADMET benchmark asked when active learning improves prediction (bioRxiv 10.64898/2026.10.26.761649) and found the gains conditional on endpoint and starting-set size rather than universal. Two failure modes recur:
 
-1. **Uncertainty sampling on a noisy endpoint** acquires high-aleatoric compounds and learns nothing. Use epistemic-only uncertainty, which requires the decomposition of §1.
+1. **Uncertainty sampling on a noisy endpoint** acquires high-aleatoric compounds and learns nothing. Use epistemic-only uncertainty, which requires the decomposition above.
 2. **The pool is not the deployment distribution.** Active learning over a screening library optimizes model accuracy on that library, which may not be where the project's chemistry goes.
 
 Reported cost reductions from ML-boosted docking campaigns — three orders of magnitude relative to exhaustive enumeration (Ch. 169) — are the strongest active-learning results in the field, and they come from the optimization setting rather than the model-improvement setting, with a cheap and abundant oracle (docking) rather than an expensive one (assay).
 
-## 6. Reporting
+## Reporting
 
 For any model that will feed a selection decision:
 

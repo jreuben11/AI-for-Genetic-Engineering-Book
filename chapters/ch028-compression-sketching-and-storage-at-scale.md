@@ -2,7 +2,7 @@
 
 Sequencing produces more data than it produces information. A 30x human genome is roughly 100 Gbase of reads describing a 3 Gbase genome that differs from the reference at about 5 million positions. The redundancy is enormous and structured, and four families of technique exploit it differently: exact compression removes it, sketching discards it deliberately, succinct structures index it in space proportional to its compressed size, and storage tiering prices it.
 
-## 28.1 Where the bits are
+## Where the bits are
 
 Take an aligned 30x human genome. Its entropy divides unevenly.
 
@@ -14,7 +14,7 @@ Take an aligned 30x human genome. Its entropy divides unevenly.
 
 **Long reads invert the picture.** PacBio CLR and nanopore quality values are high-entropy and dominate the file, and their base error rate is high enough that the difference list is no longer short. Bonfield reports little change across CRAM versions and profiles on PacBio CLR for exactly this reason. HiFi and duplex nanopore partly restore the short-difference-list regime.
 
-## 28.2 Reference-based compression
+## Reference-based compression
 
 CRAM's mechanism is to code each aligned base as a difference from the reference and to separate every field into its own compressed stream (the container, slice and block layout, the data-series keys and the codec table are in Ch. 27). Two pieces of that machinery are specifically compression machinery.
 
@@ -34,11 +34,11 @@ The **embedded reference**, addressed by the slice header's embedded-reference c
 | Quality binning (8-bin, 4-bin, Illumina) | alphabet reduction | quality strings | no |
 | Read-name discard | drop the series | read names | no |
 
-The compressor that wins on assembled genome *collections* is a different class of tool: because genomes of the same species are nearly identical, cross-genome redundancy dwarfs within-genome redundancy. MiniPhy with MBGC compressed the 661k bacterial assembly collection from 805 GB to 20.7 GB, a 38.9x improvement at 31.3 kB per genome, and with XZ to 29.0 GB (27.8x, 43.8 kB per genome) (Břinda et al., *Nature Methods*, 2024). The ordering that enables this is Section 28.5's subject.
+The compressor that wins on assembled genome *collections* is a different class of tool: because genomes of the same species are nearly identical, cross-genome redundancy dwarfs within-genome redundancy. MiniPhy with MBGC compressed the 661k bacterial assembly collection from 805 GB to 20.7 GB, a 38.9x improvement at 31.3 kB per genome, and with XZ to 29.0 GB (27.8x, 43.8 kB per genome) (Břinda et al., *Nature Methods*, 2024). The ordering that enables this is phylogenetic compression, treated with the k-mer databases below.
 
 Lossy compression is a decision about which downstream analyses remain possible, and it is irreversible. Quality binning to four levels is tolerable for germline SNV calling, where the caller's likelihood is dominated by depth, and damaging for low-allele-fraction somatic calling and for any method that recalibrates base qualities. Discarding read names breaks optical-duplicate detection (which needs tile and coordinate) and any UMI scheme that stores the UMI in the name. Discarding the raw nanopore signal forecloses recalling with a future model, which Ch. 25 shows is worth more than any storage saving: `fast`-to-`sup` recalling changes indel F1 by an order of magnitude and cannot be done from FASTQ.
 
-## 28.3 Succinct data structures
+## Succinct data structures
 
 A succinct structure occupies space close to the information-theoretic minimum for the object while answering queries in time comparable to a non-compressed structure. The building block is rank/select on a bit vector $B$ of length $n$: $\mathrm{rank}_1(i)$ counts ones before position $i$, $\mathrm{select}_1(j)$ returns the position of the $j$th one. Both are answerable in $O(1)$ with $n + o(n)$ bits using a two-level block/superblock directory, which is the result everything else is built on.
 
@@ -88,7 +88,7 @@ A membership-and-rank dictionary over a fixed k-mer set is the other recurring p
 
 Measured on the human genome at $k=31$: 8.28 bits per k-mer with 1338 ns positive-lookup latency for the regular parsing at $m=20$, and 9.39 bits per k-mer with 990 ns for the canonical parsing at $m=19$. Across cod, kestrel and a bacterial collection, canonical parsing cost 1.0-1.5 additional bits per k-mer and gained 1.4-2.0x lookup speed. SSHash's space is 2-2.5x smaller than Blight and 3-5x smaller than Pufferfish; dBG-FM at $s=128$ is smaller still (3.48 bits per k-mer on cod) and much slower to query.
 
-## 28.4 MinHash and FracMinHash
+## MinHash and FracMinHash
 
 Exact set comparison over k-mer sets is $O(n)$ in genome size per pair and $O(n N^2)$ for a collection. Sketching replaces the sets with small summaries whose comparison is $O(s)$, and the design question is which summary preserves which statistic.
 
@@ -398,7 +398,7 @@ The sketch held 2040 hashes, so these estimates came from 0.1% of the k-mers. Th
 
 **Repeats break the Poisson model.** The mutation-rate estimators assume k-mers survive independently. In a genome where 50% of k-mers lie in repeats, a single repeat-family mutation changes many k-mers at once, and the derived confidence intervals are too narrow.
 
-## 28.5 k-mer databases
+## k-mer databases
 
 Counting, membership and colour (which input contains this k-mer) are three different queries with different structures.
 
@@ -428,7 +428,7 @@ Measured: on 4 GiB of random sequence split into up to $2^{20}$ user bins (64 Gi
 | r-index / move structure | full-text matching statistics | $O(r)$ in BWT runs | Movi 79 GB vs SPUMONI 16 GB, 94 HPRC haplotypes |
 | FracMinHash | containment, approximate | $|A|/s$ hashes | 2040 hashes for 2 Mbase at scaled 1000 |
 
-## 28.6 Tiered storage and cost models
+## Tiered storage and cost models
 
 Cloud object storage prices three things separately: capacity per unit time, requests, and retrieval. Archive tiers reduce the first by one to two orders of magnitude and raise the third by more, plus a minimum billable storage duration. The structural facts, which outlast any price sheet: S3 Standard-IA has a 30-day minimum, Glacier Instant Retrieval and Glacier Flexible Retrieval 90 days, Glacier Deep Archive 180 days; Standard-IA and Glacier Instant Retrieval charge retrieval on a normal GET, while Flexible Retrieval and Deep Archive require a restore request with its own retrieval charge and latency measured in hours. Equivalent tiering exists on Azure (Hot/Cool/Cold/Archive) and GCS (Standard/Nearline/Coldline/Archive) with the same shape and different constants.
 

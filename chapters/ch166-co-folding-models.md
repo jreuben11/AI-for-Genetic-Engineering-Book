@@ -2,7 +2,7 @@
 
 Docking (Ch. 164) places a ligand into a fixed receptor. Co-folding predicts the protein and the ligand together from sequence and SMILES, so both reorganize. The architecture is AlphaFold's, extended to arbitrary chemical components; the open question is whether the resulting predictions carry information about *this* complex or reproduce complexes seen in training.
 
-## 1. Architecture
+## Architecture
 
 AlphaFold3 (Abramson et al., 2024) generalized AlphaFold2 to protein, nucleic acid, ligand, ion and modified-residue inputs. The changes from AF2 that matter:
 
@@ -37,9 +37,9 @@ properties:
 # boltz predict job.yaml --use_msa_server --diffusion_samples 25 --recycling_steps 3
 ```
 
-Run $\ge 5$ seeds $\times$ 5 diffusion samples. §4 explains why this is not optional.
+Run $\ge 5$ seeds $\times$ 5 diffusion samples. The treatment of confidence below explains why this is not optional.
 
-## 2. What co-folding changes
+## What co-folding changes
 
 **Reciprocal reorganization.** Docking cannot open a cryptic pocket or rotate a gatekeeper side chain. Co-folding can, in principle, because the protein coordinates are free. The practical question is whether it does.
 
@@ -47,11 +47,11 @@ The prospective Mac1 study (Ch. 167) answers it for one well-characterized case:
 
 Targeted fine-tuning can teach ligand-induced conformational states (bioRxiv 10.64898/2026.09.21.752570), and a parallel benchmark found modern predictors show inconsistent recovery of alternative conformations generally (bioRxiv 10.64898/2026.07.10.737860). The capability is in the architecture; it is not in the trained weights by default.
 
-**No pocket definition required.** Docking needs a binding site. Co-folding takes sequence and SMILES. This is a genuine operational advantage for targets with no structure and no obvious site, and a liability when the model places the ligand at a surface site that happens to resemble a training complex — the Mac1 and 3CLPro evaluations both report substantial fractions of ligands placed away from the native site (Ch. 167 §2).
+**No pocket definition required.** Docking needs a binding site. Co-folding takes sequence and SMILES. This is a genuine operational advantage for targets with no structure and no obvious site, and a liability when the model places the ligand at a surface site that happens to resemble a training complex — the Mac1 and 3CLPro evaluations both report substantial fractions of ligands placed away from the native site (Ch. 167).
 
 **Cost.** Co-folding runs at roughly $10^1$–$10^2$ seconds per complex per GPU, against $10^{-2}$–$10^0$ CPU-seconds for docking. Three to five orders of magnitude slower, which excludes it from primary screening and admits it for hit-list rescoring at the $10^3$–$10^4$ scale (Ch. 169 discusses the hybrid designs, e.g. BoltzDock, that combine docking-generated poses with co-folding scoring).
 
-## 3. The generalization audit: Runs N' Poses
+## The generalization audit: Runs N' Poses
 
 The benchmark that settled how to evaluate these models is Runs N' Poses (Škrinjar et al.), hosted on Polaris. Construction, which is the part worth copying:
 
@@ -86,7 +86,7 @@ def template_transplant_baseline(query_seq, query_smiles, training_complexes):
     return align_and_transplant(best, query_seq, query_smiles)
 ```
 
-## 4. Confidence, and why structural agreement beats it
+## Confidence, and why structural agreement beats it
 
 Co-folding models emit confidence scores — pLDDT, PAE, pTM, ipTM, and ligand-specific variants — and users rank predictions by them. The evidence says this barely helps.
 
@@ -115,20 +115,20 @@ def ensemble_agreement(poses, aligner):
             "largest_cluster_frac": largest_cluster_fraction(poses, aligner, 2.0)}
 ```
 
-## 5. Known failure modes
+## Known failure modes
 
 - **Hallucinated complexes.** Adversarial mutation of binding-site residues to fill the pocket — so that binding is physically impossible — still yields confident poses. The model is not evaluating the interaction.
 - **Ligand chemistry drift.** Boltz-2 predicted ligand geometries systematically deviate in saturation state from the input SMILES: ring systems become more unsaturated (saturated pyrrolidinyl rendered as aromatic pyrrolyl), aliphatic chains more saturated (vinyl rendered as ethyl). Attributed to training-set geometry priors — planar conjugated rings, relaxed tetrahedral chains. This changes shape, sterics, electrostatics and hydrogen-bonding capacity, and it means a co-folded pose must be checked against its input chemistry before use (PoseBusters' identity check does exactly this).
-- **Conformational-change blindness** (§2).
+- **Conformational-change blindness**, as above.
 - **Macrocycles and peptides** are a distinct regime; cyclic-peptide evaluations on curated target sets find published performance figures optimistic (PRETZEL, arXiv:2611.31708).
 - **Apo pockets collapse.** Co-folding a target with no bound ligand often yields an occluded site, so co-folding is not a reliable substitute for an apo structure.
 - **Cofactors and metals** are frequently misplaced unless supplied explicitly; supply them as explicit components.
 
-## 6. Where co-folding belongs in a workflow
+## Where co-folding belongs in a workflow
 
 **Use it for:**
 - Generating a complex hypothesis when no structure exists and docking has no site to aim at.
-- Rescoring a docking hit list at the $10^3$–$10^4$ scale, where its errors are substantially independent of the docking score's (Ch. 167 §4).
+- Rescoring a docking hit list at the $10^3$–$10^4$ scale, where its errors are substantially independent of the docking score's (Ch. 167).
 - Systems with multiple components — protein, nucleic acid, ion, cofactor, modified residue — which docking cannot represent.
 - Producing receptor conformations to feed ensemble docking.
 
@@ -138,4 +138,4 @@ def ensemble_agreement(poses, aligner):
 - Apo-structure prediction.
 - Replacing an experimental structure. A co-folded pose is a hypothesis with a measurable reliability indicator, and the indicator is ensemble agreement, not the model's own confidence.
 
-**Protocol.** Supply all cofactors, metals and known waters explicitly. Run $\ge 5$ seeds $\times$ 5 diffusion samples. Compute ensemble agreement and use it, not ipTM, to gate. Run PoseBusters on every pose, including the chemical-identity check against the input SMILES. Compare against a template-transplant baseline and report training-set similarity. Relax the final pose with physics (Ch. 165 §4) before using it for design.
+**Protocol.** Supply all cofactors, metals and known waters explicitly. Run $\ge 5$ seeds $\times$ 5 diffusion samples. Compute ensemble agreement and use it, not ipTM, to gate. Run PoseBusters on every pose, including the chemical-identity check against the input SMILES. Compare against a template-transplant baseline and report training-set similarity. Relax the final pose with physics (Ch. 165) before using it for design.

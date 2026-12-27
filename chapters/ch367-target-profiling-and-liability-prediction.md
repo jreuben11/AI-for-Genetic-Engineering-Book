@@ -2,7 +2,7 @@
 
 The safety hypothesis is built from the same evidence as the efficacy hypothesis and is usually built later, which is why safety-driven attrition keeps appearing after large sums have been committed. This chapter covers predicting what else a molecule will hit, and what the consequences of hitting it are.
 
-## 1. Two distinct problems
+## Two distinct problems
 
 **Target liability.** Consequences of modulating the intended target, in the intended way, in tissues other than the intended one. On-mechanism toxicity. Predictable from human genetics and expression atlases, before any molecule exists.
 
@@ -15,7 +15,7 @@ Target liability is the more valuable prediction because it arrives earlier and 
 - **Expression.** Target protein abundance in heart, liver, kidney, CNS and haematopoietic compartments, measured rather than inferred — bulk RNA in GTEx is a poor proxy for protein in a specific cell type, and Human Protein Atlas immunohistochemistry has its own antibody-specificity problems. Single-cell atlases give cell-type resolution at the cost of dropout.
 - **Family anti-targets.** Paralogues with distinct, safety-relevant functions, whose binding sites resemble the target's. The sequence identity at the binding site, not over the whole protein, is the quantity that predicts cross-reactivity.
 
-## 2. Proteome-scale activity prediction
+## Proteome-scale activity prediction
 
 Predicting a molecule's activity across hundreds of human targets converts off-target liability from a late empirical finding into an early computational filter. The approach is one model per target, trained on the public bioactivity record, applied to candidate structures.
 
@@ -87,7 +87,7 @@ class TargetModel:
 
 Scaffold-grouped cross-validation, not random splits, and an explicit in-domain flag. A per-target model reporting AUC 0.95 under random splits and 0.70 under scaffold splits is the normal result, and the second number is the one that transfers to a new chemotype. Predictions outside the applicability domain should be reported as absent, not as negative — the distinction matters because a safety review treats "no predicted hERG activity" and "cannot predict hERG activity for this chemotype" very differently.
 
-## 3. Experimental off-target panels
+## Experimental off-target panels
 
 Computational prediction triages; panels decide. The standard tiers:
 
@@ -95,13 +95,13 @@ Computational prediction triages; panels decide. The standard tiers:
 - **Kinome profiling.** KINOMEscan-type competition binding or activity panels across 400+ kinases, reported as percent control or $K_d$. Selectivity is summarized by the selectivity score $S(x) = N_{\text{hits at }x} / N_{\text{tested}}$ or by the Gini coefficient of the affinity distribution.
 - **Chemoproteomics.** Unbiased, in cells or lysate, at the proteome scale. Thermal proteome profiling (CETSA/TPP) detects ligand-induced thermal stabilization; activity-based protein profiling with a competitive probe maps covalent and active-site engagement; photoaffinity labelling handles reversible binders. These find targets the panels do not include, which is their point — and they are biased toward abundant, soluble proteins.
 
-## 4. Anti-target avoidance in practice
+## Anti-target avoidance in practice
 
 The most consequential anti-targets are structural: hERG, where an unusually large, hydrophobic, aromatic-rich inner cavity accommodates a very broad range of basic lipophilic amines (Ch. 406); the aminergic GPCRs, where an aspartate in TM3 binds any protonated amine at the right distance from an aromatic cage; and the ATP sites of off-pathway kinases.
 
 Avoidance is structural and physicochemical, not predictive. For hERG the operative levers are reducing basicity (lowering pKₐ below ~8 reduces the cationic fraction at pH 7.4), reducing lipophilicity (cLogP below ~3), and adding an acidic group or a zwitterionic motif. For aminergic GPCRs, removing or masking the basic centre. For kinase selectivity, exploiting gatekeeper differences and non-conserved back-pocket residues. These are design constraints that belong in the multiparameter objective from the start (Ch. 381), not filters applied to a finished series.
 
-## 5. Building the safety hypothesis alongside the efficacy hypothesis
+## Building the safety hypothesis alongside the efficacy hypothesis
 
 The practical recommendation is a parallel document, written at nomination, containing:
 

@@ -1,6 +1,6 @@
 # Chapter 381 - Multiparameter Optimization in Practice
 
-## 1. The objectives conflict structurally, not incidentally
+## The objectives conflict structurally, not incidentally
 
 Lipophilicity raises potency against most hydrophobic pockets, raises permeability up to a point, and simultaneously raises metabolic clearance, hERG affinity, promiscuity and plasma protein binding while lowering aqueous solubility. Molecular weight behaves similarly. These are not independent axes that happen to be correlated in a dataset; they are consequences of the same physical property, which is why MPO is unavoidable rather than a matter of better single-objective optimization.
 
@@ -18,7 +18,7 @@ The canonical trade-off table, with the direction of each coupling:
 
 The permeability entry for cLogP is non-monotonic: passive permeability rises with lipophilicity to roughly cLogP 3–4 and then falls as the compound partitions into membrane and fails to desorb. "Increase lipophilicity to improve permeability" is correct below the maximum and wrong above it, and most optimization problems live above it.
 
-## 2. Desirability functions and their arbitrariness
+## Desirability functions and their arbitrariness
 
 The standard construction maps each property to a desirability $d_i \in [0,1]$ via a piecewise function, then aggregates:
 
@@ -111,13 +111,13 @@ Three sources of arbitrariness, none removable:
 
 The honest framing is that an MPO score is a compact statement of a project's current priorities, useful for communicating them and for filtering obviously unbalanced designs, and not a measurement of anything. Changing the aggregation from arithmetic to geometric reorders a candidate list substantially, and nothing in the data says which ordering is right.
 
-## 3. Pareto approaches
+## Pareto approaches
 
 The alternative is to keep the objectives separate and reason about the Pareto front, with hypervolume as the campaign's weight-free progress metric and hard thresholds demoted to constraints so that the front stays low-dimensional enough to discriminate (Ch. 459).
 
 The reason to do this in a medicinal-chemistry programme specifically is that it relocates one decision. A project choosing between a potent-but-greasy compound and a balanced-but-weaker one is making a portfolio judgement about which risk it would rather carry, and under a scalarized score the aggregation function makes that judgement silently, at whatever exchange rate the weights happen to encode. Keeping both compounds on a front forces the choice to be made by the people accountable for it, and keeps the rejected branch available when the first one fails on a property not yet measured.
 
-## 4. Prospective performance versus retrospective fit
+## Prospective performance versus retrospective fit
 
 The literature is dominated by retrospective analyses showing that drug-like compounds score well on drug-likeness metrics, which is a tautology. What matters is whether optimizing the score prospectively produces better compounds.
 
@@ -139,7 +139,7 @@ def retrospective_discrimination(scores_pos, scores_neg):
     return float(roc_auc_score(y, s))
 ```
 
-## 5. Using MPO defensibly
+## Using MPO defensibly
 
 - **Constraints and objectives are different things.** Genotoxicity, hERG margin and minimum solubility are constraints: a design violating them is excluded, not penalized. Potency, selectivity and clearance are objectives. Mixing them into one score lets potency buy a genotoxicity alert.
 - **Use geometric aggregation**, so that catastrophic failure on one axis cannot be compensated.

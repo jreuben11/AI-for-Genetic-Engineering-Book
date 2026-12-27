@@ -1,6 +1,6 @@
 # Chapter 380 - Structure-Guided Optimization
 
-## 1. SAR by structure
+## SAR by structure
 
 The loop: solve the complex, identify an unexploited feature of the site, design a modification to exploit it, synthesize, measure, re-solve. Its value is that it converts an uninterpretable potency difference into a mechanistic one, and its cost is the structure — days to weeks per complex for a well-behaved crystal system, longer for cryo-EM.
 
@@ -8,7 +8,7 @@ What makes the loop productive is throughput at the structure step. Crystallogra
 
 PanDDA deserves specific mention because it addresses a statistical problem that defeats conventional refinement. A fragment at 30% occupancy produces difference density indistinguishable from noise in a single dataset. PanDDA computes a statistical ground-state map from many apo datasets, subtracts it, and reveals the partially occupied ligand. Fragment hits that conventional analysis would call absent are routinely found this way, which is why reported crystallographic fragment hit rates rose substantially after its introduction.
 
-## 2. Water displacement
+## Water displacement
 
 Ordered water molecules in a binding site are either structural — bridging ligand and protein with a favourable hydrogen-bond network — or displaceable, occupying a hydrophobic enclosure at an entropic and enthalpic cost. Displacing the latter with a ligand atom is one of the most reliable sources of potency gain in structure-based design, worth up to 1–2 kcal/mol per water in favourable cases.
 
@@ -55,7 +55,7 @@ def site_waters(topology, trajectory, site_selection, cutoff=5.0):
 
 A caution that applies to every water-thermodynamics method: the estimates are sensitive to the water model, the force field, the protonation assignment and the sampling length. Treat a predicted displacement reward of 1.5 kcal/mol as a ranking, not a magnitude, and never as a substitute for making the compound.
 
-## 3. Selectivity through structural divergence
+## Selectivity through structural divergence
 
 Selectivity is designed against the *differences* between the target site and the anti-target site, which means the anti-target structures are as important as the target's and that an anti-target without a structure cannot be designed against, only measured against. Which differences are exploitable — gatekeeper size, the DFG-out conformational preference, non-conserved allosteric pockets, a non-conserved cysteine — is the subject of Ch. 172.
 
@@ -110,7 +110,7 @@ def binding_site_divergence(target_pdb, antitarget_pdb, target_ligand_resname,
     return out
 ```
 
-## 4. Resistance mutation anticipation
+## Resistance mutation anticipation
 
 For any target under selection pressure — oncogenic kinases, viral proteases and polymerases, bacterial enzymes — resistance is the expected endpoint, and anticipating it at the design stage changes the molecule.
 
@@ -144,7 +144,7 @@ def single_nucleotide_neighbours(codon: str, table: dict):
 
 Combining the three gives a ranked list of candidate resistance mutations before the drug enters the clinic, and the design response — occupying the substrate envelope, adding contacts to invariant residues, or preparing a second-generation compound against the predicted mutation — is then a deliberate choice rather than a reaction. The EGFR series (gefitinib → T790M → osimertinib → C797S) is the canonical sequence, and each step was predictable from the preceding structure.
 
-## 5. Deploying affinity methods in practice
+## Deploying affinity methods in practice
 
 The methods of Parts XVI and XXII have distinct operating regimes, and misapplying them is the commonest error in computational medicinal chemistry.
 

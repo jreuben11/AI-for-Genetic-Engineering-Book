@@ -1,6 +1,6 @@
 # Chapter 369 - Aging as a Computational Problem
 
-## 1. The endpoint problem
+## The endpoint problem
 
 Every methodological difficulty in geroscience follows from one fact: the endpoint of interest is lifespan or healthspan, and measuring it in humans takes a human lifetime. Everything else in this Part — clocks, multi-omic measures, trial designs — is an attempt to construct a surrogate that can be measured in years rather than decades.
 
@@ -8,7 +8,7 @@ The attempt has a structural weakness. A surrogate for aging must be validated a
 
 This is not a reason to abandon the surrogates. It is the reason that every claim about a geroprotective intervention must be read as a claim about the surrogate until it is a claim about an outcome.
 
-## 2. The hallmarks framework and its testability
+## The hallmarks framework and its testability
 
 López-Otín et al. proposed nine hallmarks of aging in 2013 and expanded them to twelve in 2023: genomic instability, telomere attrition, epigenetic alterations, loss of proteostasis, disabled macroautophagy, deregulated nutrient sensing, mitochondrial dysfunction, cellular senescence, stem cell exhaustion, altered intercellular communication, chronic inflammation, and dysbiosis.
 
@@ -20,7 +20,7 @@ Two structural criticisms are relevant to computational work.
 
 **Non-independence.** The hallmarks are heavily interdependent: senescence causes inflammation, mitochondrial dysfunction causes senescence, nutrient signalling regulates autophagy. The taxonomy does not decompose the system into separable intervention nodes, which is what a drug programme needs. Causal inference across hallmarks, rather than enumeration of them, is the open computational problem.
 
-## 3. Aging as a rate, not a state
+## Aging as a rate, not a state
 
 The distinction governs study design. Let $B(t)$ be a biological-age estimate at chronological age $t$. Two quantities are confusable and have different uses:
 
@@ -31,7 +31,7 @@ Age acceleration integrates a lifetime of exposures and is therefore dominated b
 
 DunedinPACE is the one widely used measure explicitly trained on rate: it was fitted in the Dunedin Study birth cohort against the slope of change in 19 organ-system biomarkers measured at ages 26, 32, 38 and 45, and so estimates pace in units of biological years per chronological year. That design is correct in principle, and Ch. 370 covers what its reliability turns out to be in practice.
 
-## 4. Study designs and what each can support
+## Study designs and what each can support
 
 **Cross-sectional.** Measure $B$ and $t$ in a population at one timepoint. Supports: construction of clocks, identification of correlates of age acceleration. Cannot support: any statement about rate, trajectory, or intervention effect. Vulnerable to survivorship — in cohorts over ~80, the people with the worst biology are no longer present, which flattens the apparent trajectory and creates the illusion of a late-life slowdown.
 
@@ -41,7 +41,7 @@ DunedinPACE is the one widely used measure explicitly trained on rate: it was fi
 
 **Mendelian randomization on aging traits.** Supports: causal direction between an exposure and a longevity trait, subject to the usual instrument assumptions (Ch. 363, Ch. 372). The particular weakness here is that parental-lifespan and healthspan GWAS are themselves low-powered and the instruments are weak.
 
-## 5. The mortality-model baseline
+## The mortality-model baseline
 
 Any new aging measure should be compared against the Gompertz–Makeham baseline before it is called informative. Mortality hazard rises approximately exponentially with age:
 
@@ -81,7 +81,7 @@ def incremental_value(df, time="time", event="event",
 
 A hazard ratio of 1.2–1.5 per standard deviation of age acceleration, which is the typical reported effect for second-generation clocks, corresponds to a $\Delta$C-index of roughly 0.005–0.02 over age and sex. That is a real signal and a small one, and it is the number that should appear in any claim that a clock "predicts mortality".
 
-## 6. What the computational problem actually is
+## What the computational problem actually is
 
 Three tractable questions, in increasing difficulty:
 

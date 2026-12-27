@@ -1,6 +1,6 @@
 # Chapter 391 - The Modality Decision
 
-## 1. The decision is made at target selection, not after
+## The decision is made at target selection, not after
 
 Modality determines where a drug can act, what perturbation it can perform, and which tissues it reaches. Choosing it after a target is nominated inverts the dependency: a target that requires intracellular inhibition of a pocketless protein in the kidney is not a target with a modality problem, it is a target that no current modality addresses, and that should be known before capital is committed (Ch. 362).
 
@@ -19,7 +19,7 @@ The primary partition is compartment.
 
 Antibodies do not enter cells at therapeutic exposure, by any format. Oligonucleotides do not reach most tissues. Small molecules reach everywhere and require a pocket. These three facts generate most of the decision.
 
-## 2. Perturbation type
+## Perturbation type
 
 Within a compartment, the required perturbation narrows further:
 
@@ -35,7 +35,7 @@ Within a compartment, the required perturbation narrows further:
 
 **Reduce transcript level in one tissue** — siRNA for liver (GalNAc), ASO for CNS (intrathecal), neither for most other tissues.
 
-## 3. Tissue reach
+## Tissue reach
 
 The constraint that most often overrides everything else. Approximate accessibility as of late 2026:
 
@@ -52,7 +52,7 @@ The constraint that most often overrides everything else. Approximate accessibil
 
 The liver entry for siRNA is the single most consequential fact in modality selection for the last decade. GalNAc conjugation to the asialoglycoprotein receptor gives hepatocyte-selective delivery with subcutaneous dosing every 3–6 months (inclisiran) and has produced a succession of approvals. No comparable conjugate exists for any other tissue, and that asymmetry explains why the siRNA pipeline is overwhelmingly hepatic.
 
-## 4. The computational question each modality poses
+## The computational question each modality poses
 
 Each modality has a distinct central prediction problem, and the methods do not transfer:
 
@@ -68,7 +68,7 @@ Each modality has a distinct central prediction problem, and the methods do not 
 | Cell therapy | potency assay design; dose–expansion–response | empirical (Ch. 396) |
 | Gene editing | guide efficiency and off-target editing | the best-predicted problem in this table |
 
-## 5. A worked decision procedure
+## A worked decision procedure
 
 Given a validated target hypothesis, in order:
 

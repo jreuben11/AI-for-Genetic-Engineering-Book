@@ -2,7 +2,7 @@
 
 ADMET — absorption, distribution, metabolism, excretion, toxicity — is where most drug candidates die, and where computational prediction has the clearest economic argument: the endpoints are measured in assays costing $10$–$10^3$ per compound, there are decades of accumulated data, and a model that defers even a fraction of the measurements pays for itself. It is also where benchmark performance diverges most from deployed performance, because ADMET datasets are small, heterogeneous, and structurally clustered.
 
-## 1. The endpoints and what each assay measures
+## The endpoints and what each assay measures
 
 Knowing what the number is is prerequisite to modelling it.
 
@@ -37,7 +37,7 @@ Knowing what the number is is prerequisite to modelling it.
 - **Tox21** (12 nuclear-receptor and stress-response assays, ~8k compounds) and **ToxCast** (~600 assays), the basis of most published toxicity benchmarks. These are *in vitro* pathway assays, not toxicity; a Tox21 AUROC is not a prediction of harm.
 - **Carcinogenicity**, **reproductive toxicity**, **skin sensitization**, **acute oral LD₅₀**, each with its own regulatory context and alternative-methods framework.
 
-## 2. Multi-task QSPR
+## Multi-task QSPR
 
 The endpoints share chemistry: solubility, permeability and protein binding all depend on lipophilicity and polar surface area; CYP inhibition across isoforms shares substrate recognition. Multi-task learning is therefore the natural formulation and is the regime where learned representations most clearly beat fingerprints (Ch. 158).
 
@@ -84,7 +84,7 @@ Three practical requirements:
 
 The standard pattern: pretrain on the large species or assay (rat microsomal clearance, $10^4$ compounds), fine-tune on the small one (human hepatocyte, $10^3$). Similarly from kinetic to thermodynamic solubility, and from automated to manual patch clamp. The transfer works because the structural determinants are shared and the offset is systematic; it fails where the assay difference is mechanistic rather than calibration (Caco-2 to PAMPA, because efflux is present in one and absent in the other).
 
-## 3. Benchmark reality
+## Benchmark reality
 
 ADMET model claims rest almost entirely on the Therapeutics Data Commons (TDC) ADMET group — 22 datasets with prescribed scaffold splits and a public leaderboard. Several 2026 analyses have audited it, and the findings should temper how leaderboard positions are read.
 
@@ -99,7 +99,7 @@ Deployment consequences:
 - **Report error stratified by applicability domain** (Ch. 157), not a single aggregate.
 - **Compare to the assay's own reproducibility.** Inter-laboratory variability for logS is ~0.5–0.7 log units and for microsomal clearance similar; a model with RMSE at the assay noise floor is as good as a repeat measurement, and no model can be better.
 
-## 4. Calibration and the decision
+## Calibration and the decision
 
 An ADMET model's output enters a go/no-go decision at a threshold — hERG IC₅₀ > 10 μM, solubility > 50 μM, clearance below a species-specific cut. The quantity that matters is therefore the probability of being on the right side of the threshold, calibrated, not the point prediction.
 
@@ -125,7 +125,7 @@ def conformal_scale(resid_cal, sigma_cal, alpha=0.1):
     return q
 ```
 
-## 5. Beyond rule of five
+## Beyond rule of five
 
 PROTACs and molecular glues (Ch. 200), macrocycles, peptidomimetics and oligonucleotides (Ch. 204) sit outside the chemical space every public ADMET model was trained on. Molecular weight 800–1200 Da, 15–25 rotatable bonds, high TPSA, and cell permeability that depends on conformational chameleonicity — the ability to shield polar groups by intramolecular hydrogen bonding in a lipid environment — rather than on static descriptors.
 
@@ -136,7 +136,7 @@ What changes:
 - **The data are proprietary and scarce.** Public bRo5 ADMET datasets number in the hundreds. Published approaches therefore use transfer learning from small-molecule models with bRo5 fine-tuning, multi-task formulations that borrow strength across degrader series, and physics-based permeability modelling in place of QSAR.
 - **The ternary complex changes the problem.** For a degrader, "ADMET" includes whether the molecule's permeability survives the linker required for cooperative ternary-complex formation, which is a joint optimization against potency rather than a separate filter.
 
-## 6. Expert systems and their continuing role
+## Expert systems and their continuing role
 
 Knowledge-based alert systems — Derek Nexus, the OECD QSAR Toolbox, Leadscope — encode mechanistic structural alerts curated from toxicology. They are not competitive with ML on aggregate metrics and they are not trying to be. Their properties are different and complementary:
 
@@ -146,7 +146,7 @@ Knowledge-based alert systems — Derek Nexus, the OECD QSAR Toolbox, Leadscope 
 
 A production ADMET stack therefore runs both and surfaces the disagreements, rather than picking a winner.
 
-## 7. What to build
+## What to build
 
 For a new project with internal data:
 

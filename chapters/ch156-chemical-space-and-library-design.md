@@ -2,7 +2,7 @@
 
 Chemical space is the set of possible molecules. For organic molecules up to 500 Da the usual estimate is $10^{33}$ to $10^{60}$, a number produced by combinatorial counting and useful only as a statement that exhaustive enumeration is impossible. The operational question is narrower and answerable: which molecules can be obtained, at what cost, on what timescale, and how do you search the obtainable set.
 
-## 1. Three kinds of space
+## Three kinds of space
 
 **Enumerated, in-stock space.** Compounds physically on a shelf, shippable in days. ZINC20's in-stock collection holds ~6 million molecules; vendor screening collections run from $10^5$ to $10^6$. Hit rates are whatever the collection's historical bias delivers, and every group screens substantially overlapping sets.
 
@@ -12,7 +12,7 @@ The vendor-quoted synthesis success rate for REAL is roughly 80%, with delivery 
 
 **Virtual, non-tangible space.** GDB-17 enumerates all 166.4 billion molecules up to 17 heavy atoms of C, N, O, S and halogens satisfying simple valence and stability rules. GDB-13 (977 million, up to 13 heavy atoms) is its tractable sibling. These are exhaustive within their constraints and almost entirely unsynthesizable; their use is as a reference distribution for what "chemical space" looks like without medicinal-chemistry bias, and as a source of negatives and of generative-model training data that is deliberately not drug-like.
 
-## 2. Synthon-based enumeration
+## Synthon-based enumeration
 
 A make-on-demand space is not stored as products. It is stored as a reaction set plus building-block sets, and products are enumerated on demand. This is the only reason a $10^{11}$-compound space fits in a few hundred megabytes.
 
@@ -54,7 +54,7 @@ print(list(enumerate_products(rxn, acids, amines)))
 
 `RunReactants` returns a tuple of product tuples because a SMARTS can match multiple ways; deduplicating by canonical SMILES is mandatory. Sanitization failures are common and silent if not caught — a template that produces a pentavalent carbon will return a molecule object that fails on first use.
 
-## 3. Property and structural filters
+## Property and structural filters
 
 Filters are applied before scoring because they are cheap and because they encode decades of attrition data. They are also crude, and applying them without knowing their provenance discards useful chemistry.
 
@@ -95,7 +95,7 @@ print(alerts("CC(=O)Oc1ccccc1C(=O)O"))     # aspirin: clean
 
 Record which catalogue flagged what, and do not collapse the flags into a boolean. "Rejected by filters" in a methods section is unreproducible.
 
-## 4. Diversity and coverage
+## Diversity and coverage
 
 Library design asks for a subset $S$ of a space $X$ under a budget $|S| = k$. The objective depends on the regime.
 
@@ -139,7 +139,7 @@ def scaffold(smiles: str, generic: bool = False) -> str:
 
 The same function defines the scaffold split used throughout molecular ML evaluation (Ch. 157, Ch. 14).
 
-## 5. Navigating the space
+## Navigating the space
 
 ### Visualizing
 
@@ -153,7 +153,7 @@ Represent molecules as nodes and edges as similarity above a threshold. Activity
 
 Generative models (Part XX) propose points in space rather than selecting them. The practical constraint is that an unconstrained generator proposes molecules outside any tangible space, which is why synthesizability-aware generation (Ch. 179) and synthon-constrained generation have become the dominant designs.
 
-## 6. Designing a screening library: the decision sequence
+## Designing a screening library: the decision sequence
 
 1. **Define the modality and target class.** A kinase library, a protein–protein-interaction library and a covalent library have different property envelopes and different filters. Applying rule-of-five to a PROTAC library is a category error.
 2. **Choose the source space.** In-stock for speed and cost; make-on-demand for size and novelty; both, in a two-stage design, is the common production choice.
@@ -163,7 +163,7 @@ Generative models (Part XX) propose points in space rather than selecting them. 
 6. **Check synthetic feasibility and cost.** For make-on-demand, this means checking the vendor's own availability flags at order time, not at design time — building-block stock changes.
 7. **Design the negatives.** A screening library doubles as a model-training set only if the inactives are recorded. Property-matched decoys (the DUD-E construction) introduce a well-documented bias: models trained on DUD-E learn to separate actives from decoys by physicochemical property rather than by binding, and report inflated performance. Use experimentally measured inactives where they exist, and see Ch. 14 for the general treatment.
 
-## 7. Cost model
+## Cost model
 
 The economics determine design more than the chemistry does. Rough 2026 figures for planning, which vary by vendor and volume by more than a factor of two:
 

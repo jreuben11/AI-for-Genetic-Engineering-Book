@@ -2,7 +2,7 @@
 
 Unconstrained de novo generation is the least useful and most studied configuration of generative chemistry. The constrained operations — grow this fragment, link these two, replace this core, keep this pharmacophore — are where generation delivers, because the constraint supplies the chemistry the model lacks, keeps the output near the training distribution, and matches how medicinal chemistry actually proceeds.
 
-## 1. The operations
+## The operations
 
 | Operation | Fixed | Generated | Typical use |
 |---|---|---|---|
@@ -15,7 +15,7 @@ Unconstrained de novo generation is the least useful and most studied configurat
 
 All of them are instances of one problem: sample $p(\text{molecule} \mid \text{fixed substructure}, \text{geometric constraints})$.
 
-## 2. Fragment growing
+## Fragment growing
 
 The 2D version is R-group enumeration against a vector; the 3D version holds the fragment's crystallographic pose and generates atoms outward. The 3D formulation is the one worth using here, because the whole value of a fragment hit is its known pose and the growth direction it implies.
 
@@ -34,11 +34,11 @@ def inpainting_step(z_t, t, fixed_mask, z_fixed_0, model, params, pocket, alpha_
     return jnp.where(fixed_mask[:, None], z_fixed_t, z_pred)
 ```
 
-Naive inpainting has a known defect: the model never sees the fixed region during *its* denoising, so the generated part can be inconsistent with it — a bond that should form does not, or the new atoms grow into the fixed ones. Remedies, in increasing effectiveness: resampling steps (Repaint-style: alternate denoising and re-noising several times per level so information propagates from the fixed region); training with the conditioning task explicitly (mask random substructures during training, which is what FLOWR and FLOWR.root do); and anisotropic priors placed at the growth site with a covariance encoding the growth direction (Ch. 175 §3), which makes the generated atoms start in roughly the right place rather than having to migrate there.
+Naive inpainting has a known defect: the model never sees the fixed region during *its* denoising, so the generated part can be inconsistent with it — a bond that should form does not, or the new atoms grow into the fixed ones. Remedies, in increasing effectiveness: resampling steps (Repaint-style: alternate denoising and re-noising several times per level so information propagates from the fixed region); training with the conditioning task explicitly (mask random substructures during training, which is what FLOWR and FLOWR.root do); and anisotropic priors placed at the growth site with a covariance encoding the growth direction (Ch. 175), which makes the generated atoms start in roughly the right place rather than having to migrate there.
 
 **Autoregressive fragment diffusion** combines both ideas: grow by adding whole fragments from a vocabulary, with each fragment's position and orientation sampled by a diffusion over its rigid-body degrees of freedom, conditioned on the already-placed part. Each intermediate is a valid molecule with sensible internal geometry, because the geometry comes from the fragment rather than from the model.
 
-## 3. Linker design
+## Linker design
 
 Given two fragments with fixed poses, generate a linker. This is the operation where generative models have the clearest advantage over enumeration, because the space of chemically valid linkers that span a specific distance with a specific exit-vector geometry is large, catalogue-poor, and geometrically constrained in a way that a 2D method cannot evaluate.
 
@@ -71,7 +71,7 @@ The evaluation that matters for a linker is not validity but whether the linked 
 
 For PROTACs the problem is harder still, because the linker must stabilize a ternary complex rather than span a fixed geometry, and the "correct" geometry is not known in advance (Ch. 200).
 
-## 4. Scaffold hopping
+## Scaffold hopping
 
 Replace the core while preserving the decoration and the pharmacophore. Why a programme does this, the overlay and bioisostere-table methods that predate generative models, and the replacement tables themselves are in Ch. 379; what follows is the operation expressed as conditional generation.
 
@@ -104,7 +104,7 @@ def pharmacophore_points(mol, conf_id=0):
     return out
 ```
 
-## 5. Motif and geometry conditioning
+## Motif and geometry conditioning
 
 The general form: specify a substructure that must appear, and optionally where its atoms must sit in space. Uses beyond scaffold work:
 
@@ -128,7 +128,7 @@ def interaction_constraint(pocket_mol, residue_specs):
     return cons
 ```
 
-## 6. Evaluation for constrained operations
+## Evaluation for constrained operations
 
 The metrics of Ch. 173 apply, plus constraint-specific ones that are the actual measure of success:
 
@@ -138,7 +138,7 @@ The metrics of Ch. 173 apply, plus constraint-specific ones that are the actual 
 4. **Novelty relative to the constraint, not to the training set.** The question is whether the generated R-group or linker differs from the known ones, not whether the whole molecule is novel — the whole molecule is trivially novel because its core was fixed.
 5. **Synthetic accessibility of the operation**, not of the molecule. Growing a fragment at a vector that requires a late-stage C–H functionalization is a different proposition from growing at an amine. Retrosynthesis of the *transformation* is the relevant check.
 
-## 7. Practical recommendation
+## Practical recommendation
 
 For a project with a known ligand or fragment and a structure, constrained generation is the configuration to use, in this order:
 

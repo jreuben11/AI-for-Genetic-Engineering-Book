@@ -1,6 +1,6 @@
 # Chapter 406 - Secondary Pharmacology and Organ Toxicity
 
-## 1. hERG and the QT prolongation paradigm
+## hERG and the QT prolongation paradigm
 
 The hERG channel (KCNH2, carrying the rapid delayed-rectifier potassium current I_Kr) repolarizes the cardiac action potential. Block prolongs the action potential, which prolongs the QT interval on the surface ECG, which is associated with torsade de pointes — a polymorphic ventricular tachycardia that can degenerate to ventricular fibrillation.
 
@@ -8,7 +8,7 @@ hERG is promiscuous for a structural reason: its inner cavity is unusually large
 
 The regulatory framework established by ICH S7B (nonclinical) and E14 (clinical) in 2005 used hERG IC₅₀ and the thorough QT study as the screening pair, with a margin of ~30-fold over free C_max as the informal nonclinical criterion. It is highly sensitive and poorly specific: it removes compounds that prolong QT without distinguishing those that cause arrhythmia, and several drugs prolong QT without proarrhythmic risk because they block inward currents as well.
 
-## 2. CiPA and the multi-channel in-silico approach
+## CiPA and the multi-channel in-silico approach
 
 The Comprehensive In Vitro Proarrhythmia Assay was developed to replace the single-channel surrogate with a mechanistic model. Its logic: measure block of the ion currents that jointly determine repolarization, integrate them in a model of the human ventricular myocyte, and derive a metric that predicts arrhythmic risk rather than QT prolongation.
 
@@ -70,7 +70,7 @@ The `channels_missing` field is the point. A B_net computed from hERG alone, wit
 
 As of late 2026 the ICH E14/S7B Question-and-Answer process has opened a path for nonclinical data, including in-silico and human iPSC-cardiomyocyte evidence, to support clinical QT assessment in a "double-negative" framework — negative hERG with adequate margin plus negative in-vivo QT permitting a substitute for the thorough QT study. This is the only cardiac application where computational output has acquired formal regulatory standing, and its standing is as supporting evidence within an integrated risk assessment, not as a replacement for the clinical assessment.
 
-## 3. Drug-induced liver injury
+## Drug-induced liver injury
 
 DILI is the leading cause of post-marketing withdrawal and the hardest organ toxicity to predict, for a reason that is structural rather than methodological: it is not one phenomenon.
 
@@ -128,7 +128,7 @@ def dili_risk_assessment(smiles, daily_dose_mg, bsep_ic50_uM=None,
                     "mechanism-associated risk only"}
 ```
 
-## 4. Nephrotoxicity
+## Nephrotoxicity
 
 Mechanistically heterogeneous, with the distinguishing feature that the kidney concentrates what it filters, so a compound at a safe plasma concentration can reach a toxic tubular concentration.
 
@@ -144,7 +144,7 @@ Transporter-mediated accumulation is the predictable class, and the computationa
 
 Crystal nephropathy is predictable from solubility at urinary pH (5–8) and the projected urinary concentration from dose, fraction excreted unchanged and urine volume — a calculation rather than a model, and one worth doing for any renally cleared compound.
 
-## 5. The predictive ceiling
+## The predictive ceiling
 
 A common structure across these endpoints explains why accuracy plateaus:
 

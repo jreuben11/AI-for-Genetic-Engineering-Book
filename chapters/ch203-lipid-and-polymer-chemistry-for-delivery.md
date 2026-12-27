@@ -2,7 +2,7 @@
 
 A nucleic acid is large, polyanionic, and degraded in serum; it does not cross a membrane. Delivery is therefore the limiting step for every nucleic-acid modality (Part LIV), and the lipid nanoparticle is the one vehicle that has worked at scale. The chemistry problem is that LNP performance is a property of a multi-component self-assembled particle, not of a molecule, which breaks the single-molecule assumptions behind Parts XVIII–XX.
 
-## 1. What an LNP is
+## What an LNP is
 
 Four components, in a typical molar ratio near 50 : 38.5 : 10 : 1.5:
 
@@ -21,7 +21,7 @@ The clinical ionizable lipids are DLin-MC3-DMA (patisiran), ALC-0315 (Comirnaty)
 
 **Tropism is largely passive.** After systemic administration, apolipoprotein E adsorbs to the particle and routes it to hepatocytes via the LDL receptor, which is why the liver is the default destination. Redirecting it is a formulation change: SORT lipids (Cheng et al. 2020, *Nat. Nanotechnol.*) add a fifth, permanently charged component — a cationic lipid shifts delivery to lung, an anionic phospholipid to spleen — and the mechanism is a change in the adsorbed protein corona rather than a targeting ligand. Which corona proteins and which receptors is not established, which is why the liver is easy and every other organ is still approached empirically. Interpretable models trained on extrahepatic targeting datasets (arXiv:2609.17721) are beginning to extract which structural and formulation variables drive this, which is the useful form of the question since the design levers are compositional.
 
-## 2. Combinatorial libraries
+## Combinatorial libraries
 
 Because structure–activity relationships here are not transferable from medicinal chemistry, the field is empirical: build a combinatorial library from a small set of reactions, screen it, and iterate. Michael addition of amines to acrylates, epoxide ring-opening with amines, and three-component reactions give thousands of lipids from tens of amine head groups and tens of tails, with no purification in the exploratory round.
 
@@ -81,7 +81,7 @@ This is not a stylistic preference. Georgiev, Stigliano, Imrie and Stevens (bioR
 
 Benchmarking frameworks for transfection-efficiency prediction (arXiv:2507.03209) and formulation-aware approaches that align structure with component ratios (bioRxiv 10.64898/2026.07.08.737142) are the honest infrastructure for this, and the second point is important: transfection depends jointly on lipid identity and on the molar ratios, so a model over structure alone is predicting a marginal.
 
-## 3. Generative design
+## Generative design
 
 Generating ionizable lipids is Ch. 179's problem in a domain where synthesizability is unusually tractable, because the library chemistry is a small set of robust reactions — so a synthesis-constrained generator can propose only lipids that the existing combinatorial route makes. A deep generative model for synthesizable ionizable lipids (arXiv:2412.00928) takes exactly this approach, and it is the right one: an unconstrained generator over lipid space produces molecules nobody will make.
 
@@ -89,7 +89,7 @@ Agentic and LLM-driven variants have appeared, and the useful ones are evaluated
 
 Safety data is the gating resource. A cytotoxicity dataset built specifically for data-driven LNP design (bioRxiv 10.64898/2026.10.31.763372) is the kind of contribution that moves the field more than another architecture, because the toxicity label was previously unavailable at library scale. The chemistry can also address it directly: a rapidly excretable, ROS-scavenging ionizable lipid has been reported to decouple mRNA delivery potency from toxicity (bioRxiv 10.64898/2026.04.07.716828), which is the structural version of the same goal.
 
-## 4. Polymers
+## Polymers
 
 Polymeric carriers trade the LNP's clinical validation for tunability and, often, cost.
 
@@ -100,7 +100,7 @@ Polymeric carriers trade the LNP's clinical validation for tunability and, often
 
 Polymers break molecular machine learning harder than lipids do. A polymer is a distribution over chain lengths and sequences, not a molecule; a SMILES string of a repeat unit discards dispersity, end groups, and architecture, all of which affect delivery. Representations that carry degree of polymerization and dispersity, and labels measured on characterized batches, are prerequisites rather than refinements.
 
-## 5. Formulation as the design object
+## Formulation as the design object
 
 The particle, not the lipid, is what is dosed, and it is characterized by properties that no molecular descriptor predicts:
 
@@ -118,7 +118,7 @@ These depend on process parameters — mixing geometry, flow rates, ratio of aqu
 
 Three directions follow. **Automate the process search**: self-regulating microfluidic systems exploring formulation design spaces with multiplexed *in vivo* biodistribution readout (bioRxiv 10.64898/2026.06.03.729611) treat process parameters as part of the design space rather than as fixed. **Measure the structure**: SAXS resolves the core–shell architecture, and differentiable ML frameworks for SAXS analysis (arXiv:2606.05200) make the inversion from scattering curve to structural model tractable. **Simulate the assembly**: coarse-grained self-assembly simulations reconstruct the internal molecular organization (arXiv:2508.01843), giving a structural hypothesis that connects lipid chemistry to particle architecture, with the caveat that the force field is the usual one (Ch. 190) and ionizable lipids at partial protonation are not a well-parameterized case.
 
-## 6. What to require
+## What to require
 
 - **Apparent pKa measured on the formulated particle**, not calculated for the lipid.
 - **Composition and process reported in full** — molar ratios, N/P ratio, mixing method — because the particle is the result.

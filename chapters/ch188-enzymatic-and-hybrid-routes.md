@@ -2,13 +2,13 @@
 
 Enzymes catalyse transformations that synthetic chemistry does badly: selective oxidation of unactivated C–H bonds, asymmetric reduction without a chiral auxiliary, regioselective glycosylation, amination of a ketone to a single enantiomer. They do it in water, at ambient temperature, with no protecting groups. The planning problem is correspondingly different — the constraint is not whether a bond can be formed but whether an enzyme exists that accepts *this* substrate.
 
-## 1. Biocatalytic retrosynthesis
+## Biocatalytic retrosynthesis
 
 A biocatalytic retrosynthesis step is a reaction rule plus an enzyme assignment. Both halves matter and they fail differently.
 
 **Reaction rules.** Enzyme-catalysed transformations are encoded as SMARTS rules, derived from the EC classification and from curated reaction databases. Rule sets in use:
 
-- **RetroRules**, derived from MetaNetX and Rhea, with rules at multiple specificity radii — the same radius trade-off as chemical templates (Ch. 182 §3), and more consequential here because enzyme promiscuity is exactly the question the radius encodes.
+- **RetroRules**, derived from MetaNetX and Rhea, with rules at multiple specificity radii — the same radius trade-off as chemical templates (Ch. 182), and more consequential here because enzyme promiscuity is exactly the question the radius encodes.
 - **RetroBioCat**'s curated rule set, built specifically for biocatalytic cascade design in synthetic chemistry rather than for metabolic-network exploration, which is the distinction that matters: the rules correspond to enzymes a chemist can buy or express.
 - **BNICE/Pickaxe** generalized enzymatic reaction rules for metabolic-space exploration (Ch. 202).
 
@@ -38,11 +38,11 @@ def apply_biocatalytic_rules(product_smiles, rule_set, radius_filter=None):
     return proposals
 ```
 
-## 2. Enzyme–substrate compatibility
+## Enzyme–substrate compatibility
 
 The prediction that decides whether a biocatalytic step is real. Formulations:
 
-**Classification over (enzyme, substrate) pairs.** Protein language model embedding (ESM-2) for the enzyme, molecular representation for the substrate, a joint head — the same architecture as the drug–target models of Ch. 172 §3, and with the same evaluation trap: a warm split where both the enzyme and the substrate appear elsewhere in training measures matrix completion. Cold-enzyme and cold-substrate splits are the informative ones, and performance drops on both.
+**Classification over (enzyme, substrate) pairs.** Protein language model embedding (ESM-2) for the enzyme, molecular representation for the substrate, a joint head — the same architecture as the drug–target models of Ch. 172, and with the same evaluation trap: a warm split where both the enzyme and the substrate appear elsewhere in training measures matrix completion. Cold-enzyme and cold-substrate splits are the informative ones, and performance drops on both.
 
 **EC-number prediction** from sequence assigns function to an uncharacterized enzyme. Useful for mining genomes and metagenomes (Ch. 89) for candidate catalysts; it predicts the native reaction class, not substrate scope.
 
@@ -76,7 +76,7 @@ def enzyme_substrate_screen(reaction, enzyme_db, esm_model, compat_model, top_k=
 
 `native_substrate_similarity` belongs in the output because it is the single most predictive feature and the one a chemist will check: an enzyme asked to accept something resembling its native substrate probably will, and one asked to accept something very different probably will not, whatever the model says.
 
-## 3. Hybrid planners
+## Hybrid planners
 
 A real route mixes chemistry and biocatalysis. The planning problem is a search over a union of two reaction sets with different cost structures:
 
@@ -119,7 +119,7 @@ def hybrid_route_cost(route, solvent_of):
     return cost
 ```
 
-## 4. Cascade design
+## Cascade design
 
 The highest-value biocatalytic construction: several enzymes in one pot, so intermediates are consumed as formed and no isolation is needed. Advantages compound — unstable intermediates never accumulate, unfavourable equilibria are pulled by the next step, and the whole sequence is one operation.
 
@@ -132,7 +132,7 @@ The design constraints are severe and are what make cascade design a distinct pr
 
 RetroBioCat was built around cascade design for exactly these reasons: its rules correspond to enzyme classes available as commercial preparations, and its output is a cascade proposal rather than a metabolic pathway.
 
-## 5. Where biocatalysis wins
+## Where biocatalysis wins
 
 Reactions where the enzymatic route is the one industry actually uses:
 
@@ -151,7 +151,7 @@ Reactions where the enzymatic route is the one industry actually uses:
 
 Where it loses: anything requiring strongly non-aqueous conditions, high substrate concentration with a poorly soluble substrate, scope far from any characterized enzyme, or a timeline that does not allow enzyme discovery and engineering. An enzyme for a novel substrate is typically a six-to-eighteen-month directed-evolution campaign (Part XVI covers the design side, Ch. 201 the substrate chemistry), which is a different kind of commitment from buying a ligand.
 
-## 6. Protocol
+## Protocol
 
 1. **Run chemical and biocatalytic planners over the same target** and compare, rather than choosing a paradigm first.
 2. **For every enzymatic step, check substrate similarity to the enzyme's native substrate** and report it alongside any model score.

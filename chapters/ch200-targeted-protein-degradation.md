@@ -4,7 +4,7 @@ An inhibitor must occupy its target continuously; a degrader destroys it. A PROT
 
 It also breaks almost every assumption behind the methods of Parts XIX and XX. The relevant affinity is not binary but ternary, potency is not monotonic in affinity, the molecules sit far outside rule-of-five space, and the measured endpoint is a cellular event rather than a binding constant.
 
-## 1. Mechanism and what it implies
+## Mechanism and what it implies
 
 A PROTAC is a warhead binding the protein of interest, an E3 ligand, and a linker. A molecular glue is a single small molecule that remodels an E3 surface so it recognizes a protein it otherwise ignores — thalidomide and its analogues acting on cereblon are the archetype, and most known glues were found by accident.
 
@@ -69,7 +69,7 @@ Cooperativity does not move the peak in this parameterization, where both binary
 
 **Kinetics over thermodynamics.** Degradation depends on the ternary complex's *residence time* relative to the ubiquitin-transfer rate, on resynthesis of the target, and on deubiquitinase activity. Reported potency is DC₅₀ (concentration for half-maximal degradation) and D_max (maximal fraction degraded) at a stated timepoint, and both are cell-line- and time-dependent.
 
-## 2. Predicting the ternary complex
+## Predicting the ternary complex
 
 The structural precedent that makes the prediction worth attempting: the BRD4^BD2^–MZ1–VHL complex (Gadd et al., *Nat Chem Biol* 2017) showed that MZ1's selectivity for BRD4 over BRD2/3, despite a non-selective warhead, comes from protein–protein contacts formed only in the ternary complex. Degrader selectivity can therefore exceed warhead selectivity, which is why a promiscuous warhead is an acceptable starting point and why the interface, not the warhead, is the object to predict.
 
@@ -109,7 +109,7 @@ Co-folding models (Ch. 166) are now routinely applied to these systems, on a tra
 
 Experimental ground truth is correspondingly valuable and scarce. Native mass spectrometry resolves ternary stoichiometry and shows that linker length and warhead identity affect the complex differently (bioRxiv 10.64898/2026.09.29.755516), and curated MD atlases of cereblon neosurface organization across glue complexes (bioRxiv 10.64898/2026.12.14.774073) give the structural reference that model evaluation needs.
 
-## 3. Degradability and activity prediction
+## Degradability and activity prediction
 
 Two different questions are routinely conflated:
 
@@ -120,7 +120,7 @@ The data is the binding constraint. PROTAC-DB, PROTAC-Pedia, and TPDdb aggregate
 
 The generalization failure is severe and now quantified. Random splits over such a dataset inflate performance because near-duplicate molecules against the same target land on both sides; leave-one-target-out is the honest protocol and scores far worse. Decomposing that gap (arXiv:2605.11764) attributes the variance and identifies an **inter-laboratory ceiling**: because the same compound–target pair measured in different laboratories does not agree, there is an upper bound on achievable predictive accuracy that no model can exceed. Any paper reporting accuracy near that bound on a random split is measuring the split (Ch. 14).
 
-## 4. Generative degrader design
+## Generative degrader design
 
 Most generative work treats the problem as **linker generation**: fix the warhead and E3 ligand, generate the linker. This is the inpainting problem of Ch. 177 with a specific constraint — the linker must span the two anchor points in the ternary geometry while permitting the induced interface. FlexiTAC generates linkers controllably across structural settings using a Bayesian flow network with posterior guidance (bioRxiv 10.64898/2026.08.26.747172), which addresses the characteristic failure of linker generators: producing chemistry that is valid but does not reach, or reaches but is conformationally strained.
 
@@ -130,7 +130,7 @@ Fixing the warhead is a real restriction, since it excludes discovering novel PO
 
 Related lines: multi-conditional diffusion for PROTAC design (DesignMaster, bioRxiv 10.64898/2026.06.15.732318), synthesis-constrained generation with reinforcement learning (SynPROTAC, bioRxiv 10.64898/2025.12.10.693572) applying Ch. 179's logic to a molecule whose synthesis is genuinely hard, and coupled objective-guided discrete flows that design the components jointly rather than sequentially (CupOFMoCA, arXiv:2611.16099). De novo macrocyclic molecular glues (bioRxiv 10.64898/2026.08.21.746227) and data-driven glue discovery frameworks (GlueFinder, bioRxiv 10.1101/2025.10.17.683126) attack the harder glue problem, where there is no linker to optimize and the entire molecule must create the interface.
 
-## 5. Degrader ADMET
+## Degrader ADMET
 
 PROTACs typically have molecular weights of 800–1,100 Da, high heavy-atom counts, and many rotatable bonds, placing them beyond rule-of-five space. The ADMET predictors of Ch. 161 are trained on small molecules and do not transfer.
 
@@ -142,7 +142,7 @@ PROTACs typically have molecular weights of 800–1,100 Da, high heavy-atom coun
 
 **Selectivity** is not the warhead's selectivity. A promiscuous warhead can yield a selective degrader if only one of its targets forms a productive ternary complex, and a selective warhead can yield a promiscuous degrader if the E3 surface recognizes additional proteins. The measurement is global proteomics, not a kinase panel, and the prediction problem is the proteome-wide version of Ch. 172.
 
-## 6. What to require of a reported result
+## What to require of a reported result
 
 - DC₅₀ and D_max **with cell line, timepoint, and assay**. A DC₅₀ without these is uninterpretable.
 - A **full dose–response** through the hook region, not a single concentration.

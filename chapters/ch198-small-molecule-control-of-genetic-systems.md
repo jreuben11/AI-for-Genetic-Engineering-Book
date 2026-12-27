@@ -2,7 +2,7 @@
 
 A genetic circuit (Part XL) becomes an instrument only when something external can set its state. Small molecules are the usual input: they diffuse, they are dosable, they act on timescales from seconds to hours, and they can be withdrawn. The engineering problem is that the inducer and the genetic part are one system — the chemistry determines the kinetics, the toxicity, and the orthogonality, and the protein or RNA determines the dynamic range.
 
-## 1. What a chemical input has to satisfy
+## What a chemical input has to satisfy
 
 Six requirements, each of which kills more designs than the next:
 
@@ -45,7 +45,7 @@ def characterize_inducer(doses, response, response_sd=None):
 
 Fold induction and the Hill coefficient are the two numbers to report; EC50 alone describes a part no better than a $K_d$ describes a drug.
 
-## 2. Transcriptional control
+## Transcriptional control
 
 The established parts, and what each is for:
 
@@ -63,7 +63,7 @@ Two practical facts shape circuit design with these. First, the *architecture* m
 
 Retargeting a regulator to a new ligand is the hard version of this problem. Directed-evolution campaigns are slow, and the allosteric mechanism constrains what is reachable: converting a tetracycline-responsive repressor to respond to a different ligand runs into allosteric constraints that sequence changes in the binding pocket alone do not overcome (bioRxiv 10.64898/2026.08.06.743187). The pragmatic route is to start from a promiscuous scaffold — multidrug regulators have pockets that already accommodate many hydrophobic ligands — and narrow the specificity (bioRxiv 10.64898/2026.11.30.770293), rather than to build specificity from a tight pocket.
 
-## 3. Post-translational control: dimerization and degradation
+## Post-translational control: dimerization and degradation
 
 Transcriptional control changes synthesis; everything downstream still waits for the existing protein to turn over. Where timing matters, act on the protein.
 
@@ -81,7 +81,7 @@ The design frontier is building these from scratch rather than borrowing natural
 
 **Degron systems** remove the protein instead:
 
-- **Auxin-inducible degron (AID).** The plant F-box protein TIR1 recruits an AID-tagged target to a host SCF complex upon auxin binding. The first generation needed high auxin concentrations and leaked; **AID2**, pairing OsTIR1(F74G) with the bulky auxin analogue 5-Ph-IAA, is the bump-and-hole version (Ch. 199 §2) and gives near-complete depletion at nanomolar ligand with much lower basal degradation. It has been ported well beyond the original hosts — quiescent fission yeast (bioRxiv 10.64898/2026.11.20.767346), divergent protists (bioRxiv 10.64898/2026.09.11.751042), optimized budding-yeast implementations (bioRxiv 10.1101/2025.09.24.678194).
+- **Auxin-inducible degron (AID).** The plant F-box protein TIR1 recruits an AID-tagged target to a host SCF complex upon auxin binding. The first generation needed high auxin concentrations and leaked; **AID2**, pairing OsTIR1(F74G) with the bulky auxin analogue 5-Ph-IAA, is the bump-and-hole version (Ch. 199) and gives near-complete depletion at nanomolar ligand with much lower basal degradation. It has been ported well beyond the original hosts — quiescent fission yeast (bioRxiv 10.64898/2026.11.20.767346), divergent protists (bioRxiv 10.64898/2026.09.11.751042), optimized budding-yeast implementations (bioRxiv 10.1101/2025.09.24.678194).
 - **dTAG.** An FKBP12(F36V) tag plus a heterobifunctional ligand recruiting cereblon or VHL — a PROTAC against an artificial tag (Ch. 200), so degradation is fast and the chemistry is the same.
 - **Destabilizing domains.** A mutant ecDHFR or FKBP domain that is constitutively degraded unless its stabilizing ligand (trimethoprim, Shield-1) is present. The logic is inverted: ligand *stabilizes*.
 - **SMASh** and self-cleaving degron tags, where a protease inhibitor controls whether the degron is removed.
@@ -90,7 +90,7 @@ Degron timing is the reason to prefer them: depletion in 15–30 minutes isolate
 
 The same machinery controls editing: anti-CRISPR proteins placed under proteasomal control give small-molecule regulation of Cas9 activity (bioRxiv 10.1101/2024.05.13.593596), which is the form the control problem takes for any genome-editing application that needs a defined activity window.
 
-## 4. RNA-level control
+## RNA-level control
 
 Riboswitches put the sensor in the transcript, which removes the need for a protein regulator and makes the part small enough to fit in a viral vector.
 
@@ -101,7 +101,7 @@ Two persistent problems and the current approaches:
 - **Dynamic range is usually poor** — two- to ten-fold for synthetic riboswitches against hundreds-fold for good protein-based systems — because the conformational change has to be large enough to alter ribosome access or cleavage, and most sequences fail. Deep batch Bayesian optimization over hybrid riboswitch sequence space has been used to build parts implementing logic directly, including NAND (bioRxiv 10.1101/2025.03.28.645907), which is a better fit than screening because the design space is enormous and the assay is expensive.
 - **The ligand is usually a poor drug.** Theophylline is used at millimolar concentrations and has pharmacology of its own. Designing drug-like high-affinity modulators for a custom riboswitch (bioRxiv 10.1101/2025.01.21.634073) treats the aptamer as a target for medicinal chemistry rather than taking the ligand as given — the right framing, and one where the generative and synthesis-planning machinery of Parts XX and XXI applies directly.
 
-## 5. Designing the chemistry and the part together
+## Designing the chemistry and the part together
 
 The recurring failure is to optimize one half. A sensor evolved against a ligand that cannot reach the cytoplasm is useless; a ligand optimized for affinity without regard to the allosteric mechanism binds without switching; a part with excellent fold induction *in vitro* leaks in a mammalian cell because its basal transcription is set by chromatin rather than by the repressor.
 

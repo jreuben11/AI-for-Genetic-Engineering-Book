@@ -2,7 +2,7 @@
 
 A machine-learned potential reproduces its training labels. Those labels come from an electronic-structure calculation, and every systematic error in that calculation is inherited exactly. A potential trained on a functional that underestimates barrier heights by 4 kcal mol⁻¹ will reproduce that underestimate with an RMSE of 0.02 kcal mol⁻¹ and report excellent accuracy. The reference method is the ceiling (Ch. 194, Ch. 195).
 
-## 1. The electronic-structure problem
+## The electronic-structure problem
 
 For fixed nuclei (Born–Oppenheimer), the electronic Schrödinger equation
 
@@ -14,7 +14,7 @@ is exactly solvable only for one electron. Everything else is an approximation, 
 
 Two families build on it.
 
-## 2. Wavefunction methods
+## Wavefunction methods
 
 **Møller–Plesset perturbation theory (MP2)** adds second-order correlation. Scales as $O(N^5)$ and is useful for conformer energies and non-covalent interactions, though it overestimates dispersion-dominated binding.
 
@@ -24,7 +24,7 @@ Coupled cluster fails where the HF reference is qualitatively wrong — bond dis
 
 Local approximations (DLPNO-CCSD(T)) bring near-gold-standard accuracy to a few hundred atoms by exploiting the locality of correlation, at the cost of threshold parameters that must be reported.
 
-## 3. Density functional theory
+## Density functional theory
 
 DFT replaces the many-electron wavefunction with the electron density and solves for Kohn–Sham orbitals in an effective potential. The exact exchange–correlation functional exists and is unknown; practical DFT is a ladder of approximations:
 
@@ -44,7 +44,7 @@ Known failure modes, each with a standard patch:
 
 The energy ordering of functionals is not universal. GMTKN55 (Goerigk et al. 2017, Phys. Chem. Chem. Phys. 19:32184) assembles 55 benchmark subsets covering thermochemistry, barriers, and non-covalent interactions, and ranks functionals against high-level references; the top-performing double hybrids and ωB97M-V sit well below the popular B3LYP-D3 on overall weighted error. Choose a functional by a benchmark on the relevant property class, not by habit.
 
-## 4. Basis sets
+## Basis sets
 
 Orbitals are expanded in Gaussian functions. Nomenclature that matters:
 
@@ -58,7 +58,7 @@ Two artefacts:
 - **Basis set superposition error.** In a dimer, each monomer borrows the other's functions, artificially stabilizing the complex — tens of percent of the interaction energy in a double-zeta basis. Removed by counterpoise correction or by using a large basis.
 - **Plane waves and pseudopotentials.** Periodic codes (VASP, Quantum ESPRESSO) use plane waves with a cutoff and replace core electrons with PAW or pseudopotentials. Cutoff, $k$-point mesh, and pseudopotential set are all part of the "level of theory", and comparing energies across different choices is meaningless.
 
-## 5. What a dataset encodes
+## What a dataset encodes
 
 Every learned potential inherits a specific functional, basis, dispersion treatment, and code. Knowing which is a prerequisite to using the model.
 
@@ -77,12 +77,12 @@ Consequences that are routinely missed:
 
 - **QM9 contains only equilibrium geometries.** A model trained on it has never seen a force and cannot run dynamics. QM9 property regression is not potential-energy learning.
 - **ANI-1x's 6-31G\* basis** is double-zeta without diffuse functions. Conformer energies and barriers from an ANI model carry that basis error, not just the model error.
-- **MPtrj's PBE+U** uses element-specific Hubbard corrections and spin settings; energies are not on a common scale with any molecular dataset, which is why a universal potential trained on it is not a molecular potential (Ch. 194 §2).
+- **MPtrj's PBE+U** uses element-specific Hubbard corrections and spin settings; energies are not on a common scale with any molecular dataset, which is why a universal potential trained on it is not a molecular potential (Ch. 194).
 - **Mixing levels is fatal.** Concatenating two datasets computed at different levels injects a systematic offset the model learns as geometry dependence. Either refer them to a common level or train separate output heads.
 
-The isolated-atom reference energies $E_0$ are part of the level of theory, and getting them wrong dominates fine-tuning failures: a model whose per-element references are fitted by averaging rather than computed at the target level shows force errors several times larger and unstable dynamics, even when its in-distribution metrics look fine (Ch. 194 §4).
+The isolated-atom reference energies $E_0$ are part of the level of theory, and getting them wrong dominates fine-tuning failures: a model whose per-element references are fitted by averaging rather than computed at the target level shows force errors several times larger and unstable dynamics, even when its in-distribution metrics look fine (Ch. 194).
 
-## 6. Running a reference calculation
+## Running a reference calculation
 
 ```python
 import numpy as np
@@ -113,7 +113,7 @@ def reference_energies(xyz, charge=0, spin=0):
 
 The $T_1$ value must be read before quoting a CCSD(T) number as a reference. For CBS extrapolation, compute HF and correlation energies in cc-pVTZ and cc-pVQZ and extrapolate separately — HF exponentially, correlation as $X^{-3}$ — rather than extrapolating total energies.
 
-## 7. Accuracy targets
+## Accuracy targets
 
 | Property | Useful accuracy | Method that reaches it |
 |---|---|---|
@@ -123,4 +123,4 @@ The $T_1$ value must be read before quoting a CCSD(T) number as a reference. For
 | Non-covalent interaction | 0.1–0.5 kcal mol⁻¹ | CCSD(T)/CBS with counterpoise; SAPT for decomposition |
 | Lattice energy / formation enthalpy | ~1–2 kcal mol⁻¹ (20–40 meV atom⁻¹) | r²SCAN, RPA; PBE insufficient |
 
-A 2 kcal mol⁻¹ error in a barrier is a factor of 30 in rate at 298 K, which is the difference between an enzyme mechanism that works and one that does not. This is why enzyme-mechanism work (Ch. 196 §3) uses QM/MM with a hybrid or double-hybrid functional on the active site rather than a semi-local functional on everything, and why the reference level is the first thing to state when reporting a computed barrier.
+A 2 kcal mol⁻¹ error in a barrier is a factor of 30 in rate at 298 K, which is the difference between an enzyme mechanism that works and one that does not. This is why enzyme-mechanism work (Ch. 196) uses QM/MM with a hybrid or double-hybrid functional on the active site rather than a semi-local functional on everything, and why the reference level is the first thing to state when reporting a computed barrier.

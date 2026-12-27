@@ -1,6 +1,6 @@
 # Chapter 376 - The Small-Molecule Campaign
 
-## 1. Stage gates
+## Stage gates
 
 A small-molecule programme runs through defined stages, each with an exit criterion that gates the next commitment. The names vary by organization; the structure does not.
 
@@ -15,7 +15,7 @@ A small-molecule programme runs through defined stages, each with an exit criter
 
 The compound counts are the ones to internalize. A conventional programme synthesizes 1,000–5,000 compounds to produce one candidate — a number that has barely moved in thirty years, and is the number generative chemistry is meant to reduce.
 
-## 2. The target product profile
+## The target product profile
 
 The TPP is the specification the molecule must meet, written before hit finding and revised rarely. It is the objective function, and its quality determines whether optimization converges on something useful.
 
@@ -65,7 +65,7 @@ print(f"{oral_dose_mg(10, 420, 0.3, 0.4, 0.02):.0f} mg/day")
 
 That compound fails the TPP on dose despite a respectable 10 nM free-concentration requirement, because fu = 0.02 and F = 0.4 together cost two orders of magnitude. Running this calculation at every design cycle is the cheapest intervention available in lead optimization, and it is routinely deferred.
 
-## 3. The cascade
+## The cascade
 
 The assay cascade is the sequence of measurements a compound passes through, ordered by cost and throughput. A typical arrangement:
 
@@ -80,7 +80,7 @@ The assay cascade is the sequence of measurements a compound passes through, ord
 
 The gap between steps 2 and 4 is where most compounds die, and it is the gap generative design is worst at predicting: biochemical potency is learnable from large datasets, and the biochemical-to-cellular shift depends on permeability, efflux, intracellular ATP concentration for ATP-competitive inhibitors, target abundance and residence time — properties with far less training data and weaker structure–activity relationships.
 
-## 4. Where each Track C method enters
+## Where each Track C method enters
 
 | Stage | Methods that apply | What they are actually used for |
 |---|---|---|
@@ -92,7 +92,7 @@ The gap between steps 2 and 4 is where most compounds die, and it is the gap gen
 
 The pattern across the stages: computational methods are most valuable where the candidate set is large and the measurement is expensive, and least valuable where the candidate set is already small. Affinity prediction on five compounds adds little to simply measuring them; affinity prediction that ranks 10⁹ compounds adds the entire campaign.
 
-## 5. Where the stage model breaks
+## Where the stage model breaks
 
 Three deviations from the clean picture, each common:
 

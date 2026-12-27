@@ -2,7 +2,7 @@
 
 Druggability is a property of a binding site: can a drug-like ligand bind it with sufficient affinity and selectivity? Tractability is a property of a target–modality pair in an organizational context: is there a credible path from this target to a molecule, given available chemistry, assays and precedent? The two are routinely conflated, and the conflation produces both false negatives (declaring a target undruggable when the required modality was never considered) and false positives (declaring a pocket druggable when no chemistry reaches it in a cell).
 
-## 1. The ligandability question
+## The ligandability question
 
 The physical question is whether a surface cavity can bury enough hydrophobic surface area, with enough shape enclosure and enough polar contact, to reach sub-micromolar affinity for a molecule under 500 Da. The empirical answer, from the ~700 targets of approved small-molecule drugs, is that successful pockets cluster tightly: volume ~300–1,000 Å³, enclosure high, hydrophobicity moderate to high, with one or two buried polar anchors.
 
@@ -12,7 +12,7 @@ $$\mathrm{LE} = \frac{-\Delta G}{N} \approx \frac{1.37 \cdot \mathrm{pIC}_{50}}{
 
 Approved oral drugs sit mostly at LE between 0.3 and 0.5. A 30-heavy-atom molecule at LE 0.3 reaches pIC₅₀ ≈ 6.6. A pocket that cannot support LE ≥ 0.25 for any fragment cannot be driven to potency within a drug-like size budget — which is the quantitative content of "undruggable", and why fragment screening doubles as a druggability assay (Ch. 377).
 
-## 2. Pocket detection
+## Pocket detection
 
 Three algorithmic families, in rough order of deployment:
 
@@ -56,7 +56,7 @@ for p in sorted(pockets, key=lambda d: -d.get("Druggability Score", 0))[:5]:
 
 fpocket's druggability score is a logistic model fitted on a set of known druggable and non-druggable pockets; it saturates, it is sensitive to the input conformation, and it will score a crystallographic artefact cavity highly. Run it over an ensemble, not a single structure.
 
-## 3. The undrugged proteome
+## The undrugged proteome
 
 Of ~20,000 human protein-coding genes, approved drugs act on roughly 700–900 human protein targets depending on how the count is taken (DrugBank, ChEMBL and Pharos give different numbers, and whether to count antitargets and transporters shifts the figure). The Illuminating the Druggable Genome programme's Pharos classification partitions the proteome by how much is known, not by how druggable it is:
 
@@ -74,7 +74,7 @@ Protein classes that resist small molecules as a class:
 - **Scaffolding and adaptor proteins.** No catalytic site to occupy; function is proximity, so occupancy-based pharmacology has nothing to block.
 - **Intrinsically disordered regions.** No persistent pocket; ligands bind transiently to conformational sub-ensembles, and affinity is entropically penalized.
 
-## 4. Cryptic pockets
+## Cryptic pockets
 
 A cryptic pocket is absent or sub-critical in the apo structure and formed upon ligand binding. They are the main reason that apo-structure druggability assessment under-reports. The canonical cases — the KRAS switch-II pocket, the BCL-2 family P2/P4 grooves, the IL-2/IL-2Rα interface site, TEM-1 β-lactamase — were all declared undruggable from static structures.
 
@@ -82,7 +82,7 @@ Detection requires sampling the conformational ensemble: long MD with enhanced s
 
 The decision-relevant quantity is not whether an open state exists but its equilibrium population $p_{\text{open}}$, because the effective affinity penalty for conformational selection is $\Delta G_{\text{conf}} = -RT \ln p_{\text{open}}$ — roughly 2.7 kcal/mol at $p_{\text{open}} = 1\%$, which is about 2.5 log units of potency that the binding interaction must pay for before any net affinity appears.
 
-## 5. Ensemble tractability prediction
+## Ensemble tractability prediction
 
 **DrugnomeAI** (Raies et al., AstraZeneca) is the representative proteome-wide tractability predictor: a semi-supervised ensemble (stochastic positive-unlabelled learning across multiple base learners, following the mantis-ml approach) trained on Tclin/Tchem-style positive sets with unlabelled genes treated as the unlabelled pool rather than as negatives. It produces per-gene druggability probabilities for the whole proteome, plus per-feature contributions, and offers modality-specific variants (small molecule, antibody, "Tclin-like").
 
@@ -99,6 +99,6 @@ Its value is as a prior, and its limits follow from its training labels. The pos
 
 The antibody column collapses almost entirely to localization: if the target is intracellular, antibodies are out, and no amount of pocket analysis changes that. The degrader column is the loosest, because a degrader needs only a ligandable surface rather than a functional site, which is why degradation expanded accessible target space more than any new pocket-finding method did.
 
-## 6. The assessment, written down
+## The assessment, written down
 
 A tractability assessment that supports a decision states, per modality: the required perturbation; whether a site exists and in which conformational state; the evidence class for that site (experimental ligand, apo structure, ensemble prediction, homology); whether an assay exists that reads out the required perturbation in the relevant compartment; and whether a chemical probe meeting the Structural Genomics Consortium criteria (<100 nM potency, >30-fold selectivity over related family members, demonstrated cellular target engagement, and a validated inactive control compound) exists. Absence of a probe for a well-studied family member is usually evidence of difficulty, not of neglect.

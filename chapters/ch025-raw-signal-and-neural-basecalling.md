@@ -2,7 +2,7 @@
 
 Nanopore sequencing does not read bases. It reads an electrical current, and a neural network infers bases from it. Every error mode downstream of a nanopore run (Ch. 26, Ch. 31) traces back to properties of that current and to the inductive biases of the network that transduces it. The signal is the primary datum; the base sequence is a lossy, model-dependent projection of it, and recalling the same signal with a better model changes the answer.
 
-## 25.1 The measurement
+## The measurement
 
 A nanopore flow cell holds an insulating membrane perforated by engineered protein pores (CsgG derivatives in R9 and R10 chemistries). A voltage across the membrane drives an ionic current of order 100-300 pA through each open pore. A motor protein (a helicase) bound to the DNA duplex ratchets one strand through the pore in discrete steps, roughly one base at a time, at the translocation rate the chemistry is named for (ONT's current DNA models carry it in their names, as in `dna_r10.4.1_e8.2_400bps_hac@v5.0.0`). The current is sampled at 4 or 5 kHz depending on chemistry, so each base occupies on average 10-12 samples.
 
@@ -26,7 +26,7 @@ $$ \tilde i_t = \frac{i_t - \mathrm{med}(i)}{1.4826 \cdot \mathrm{MAD}(i)}, $$
 
 the factor 1.4826 making MAD a consistent estimator of $\sigma$ under Gaussian noise. Median statistics rather than mean and standard deviation, because a stalled-pore excursion spanning 5% of a read would otherwise shift the scale of the whole read.
 
-## 25.2 Basecalling as sequence transduction
+## Basecalling as sequence transduction
 
 Basecalling maps a length-$T$ real-valued sequence to a length-$L$ base sequence with $L \ll T$ and no known alignment between them. This is the same problem as acoustic speech recognition, and the same loss solved it.
 
@@ -139,7 +139,7 @@ The recursions above were validated against exhaustive path enumeration for $n \
 
 This identity is how Bonito and Dorado obtain the per-base qualities written into the FASTQ: one backward pass over the already-computed score tensor yields every per-timestep marginal. The cost is architectural: the entire $T \times 5 \cdot 4^n$ score tensor must be materialised before the gradient can be taken, which is why basecalling memory scales with chunk length and why Dorado and Bonito split reads into overlapping chunks and stitch the results. The overlap is pure waste: Bonito's defaults of a 4000-sample chunk with 500-sample overlap cause 25% of bases to be basecalled twice (Simon et al., 2025).
 
-## 25.3 Model tiers
+## Model tiers
 
 Dorado ships three sizes of the same hybrid architecture: three 1-D convolutions (the last with stride 5, so the LSTM stack runs at one fifth the sample rate), five LSTM layers of alternating direction, and the CRF head.
 
@@ -163,7 +163,7 @@ The structural conclusion: `fast` is for triage (adaptive sampling decisions, sp
 
 Neither tier fixes systematic error. Both inherit the training distribution: species-specific basecallers improve accuracy on plants, and models trained predominantly on human and bacterial DNA degrade on unusual base composition, heavily modified genomes, and non-standard chemistries. Both degrade on short fragments, where the chunking and stitching logic has less context. Both are blind to a modification they were not trained on: an unmodelled 6mA shifts the current and is absorbed as a substitution or indel in the canonical call.
 
-## 25.4 Modified-base calling
+## Modified-base calling
 
 The same current that encodes the base encodes covalent modifications to it, because a methyl group changes the steric and electrostatic environment of the constriction. Nanopore detects 5-methylcytosine (5mC), 5-hydroxymethylcytosine (5hmC), N6-methyladenine (6mA) and N4-methylcytosine (4mC) in DNA, plus m5C, m6A, inosine and pseudouridine in direct RNA, without bisulfite conversion and without losing read length.
 
@@ -179,7 +179,7 @@ Failure modes are specific and consequential.
 
 **Per-read calls are noisy; per-site calls are not.** A single read's methylation call at one CpG carries a posterior that is often near 0.5. Allele-specific or single-molecule analyses that treat per-read calls as hard labels overstate their resolution. Aggregating to per-site frequency across coverage recovers accuracy at the cost of the single-molecule information that was the reason to use nanopore.
 
-## 25.5 Open GPU decoding
+## Open GPU decoding
 
 Dorado's decoder historically depended on closed NVIDIA components, which locked basecalling to one vendor and made the decoding step unauditable. Two open projects address this. **Openfish** implements CRF-CTC decoding for GPUs as a standalone library, released publicly for both CUDA and HIP targets. **Slorado**, from UNSW Sydney with AMD Research, is a simplified Dorado built on the S/BLOW5 signal format and openfish, and runs on AMD Instinct and Radeon GPUs through ROCm.
 
@@ -187,7 +187,7 @@ Measured on HG002 PromethION data, Slorado's total basecalling wall time was 2.3
 
 The qualification: Slorado incorporates components under the Oxford Nanopore Technologies Public License v1.0, research use only. The decoder is open; the trained models are not freely licensed. Openfish's repository metadata describes it as "GPU CRF-CTC decoding for nanopore basecalling"; the specific decoding variants it implements (Viterbi, forward-backward, beam width) are not stated on the pages consulted here and are not asserted.
 
-## 25.6 Raw-signal mapping
+## Raw-signal mapping
 
 If the question is *where does this read come from*, basecalling is wasted work: it reconstructs the full sequence in order to answer a membership query. Raw-signal mappers answer the query in signal space.
 
@@ -356,7 +356,7 @@ Where it fails is the same place: human chromosome-level classification (NA12878
 | RawHash2 | hash table of quantised event spans | exact hash match + chaining | quantisation makes true matches collide | index grows with collection |
 | Sigmoni | $r$-index over binned, HP-compressed signal | pseudo-matching lengths | discretised alphabet suffices | yes, via run-length compression |
 
-## 25.7 Adaptive sampling
+## Adaptive sampling
 
 Nanopore is the only major platform where the computation can change the experiment while it runs. The Read Until API streams signal chunks (once per second by default on PromethION, roughly 4000 samples or about 420 bases per chunk) and accepts an `unblock` command that reverses the voltage across a channel, ejecting the strand so the pore can take another. Enriching a target panel means ejecting everything that is not in it; depleting a host means ejecting everything that is.
 

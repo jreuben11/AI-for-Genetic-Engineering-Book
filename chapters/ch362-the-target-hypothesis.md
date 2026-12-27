@@ -2,7 +2,7 @@
 
 A drug programme begins with a claim of the form: *modulating protein X in direction Y, in tissue Z, in patients selected by criterion W, will change clinical outcome E*. That claim is the target hypothesis. Every computational method in this track either sharpens it, tests it, or builds a molecule that acts on it. Nothing downstream repairs a false one.
 
-## 1. What a target is, and what it is not
+## What a target is, and what it is not
 
 "Target" is used loosely for three distinct objects, and conflating them causes most of the confusion in target-discovery papers.
 
@@ -14,7 +14,7 @@ A drug programme begins with a claim of the form: *modulating protein X in direc
 
 A target package that specifies only the gene symbol has specified roughly a third of the hypothesis.
 
-## 2. Mechanism of action and the direction problem
+## Mechanism of action and the direction problem
 
 Human genetics and functional genomics are usually direction-agnostic: an association between a locus and a disease says that variation in that gene changes risk, not which direction of pharmacological intervention reduces it. Resolving direction requires either an allelic series with a known functional consequence (Ch. 363) or a mechanistic model.
 
@@ -22,7 +22,7 @@ The archetype is *PCSK9*. Gain-of-function variants cause autosomal dominant hyp
 
 The counter-archetype is *CETP*. Loss-of-function variants raise HDL cholesterol, and HDL is inversely associated with coronary disease. Three CETP inhibitors failed in Phase III: torcetrapib on off-target mineralocorticoid toxicity, dalcetrapib and evacetrapib on futility despite large HDL increases. The genetic signal was real; the causal interpretation of the biomarker was not. Mendelian randomization on HDL cholesterol itself subsequently found no causal effect on coronary disease, while the LDL-lowering effect of CETP variants did track outcomes — which is why anacetrapib showed a small event reduction proportional to its LDL effect, not its HDL effect. The lesson is that the direction must be established against the clinical endpoint, not against an intermediate the field has grown attached to.
 
-## 3. Modality fit
+## Modality fit
 
 A target hypothesis is only actionable if some modality can execute the required perturbation at the required site with an acceptable exposure profile. The decision tree is covered in Ch. 391; the point here is that it belongs *inside* target selection, not after it.
 
@@ -36,7 +36,7 @@ A target hypothesis is only actionable if some modality can execute the required
 
 An intracellular transcription factor that must be inhibited, has no pocket, and is required in healthy tissue is a hypothesis without a modality. Recognizing that at nomination costs a meeting; recognizing it after two years of hit-finding costs a programme.
 
-## 4. The historical record of confident target calls that failed
+## The historical record of confident target calls that failed
 
 Target invalidation is the dominant cause of Phase II failure. Analyses of pipeline attrition consistently attribute the largest single share of Phase II and Phase III terminations to insufficient efficacy rather than to safety, formulation or commercial factors. AstraZeneca's longitudinal review of its own small-molecule projects from 2005 to 2010 (Cook et al., *Nat Rev Drug Discov* 2014;13:419–431) distilled the determinants of success into five, of which the first is "the right target"; the framework exists because the link between target and disease, rather than molecule quality, was where their projects failed. The molecules in these failures were generally fine: potent, selective, well-exposed, with demonstrated target engagement.
 
@@ -48,7 +48,7 @@ Canonical examples, each instructive for a different reason:
 - **p38 MAPK in rheumatoid arthritis.** More than a dozen inhibitors reached the clinic with convincing preclinical packages. All failed on tachyphylaxis and hepatotoxicity; feedback through MKK and the upstream kinases restores cytokine output within weeks, something no acute preclinical model captured.
 - **Reproducibility of the preclinical base.** Amgen's attempt to reproduce 53 landmark oncology papers confirmed 6; Bayer's internal audit reproduced roughly a quarter of 67 target-validation projects. Neither was published with per-target detail, which limits what can be concluded, but the direction is consistent with the attrition data.
 
-## 5. Why target choice dominates programme risk
+## Why target choice dominates programme risk
 
 Let $p_{\text{target}}$ be the probability that the target hypothesis is true and $p_{\text{mol}}$ the probability that a molecule meeting the target product profile can be found and developed. End-to-end success is roughly their product, but the two are not symmetric in cost or in reducibility.
 
@@ -90,7 +90,7 @@ for name, p in [("base", BASE), ("better molecules", mol), ("better targets", tg
 
 The multipliers here are illustrative, not measured, and the Phase I multiplier in particular is generous: Phase I attrition is dominated by safety and tolerability, but mechanism-based toxicity is a property of the target rather than of the molecule, so better molecules do not remove all of it (Tancev, *AI Chemistry* 2026;1(4):23). The structural point survives any plausible reparameterization: the efficacy transitions carry most of the attrition, and only target evidence touches them.
 
-## 6. What a target hypothesis document should contain
+## What a target hypothesis document should contain
 
 The artefact that precedes capital commitment, independent of how it was generated:
 

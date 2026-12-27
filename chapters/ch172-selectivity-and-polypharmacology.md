@@ -2,7 +2,7 @@
 
 Potency against one target is the easy half. Most clinical failures that are not efficacy failures are selectivity failures, and most approved drugs hit more than one target. Those two facts set two opposite design problems — engineering selectivity out of a promiscuous chemotype, and engineering a specific combination of activities on purpose — and both depend on measuring and predicting off-target activity first.
 
-## 1. What selectivity means, quantitatively
+## What selectivity means, quantitatively
 
 Selectivity is a ratio, and the denominator must be stated. Against a defined panel of $N$ targets with potencies $p_i = \mathrm{p}K_d^{(i)}$ and primary target $t$:
 
@@ -35,7 +35,7 @@ def gini(pkd: np.ndarray) -> float:
 
 Two things these metrics do not capture and that decide clinical outcome: **free concentration at the site of action**, since a 100-fold selective compound dosed to 1000-fold above its primary IC₅₀ is not selective *in vivo*; and **the consequence of hitting each off-target**, which is biology, not chemistry. A 30-fold margin against a benign off-target is fine and a 1000-fold margin against hERG may not be.
 
-## 2. Measurement
+## Measurement
 
 ### Kinase panels
 
@@ -45,11 +45,11 @@ The kinome is the best-mapped target family and sets the methodology. Commercial
 - **Metz et al.**, **KIBA** (integrating $K_i$, $K_d$ and IC₅₀), and the **Published Kinase Inhibitor Set** (PKIS/PKIS2) from GSK, with broad profiling data released openly.
 - **Kinase Chemogenomic Set (KCGS)**: annotated, selectivity-characterized tool compounds from the Structural Genomics Consortium.
 
-A complete inhibitor × kinase matrix is the ideal and is rare; most panel data is sparse, and matrix-completion formulations exploit this (§3).
+A complete inhibitor × kinase matrix is the ideal and is rare; most panel data is sparse, and matrix-completion formulations exploit this, as the prediction section below describes.
 
 ### Proteome-wide profiling
 
-- **Chemoproteomics** (Ch. 171 §2): for covalent compounds, competition against a broadly reactive probe measures engagement across thousands of cysteines in one experiment. The only method that gives genuinely proteome-scale, unbiased selectivity.
+- **Chemoproteomics** (Ch. 171): for covalent compounds, competition against a broadly reactive probe measures engagement across thousands of cysteines in one experiment. The only method that gives genuinely proteome-scale, unbiased selectivity.
 - **Kinobeads / affinity-matrix pulldowns**: immobilized broad-spectrum inhibitors capture the expressed kinome from lysate; competition with a test compound quantifies engagement with native proteins at native abundance, which a recombinant panel does not.
 - **Thermal proteome profiling (CETSA/TPP)**: ligand binding shifts protein melting temperature, measured proteome-wide by mass spectrometry. Works in cells, catches targets outside any panel, and has substantial false-negative rates for proteins whose stability does not shift.
 
@@ -57,7 +57,7 @@ A complete inhibitor × kinase matrix is the ideal and is rare; most panel data 
 
 A standard *in vitro* safety panel (the "Eurofins SafetyScreen44"-class, or CEREP) covers 40–80 receptors, ion channels, transporters and enzymes selected because activity at them is associated with known adverse outcomes: hERG, other cardiac channels (Na$_v$1.5, Ca$_v$1.2), 5-HT$_{2B}$ (valvulopathy), 5-HT$_{2A}$, dopamine and adrenergic receptors, muscarinic receptors, opioid receptors, monoamine transporters, COX, PDEs, and the nuclear receptors. The panel is a risk filter, not a selectivity measurement, and its composition encodes historical attrition.
 
-## 3. Prediction
+## Prediction
 
 ### Proteochemometrics
 
@@ -99,7 +99,7 @@ Dock or co-fold against the primary target and each anti-target, and compare. Th
 
 What structure-based analysis *is* reliably good for is identifying the *structural basis* of selectivity once it is observed: which residue differs, whether a gatekeeper is small or large, whether a selectivity pocket exists. That is a design hypothesis rather than a prediction, and it is actionable; the procedure for extracting it from aligned target and anti-target structures is in Ch. 380.
 
-## 4. Designing for selectivity
+## Designing for selectivity
 
 Within a family the orthosteric site is the conserved part, so structural selectivity has to work off something that is not conserved — a residue, a conformational preference, a pocket that only some members open. The kinome is the worked case: the ATP site is common to the whole family, so a structural strategy there either avoids that site or binds it while reaching something that varies. Two strategies below are of a different kind — kinetic selectivity trades on the off-rate rather than on any structural difference, and physicochemical tuning lowers promiscuity generally rather than discriminating between two named proteins.
 
@@ -108,11 +108,11 @@ Strategies, in rough order of reliability:
 1. **Exploit a non-conserved residue.** The kinase gatekeeper is the canonical example: a small gatekeeper (Thr, Ala) leaves the hydrophobic back pocket open, a large one (Met, Phe) closes it, so a back-pocket-occupying inhibitor is selective against the large-gatekeeper fraction of the kinome by construction rather than by optimization. Covalent targeting of a non-conserved cysteine (Ch. 171) is the strongest version, since a residue that only one protein has gives selectivity for free — ibrutinib at BTK C481 and osimertinib at EGFR C797 are the worked cases, and K-Ras G12C is the limiting one, where the targeted residue exists only in the mutant.
 2. **Target an allosteric site.** Allosteric pockets are under weaker evolutionary constraint than orthosteric ones, so they diverge more across a family. Type II and type III kinase inhibitors (binding the DFG-out pocket or a purely allosteric site) are routinely more selective than ATP-competitive type I inhibitors. The MEK allosteric site and the ABL myristoyl pocket exploited by asciminib are the clearest examples: both are non-conserved by construction, which is why selectivity there does not have to be engineered against a near-identical neighbour.
 3. **Exploit conformational state.** Bind a conformation only the target adopts (DFG-out, αC-helix-out, an inactive state). Selectivity then comes from the energetics of the receptor's conformational equilibrium rather than from the pocket's shape.
-4. **Kinetic selectivity** (Ch. 171 §3): equal affinity, much longer residence time on target.
+4. **Kinetic selectivity** (Ch. 171): equal affinity, much longer residence time on target.
 5. **Tune physicochemistry.** Basic amines drive hERG and phospholipidosis; reducing basicity with fluorine or a bioisostere improves the safety margin without touching the primary pharmacophore. This is the most-used selectivity intervention in practice and it is not target-specific — it works by reducing promiscuity generally.
 6. **Reduce lipophilicity.** Promiscuity correlates with cLogP; LLE (Ch. 379) is the metric that tracks it.
 
-## 5. Intentional polypharmacology
+## Intentional polypharmacology
 
 Single-target thinking is a modelling convenience, not a pharmacological truth. Several drug classes work because they hit multiple targets:
 
@@ -125,7 +125,7 @@ Designing for polypharmacology inverts the objective: specify the desired activi
 
 **Network-pharmacology** approaches place the targets in a biological network and reason about which combination of perturbations produces the phenotype. The literature here outruns its validation: a predicted multi-target mechanism is a hypothesis until each target engagement is measured at a free concentration achievable *in vivo*, and a surprising fraction of published polypharmacology claims rest on activities at concentrations the drug never reaches.
 
-## 6. Protocol
+## Protocol
 
 For a lead series:
 

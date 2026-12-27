@@ -1,6 +1,6 @@
 # Chapter 400 - Reverse Vaccinology and Multi-Epitope Design
 
-## 1. Reverse vaccinology
+## Reverse vaccinology
 
 Classical vaccinology cultures the pathogen, fractionates it, and tests fractions for protection. Reverse vaccinology starts from the genome: predict the proteome, filter for surface-exposed and conserved proteins, express the candidates, and test them. Rappuoli's group established it against serogroup B *Neisseria meningitidis*, where the capsule is a self-antigen and classical approaches had failed for decades; the approach yielded the antigens in 4CMenB (Bexsero), the first vaccine developed this way and an approved product.
 
@@ -51,7 +51,7 @@ The ordering matters: the human-homology filter is cheap and removes candidates 
 
 What reverse vaccinology delivers is a shortlist of 10–50 proteins from a proteome of thousands, for experimental testing. 4CMenB's development required expressing ~350 candidates and testing them in bactericidal assays. The computation reduced the experiment by two orders of magnitude; it did not replace it.
 
-## 2. Multi-epitope construct design
+## Multi-epitope construct design
 
 The design: select epitopes (Ch. 399), concatenate them with linkers, add an adjuvant moiety and tags, and express as a single recombinant protein or encode as mRNA/DNA.
 
@@ -100,7 +100,7 @@ def junctional_epitopes(epitopes, linkers, mhc_predictor, lengths=(8, 9, 10, 11)
             "junctional_binders": sorted(hits, key=lambda h: h["el_rank"])}
 ```
 
-## 3. Population coverage analysis
+## Population coverage analysis
 
 The design target is that a high fraction of the intended population presents at least one construct epitope. The calculation is in Ch. 398; the design problem is to select an epitope set maximizing coverage subject to a length budget, which is a weighted maximum-coverage problem — NP-hard, well approximated by the greedy algorithm with its standard $(1 - 1/e)$ guarantee.
 
@@ -137,7 +137,7 @@ def greedy_epitope_selection(candidates, allele_frequencies, budget_residues,
 
 Coverage must be computed for each target population separately. A construct giving 97% coverage in a European-ancestry population can give substantially less in a West African or East Asian population, because HLA allele frequencies differ sharply, and reporting a single global figure obscures this. The coverage calculation is also the step where the chapter's whole exercise is most vulnerable to the presentation-versus-immunogenicity gap: the computed coverage assumes every predicted binder is presented and recognized.
 
-## 4. Structural and immune-simulation evaluation
+## Structural and immune-simulation evaluation
 
 Standard practice in the published literature is to follow construct assembly with:
 
@@ -159,7 +159,7 @@ The evaluations that do carry information at this stage, and that are run far le
 - **Population coverage stratified by ancestry** (Section 3).
 - **Immunopeptidomics confirmation** that the selected epitopes are actually presented by the relevant cells.
 
-## 5. What a construct design establishes
+## What a construct design establishes
 
 A designed multi-epitope construct is a hypothesis of the form: *this concatenation, expressed and adjuvanted, will elicit T- and B-cell responses against conserved epitopes of the target in a high fraction of the population.*
 

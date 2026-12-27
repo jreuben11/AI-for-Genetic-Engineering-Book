@@ -2,7 +2,7 @@
 
 A foundation potential is sold on transferability, and the claim is tested by held-out energy and force errors on data drawn from the same distribution as training. That measurement answers a question nobody has: whether the model is accurate where it has already been. The question that matters is whether it is accurate on the geometries, compositions, and temperatures of the intended simulation, and whether it will say so when it is not.
 
-## 1. Error is not one number
+## Error is not one number
 
 Zirconia under tensile deformation is a clean test case because one physical process traverses five coordination regimes — bulk, slab, particle, neck, atomically thin wire. Benchmarking 26 pretrained MLIPs zero-shot on a geometry-stratified ZrO₂ dataset (Zanineli, Focassio and Schleder, arXiv:2608.06662) gave a mean aligned energy RMSE of about 20 meV atom⁻¹ and force RMSE of about 400 meV Å⁻¹ across all models, with the best (ORB-v3) at 6 meV atom⁻¹ and 197.3 meV Å⁻¹ — still above the force accuracy needed for quantitatively reliable dynamics. Disaggregated by geometry, bulk configurations were described best and necks worst, with wires and slabs substantially degraded. The pretraining corpora (Materials Project, Alexandria) are overwhelmingly periodic crystals, so under-coordinated and non-equilibrium environments are extrapolation.
 
@@ -37,7 +37,7 @@ def stratified_errors(E_ref, E_pred, F_ref, F_pred, counts, shifts, labels):
 
 Fitting the shifts on the test split leaks; fitting them on train and applying them unchanged separates a systematic offset from configuration-dependent error, which is the comparison worth making.
 
-## 2. The reference database is not ground truth
+## The reference database is not ground truth
 
 Leaderboards rank by formation-energy MAE against one DFT database as though that database were exact. Independent high-throughput databases using the same functional disagree, because they differ in pseudopotentials, convergence settings, corrections, and elemental references. Hart and Pursley (arXiv:2610.30641) benchmarked fourteen uMLIPs on 1.45 million ordered intermetallics against AFLOW, which none had trained on, and measured that disagreement directly: for half the structures AFLOW, Alexandria, and OQMD differ by less than 6–8 meV atom⁻¹, but a minority differ by far more, raising the average to 16–30 meV atom⁻¹.
 
@@ -45,7 +45,7 @@ That disagreement is a floor on any model's measurable error. Re-referenced, the
 
 Two methodological consequences. A low formation-energy MAE can come from sharing the reference database's per-element conventions, which is bookkeeping rather than a better surface. And because a per-element shift cancels exactly at fixed composition, the *ordering* a model predicts among competing structures at one composition is a property of its potential-energy surface and nothing else — which makes relative ordering the metric to trust.
 
-## 3. Where foundation potentials fail
+## Where foundation potentials fail
 
 Documented failure classes, each from a study that looked for it rather than averaging over it:
 
@@ -55,12 +55,12 @@ Documented failure classes, each from a study that looked for it rather than ave
 - **Catalytic surfaces** beyond the training adsorbate–surface distribution (HetCat26, arXiv:2609.30621).
 - **Molecular crystals of unusual chemistry**, such as high-energy materials in crystal structure prediction (arXiv:2609.07477).
 - **2D allotropes**, where specialized MLIPs had already shown limited transferability (arXiv:2611.39533).
-- **Charged and open-shell systems**, where neutral-ground-state assumptions break (Ch. 194 §2).
-- **Unphysical diatomics**, where the repulsive wall or the dissociation limit was never trained (Ch. 194 §6).
+- **Charged and open-shell systems**, where neutral-ground-state assumptions break (Ch. 194).
+- **Unphysical diatomics**, where the repulsive wall or the dissociation limit was never trained (Ch. 194).
 
 **Benchmarks do not find these; they are found by looking.** MLIP Detective (arXiv:2609.08399) makes the search itself automatic, actively hunting configurations where models disagree or behave unphysically rather than scoring a fixed set — the right posture when the failure modes outside a predefined benchmark are the ones that end simulations.
 
-## 4. Fine-tuning can make things worse
+## Fine-tuning can make things worse
 
 Fine-tuning on target-domain data improves target-domain error and can degrade everything else. In the ZrO₂ study, fine-tuning on bulk configurations alone kept bulk error low while deteriorating slab, neck, and wire predictions, and wire-only fine-tuning improved wires while *increasing* energy error on several other geometries. Mixed-geometry fine-tuning across all five classes reduced cross-geometry variability, taking MACE force RMSE from roughly 100 to 70 meV Å⁻¹.
 
@@ -70,11 +70,11 @@ So the model ranking and the right adaptation strategy both depend on which obse
 
 Delta-learning — fitting only the correction from the foundation model to the target level — is a simpler adaptation that keeps the pretrained surface intact by construction, and has been revisited in this light (arXiv:2612.23782). Retention-constrained fine-tuning, which penalizes drift from the pretrained predictions on near-equilibrium configurations, is the same idea applied inside the loss (arXiv:2610.35653).
 
-## 5. Scaling laws
+## Scaling laws
 
-Power-law returns from more data and more parameters hold within the ranges that have been measured (Ch. 194 §3), and that is a narrower statement than it appears. MLIP corpora are heterogeneous and expensive, and equal numbers of structures do not carry equal information — a million relaxation frames from a crystal database and a million configurations sampling an amorphous phase are not interchangeable training budget. Whether the fitted exponents transfer across corpora and domains is open (arXiv:2611.15603), which means a scaling curve measured on a materials corpus is not a prediction of returns for a molecular one.
+Power-law returns from more data and more parameters hold within the ranges that have been measured (Ch. 194), and that is a narrower statement than it appears. MLIP corpora are heterogeneous and expensive, and equal numbers of structures do not carry equal information — a million relaxation frames from a crystal database and a million configurations sampling an amorphous phase are not interchangeable training budget. Whether the fitted exponents transfer across corpora and domains is open (arXiv:2611.15603), which means a scaling curve measured on a materials corpus is not a prediction of returns for a molecular one.
 
-## 6. Uncertainty and active rejection
+## Uncertainty and active rejection
 
 Since the model cannot be trusted everywhere, it has to report where it is not trustworthy, and the signal has to be cheap enough to evaluate at every MD step.
 
@@ -130,13 +130,13 @@ The threshold is set on a validation trajectory where the reference is available
 
 Two cautions. Uncertainty estimates are themselves trained objects and are miscalibrated out of distribution in the same way the energy is, which is the circularity at the heart of the problem: the model is least able to tell you it is wrong exactly where it is most wrong. And held-out error has been shown to stop predicting simulation behaviour at current accuracies (arXiv:2610.00585), which motivates reference-free certification — checking physical consistency of the trajectory itself rather than comparing to labels.
 
-## 7. The audit
+## The audit
 
 Before a potential is used for a result, in order:
 
-1. **State the reference level** and confirm it can answer the question (Ch. 192 §7).
-2. **Confirm conservativity** if the trajectory's energy matters (Ch. 194 §6).
-3. **Pair-curve scan** over every element pair, compressed well inside equilibrium (Ch. 193 §5).
+1. **State the reference level** and confirm it can answer the question (Ch. 192).
+2. **Confirm conservativity** if the trajectory's energy matters (Ch. 194).
+3. **Pair-curve scan** over every element pair, compressed well inside equilibrium (Ch. 193).
 4. **Stratified error** by geometry, composition, and coordination, after reference alignment, on a test set that includes the regimes the simulation will visit.
 5. **Compare the error to the reference's own spread** where two independent databases exist; an error below that floor is not measurable.
 6. **Property-level checks spanning the equilibrium distance**: elastic constants and phonons near equilibrium, surface or defect energies further out, and a short NVE trajectory of the actual system of interest. These rank models differently, and that is the information.

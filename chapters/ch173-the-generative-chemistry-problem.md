@@ -2,11 +2,11 @@
 
 Generative chemistry proposes molecules rather than selecting them. The shift from screening a library to sampling a distribution changes what the computational problem is, and it changes the evaluation problem completely: a screening method can be measured by whether its hits are active, while a generative method can produce $10^6$ molecules that satisfy every published metric and none that anyone can make.
 
-## 1. Problem formulations
+## Problem formulations
 
 **Unconditional generation.** Sample from $p(\text{molecule})$ fitted to a training distribution. Almost never useful on its own; the diagnostic value is that it tests whether the model has learned chemical validity and the training distribution's shape.
 
-**Property-conditioned generation.** Sample from $p(\text{molecule} \mid y)$ for a target property value, or optimize $\mathbb{E}_{p_\theta}[r(\text{molecule})]$ for a reward $r$. The reward is a predictive model, so the generator inherits every weakness of that model — this is the central structural problem of the field (§4).
+**Property-conditioned generation.** Sample from $p(\text{molecule} \mid y)$ for a target property value, or optimize $\mathbb{E}_{p_\theta}[r(\text{molecule})]$ for a reward $r$. The reward is a predictive model, so the generator inherits every weakness of that model — this is the central structural problem of the field, and it is reward hacking.
 
 **Target-conditioned (structure-based) generation.** Sample from $p(\text{ligand} \mid \text{pocket})$, generating atoms and coordinates inside a binding site. Part XX's Ch. 175–178.
 
@@ -16,7 +16,7 @@ Generative chemistry proposes molecules rather than selecting them. The shift fr
 
 **Synthesis-constrained generation.** Generate a synthetic route and read the molecule off its product, so that synthesizability holds by construction (Ch. 179).
 
-## 2. The metrics that do not work
+## The metrics that do not work
 
 The conventional triad — validity, uniqueness, novelty — and the standard property filters are satisfied by trivial models and are now actively misleading.
 
@@ -30,7 +30,7 @@ The conventional triad — validity, uniqueness, novelty — and the standard pr
 
 **SA score** (synthetic accessibility) is a fragment-frequency heuristic: fragments common in PubChem score as easy, rare ones as hard, with size and complexity penalties. It correlates with chemist judgement at rank level and is routinely optimized directly, at which point it stops measuring anything — a model rewarded for low SA score learns to emit common fragments, which is not the same as being synthesizable.
 
-**Vina docking score** as a generative reward is the specific failure that defines the structure-based subfield. Docking scores correlate with molecular size (Ch. 164 §4), so maximizing a docking score produces large, greasy, high-scoring molecules. Published comparisons routinely report generated molecules with better mean docking scores than the *reference crystallographic ligands*, which should be read as a falsification of the metric rather than as a result.
+**Vina docking score** as a generative reward is the specific failure that defines the structure-based subfield. Docking scores correlate with molecular size (Ch. 164), so maximizing a docking score produces large, greasy, high-scoring molecules. Published comparisons routinely report generated molecules with better mean docking scores than the *reference crystallographic ligands*, which should be read as a falsification of the metric rather than as a result.
 
 ```python
 # Diagnostic: the size-confound check every generative-docking result needs.
@@ -53,7 +53,7 @@ def size_confound(scores, n_heavy, ref_scores, ref_n_heavy):
 
 Ligand efficiency, not raw score, is the comparison that survives. If generated molecules have worse LE than the reference ligands, the model has learned to be big.
 
-## 3. The benchmark suites
+## The benchmark suites
 
 **GuacaMol** defines distribution-learning benchmarks (validity, KL divergence of descriptor distributions, Fréchet ChemNet Distance) and 20 goal-directed tasks: rediscovery of known drugs from a training set with them removed, similarity to a target molecule, isomer generation, median-molecule tasks, and multi-property objectives ("Osimertinib MPO"). The goal-directed suite is more informative than the distribution one, and even it is saturated — a genetic algorithm over SMILES mutations beats most deep generative models on the GuacaMol suite, which was the finding of the suite's own follow-up literature and remains true.
 
@@ -65,7 +65,7 @@ Ligand efficiency, not raw score, is the comparison that survives. If generated 
 
 A systematic 2026 evaluation of molecule-generation models for de novo design, from benchmarks through to practical insights (arXiv:2609.10099), is the current consolidated survey of what the benchmarks do and do not show.
 
-## 4. The reward-hacking problem
+## The reward-hacking problem
 
 A generative model optimizing a learned reward will find the reward model's errors. This is not a tuning issue; it is the generic behaviour of optimization against an imperfect surrogate, and chemistry makes it worse because the proxies are weak (Ch. 157, Ch. 167) and the search space is enormous.
 
@@ -80,7 +80,7 @@ Mitigations, none complete:
 - **Physics in the loop.** A strain-energy or clash penalty (Ch. 178) cannot be satisfied by a molecule that is not geometrically real.
 - **Synthesizability by construction** (Ch. 179), which removes the largest class of degenerate solutions.
 
-## 5. What to measure instead
+## What to measure instead
 
 A generative-chemistry result should report, in this order:
 
@@ -118,7 +118,7 @@ def generative_report(mols, scores, retro_planner, pocket=None, ref_mols=None,
     return rep
 ```
 
-## 6. Where generative chemistry earns its place
+## Where generative chemistry earns its place
 
 Screening a $10^{11}$-compound catalogue (Ch. 169) already covers a large, synthesizable, diverse region of chemical space at hit rates of 11 to 22% in the published campaigns. A generative model must beat that, and the honest cases where it does are specific:
 

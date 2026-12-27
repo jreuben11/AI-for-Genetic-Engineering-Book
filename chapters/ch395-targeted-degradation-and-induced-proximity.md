@@ -2,7 +2,7 @@
 
 Occupancy-driven pharmacology requires a functional site and sustained exposure. Induced-proximity pharmacology requires only a ligandable surface, acts catalytically, and removes the protein rather than inhibiting one of its functions. The chemistry and the structural biology are Part XXIII; this chapter covers the design problems that arise when such a molecule enters a drug programme.
 
-## 1. The modalities
+## The modalities
 
 **PROTACs / bifunctional degraders.** A target-binding warhead, a linker, and an E3 ligase ligand. Binding both partners forms a ternary complex, the E3 ubiquitinates the target, and the proteasome degrades it. The molecule is released and acts again — the catalytic property that decouples effect from occupancy.
 
@@ -12,7 +12,7 @@ Occupancy-driven pharmacology requires a functional site and sustained exposure.
 
 Approved and late-stage degraders as of late 2026: the immunomodulatory drugs (thalidomide, lenalidomide, pomalidomide) are the approved molecular glues; vepdegestrant (ARV-471, ER) and bavdegalutamide/ARV-110 (AR) are the most advanced bifunctional degraders, with vepdegestrant having reported a positive Phase 3 result in ESR1-mutant breast cancer.
 
-## 2. What the mechanism imposes on a programme
+## What the mechanism imposes on a programme
 
 Ternary-complex equilibrium, the hook effect, cooperativity $\alpha$ and the prediction of the induced interface are (Ch. 200). Three of their consequences change how a degrader is developed rather than how it is designed.
 
@@ -20,7 +20,7 @@ Ternary-complex equilibrium, the hook effect, cooperativity $\alpha$ and the pre
 - **The in vitro hook concentration does not transfer directly**, because $[T]_0$ and $[E]_0$ differ between the cell line and the tissue, and the hook position depends on both. A dose chosen from a cell-line bell curve is not a dose.
 - **Cooperativity is a development parameter, not only a mechanistic one.** Engineering $\alpha > 1$ widens the usable dose range and lowers the exposure needed for a given extent of degradation, so it acts on efficacy and on exposure-driven toxicity at once.
 
-## 3. Degrader-specific developability
+## Degrader-specific developability
 
 Degraders sit in or beyond the bRo5 space: molecular weight 700–1,100 Da, high rotatable-bond count, and two pharmacophores. The resulting properties are poor by conventional criteria and the molecules work anyway, which is why conventional MPO (Ch. 381) must be re-derived for the modality.
 
@@ -88,7 +88,7 @@ Other modality-specific concerns:
 - **Proteasome capacity.** Degrading an abundant protein consumes ubiquitin and proteasome capacity, with off-target consequences on the broader proteome.
 - **Off-target degradation.** The correct assay is unbiased: quantitative whole-proteome mass spectrometry after treatment, reported as the number of proteins significantly depleted. This is the degrader analogue of a kinome panel and should be run on every development candidate, because a degrader's off-target footprint is not predictable from its warhead's selectivity.
 
-## 4. Molecular glues against targets without pockets
+## Molecular glues against targets without pockets
 
 The strategic appeal: a glue requires no pocket on the target at all, only a surface that can be made complementary to a remodelled E3 surface. This is the only approach that addresses a genuinely pocketless protein.
 

@@ -1,6 +1,6 @@
 # Chapter 411 - Biomarkers and Patient Stratification
 
-## 1. The taxonomy, and why the distinction matters
+## The taxonomy, and why the distinction matters
 
 The FDA–NIH BEST (Biomarkers, EndpointS, and other Tools) resource defines seven biomarker categories, and the two most often confused are the two that determine trial design.
 
@@ -70,7 +70,7 @@ def _verdict(prog_p, inter_p, alpha=0.05):
 
 The interaction test is badly powered — detecting an interaction requires roughly four times the sample size of detecting a main effect of the same magnitude — which is why most claimed predictive biomarkers rest on subgroup analyses rather than on a prespecified interaction test. A subgroup showing benefit where the other does not is not an interaction; the comparison that matters is between the *effects*, not between their significance.
 
-## 2. Companion and complementary diagnostics
+## Companion and complementary diagnostics
 
 A **companion diagnostic** is essential for safe and effective use of the therapeutic: the drug's label restricts use to marker-defined patients. A **complementary diagnostic** informs the benefit–risk assessment without restricting use.
 
@@ -124,7 +124,7 @@ def optimal_cutpoint_bias(values, outcome, n_boot=1000, seed=0):
 
 The right practice is to prespecify the cut-point from independent data, or to analyse the biomarker as a continuous variable with a prespecified functional form and report the treatment effect as a function of the marker value.
 
-## 3. Multi-omic stratification
+## Multi-omic stratification
 
 Where a single analyte does not separate responders, multi-omic classifiers are the alternative. The established clinical instances are almost all in oncology and almost all prognostic:
 
@@ -145,7 +145,7 @@ The methodological requirements for a multi-omic classifier, which the failures 
 3. **Comparison against clinical covariates alone.** A signature must beat stage, grade, age and performance status, which together predict outcome well. Many published signatures do not, and a substantial fraction of published cancer prognostic signatures perform no better than random gene sets of the same size — a result that has been demonstrated directly by comparing published signatures against randomly drawn ones.
 4. **Pre-analytical robustness.** FFPE versus fresh-frozen, ischaemia time, block age, and batch. A signature sensitive to these is not deployable.
 
-## 4. The validation burden
+## The validation burden
 
 What a biomarker must carry before it guides a decision, by the magnitude of the decision:
 
@@ -158,7 +158,7 @@ What a biomarker must carry before it guides a decision, by the magnitude of the
 | Primary endpoint surrogate | the full surrogacy criteria (Section 5) |
 | Companion diagnostic | the above plus device approval, assay bridging, lot-to-lot reproducibility |
 
-## 5. Surrogate endpoints
+## Surrogate endpoints
 
 A surrogate endpoint substitutes for a clinical outcome. The requirement, in Prentice's formulation, is that the treatment effect on the clinical endpoint is fully captured by the effect on the surrogate — formally, that the clinical endpoint is conditionally independent of treatment given the surrogate.
 

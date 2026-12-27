@@ -2,7 +2,7 @@
 
 A molecular graph has no geometry. Any 3D model must first choose one, and that choice is usually the dominant error term — larger than the architecture, larger than the training-set size. This chapter covers how conformers are generated, how ensembles are weighted, how generators are scored, and the narrow conditions under which 3D information improves a property model.
 
-## 1. The conformational problem
+## The conformational problem
 
 A molecule with $n$ rotatable bonds has a potential energy surface over $\mathbb{R}^{3N}$ whose minima are conformers. The accessible set is the Boltzmann ensemble: conformer $i$ with energy $E_i$ has population
 
@@ -16,7 +16,7 @@ Three facts shape everything downstream:
 2. **The bioactive conformer is often not the global minimum.** Strain energies of 1–5 kcal mol⁻¹ relative to the free-ligand minimum are routine in crystal structures, and strain up to ~9 kcal mol⁻¹ has been reported for high-affinity ligands. A model using only the lowest-energy conformer is using the wrong one for binding.
 3. **Energies depend on the method.** MMFF94, GFN2-xTB, ωB97X-D/6-31G* and DLPNO-CCSD(T) rank conformers differently, and the disagreement between a force field and DFT on relative conformer energies is routinely 1–3 kcal mol⁻¹ — the entire range that matters. Ch. 192 covers what each level of theory encodes.
 
-## 2. Distance-geometry generation: ETKDG
+## Distance-geometry generation: ETKDG
 
 RDKit's ETKDG (Experimental-Torsion Knowledge Distance Geometry) is the workhorse and the correct default for drug-like molecules.
 
@@ -78,7 +78,7 @@ def prune_ensemble(mol, cids, energies, rms_thresh=0.5, e_window=6.0):
 
 `GetBestRMS` accounts for molecular symmetry by enumerating automorphisms; plain `AlignMol` does not, and will report two symmetry-equivalent geometries as different. On highly symmetric molecules `GetBestRMS` is expensive — substitute `GetBestRMS` on the heavy-atom substructure or use torsion-fingerprint deviation (TFD) instead.
 
-## 3. Systematic and semi-empirical search: CREST
+## Systematic and semi-empirical search: CREST
 
 For small molecules where conformer energies matter quantitatively — NMR prediction, thermochemistry, reaction barriers — CREST performs metadynamics-driven conformer–rotamer ensemble search at the GFN*n*-xTB level, with genetic structure crossing and systematic torsion scans, then reoptimizes and sorts by energy. It explores far more thoroughly than distance geometry and produces semi-empirically consistent energies.
 
@@ -109,7 +109,7 @@ def xtb_refine(mol, cids, solvent="water"):
     return out
 ```
 
-## 4. Learned conformer generation
+## Learned conformer generation
 
 **Torsional diffusion** (Jing et al., 2022) is the architecture that first beat cheminformatics methods and still defines the design. The insight: bond lengths and angles are tightly constrained and well predicted by a force field, so a learned model should only handle what is genuinely flexible. The generative process is therefore a diffusion on the hypertorus $\mathbb{T}^m$ of $m$ rotatable torsion angles, conditioned on a local structure from RDKit. This cuts the dimensionality from $3N$ to $m$, makes the model exactly equivariant to rotation and translation by construction, and lets it produce ensembles in a few denoising steps. It also supplies a likelihood on the torus, from which Boltzmann weights can be estimated by importance sampling.
 
@@ -140,7 +140,7 @@ def coverage_matching(gen_mol, gen_cids, ref_mol, ref_cids, delta=0.75):
     return float((best < delta).mean()), float(best.mean())
 ```
 
-## 5. Ensembles as model input
+## Ensembles as model input
 
 Three ways to feed geometry to a property model, in increasing cost:
 
@@ -171,7 +171,7 @@ def ensemble_shape_features(mol, cids, energies, T=298.15):
     return np.concatenate([w @ X, X.std(axis=0), X.min(axis=0), X.max(axis=0)])
 ```
 
-## 6. When 3D actually helps
+## When 3D actually helps
 
 The honest answer is: narrowly, and predictably.
 
@@ -196,7 +196,7 @@ Where 3D is usually not worth it:
 - Bioactivity QSAR within a congeneric series. The 2D fingerprint already encodes the substitution pattern, and the conformer noise exceeds the geometric signal.
 - Any task with $<10^3$ labels: the extra input dimensions cost more in variance than the geometry adds in signal.
 
-## 7. Protocol
+## Protocol
 
 For a production pipeline, fix and record:
 

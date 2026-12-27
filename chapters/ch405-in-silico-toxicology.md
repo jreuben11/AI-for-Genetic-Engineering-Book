@@ -1,12 +1,12 @@
 # Chapter 405 - In-Silico Toxicology
 
-## 1. Where computational toxicology is regulatorily accepted
+## Where computational toxicology is regulatorily accepted
 
 Computational toxicology occupies a narrow band of regulatory acceptance, and the boundary is sharp. For one application — mutagenic impurities in pharmaceuticals — a (Q)SAR prediction can **replace** a test. Everywhere else it informs internal decisions and supports but does not substitute for an animal or in vitro study.
 
 That one application is ICH M7, and it is worth understanding precisely because it is the template any future expansion of regulatory acceptance will follow.
 
-## 2. ICH M7: the worked case of accepted (Q)SAR
+## ICH M7: the worked case of accepted (Q)SAR
 
 ICH M7(R2) governs the assessment and control of DNA-reactive (mutagenic) impurities in pharmaceuticals. Its logic: an impurity present at trace level cannot practicably be tested for carcinogenicity, so classify it by structure and control it to a limit derived from a conservative risk extrapolation.
 
@@ -88,7 +88,7 @@ def classify_m7(a: ImpurityAssessment):
 
 The last branch is the one that matters in practice. An out-of-domain prediction is not a negative prediction, and treating it as one is the commonest misuse of these systems. The applicability-domain output is part of the result.
 
-## 3. Structural alerts beyond mutagenicity
+## Structural alerts beyond mutagenicity
 
 Alert systems exist for other endpoints and carry much less regulatory weight, because the underlying mechanisms are less uniform than DNA reactivity.
 
@@ -124,7 +124,7 @@ def phospholipidosis_risk(smiles: str, clogp_cut=3.0):
                            "below pKa 8, or remove the basic centre"}
 ```
 
-## 4. Read-across
+## Read-across
 
 Read-across infers an endpoint for an untested substance from tested analogues. It is the dominant non-testing approach under REACH and is accepted for pharmaceutical impurities under M7's Class 4 provision.
 
@@ -132,7 +132,7 @@ A defensible read-across argument states: the analogues and why they are analogu
 
 Similarity thresholds are not transferable between endpoints. Two molecules differing by one methyl can have identical mutagenicity and 10-fold different hepatotoxicity, because the first depends on an electrophilic centre that the methyl does not touch and the second on a metabolic soft spot that it does. The relevant similarity is similarity *with respect to the mechanism*, which means similarity at the reactive centre and in the metabolic fate, not global structural similarity.
 
-## 5. The boundary of regulatory acceptance
+## The boundary of regulatory acceptance
 
 Stated plainly, because it is routinely overstated in both directions:
 

@@ -1,6 +1,6 @@
 # Chapter 408 - Pharmacokinetics and PBPK
 
-## 1. ADME and the quantities that matter
+## ADME and the quantities that matter
 
 Pharmacokinetics is what the body does to the drug. Four processes, each reducible to parameters that enter the dose calculation of Ch. 376.
 
@@ -74,7 +74,7 @@ def rodgers_rowland_kp(logp, pka, is_base, fu_plasma, tissue):
 
 The `fu_inc` argument is the one that most often explains an under-predicted clearance. A compound with cLogP 4 binds substantially to hepatocytes and to the incubation plate, so the nominal concentration overestimates the free concentration driving metabolism, and the measured CLint underestimates the true intrinsic clearance. Correcting for incubation binding — measured, or predicted from logP by the Austin or Hallifax–Houston relationships — is routine in well-run DMPK groups and omitted often enough in the literature to be a recognized source of IVIVE discrepancy.
 
-## 2. Transporters and drug–drug interactions
+## Transporters and drug–drug interactions
 
 The regulatory expectation for a new molecular entity, from the FDA and EMA DDI guidances, is assessment of interaction with a defined set of enzymes and transporters:
 
@@ -114,7 +114,7 @@ def tdi_r_value(k_inact_per_h, ki_app_uM, i_max_unbound_uM,
 
 Time-dependent inhibition deserves separate attention because its magnitude is set by enzyme resynthesis rather than by drug clearance: the interaction persists after the inhibitor is gone, for roughly the enzyme's turnover half-life (~36 h for hepatic CYP3A4). A compound with modest reversible inhibition and significant TDI produces a larger and longer clinical interaction than its $K_i$ suggests.
 
-## 3. PBPK
+## PBPK
 
 A physiologically based pharmacokinetic model represents the body as compartments corresponding to real organs, connected by blood flow, each with its own volume, composition and clearance processes. The perfusion-limited balance equation, the whole-body forward solve, and what predicted rather than measured drug parameters do to its output are (Ch. 291). What it buys a drug programme over compartmental PK is that extrapolation to a new population is a change of tabulated system parameters rather than a refit — which also bounds where it is credible.
 
@@ -122,7 +122,7 @@ A physiologically based pharmacokinetic model represents the body as compartment
 
 **Where it is weaker.** Transporter-mediated DDIs, because transporter abundances and in vitro-to-in vivo scaling factors are much less well established than those for CYPs. Absorption of poorly soluble compounds, because dissolution and precipitation in the gut are hard to parameterize. Organ impairment, where the disease changes multiple parameters simultaneously. And any prediction involving a tissue whose $K_p$ has not been measured.
 
-## 4. First-in-human dose projection
+## First-in-human dose projection
 
 Two frameworks, used together.
 
@@ -179,7 +179,7 @@ print(mrsd({"rat": 50.0, "dog": 10.0}))
 
 Where the two approaches disagree, the lower dose governs. For a biologic with agonist activity they typically disagree by orders of magnitude, and the MABEL dose is the one to use.
 
-## 5. Prediction quality
+## Prediction quality
 
 | Parameter | Typical prospective accuracy |
 |---|---|

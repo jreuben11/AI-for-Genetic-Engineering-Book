@@ -2,7 +2,7 @@
 
 A generated 3D molecule must be a molecule that can exist in that geometry. The first three generations of structure-based generative models produced geometries that could not, and the field did not notice for several years because the standard evaluation discarded the generated pose and redocked it before measuring anything. PoseCheck removed that cover, and its findings reorganized the subfield.
 
-## 1. What PoseCheck measured
+## What PoseCheck measured
 
 Harris et al. (arXiv:2308.07413, Cambridge) evaluated five structure-based generative models — LiGAN, 3DSBDD, Pocket2Mol, TargetDiff and DiffSBDD — all trained on CrossDocked2020 with the Pocket2Mol 30%-sequence-identity split, 100 test targets, 100 molecules sampled per target. Four measurements, each on generated poses and on the same molecules after redocking with QuickVina2.
 
@@ -59,7 +59,7 @@ Means ranged from $10^4$ to $10^{15}$ kcal mol⁻¹. For scale, the combustion o
 
 Note that even the CrossDocked reference's 102.5 kcal mol⁻¹ is high; UFF strain computed this way is not a calibrated quantity and should be read comparatively. Perola and Charifson's analysis of ligand reorganization in crystal structures puts real bound-ligand strain at 1–9 kcal mol⁻¹.
 
-## 2. Why diffusion models produce bad geometry
+## Why diffusion models produce bad geometry
 
 The paper's hypothesis, which subsequent work supports: the sampler injects noise at every step except the last, so the model cannot construct the precise bond lengths and angles that require sub-0.1 Å accuracy. Diffusion is good at placing atoms approximately and bad at the final refinement, and molecular geometry is almost entirely a final-refinement problem — bond lengths vary by ±0.02 Å, angles by a few degrees, and ring planarity is exact.
 
@@ -69,13 +69,13 @@ Three structural contributors:
 2. **Bonds perceived post hoc.** TargetDiff and DiffSBDD generate a point cloud and infer connectivity from distances with OpenBabel. A geometry that is slightly off produces a different molecule than intended, and the strain is then measured against a connectivity the model never committed to.
 3. **Implicit hydrogens.** Hydrogen atoms are omitted on the assumption that the network reasons over them implicitly. The hydrogen-bond result says it does not: hydrogen-bond geometry is a property of the hydrogen's position, and a model that does not represent hydrogens cannot place them.
 
-## 3. The fixes, and whether they worked
+## The fixes, and whether they worked
 
 PoseCheck's recommendations were specific, and the subsequent generation implemented them.
 
 **Reduced-noise sampling.** Low-temperature sampling and scaled-down injected noise, as in protein-design models (Chroma's low-temperature regime, FrameDiff's noise scaling), trading diversity for sample quality.
 
-**Penalize clashes during training.** Explicit loss terms: a distogram loss, or LiGAN's clash loss, or direct supervision on bond lengths and angles. FLOWR.root's loss includes bond-length MSE and bond-angle Huber terms (Ch. 175 §3), which is this recommendation taken literally.
+**Penalize clashes during training.** Explicit loss terms: a distogram loss, or LiGAN's clash loss, or direct supervision on bond lengths and angles. FLOWR.root's loss includes bond-length MSE and bond-angle Huber terms (Ch. 175), which is this recommendation taken literally.
 
 **Represent hydrogens explicitly.** Costly and, on the evidence of the hydrogen-bond result, necessary for any model expected to design directional interactions.
 
@@ -85,11 +85,11 @@ The measured outcome: FLOWR.root reports PoseBusters validity 0.97 and mean stra
 
 What has not been shown to be solved is the hydrogen-bond deficit, because the recent papers report validity and strain rather than interaction counts against the reference distribution. That comparison — mean hydrogen-bond donors and acceptors versus the reference ligands for the same pockets — should be reported and usually is not.
 
-## 4. Physics-based refinement as mandatory post-processing
+## Physics-based refinement as mandatory post-processing
 
 Whatever the generator, relax the output. Three levels:
 
-**Force-field relaxation in the pocket** (Ch. 165 §4): fast, repairs bond geometry and clashes, uses MMFF or GAFF2/OpenFF with the protein restrained. The minimum.
+**Force-field relaxation in the pocket** (Ch. 165): fast, repairs bond geometry and clashes, uses MMFF or GAFF2/OpenFF with the protein restrained. The minimum.
 
 **ML interatomic potential relaxation**: an MLIP (Ch. 193) provides near-DFT forces at force-field cost and has no parameterization gap for unusual chemistry. MLIPDiff (arXiv:2610.33315) goes further and uses the MLIP *during* denoising as a guidance term, which is the principled version — the guidance gradient is a real energy gradient rather than a heuristic penalty.
 
@@ -141,9 +141,9 @@ def geometry_audit(mol, conf_id=0):
     return {"bad_bonds": bad_bonds, "nonplanar_aromatic_rings": nonplanar}
 ```
 
-## 5. The evaluation protocol for 3D generation
+## The evaluation protocol for 3D generation
 
-**GenBench3D** (arXiv:2407.04424, Cambridge and CCDC) formalizes conformation-quality assessment for 3D generative models, with the thesis stated in its subtitle: ligand conformation quality matters. **PoseBusters** (Ch. 164 §6) supplies the validity battery. Together they define the gate.
+**GenBench3D** (arXiv:2407.04424, Cambridge and CCDC) formalizes conformation-quality assessment for 3D generative models, with the thesis stated in its subtitle: ligand conformation quality matters. **PoseBusters** (Ch. 164) supplies the validity battery. Together they define the gate.
 
 Report, for every 3D generative claim:
 
@@ -153,9 +153,9 @@ Report, for every 3D generative claim:
 4. **Interaction counts** — hydrogen-bond donors and acceptors, hydrophobic contacts, van der Waals contacts — against the reference distribution. This is the metric most often omitted and the one PoseCheck showed to be most badly failed.
 5. **Generated-versus-redocked RMSD.** If the generated pose disagrees with docking by 3 Å, the model's binding-mode hypothesis is not the one being scored.
 6. **Metrics on generated poses, not redocked ones.** Redocking masks clashes (DiffSBDD's mean clash count falls from 15.3 to 3.6) and hides which component of the pipeline failed. Report both, separately.
-7. **Ligand efficiency** rather than raw docking score (Ch. 173 §2).
+7. **Ligand efficiency** rather than raw docking score (Ch. 173).
 
-## 6. The general lesson
+## The general lesson
 
 The sequence is worth stating plainly because it recurs. A generative method was evaluated on properties of the 2D molecules it produced; its 3D output was discarded and replaced by a docking program's before anything was measured; on those metrics it appeared to beat both its predecessors and the reference crystallographic ligands; a benchmark that looked at the discarded output found steric clashes in the hundreds, strain energies three orders of magnitude above reference, and a modal hydrogen-bond count of zero.
 

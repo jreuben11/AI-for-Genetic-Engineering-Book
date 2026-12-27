@@ -2,13 +2,13 @@
 
 A machine-learned interatomic potential (MLIP) fits the Born–Oppenheimer potential-energy surface directly, replacing a quantum calculation costing $O(N^3)$–$O(N^7)$ (Ch. 192) with a function evaluation that is linear in the number of atoms. The target accuracy — roughly 1 meV atom⁻¹ in energy and 50 meV Å⁻¹ in force against the reference — is now routinely met in-distribution, and the interesting questions are about transferability (Ch. 195) rather than about fitting.
 
-## 1. The decomposition and its constraints
+## The decomposition and its constraints
 
 Every MLIP writes the total energy as a sum of atomic contributions depending on a local environment within a cutoff $r_c$:
 
 $$E = \sum_{i=1}^{N} E_i\big(\{\mathbf{r}_{ij} : r_{ij} < r_c\}\big), \qquad \mathbf{F}_i = -\frac{\partial E}{\partial \mathbf{r}_i}$$
 
-This yields linear scaling and trivial parallelism, and it imposes the model's one structural limitation: anything beyond $r_c$ is invisible. Long-range electrostatics, charge transfer between distant fragments, and dispersion past the cutoff must be added explicitly (Ch. 194 §5), not learned.
+This yields linear scaling and trivial parallelism, and it imposes the model's one structural limitation: anything beyond $r_c$ is invisible. Long-range electrostatics, charge transfer between distant fragments, and dispersion past the cutoff must be added explicitly (Ch. 194), not learned.
 
 The physical symmetries are hard constraints, not regularizers:
 
@@ -18,7 +18,7 @@ The physical symmetries are hard constraints, not regularizers:
 - **Energy conservation**: obtaining forces as the analytic gradient of the predicted energy guarantees a conservative field. Models that predict forces from a separate head are not conservative, and the error shows up as steady energy drift in NVE dynamics and as a spurious thermostat load in NVT. The speed gain is real; so is the failure, and it is invisible to force RMSE on a held-out set.
 - **Smoothness at the cutoff**: the energy and its derivative must go to zero at $r_c$, or atoms crossing the boundary produce force discontinuities and the integrator heats. A polynomial or cosine envelope does this.
 
-## 2. Descriptor-based potentials
+## Descriptor-based potentials
 
 The first generation maps each environment to a fixed invariant vector, then regresses.
 
@@ -67,7 +67,7 @@ def acsf_g4(positions, nbrs, i, etas, zetas, lambdas, rc=5.0):
 
 The $O(N_{\text{nbr}}^2)$ triplet sum is the cost, and the descriptor set must be chosen per system — the main practical weakness.
 
-**SOAP and GAP** (Bartók et al. 2010, Phys. Rev. Lett. 104:136403; Bartók, Kondor and Csányi 2013, Phys. Rev. B 87:184115) replace hand-designed functions with the overlap of smoothed atomic densities expanded in spherical harmonics and radial basis functions, giving a systematically convergeable descriptor, and regress with a Gaussian process. GP regression supplies a native uncertainty (Ch. 195 §4) and is data-efficient in the small-data regime, but prediction cost grows with the number of representative environments, so large GAP models are slow.
+**SOAP and GAP** (Bartók et al. 2010, Phys. Rev. Lett. 104:136403; Bartók, Kondor and Csányi 2013, Phys. Rev. B 87:184115) replace hand-designed functions with the overlap of smoothed atomic densities expanded in spherical harmonics and radial basis functions, giving a systematically convergeable descriptor, and regress with a Gaussian process. GP regression supplies a native uncertainty (Ch. 195) and is data-efficient in the small-data regime, but prediction cost grows with the number of representative environments, so large GAP models are slow.
 
 **Atomic cluster expansion** (Drautz 2019, Phys. Rev. B 99:014104) is the unifying formalism. Expand the atomic energy in a complete basis of body-ordered terms, built by taking products of one-particle basis functions and symmetrizing:
 
@@ -77,7 +77,7 @@ The key trick is that products of *density-like* sums $A_{i,nlm} = \sum_j \phi_{
 
 **Moment tensor potentials** (Shapeev 2016, Multiscale Model. Simul. 14:1153) are the equivalent construction in a Cartesian tensor basis, with a comparable accuracy/cost profile and an active-learning scheme based on D-optimality of the linear design matrix.
 
-## 3. Message passing and equivariance
+## Message passing and equivariance
 
 The second generation learns the representation. Atoms are nodes, neighbours within $r_c$ are edges, and features are updated by message passing (Ch. 158 for the molecular-graph version). The design question is what the features transform as.
 
@@ -125,7 +125,7 @@ def product_basis(A, correlation):
 
 Production implementations (`mace-torch`, `nequip`, `e3nn`) precompute the symmetrized contraction as a fixed sparse tensor rather than nesting tensor products at runtime, and `cuEquivariance` provides fused kernels for it; the tensor product is the inference bottleneck and most of the engineering effort in recent releases has gone into it.
 
-## 4. Training
+## Training
 
 ```python
 import jax, jax.numpy as jnp, optax
@@ -157,7 +157,7 @@ def loss_fn(params, apply, batch, w_e=1.0, w_f=100.0, w_s=1.0):
 
 Decisions that determine whether the fit is usable:
 
-- **Isolated-atom energies.** Subtract per-element reference energies computed at the training level before fitting, so the model learns interaction energy rather than a large element-dependent offset. Fitting them by linear regression on the training set instead is the single most consequential shortcut, and it breaks fine-tuning and dynamics stability (Ch. 194 §4).
+- **Isolated-atom energies.** Subtract per-element reference energies computed at the training level before fitting, so the model learns interaction energy rather than a large element-dependent offset. Fitting them by linear regression on the training set instead is the single most consequential shortcut, and it breaks fine-tuning and dynamics stability (Ch. 194).
 - **Force weighting.** Forces carry $3N$ labels per structure against one energy, and a weight around 100:1 in favour of forces (in consistent units) is the usual starting point. Under-weighting forces gives good energies and unusable dynamics.
 - **Loss schedule.** Train with high force weight, then increase the energy weight near the end — standard in MACE and NequIP recipes, and worth more than architecture tuning.
 - **Per-atom normalization** of the energy target and standardization of force magnitudes by the dataset's RMS.
@@ -166,7 +166,7 @@ Decisions that determine whether the fit is usable:
 
 Exponential moving averages of the weights, and a loss on the energy's second derivative where phonons matter, are both cheap and routinely worth including.
 
-## 5. Validating a fit
+## Validating a fit
 
 Held-out energy and force RMSE are necessary and far from sufficient. Nothing in them predicts whether dynamics is stable, and a model can have excellent force errors and still have a hole in the repulsive wall that a hot trajectory falls into (Ch. 195).
 
@@ -174,6 +174,6 @@ Minimum checks before use:
 
 1. **Short-range repulsion.** Compress a dimer of every element pair to 0.5 Å and verify the energy rises monotonically. Pretrained models are commonly patched with a ZBL-style repulsive term for exactly this.
 2. **Energy conservation.** Run NVE for 100 ps and plot the total energy; drift above a few meV atom⁻¹ ns⁻¹ means the model, the timestep, or the cutoff smoothness is wrong.
-3. **Known observables.** For a solid: lattice constant, bulk modulus, phonon spectrum (imaginary modes at a known-stable structure indicate a flaw). For a molecular liquid: density and radial distribution function. For a molecule: a torsion scan against the reference (Ch. 190 §2).
+3. **Known observables.** For a solid: lattice constant, bulk modulus, phonon spectrum (imaginary modes at a known-stable structure indicate a flaw). For a molecular liquid: density and radial distribution function. For a molecule: a torsion scan against the reference (Ch. 190).
 4. **Stability under temperature.** Run above the intended production temperature and check that nothing dissociates or collapses.
 5. **Force error on a trajectory generated by the model**, not only on the reference distribution — the distribution shift between the two is the gap that held-out metrics miss.

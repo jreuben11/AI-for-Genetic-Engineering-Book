@@ -2,7 +2,7 @@
 
 Quality control is hypothesis testing against a null model of what a correct library looks like. Every metric worth computing exists because some specific failure leaves a specific signature, and a metric that corresponds to no failure mode is decoration. The organising question is therefore not "what should I measure" but "what breaks, and what does it look like".
 
-## 26.1 The failure catalogue
+## The failure catalogue
 
 | Failure | Signature | Detected by |
 |---|---|---|
@@ -19,7 +19,7 @@ Quality control is hypothesis testing against a null model of what a correct lib
 | Reference mismatch | High soft-clipping, bimodal MAPQ, elevated NM | alignment-level QC (Ch. 23) |
 | Barcode bleed in multiplexed nanopore | Reads with mixed barcode evidence; chimeric reads | demultiplexer confidence, `--require_barcodes_both_ends` |
 
-## 26.2 Read-level metrics
+## Read-level metrics
 
 ### Quality scores and how to average them
 
@@ -41,9 +41,9 @@ The same asymmetry applies to the mean. The mean length of a *read* and the mean
 
 `fastp` estimates duplication by hashing whole reads, counting only reads identical at every base, with `--dup_calc_accuracy` trading memory (1 GB to 24 GB) for collision rate; its documentation reports about 0.01% of reads misidentified by hash collision at default settings, and duplication evaluation adding 10-20% to run time. Overrepresented-sequence analysis (`-p/--overrepresentation_analysis`, sampling 1 in 20 reads by default via `-P`) catches adapter dimers, rRNA carry-over and primer artefacts that pass every other filter.
 
-Read-level duplicate estimation is a proxy. The authoritative duplicate call is made after alignment (Section 26.4), because two reads from distinct molecules can be sequence-identical, and two reads from one molecule can differ by a sequencing error.
+Read-level duplicate estimation is a proxy. The authoritative duplicate call is made after alignment, under duplicate marking below, because two reads from distinct molecules can be sequence-identical, and two reads from one molecule can differ by a sequencing error.
 
-## 26.3 Trimming
+## Trimming
 
 Two distinct operations get conflated under "trimming".
 
@@ -74,7 +74,7 @@ fastp \
   --thread 8
 ```
 
-## 26.4 Duplicate marking
+## Duplicate marking
 
 A duplicate is two or more reads derived from the same original molecule. Three mechanisms produce them, with different consequences.
 
@@ -103,7 +103,7 @@ Coordinate-based duplicate marking assumes that independent molecules start at d
 
 The duplicate rate itself is the useful output. It is a direct readout of library complexity: under the Lander-Waterman model, the expected number of distinct molecules observed after $n$ reads from a library of $N$ molecules is $N(1 - e^{-n/N})$, so the observed duplicate rate at the sequenced depth extrapolates to the yield of sequencing deeper. `preseq lc_extrap` fits this curve and answers the only question that matters operationally: whether another lane would produce new molecules or re-read the ones already seen.
 
-## 26.5 UMI handling
+## UMI handling
 
 A unique molecular identifier is a random oligo ligated to each molecule before amplification, so that duplicates can be identified by tag rather than by coordinate. This solves the amplicon and RNA-seq cases above and enables consensus calling, which pushes the error floor below the per-base sequencing error rate.
 
@@ -220,7 +220,7 @@ The bound is loose because the count-asymmetry condition must also hold: in the 
 
 **Duplex consensus.** Ligating UMIs so that both strands of a duplex carry recoverable tags (`fgbio GroupReadsByUmi --strategy=paired`) allows a consensus to be formed independently per strand and then across strands. An error present on one strand only is removed, and the damage artefacts that matter most are exactly of that kind: 8-oxoG causes G→T on one strand only, and formalin-induced deamination causes C→T on one strand only. Requiring agreement between independently formed strand consensuses is the mechanism behind duplex sequencing's error rate, which is orders of magnitude below the per-base sequencing error rate, at a read-count cost of roughly an order of magnitude.
 
-## 26.6 Contamination screening
+## Contamination screening
 
 Three different problems carry the name.
 
@@ -246,7 +246,7 @@ VerifyBamID \
 
 The sequencing-depth asymmetry is worth stating: contamination detection needs breadth, not depth. `VerifyBamID2` on 4.3-5.1x 1000 Genomes BAMs with 100 000 markers took 20.5 min single-threaded (8.0 min with four threads) at 528 MB peak memory; on 31-32x InPSYght genomes the same marker set took 155.6 min single-threaded (96 min with four threads). Subsampling deep BAMs before contamination estimation costs nothing in accuracy and most of the run time.
 
-## 26.7 Coverage uniformity
+## Coverage uniformity
 
 Mean depth is almost uninformative, because the quantity that determines whether a variant is callable is the depth at the *worst* covered positions in the target.
 
@@ -307,7 +307,7 @@ mosdepth --by targets.bed --fast-mode --no-per-base \
 
 Three shapes of non-uniformity have distinct causes and distinct remedies. PCR GC bias is unimodal in GC and is fixed upstream (PCR-free libraries, or a polymerase and cycling protocol with flatter GC response); it cannot be corrected computationally without assuming the bias model. Capture bias is probe-specific, spatially clustered on the target set, and reproducible across samples prepared with the same panel, which makes it correctable by a panel-of-normals ratio. Mappability-driven dropout is reference-determined, identical across all samples, and fixed only by changing the reference (Ch. 29) or by excluding the region.
 
-## 26.8 Assembling the pipeline
+## Assembling the pipeline
 
 ```nextflow
 nextflow.enable.dsl = 2

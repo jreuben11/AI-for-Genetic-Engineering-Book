@@ -1,6 +1,6 @@
 # Chapter 402 - Reading the In-Silico Vaccine Literature
 
-## 1. The genre
+## The genre
 
 A large and fast-growing body of papers follows one template. Select a pathogen or a tumour antigen; predict B-cell, CTL and HTL epitopes with IEDB-hosted tools; filter on antigenicity (VaxiJen), allergenicity (AllerTOP) and toxicity (ToxinPred); concatenate the epitopes with AAY, GPGPG and KK linkers; fuse an adjuvant domain; predict the construct's structure; dock it to TLR4; run molecular dynamics; run C-ImmSim; codon-optimize and clone in silico into pET-28a; report predicted antibody titres and conclude that the construct is a promising vaccine candidate.
 
@@ -8,7 +8,7 @@ The template is reproduced across essentially every human and veterinary pathoge
 
 The genre is not fraudulent and the individual computations are not wrong. The problem is what the conclusion claims relative to what the computations establish.
 
-## 2. What in-silico immune simulation does and does not evidence
+## What in-silico immune simulation does and does not evidence
 
 **C-ImmSim** is an agent-based model of the immune system: a lattice of simulated cells (B, T, dendritic, macrophage), with interaction rules and parameters for proliferation, differentiation, affinity maturation and cytokine production. Given an antigen input, it produces time courses of antibody titres, lymphocyte populations and cytokine levels over simulated days.
 
@@ -25,7 +25,7 @@ The same reasoning applies to the other standard steps:
 - **VaxiJen on an epitope or a construct.** Outside its training distribution of whole proteins (Ch. 399).
 - **In-silico cloning into pET-28a.** Demonstrates that a sequence can be written into a plasmid map.
 
-## 3. A representative instance
+## A representative instance
 
 A 2026 immunoinformatics study designing a multi-epitope vaccine against *Plasmodium vivax* (Front. Drug Discov., DOI 10.3389/fddsv.2026.1924905) is a fair example of the genre at its more careful end, because its limitations section is honest about what is missing. Its own reported figures are instructive:
 
@@ -36,7 +36,7 @@ A 2026 immunoinformatics study designing a multi-epitope vaccine against *Plasmo
 
 The paper also contains the kind of internal inconsistency that a reader should check for routinely in this genre: Ramachandran percentages that differ between the text and the figure caption, a cited figure number that does not match the figure containing the simulation, a titre printed with a transposed digit, and a docking "binding affinity" reported as −3,546.67 alongside −44.92 kcal/mol without stated units. None of these invalidates the work; all of them indicate that the numbers were transcribed from tool outputs without being reasoned about, which is the genre's characteristic failure.
 
-## 4. What the computation does establish
+## What the computation does establish
 
 Separating the defensible from the overclaimed, for a standard construct paper:
 
@@ -56,7 +56,7 @@ Separating the defensible from the overclaimed, for a standard construct paper:
 
 The first five rows are a real contribution. A designed, conserved, non-self, population-covering epitope set with no junctional liabilities is a legitimate starting point, and producing one is faster and more systematic than selecting antigens by hand.
 
-## 5. The experimental steps that must follow
+## The experimental steps that must follow
 
 Before a construct is a candidate rather than a design:
 
@@ -70,7 +70,7 @@ Before a construct is a candidate rather than a design:
 
 Steps 1 and 4 together cost on the order of a few months and would resolve most of what the computational pipeline leaves open. Step 3 is the one that would most improve the field's prediction models, because it generates exactly the data those models lack.
 
-## 6. How to read, and how to write, in this area
+## How to read, and how to write, in this area
 
 **As a reader**, the discriminating questions are: was anything expressed; was presentation confirmed; was recognition measured in any system; is the population coverage stratified and are its assumptions stated; were junctions scanned; are the numbers internally consistent; and is there a negative control for any computational step that produced a positive-looking result.
 

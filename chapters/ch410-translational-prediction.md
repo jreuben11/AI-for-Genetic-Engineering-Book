@@ -1,6 +1,6 @@
 # Chapter 410 - Translational Prediction
 
-## 1. Allometric scaling and its documented failures
+## Allometric scaling and its documented failures
 
 Allometry predicts a physiological parameter across species from body weight by a power law:
 
@@ -84,7 +84,7 @@ A predicted human clearance of 234 L/h exceeds hepatic blood flow (90 L/h) by mo
 
 A single-species scaling from monkey, or IVIVE from human hepatocytes (Ch. 408), generally outperforms multi-species allometry for metabolically cleared compounds, and the right practice is to compute several predictions and report the spread rather than a point estimate.
 
-## 2. Animal-to-human translation of efficacy
+## Animal-to-human translation of efficacy
 
 The systematic reasons preclinical efficacy does not transfer were enumerated in Ch. 368. This chapter gives the quantitative treatment of the ones that can be computed.
 
@@ -115,7 +115,7 @@ def translational_exposure_check(animal_dose_mg_per_kg, animal_auc_total,
 
 **Pathway-level correspondence is the third.** Does the model species' phenotype depend on the same node? A knockout of the target in the efficacy species, showing the same phenotype rescue as the compound, is the experiment that establishes this, and it is the animal equivalent of the orthogonal-perturbation requirement in Ch. 366.
 
-## 3. Humanized models
+## Humanized models
 
 Three classes, with different scopes.
 
@@ -127,7 +127,7 @@ Three classes, with different scopes.
 
 Each addresses one axis of the translational gap and leaves the others. The practical implication is that a programme should name which axis each model addresses, and should not treat a humanized model as generally more translatable.
 
-## 4. Quantifying translational confidence
+## Quantifying translational confidence
 
 An explicit rubric is more useful than a qualitative judgement, because it makes the weak link visible:
 
@@ -173,7 +173,7 @@ def translational_score(e: TranslationalEvidence):
 
 The weights are a judgement and should be set per therapeutic area. The output that matters is `weakest`: the highest-weighted missing elements, which name the experiments that would most increase confidence. For most neurodegeneration programmes the answer is `model_reproduces_aetiology` and `prophylactic_only`, which is a correct diagnosis of why that area's attrition is what it is.
 
-## 5. What the record shows
+## What the record shows
 
 The quantitative translational record, read against the attrition data of Ch. 362:
 

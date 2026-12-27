@@ -2,13 +2,13 @@
 
 Automated synthesis closes the design–make–test loop (Ch. 9) on the make side. The hardware works, the optimization loop works, and the claims made for the language-model layer on top run well ahead of what the papers demonstrate. This chapter separates the three.
 
-## 1. Hardware
+## Hardware
 
 ### Flow chemistry
 
 A continuous-flow reactor is pumps, a mixing tee, a heated or irradiated coil, a back-pressure regulator and an inline detector. Its properties make it the natural automation substrate: steady state means a measurement is a clean function of the conditions; residence time is set by flow rate, so time becomes a continuous variable; heat and mass transfer are excellent in small channels, so exotherms and hazardous intermediates are manageable; and reagent consumption per experiment is microlitres.
 
-This is what makes self-optimizing flow (Ch. 187 §4) work, and its limits are mechanical: solids precipitate and block channels, slow reactions need impractical coil volumes, and the inline analytical method must resolve the product.
+This is what makes self-optimizing flow (Ch. 187) work, and its limits are mechanical: solids precipitate and block channels, slow reactions need impractical coil volumes, and the inline analytical method must resolve the product.
 
 ### Modular batch platforms
 
@@ -45,15 +45,15 @@ The design insight is that a mobile robot using human-scale instruments inherits
 
 Emerald Cloud Lab and similar services expose a remote laboratory through a programmatic API — experiments are submitted as code and results return as data. For an experiment that fits the available operations, this removes the hardware problem entirely and makes the remaining problem software.
 
-## 2. Literature to protocol
+## Literature to protocol
 
 A published procedure is prose: "the reaction mixture was stirred at room temperature overnight, then quenched with saturated aqueous ammonium chloride and extracted with ethyl acetate (3 × 20 mL)." Converting that to an executable protocol requires resolving the ambiguities (what temperature, how long, what concentration) and the omissions (stirring rate, addition rate, workup details).
 
 Approaches: rule-based parsing with chemistry-aware grammars; sequence labelling into action sequences; and LLM-based translation into XDL or a comparable format, which handles the variety of prose better and introduces hallucination risk. The structural difficulty is that the information needed is often absent from the text, so any translation invents it; the honest output is a protocol with the invented parameters flagged.
 
-The related extraction problem — getting structured reactions and conditions out of figures and tables rather than prose — is Ch. 187 §5 (MinerU.Chem, RxnExBench), and it is where most of the data actually is.
+The related extraction problem — getting structured reactions and conditions out of figures and tables rather than prose — is Ch. 187 (MinerU.Chem, RxnExBench), and it is where most of the data actually is.
 
-## 3. Agentic laboratory control
+## Agentic laboratory control
 
 **Coscientist** (Boiko, Gomes et al., *Nature* 2023) is the reference system and the right one to examine closely, because its reported capabilities and its demonstrated capabilities differ in ways worth knowing.
 
@@ -74,7 +74,7 @@ The related extraction problem — getting structured reactions and conditions o
 
 So: a language model that, given hardware APIs and documentation search, generated and executed two palladium-catalysed couplings in a plate and confirmed them by GC-MS, with human plate transfers and one documentation-corrected error. That is a genuine demonstration and a long way from autonomous chemistry.
 
-**ChemCrow** is the tool-augmented sibling without the hardware: an LLM with retrosynthesis, property-prediction, safety-check and reaction tools, where the chemistry comes from the tools and the model does orchestration and natural language. The same evaluation principle applies as to SynAsk (Ch. 159 §1): evaluate the tools, not the wrapper.
+**ChemCrow** is the tool-augmented sibling without the hardware: an LLM with retrosynthesis, property-prediction, safety-check and reaction tools, where the chemistry comes from the tools and the model does orchestration and natural language. The same evaluation principle applies as to SynAsk (Ch. 159): evaluate the tools, not the wrapper.
 
 ### What the survey data show
 
@@ -88,9 +88,9 @@ Reliability by autonomy level: one system reported 99.6% success on low-autonomy
 
 Reproducibility: **22 of 49 state no license**, 6 repositories have no license file, **only 4 can be run online without installation**, and many cannot be run as published because of missing modules or hard-coded paths.
 
-Their final observation is the one to weigh before building: the general-purpose coding agents that enabled the explosion of specialized chemistry agents are improving faster than the specialized agents, which may commoditize them. The same argument appears in retrosynthesis as "the Bitter Lesson in Retrosynthesis" (Ch. 185 §2).
+Their final observation is the one to weigh before building: the general-purpose coding agents that enabled the explosion of specialized chemistry agents are improving faster than the specialized agents, which may commoditize them. The same argument appears in retrosynthesis as "the Bitter Lesson in Retrosynthesis" (Ch. 185).
 
-## 4. Self-correction and quality control
+## Self-correction and quality control
 
 An autonomous platform must detect its own failures, and this is where most of the engineering is.
 
@@ -100,7 +100,7 @@ An autonomous platform must detect its own failures, and this is where most of t
 - **Automated quality control on the sample itself** — which is the lesson Coscientist's authors drew from the injected air bubble.
 - **Re-planning on failure.** A platform that retries with modified conditions when a reaction fails is doing something qualitatively beyond executing a protocol, and is what "self-correcting" should mean.
 
-## 5. What is verifiably automated
+## What is verifiably automated
 
 An honest division as of late 2026:
 
@@ -122,7 +122,7 @@ An honest division as of late 2026:
 - Diagnosing why a reaction failed, as opposed to detecting that it did.
 - Campaign- or agenda-level autonomy, which no surveyed system reports.
 
-## 6. Reading a claim
+## Reading a claim
 
 - **What ran on hardware, and what ran on a lookup table?** Coscientist's optimization demonstrations used existing datasets; its hardware demonstrations were two couplings. Both facts are in the paper and only one tends to survive summarization.
 - **Was there a human in the loop, and where?** Plate transfers, reagent loading, workup, purification, error correction.

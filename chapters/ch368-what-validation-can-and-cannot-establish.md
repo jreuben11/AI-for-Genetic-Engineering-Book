@@ -1,6 +1,6 @@
 # Chapter 368 - What Validation Can and Cannot Establish
 
-## 1. The division of labour
+## The division of labour
 
 Computational target discovery ranks thousands of candidate proteins by aggregated evidence weight in hours rather than the months a manual review of the same literature would take. That is the measured contribution, and it is real: breadth, speed and consistency across a space no team reads in full.
 
@@ -8,7 +8,7 @@ What decides whether a target is right remains human genetics and bench experime
 
 The operative consequence: prioritization output has value proportional to downstream validation throughput. An organization that can run 20 CRISPR validation arms per year is served by a method evaluated at top-20 precision, not by one reporting top-200 precision of 14% (Ch. 364).
 
-## 2. Translational-potential prediction
+## Translational-potential prediction
 
 A distinct and harder prediction task: given a target–indication pair, will efficacy in the model system transfer to humans? Approaches in use:
 
@@ -16,7 +16,7 @@ A distinct and harder prediction task: given a target–indication pair, will ef
 - **Expression-based model fidelity.** Correlating the model system's transcriptome with human diseased tissue. The Human Cell Atlas and disease-specific single-cell atlases make this computable. Low correlation is strong negative evidence; high correlation is weak positive evidence, because transcriptional similarity does not establish that the causal mechanism is shared.
 - **Human-evidence-conditioned forecasting.** Models trained to predict phase transitions from the evidence profile, of which GATher is one and PRIORITI-class LLM-rationale methods are another. These are at AUC 0.7–0.8 for efficacy outcomes under temporal holdout. An AUC of 0.8 is a useful triage signal and not a decision rule: at a 10% base rate of success, a classifier at AUC 0.8 operating at 50% sensitivity has a positive predictive value in the region of 20–30%, which changes resource allocation and does not settle a nomination.
 
-## 3. The model-organism gap
+## The model-organism gap
 
 The systematic reasons preclinical efficacy does not transfer, in rough order of magnitude of contribution:
 
@@ -30,7 +30,7 @@ The systematic reasons preclinical efficacy does not transfer, in rough order of
 
 **Publication and design bias.** The preclinical literature is overwhelmingly positive, under-powered, rarely randomized and rarely blinded. Systematic reviews of animal stroke studies found that randomization and blinding were reported in a minority of publications and that effect sizes were substantially larger in studies lacking them; the ARRIVE guidelines exist because of this, and adherence remains partial. Treat any single-laboratory preclinical efficacy result as a hypothesis.
 
-## 4. What a target package should carry before capital is committed
+## What a target package should carry before capital is committed
 
 Restating Ch. 362's list as an evidential checklist, with the quality bar for each item:
 
@@ -47,7 +47,7 @@ Restating Ch. 362's list as an evidential checklist, with the quality bar for ea
 
 The last row is the one that most distinguishes programmes that fail cheaply from programmes that fail expensively. A hypothesis whose first genuine test is a Phase III readout has been constructed, not validated.
 
-## 5. Honest framing of a computational contribution
+## Honest framing of a computational contribution
 
 When a programme's target came from a computational prioritization, the write-up should state four things, because they are what a reader needs to assess the claim and are routinely omitted:
 

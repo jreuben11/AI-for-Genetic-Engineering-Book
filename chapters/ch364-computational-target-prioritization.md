@@ -2,7 +2,7 @@
 
 Target prioritization is a ranking problem over ~20,000 protein-coding genes, conditioned on a disease, where the label is whether the target–indication pair eventually succeeds clinically. The label is rare, delayed by a decade, censored, and confounded with the decision to pursue the target in the first place. Every methodological difficulty in this field follows from that label.
 
-## 1. Problem formulation
+## Problem formulation
 
 Three framings, with different label semantics:
 
@@ -14,7 +14,7 @@ Three framings, with different label semantics:
 
 The second framing is the right one, and it suffers from a severe selection problem: the set of pairs with outcome labels is the set someone chose to develop, which was itself a function of the evidence a model now uses as features.
 
-## 2. GATher and the graph-attention family
+## GATher and the graph-attention family
 
 GATher (Narganes-Carlón et al., Exscientia/Dundee, arXiv:2409.16327) is the clearest published instance of the clinical-outcome framing. Its design decisions are worth reading because each addresses a specific failure of the naive version.
 
@@ -32,7 +32,7 @@ Read those numbers carefully. A top-200 precision of 14.1% means 28 of 200 nomin
 
 The temporal split is what distinguishes this work. Random edge splits on a biomedical knowledge graph leak catastrophically: curated associations are not independent, popular genes have high degree, and a 2024 association is often a restatement of a 2018 one. Recent benchmark audits — including work showing that evaluating each gene-prioritization system against its own latest knowledge database inflates accuracy estimates, and temporal knowledge-graph oracles that ask whether a model forecast a target–indication pair's first trial or had already memorized it — find that a substantial part of reported performance in this literature is memorization. Treat any target-prioritization result without a date-based holdout as uninformative.
 
-## 3. Evidence aggregation platforms
+## Evidence aggregation platforms
 
 Open Targets remains the workhorse. The platform computes a per-datasource score and a weighted harmonic-sum overall score across ~20 sources. For target prioritization specifically it also exposes a "target prioritization" view with per-attribute flags (tissue specificity, essentiality, safety liabilities, tractability, chemical probe availability) that is more useful than the single association score, because it keeps the dimensions separate rather than collapsing them.
 
@@ -100,7 +100,7 @@ print(novel.sort_values("human_evidence", ascending=False).head(20).to_string(in
 
 The reranking in the last three lines is the point of the example. The overall score ranks TNF, IL6 and JAK1 at the top for rheumatoid arthritis — correct, and useless, because they are already drugged. Literature evidence is a measure of attention, and attention follows drug programmes, so any aggregate score that includes it will rank the already-pursued highest. Excluding literature and requiring tractability converts the same data into a list that might contain something actionable.
 
-## 4. Multi-modal frameworks and benchmarks
+## Multi-modal frameworks and benchmarks
 
 Disease-specific integration frameworks assemble multiple target-identification models per disease and evaluate them against a curated benchmark of known targets. The TargetPro framework and its accompanying TargetBench evaluation system (Advancing Target Discovery Through Disease-Specific Integration of Multi-Modal Target Identification Models, bioRxiv 2025.08.06.668866) are the representative case: multi-omics inputs, per-disease model selection, and a benchmark designed to make cross-method comparison possible. The benchmark matters more than any individual model, because the field's chronic problem is that each paper evaluates on its own curated positive set.
 
@@ -112,7 +112,7 @@ Three structural problems that no current benchmark fully solves:
 
 A defensible evaluation protocol: date-based split with all features frozen at the split date; positives are target–indication pairs with positive efficacy readouts after the split; negatives are pairs with unmet-efficacy terminations after the split (not unlabelled pairs); report precision at the top-$k$ the organization can actually pursue, typically $k \le 50$; and report the comparison against the degree-ranked and Open-Targets-score baselines, because both are strong.
 
-## 5. What AI contributes here
+## What AI contributes here
 
 The defensible claim, and the one the better papers in this area make, is that machine learning is useful for *connecting heterogeneous evidence* — human genetics, multi-omics, perturbation screens, imaging, literature, clinical records, structure — into ranked, testable hypotheses, at a speed and breadth no human review achieves. Ranking 20,000 candidate proteins by aggregated evidence weight takes hours instead of months, and the ranking's top decile is enriched for targets that subsequently enter development.
 

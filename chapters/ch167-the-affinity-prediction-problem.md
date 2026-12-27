@@ -2,9 +2,9 @@
 
 Predicting binding affinity from structure is the field's central unsolved problem and, in 2025–26, the site of its most contested claim. A co-folding backbone with an affinity head reportedly approaches free-energy-perturbation accuracy at a thousandth of the cost. A sequence of independent evaluations has pushed back hard. This chapter lays out what was claimed, what was measured, and what the evidence supports.
 
-The framing from Ch. 164 §1.5 governs everything here: a tenfold potency gain is 1.36 kcal mol⁻¹, the useful range of drug discovery is about 12 kcal mol⁻¹, and the errors of every method discussed are 1–3 kcal mol⁻¹. A method that cannot resolve below ~1 kcal mol⁻¹ cannot rank analogues in a series, which is the task lead optimization requires.
+The framing from Ch. 164 governs everything here: a tenfold potency gain is 1.36 kcal mol⁻¹, the useful range of drug discovery is about 12 kcal mol⁻¹, and the errors of every method discussed are 1–3 kcal mol⁻¹. A method that cannot resolve below ~1 kcal mol⁻¹ cannot rank analogues in a series, which is the task lead optimization requires.
 
-## 1. The claim
+## The claim
 
 **Boltz-2** adds two heads to an AlphaFold3-like trunk: a regression head predicting affinity (trained on $\log$ IC₅₀-scale labels) and a binary binding-classification head, both reading the trunk's structural embeddings for a designated binder component. Reported results:
 
@@ -15,7 +15,7 @@ The framing from Ch. 164 §1.5 governs everything here: a tenfold potency gain i
 
 The architectural pitch is coherent: a model that has already placed the ligand in the pocket has the representation from which affinity ought to be readable, and the affinity labels available (BindingDB, ChEMBL) are three orders of magnitude more numerous than crystallographic complexes.
 
-## 2. The counter-evidence
+## The counter-evidence
 
 ### Large-scale comparison against ensemble physics
 
@@ -30,7 +30,7 @@ Findings:
 - **Affinity and binding probability disagree.** The two heads, reading the same structural embeddings, correlate only weakly with each other ($r = 0.21$ for 3CLPro, 0.25 for TNKS2).
 - **Confidence scores are uninformative.** Every ligand in both libraries scored above 0.8; ~90% above 0.9. Discriminatory power appears only above 0.95.
 - **Reproducibility is high but not sufficient.** Between independent inference runs, $r = 0.913$ (3CLPro) and $0.962$ (TNKS2) — yet absolute differences reach ~1.5 kcal mol⁻¹, which exceeds the spread of the top-ranked subset.
-- **Predicted ligand geometries drift in saturation state** (Ch. 166 §5), and ESMACS run from docked structures gave more favourable binding free energies than ESMACS run from Boltz-2 structures.
+- **Predicted ligand geometries drift in saturation state** (Ch. 166), and ESMACS run from docked structures gave more favourable binding free energies than ESMACS run from Boltz-2 structures.
 
 The structural half of the same study found that for 3CLPro, a substantial fraction of ligands were placed at non-native sites — up to five distinct binding sites across the library, with ~11.3% of ligands showing LDDT-PLI deviation above 6 Å.
 
@@ -38,7 +38,7 @@ The structural half of the same study found that for 3CLPro, a substantial fract
 
 MIRAGE (arXiv:2609.14491) measures interpolation and redundancy in affinity benchmarks directly and finds that co-folding affinity results reported as approaching FEP accuracy sit largely within the interpolation regime — the test complexes are close to training complexes under the relevant similarity measures. A separate analysis identified and corrected systematic data leakage in protein–ligand affinity benchmarks, with performance dropping on corrected splits (bioRxiv 10.64898/2026.06.29.735309).
 
-Runs N' Poses (Ch. 166 §3) adds the scaling evidence: Boltz-2, trained on more than 25,000 additional PDB entries relative to Boltz-1, did not generalize better.
+Runs N' Poses (Ch. 166) adds the scaling evidence: Boltz-2, trained on more than 25,000 additional PDB entries relative to Boltz-1, did not generalize better.
 
 ### PLABench: the leakage-controlled measurement
 
@@ -46,7 +46,7 @@ The sharpest available number comes from PLABench (Wang and Cheng, bioRxiv 10.64
 
 Its construction is the part to copy. The training corpus is PDBbind v2020 refined with CASF-2013/2016 and CSAR-HiQ overlaps excluded (4,962 of 5,316 complexes retained; 4,465 train, 497 validation). Its leakage-controlled test set is drawn from ChEMBL35 with **every test ligand at ECFP4 Tanimoto ≥ 0.85 to any training molecule removed, regardless of target**, EC₅₀ records excluded and targets with fewer than 10 ligands dropped — leaving 4,862 complexes across 71 targets. Davis (25,772 pairs, 379 proteins, 68 ligands) and KIBA (117,657 pairs, 229 proteins, 2,068 ligands) are evaluated under random, cold-target and cold-drug splits. Where no experimental complex exists, structures come from AlphaFold3.
 
-On the leakage-controlled ChEMBL35 set, the best method is FLOWR.root at **Pearson $r = 0.392$, Kendall $\tau = 0.264$, RMSE 0.928**; Boltz-2 is second at $r = 0.321$, $\tau = 0.211$. An ensemble of the two reaches $r = 0.410$. For comparison, FLOWR.root's reported Pearson on the FEP+/OpenFE industry benchmark is 0.86 and Boltz-2's reported FEP+ figure is 0.62 (§1, Ch. 175 §3). The gap between 0.86 and 0.392 is the measurement of what leakage control costs.
+On the leakage-controlled ChEMBL35 set, the best method is FLOWR.root at **Pearson $r = 0.392$, Kendall $\tau = 0.264$, RMSE 0.928**; Boltz-2 is second at $r = 0.321$, $\tau = 0.211$. An ensemble of the two reaches $r = 0.410$. For comparison, FLOWR.root's reported Pearson on the FEP+/OpenFE industry benchmark is 0.86 and Boltz-2's reported FEP+ figure is 0.62 (Ch. 175). The gap between 0.86 and 0.392 is the measurement of what leakage control costs.
 
 Two further findings matter as much as the headline:
 
@@ -64,7 +64,7 @@ STORM (arXiv:2611.23777) and Savant predict affinity from sequence and SMILES wi
 
 Assay-Aware BindingDB (arXiv:2609.34001) documents the heterogeneity in the training data: bioactivity values pooled across assay formats, conditions and types, with the experimental context discarded. A model trained on the pooled labels is fitting a mixture of quantities. The curated alternative — preserving assay context as a conditioning variable — is the right construction and is not what the deployed models were trained on.
 
-## 3. The prospective evidence
+## The prospective evidence
 
 The strongest evidence in either direction comes from a prospective study on a target with exceptional experimental depth. Kim, Correy, Hall et al. (UCSF; Shoichet and Fraser labs) evaluated co-folding across **551 ligands bound to the SARS-CoV-2 NSP3 macrodomain (Mac1)**, 489 of adequate quality for scoring, all determined after the models' training cut-offs, plus three prospective virtual screens against AmpC β-lactamase, dopamine D4 and σ2 receptors.
 
@@ -78,7 +78,7 @@ Results:
 
 Note what "after calibration" is doing. A target-specific calibration — fitting a linear map from predicted to measured potency on a subset — is the step that makes the predictions usable, and it requires measured data for that target. This is not zero-shot affinity prediction; it is a learned prior that a small experimental set calibrates.
 
-## 4. What the evidence supports
+## What the evidence supports
 
 **Supported:**
 
@@ -96,7 +96,7 @@ Note what "after calibration" is doing. A target-specific calibration — fittin
 
 The honest summary: these models are good screening filters and poor potency predictors, and the published FEP-comparable correlation is a statement about a benchmark whose test complexes resemble its training complexes.
 
-## 5. How to evaluate an affinity model
+## How to evaluate an affinity model
 
 ```python
 import numpy as np
@@ -131,10 +131,10 @@ The mandatory comparisons, in order of how often they are omitted:
 3. **Against the assay noise floor.** ~0.5–0.7 log units (0.7–1.0 kcal mol⁻¹) for pooled public data.
 4. **Prediction spread versus measurement spread.** A model whose predictions span 1 kcal mol⁻¹ over data spanning 6 cannot rank anything, whatever its correlation.
 5. **Training-set similarity stratification**, and performance per target family. Report binned by ligand and pocket similarity to training, as Runs N' Poses does, and per family, since PLABench shows whole families at negative correlation behind a positive aggregate.
-6. **Protein ablation** (Ch. 165 §1).
+6. **Protein ablation** (Ch. 165).
 7. **Run-to-run reproducibility**, and whether the prediction spread in the decision-relevant subset exceeds it.
 
-## 6. The alternatives
+## The alternatives
 
 | Method | Cost per compound | Typical accuracy | Regime |
 |---|---|---|---|
@@ -148,7 +148,7 @@ The mandatory comparisons, in order of how often they are omitted:
 
 Ch. 168 covers the physics methods. The practical reading of this table: there is a cost–accuracy frontier, learned affinity models occupy a new point on it that is fast and roughly classifier-grade, and nothing has yet moved the frontier at the accurate end. The target-specific QSAR trained on a project's own measured series (Ch. 157) remains the most accurate cheap predictor for that series, and co-folding's role is for chemistry and targets where no such series exists.
 
-## 7. Hybrid designs
+## Hybrid designs
 
 The constructions that the evidence supports:
 

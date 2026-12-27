@@ -2,7 +2,7 @@
 
 Quantitative structure–activity relationship modelling predicts a measured property from a structural representation. The modern form is supervised learning on fingerprints or descriptors (Ch. 155), and its defining empirical fact is that the simple version is hard to beat: a count ECFP4 fingerprint with a gradient-boosted tree or random forest remains the baseline that learned representations are measured against, and frequently fail to beat.
 
-## 1. The regression and classification setup
+## The regression and classification setup
 
 Targets are almost always log-transformed potencies or rates: pIC₅₀ = $-\log_{10}(\mathrm{IC_{50}}/\mathrm{M})$, pK$_i$, logS, logP, log(CL$_{\text{int}}$). The log transform is not cosmetic. Free energy is logarithmic in the dissociation constant,
 
@@ -12,7 +12,7 @@ so a model linear in log-potency is linear in free energy, and additive structur
 
 Classification arises when the data are qualitative (active/inactive at a screening threshold) or when a continuous measurement is censored. Censoring is pervasive and usually mishandled: a reported ">10 μM" is a left-censored observation, not a measurement of 10 μM, and not a measurement of 100 μM either. Treating censored records as point values biases the model toward the censoring threshold. The defensible options are to discard them, to model them with a censored likelihood (Tobit regression, or a GBDT with a quantile objective on the uncensored subset plus a separate classifier), or to use them only as negatives in a classification formulation.
 
-## 2. Baselines that work
+## Baselines that work
 
 ### Random forest
 
@@ -72,7 +72,7 @@ $$\log(1/C) = a\pi + b\sigma + cE_s + d.$$
 
 Free–Wilson analysis instead fits additive contributions per substituent position. Both are restricted to a single scaffold with varying substituents and both are still used, because within a congeneric series with 20 analogues they are interpretable, defensible to a medicinal chemist, and about as accurate as anything else. They break the moment the series changes scaffold.
 
-## 3. Applicability domain
+## Applicability domain
 
 A QSAR model's prediction is only meaningful for molecules resembling its training set. Quantifying "resembling" is the applicability domain (AD) problem, and it is the difference between a model that is useful and one that is dangerous.
 
@@ -102,7 +102,7 @@ for lo, hi in [(0.0,0.2),(0.2,0.3),(0.3,0.4),(0.4,0.6),(0.6,1.0)]:
               f"MAE={np.abs(pred[m]-y_test[m]).mean():.3f}")
 ```
 
-## 4. Activity cliffs
+## Activity cliffs
 
 An activity cliff is a pair of structurally similar molecules with large potency difference. They falsify the similar-property principle locally, and they are where lead optimization actually happens — a 100-fold gain from a methyl group is a cliff.
 
@@ -136,7 +136,7 @@ def mmp_fragments(smiles: str):
     return out
 ```
 
-## 5. Why scaffold splits are mandatory
+## Why scaffold splits are mandatory
 
 A random split of a bioactivity dataset puts analogues of the same chemical series in both train and test. Since analogues share most fingerprint bits and most of their potency, the model is evaluated on interpolation within series — a task it performs well and that nobody needs a model for, because the chemist already made those compounds.
 
@@ -182,7 +182,7 @@ Caveats on scaffold splits themselves: Bemis–Murcko equates ring-system topolo
 
 See Ch. 14 for the general treatment of leakage, and Ch. 162 for what the benchmark suites do and do not implement.
 
-## 6. Data curation specifics for bioactivity
+## Data curation specifics for bioactivity
 
 The quality ceiling is set by curation, not by the model.
 
@@ -216,7 +216,7 @@ GROUP BY cs.canonical_smiles, md.chembl_id;
 
 ChEMBL's own `pchembl_value` column performs a similar normalization and is the right default unless the aggregation policy matters.
 
-## 7. Interpretation
+## Interpretation
 
 Fingerprint models admit substructure attribution: for a tree ensemble, SHAP values per bin map back to atom environments via `bitInfo`, giving per-atom contributions. This is genuinely useful for generating medicinal-chemistry hypotheses and genuinely misleading if read as mechanism — the model has learned correlations in a dataset with scaffold-level confounding, so a highlighted substructure often marks a series rather than a pharmacophore.
 
@@ -235,7 +235,7 @@ for bit, envs in ao.GetBitInfoMap().items():
 
 Folding collisions corrupt this attribution, so compute attributions on an unfolded sparse fingerprint when interpretation is the point.
 
-## 8. When to reach past the baseline
+## When to reach past the baseline
 
 The conditions under which a learned representation is worth the cost:
 

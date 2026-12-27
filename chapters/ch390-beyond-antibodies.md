@@ -1,6 +1,6 @@
 # Chapter 390 - Beyond Antibodies
 
-## 1. Enzyme therapeutics
+## Enzyme therapeutics
 
 Enzyme replacement treats a deficiency by supplying the missing catalyst, and the computational problems are distinct from binder design because the molecule's job is turnover, not occupancy.
 
@@ -16,7 +16,7 @@ Enzyme replacement treats a deficiency by supplying the missing catalyst, and th
 
 *Activity in the target compartment.* The lysosome is pH 4.5–5.0; the bloodstream is 7.4. An enzyme optimized for in vitro activity at neutral pH may be inactive where it works.
 
-## 2. Cytokine therapeutics and engineered variants
+## Cytokine therapeutics and engineered variants
 
 Cytokines are potent, pleiotropic and short-lived, and all three properties need engineering.
 
@@ -26,7 +26,7 @@ Cytokines are potent, pleiotropic and short-lived, and all three properties need
 
 **Half-life.** Fc fusion, PEGylation, albumin fusion, or conditional activation — masked cytokines released by tumour-associated proteases, where the design problem is the mask and the linker rather than the cytokine.
 
-## 3. Engineered scaffolds
+## Engineered scaffolds
 
 Non-immunoglobulin binding proteins, each a rigid framework with a variable surface:
 
@@ -43,7 +43,7 @@ The shared advantages: microbial expression, high thermostability, small size fo
 
 Computationally, scaffolds are an easier design problem than antibodies: the framework is rigid, the variable surface is contiguous, and there is no CDR-H3 analogue with somatic-recombination-driven length variation. De novo binder design methods reach higher hit rates on miniprotein and scaffold formats than on antibodies for exactly this reason, and the antibody problem's difficulty is specific to the antibody fold rather than general to binder design.
 
-## 4. Fusion proteins and half-life extension
+## Fusion proteins and half-life extension
 
 $$t_{1/2} \approx \frac{\ln 2 \cdot V_d}{\mathrm{CL}}$$
 
@@ -62,7 +62,7 @@ Trade-offs: PEG reduces activity through steric shielding (typically 2–10-fold
 
 **Linker design** is the under-appreciated part. Flexible (G₄S)ₙ linkers permit independent domain motion and are protease-susceptible at the junctions; rigid linkers ((EAAAK)ₙ, or proline-rich) hold a defined geometry, which matters when the two domains must engage simultaneously. Cleavable linkers (MMP, uPA, cathepsin substrates) make the construct conditionally active. Linker length is a geometric constraint computable from the distance between the two domains' termini in the intended bound state, and getting it wrong produces a construct where each domain binds in isolation and neither does in the fusion.
 
-## 5. Antibody–drug conjugates
+## Antibody–drug conjugates
 
 An ADC is an antibody, a linker and a cytotoxic payload, and the design problem is dominated by the linker and the payload rather than the antibody.
 

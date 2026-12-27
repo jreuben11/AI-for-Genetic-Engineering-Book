@@ -1,6 +1,6 @@
 # Chapter 387 - The Honest State of De Novo Antibodies
 
-## 1. Why published hit rates are not comparable
+## Why published hit rates are not comparable
 
 Reported per-design hit rates in de novo antibody design span roughly 0% to 20%, and the spread is dominated by methodology rather than by method quality. The confounds, as enumerated by the first controlled experimental comparison (Sledzieski et al., Divergence Labs and Benchling, bioRxiv 2026.12.17.774732):
 
@@ -12,7 +12,7 @@ Reported per-design hit rates in de novo antibody design span roughly 0% to 20%,
 
 A reported hit rate that does not specify targets, epitope novelty, attempts per target, assay, hit-calling rule and reagent valency cannot be compared with any other reported hit rate.
 
-## 2. The controlled benchmark
+## The controlled benchmark
 
 Six open-source methods designing nanobodies against 17 therapeutic targets (TGF-α, IGF-1, IL-13, GM-CSF, FGF-1, IL-20, IL-1β, IL-18, IFN-α2, IL7RA, PD-L1, CD33, mesothelin, TrkA, LAG-3, CSF1R, DLL4), with the confounds controlled: 15 shared VHH frameworks drawn from clinical nanobody therapeutics with fixed CDR lengths, 192 H100 GPU-hours per method per target, 24 designs tested per method per target, one vendor (GenScript), one assay (SPR on a Carterra LSA at a single 1,000 nM antigen concentration), one hit-calling rule, and targets screened to avoid avidity risk.
 
@@ -43,7 +43,7 @@ Findings that change how results should be read:
 
 The benchmark's own limitations, stated by its authors: single-concentration affinity estimates, no specificity testing against unrelated antigens, second-vendor replication on one target only, no measurement of expression yield or stability, Germinal runs under-resourced on several targets, comparison of full pipelines rather than generative models alone, and no closed-source methods included (licensing).
 
-## 3. Independent reassessment of published binders
+## Independent reassessment of published binders
 
 AbGround (Zhang et al., Shanghai Jiao Tong University and Spiritein, bioRxiv 2026.11.30.770269) took the complementary approach: re-measure previously published designs.
 
@@ -60,13 +60,13 @@ Two further results:
 - **Kinetics differ from references.** Across 173 published kinetic records for PD-L1 and IL-7Rα (157 AI-designed, 16 patent-derived), AI-designed binders showed a lower median association rate and a higher median dissociation rate than patent-derived molecules, with overlapping distributions. Equal K_D can conceal very different k_on/k_off, with different implications for target engagement duration. Formats, assay conditions and prior optimization differ across the pooled records, so this is suggestive rather than attributable to design origin.
 - **Most compute goes to selection, not generation.** In the IL-7Rα campaign, backbone generation and sequence design accounted for 12.4% of estimated computational expenditure; screening and structural verification accounted for 87.6%.
 
-## 4. Structural accuracy does not imply function
+## Structural accuracy does not imply function
 
 A designed molecule can match its computational model closely and still be a poor binder. The de novo LGR5 VHH campaign (bioRxiv 2025.12.02.691880) is the clearest documented case where the structural prediction was essentially correct and the functional outcome was not: a 3.19 Å cryo-EM structure confirmed the designed VHH bound the intended R-spondin-binding epitope in a single pose, with the apo VHH matching the model at 0.5 Å overall RMSD and each CDR below 2 Å (CDR-H3 deviating most, 1.51 Å) — while the three purified leads had K_D values between roughly 100 nM and 1 μM, obtained only after three rounds of yeast-surface-display screening. The authors' conclusion is the general lesson: computational models can produce designs that are "structurally sound yet functionally inadequate", and metrics such as ipTM were insufficient for prioritizing functional interfaces.
 
 The corollary runs the other way too. Origin-1's cryo-EM structures (DockQ 0.83–0.91, interface RMSD 0.49–0.96 Å; Ch. 386) demonstrate that epitope-conditioned all-atom generation can place CDRs with genuine atomic accuracy. Both facts hold: the models can be right about structure, and being right about structure is not sufficient.
 
-## 5. What a reported success rate must specify
+## What a reported success rate must specify
 
 To mean anything, a de novo antibody design result must state:
 
@@ -82,7 +82,7 @@ To mean anything, a de novo antibody design result must state:
 10. **Negative results**, including targets attempted with no hits. Origin-1 names its six failed targets; most reports do not.
 11. **Raw data released** — sequences and sensorgrams — so that hit calls can be reanalysed. The controlled benchmark released all 2,445 sequences and their sensorgrams for exactly this reason.
 
-## 6. The defensible summary
+## The defensible summary
 
 As of late 2026:
 

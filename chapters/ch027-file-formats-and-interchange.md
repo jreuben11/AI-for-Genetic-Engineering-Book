@@ -2,7 +2,7 @@
 
 A genomics file format is a decision about which access pattern is cheap. FASTQ makes sequential streaming cheap and random access impossible. BAM makes coordinate-range queries cheap and column projection impossible. CRAM makes column projection cheap and requires a reference to exist. Choosing wrongly costs orders of magnitude, and the cost is usually paid years later by someone else.
 
-## 27.1 FASTA and FASTQ
+## FASTA and FASTQ
 
 FASTA is a header line beginning `>`, followed by sequence on one or more lines. FASTQ is a header beginning `@`, one sequence line, a `+` line, and one quality line of the same length as the sequence.
 
@@ -10,7 +10,7 @@ The "one line" in FASTQ is convention, not specification. Nothing in the format 
 
 Quality is Phred, offset by 33 (`!` = Q0). The historical Solexa/Illumina-1.3 offset of 64 is dead but still appears in archived data, and the only reliable discriminator is the observed character range: any character below `;` implies offset 33.
 
-Random access requires an index. `samtools faidx` writes a `.fai` with five tab-separated columns per sequence: name, length, byte offset of the first base, bases per line, bytes per line. The last two are what make the index work, because they let an offset within the sequence be converted to a byte offset arithmetically. A FASTA with inconsistent line lengths cannot be `.fai`-indexed at all. For compressed FASTA, the file must be BGZF-compressed (Section 27.2) with an additional `.gzi` mapping uncompressed to compressed offsets; plain `gzip` output cannot be indexed.
+Random access requires an index. `samtools faidx` writes a `.fai` with five tab-separated columns per sequence: name, length, byte offset of the first base, bases per line, bytes per line. The last two are what make the index work, because they let an offset within the sequence be converted to a byte offset arithmetically. A FASTA with inconsistent line lengths cannot be `.fai`-indexed at all. For compressed FASTA, the file must be BGZF-compressed, as described under SAM, BAM and BGZF below, with an additional `.gzi` mapping uncompressed to compressed offsets; plain `gzip` output cannot be indexed.
 
 ```rust
 use std::{env, fs::File, io::{self, BufReader}};
@@ -84,7 +84,7 @@ fn main() -> io::Result<()> {
 
 `read_record` fills a caller-owned `Record` whose `Vec` buffers are reused across iterations, so a run over $10^9$ reads performs a bounded number of allocations rather than $4 \times 10^9$. The `records()` iterator that `noodles` also provides yields owned `Record` values and allocates per record; the difference is roughly a factor of two in throughput on short reads and is the single most common performance mistake in Rust bioinformatics code.
 
-## 27.2 SAM, BAM, and BGZF
+## SAM, BAM, and BGZF
 
 SAM is tab-separated text: eleven mandatory fields (QNAME, FLAG, RNAME, POS, MAPQ, CIGAR, RNEXT, PNEXT, TLEN, SEQ, QUAL) plus typed `TAG:TYPE:VALUE` auxiliary fields. POS is 1-based inclusive.
 
@@ -219,7 +219,7 @@ fn main() -> io::Result<()> {
 
 `bam::Record` holds the raw record bytes; `cigar()`, `sequence()`, `data()` return views that parse lazily from those bytes. A scan that touches only FLAG and MAPQ never decodes sequence or auxiliary data at all. The contrast is `read_record_buf`, which materialises a `RecordBuf` with owned, decoded fields: correct and convenient, several times slower, and the right choice only when the record must outlive the next read.
 
-## 27.3 CRAM
+## CRAM
 
 CRAM separates a record into independently compressed *data series* (read names, flags, positions, quality strings, each CIGAR component, each tag) and codes aligned bases as differences from a reference. A base that matches the reference costs nothing beyond its position's contribution to the substitution series.
 
@@ -339,7 +339,7 @@ The costs are structural.
 
 **Decode is slower than BAM.** Bonfield reports that all CRAMs except the LZMA ones encode faster than their BAM equivalents, but BAM remains quicker to decode, measured on 12 threads of an Intel Xeon E5-2660 at 2.20 GHz with SAMtools 1.13 and scalar rANS. CRAM's advantage appears when the query touches few series; it reverses when every field of every record is needed.
 
-## 27.4 VCF and BCF
+## VCF and BCF
 
 VCF is tab-separated text with a `##`-prefixed header declaring `INFO`, `FORMAT`, `FILTER`, `contig` and `ALT` definitions with their types and cardinalities, then eight fixed columns (CHROM, POS, ID, REF, ALT, QUAL, FILTER, INFO) plus FORMAT and one column per sample. POS is 1-based; indels are represented with a shared preceding base, which is the source of the field's most persistent normalisation problem: the same indel has many valid representations, and `bcftools norm -f ref.fa -m -any` (left-align, split multiallelics) is a prerequisite for any comparison between callsets.
 
@@ -359,7 +359,7 @@ Every production response is the same idea applied differently: do not store the
 
 The pattern is that reference-block representations preserve the distinction between "homozygous reference with evidence" and "no data", which a dense pVCF collapses into the same `0/0` or `./.` and which is exactly the distinction a burden test needs.
 
-## 27.5 GFA
+## GFA
 
 GFA describes a sequence graph as lines keyed by type. GFA 1.0: `H` header, `S` segment (an id and a sequence), `L` link (two oriented segment ends and a CIGAR overlap), `C` containment, `P` path (an ordered list of oriented segments plus overlap CIGARs). GFA 1.1 adds `W`, a walk, which expresses a haplotype traversal as an ordered oriented segment list with a sample, haplotype index and coordinate range, and is both more compact and more semantically precise than encoding haplotypes as `P` lines. GFA 2.0 is a separate model with `E` edges, `G` gaps, `U` unordered and `O` ordered groups, with explicit positional edges rather than end-to-end links; it is specified but much less used.
 
@@ -367,7 +367,7 @@ GFA describes a sequence graph as lines keyed by type. GFA 1.0: `H` header, `S` 
 
 What GFA does not provide: any index, so a range query requires a full parse and an external structure; any canonical node ordering, so two tools' graphs of the same genome are not diffable; any phasing beyond what `W` lines express; and any statement of allele frequency, which is why pangenome resources ship GFA plus a separate `GBZ` or `VCF` for variation.
 
-## 27.6 Interval formats and the off-by-one
+## Interval formats and the off-by-one
 
 BED is 0-based, half-open: `chr1 0 100` is the first 100 bases. GFF3, GTF, SAM and VCF are 1-based, inclusive: `chr1 1 100` is the same 100 bases. Converting a BED start to a GFF start adds one; converting an end does not. This is the most frequent systematic error in the field, and it is silent, because an interval set shifted by one base produces plausible output.
 
@@ -377,7 +377,7 @@ GFF3 is nine columns, the ninth a `;`-separated attribute list with URL-escaped 
 
 bigBed and bigWig are indexed binary forms of BED and of a dense signal track: an R-tree over genomic position plus zoom levels holding pre-summarised statistics at successive resolutions. The zoom levels are what make a genome browser's whole-chromosome view cheap, and are why a bigWig is the right format for coverage tracks and a BEDGraph is not.
 
-## 27.7 Matrix formats for single-cell and multi-omic data
+## Matrix formats for single-cell and multi-omic data
 
 A count matrix is cells $\times$ features, overwhelmingly sparse (typically 90-95% zeros for scRNA-seq), with per-cell and per-feature metadata and arbitrary derived matrices (normalised counts, embeddings, neighbour graphs).
 
@@ -391,7 +391,7 @@ The chunk-size decision dominates performance and is usually made wrongly. A $10
 
 **TileDB-SOMA** takes a third position: a sparse multidimensional array database with a write-ahead fragment model, so appending cells does not rewrite the matrix. CELLxGENE's hosted census uses it, and the trade is a dependency on a database engine rather than a file format readable with a JSON parser and a decompressor.
 
-## 27.8 Choosing, and the cost of choosing wrongly
+## Choosing, and the cost of choosing wrongly
 
 | Format | Model | Random access | Compression | Typical cost of a bad choice |
 |---|---|---|---|---|
@@ -407,7 +407,7 @@ The chunk-size decision dominates performance and is usually made wrongly. A $10
 
 Two rules follow from the table. Keep the raw signal or raw reads for anything that may be recalled with a better model (Ch. 25); keep aligned data in CRAM with an embedded or guaranteed-archived reference; keep cohort genotypes in a reference-block representation from the start, because converting a pVCF to a VDS requires reading the pVCF.
 
-## 27.9 htslib and noodles
+## htslib and noodles
 
 `htslib` is the reference implementation and the de facto specification: where the written spec and htslib's behaviour differ, htslib wins, because every producer was tested against it. It is C, with a thread pool for BGZF (de)compression, a plugin layer for S3/GCS/htsget access, and a global reference cache. Its costs are the usual C ones: `hts_open` returns a pointer whose error state must be checked, `bam1_t` is a mutable buffer the caller recycles, and the reference-resolution path mutates process-global state.
 

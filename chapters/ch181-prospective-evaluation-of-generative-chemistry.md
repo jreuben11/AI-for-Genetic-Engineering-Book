@@ -2,7 +2,7 @@
 
 Every method in Part XX is evaluated retrospectively on benchmarks whose defects Ch. 173 catalogues. The only evidence that settles anything is what was synthesized, measured, and what happened next. That evidence exists, it is thinner than the literature implies, and reading it correctly requires knowing which comparison each number is against.
 
-## 1. What a prospective claim must contain
+## What a prospective claim must contain
 
 A campaign report is interpretable only with all of the following, and most published reports omit at least two:
 
@@ -15,7 +15,7 @@ A campaign report is interpretable only with all of the following, and most publ
 7. **Potency relative to known ligands.** A 10 μM de novo hit against a target with 1 nM clinical compounds has demonstrated a pipeline, not a molecule.
 8. **What the generator contributed** beyond the structure, the reward model and the chemist. Where a docking-based reward was used, the campaign is partly a virtual screen (Ch. 169), and the relevant comparison is against screening the same library with the same scoring function.
 
-## 2. Reading the de novo design literature
+## Reading the de novo design literature
 
 Reported generative campaigns cluster into three kinds, with different evidential weight.
 
@@ -27,7 +27,7 @@ Reported generative campaigns cluster into three kinds, with different evidentia
 
 Two structural problems recur in the reporting. First, **the generator is rarely the only method in the pipeline**: published campaigns typically generate, filter by predicted properties, dock, filter by a chemist's inspection, and then synthesize. Attribution to the generative step requires an ablation nobody runs. Second, **negative campaigns are not published**, so the visible hit-rate distribution is the upper tail of the true one.
 
-## 3. Clinical-stage molecules
+## Clinical-stage molecules
 
 The strongest available evidence is the clinical record, because it is public, dated, and has a regulatory paper trail. Read it with care about what "AI-designed" means in each case: the label covers target identification by data mining, lead optimization with QSAR, de novo structure generation, and antibody design, which are different claims.
 
@@ -37,7 +37,7 @@ The Phase IIa result (GENESIS-IPF), published in *Nature Medicine* in 2025: a mu
 
 Treat that as what it is: a positive, small, 12-week secondary-endpoint signal on a target nominated computationally, in a Phase III that has not read out. It is the best evidence the field has, and it is not yet an approved drug — no AI-discovered drug had completed Phase III as of the *Nature Medicine* publication.
 
-Insilico's own process figures, which are the more transferable claim: across 22 nominated candidates from 2021 to 2024, 12–18 months on average from project initiation to preclinical candidate nomination against a typical 2.5–4 years, with **about 60–200 molecules synthesized and tested per project**. That last number is the one to remember. Conventional medicinal-chemistry campaigns typically synthesize $10^3$–$10^4$ compounds to reach a candidate; if 60–200 is reproducible, the contribution of computational design is a reduction in compounds made, not an increase in hit quality — which is exactly the economics Ch. 156 §7 predicts should matter.
+Insilico's own process figures, which are the more transferable claim: across 22 nominated candidates from 2021 to 2024, 12–18 months on average from project initiation to preclinical candidate nomination against a typical 2.5–4 years, with **about 60–200 molecules synthesized and tested per project**. That last number is the one to remember. Conventional medicinal-chemistry campaigns typically synthesize $10^3$–$10^4$ compounds to reach a candidate; if 60–200 is reproducible, the contribution of computational design is a reduction in compounds made, not an increase in hit quality — which is exactly the economics Ch. 156 predicts should matter.
 
 **The broader clinical record** is mixed and still young:
 
@@ -50,20 +50,20 @@ Aggregate statistics, each with its own caveat: a 2024 Boston Consulting Group a
 
 The pattern this supports: **computational design appears to improve the probability of surviving Phase 1 and not the probability of surviving Phase 2.** Phase 1 failure is largely a safety and pharmacokinetics problem, which is what ADMET and property optimization address (Ch. 161, Ch. 180). Phase 2 failure is largely a target-validation problem — the molecule engaged its target and the target did not drive the disease — and no amount of chemical design addresses that. This is the least surprising possible result and it is the one the data shows.
 
-## 4. Designing a prospective test
+## Designing a prospective test
 
 A test that would move the field's position, at a cost a single group can bear:
 
-1. **Pick a target with a measured inactive set** — an assay where both actives and inactives were determined, so the baseline hit rate is known rather than assumed (LIT-PCBA-style, Ch. 164 §5).
+1. **Pick a target with a measured inactive set** — an assay where both actives and inactives were determined, so the baseline hit rate is known rather than assumed (LIT-PCBA-style, Ch. 164).
 2. **Pre-register.** The generation protocol, the selection rule, the number of compounds, the assay and the activity threshold, deposited before synthesis.
 3. **Run the comparison arm concurrently**: $n$ compounds from the generator and $n$ from ultra-large docking of a catalogue, selected by the same chemist under the same rules, synthesized and assayed in the same run. Any other comparison confounds the generator with the pipeline.
 4. **Make everything selected.** Do not drop compounds that fail synthesis and report the rest.
 5. **Report the full table** — every compound, its predicted score, its synthesis outcome, its measured activity.
 6. **Report ligand efficiency and similarity to known actives** for every hit.
 
-The handful of campaigns that approach this standard are the ones worth citing, and the Mac1 co-folding study (Ch. 167 §3) is the model for how it is done on the scoring side: hundreds of post-cut-off complexes, prospective screens against three additional targets, a baseline predictor to beat, and a negative result reported alongside the positive one.
+The handful of campaigns that approach this standard are the ones worth citing, and the Mac1 co-folding study (Ch. 167) is the model for how it is done on the scoring side: hundreds of post-cut-off complexes, prospective screens against three additional targets, a baseline predictor to beat, and a negative result reported alongside the positive one.
 
-## 5. How to read a "designed by AI" claim
+## How to read a "designed by AI" claim
 
 A checklist, in descending order of how often the answer is unsatisfying:
 

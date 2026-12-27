@@ -2,13 +2,13 @@
 
 Docking predicts how a small molecule sits in a protein binding site and scores how well it fits. It is the oldest structure-based method still in production, the computational engine behind every ultra-large virtual screen (Ch. 169), and the method whose limitations are most consistently misreported. This chapter covers search, scoring, and the specific sense in which docking works and does not.
 
-Part XIX assumes no organic chemistry, so §1 supplies what the rest of Track C needs. A reader with a chemistry background should skip to §2.
+Part XIX assumes no organic chemistry, so the organic chemistry below supplies what the rest of Track C needs. A reader with a chemistry background should skip to the docking problem itself.
 
 ---
 
-## 1. Organic chemistry for the structure-based modeller
+## Organic chemistry for the structure-based modeller
 
-### 1.1 Atoms, valence, hybridization
+### Atoms, valence, hybridization
 
 Carbon forms four bonds, nitrogen three (plus a lone pair), oxygen two (plus two lone pairs), and halogens one. Formal charge shifts this: ammonium nitrogen (N⁺) forms four bonds, carboxylate oxygen (O⁻) forms one. This bookkeeping — the *valence model* — is what a molecular graph encodes and what a toolkit's sanitization checks.
 
@@ -22,9 +22,9 @@ Carbon's bonding geometry follows its hybridization:
 
 The practical content: an sp² centre and everything attached to it is **planar and rigid**, while an sp³ centre is tetrahedral and the bonds around it rotate. A molecule's flexibility is therefore the count of rotatable single bonds between sp³ or conjugated centres, which is why rotatable-bond count is a descriptor and why conformer generation (Ch. 160) is a problem about torsions.
 
-**Aromaticity**: a planar ring with $4n+2$ delocalized π electrons (Hückel's rule) is aromatic — benzene, pyridine, furan, imidazole. Aromatic rings are flat, rigid, electron-rich or electron-poor depending on their heteroatoms, and participate in the stacking interactions of §1.4. Aromatic nitrogen comes in two kinds that behave completely differently: **pyridine-type** (two ring bonds, lone pair in the ring plane, basic, a hydrogen-bond acceptor) and **pyrrole-type** (two ring bonds plus an N–H, lone pair donated to the π system, not basic, a hydrogen-bond donor). Imidazole contains one of each, which is why histidine does what it does.
+**Aromaticity**: a planar ring with $4n+2$ delocalized π electrons (Hückel's rule) is aromatic — benzene, pyridine, furan, imidazole. Aromatic rings are flat, rigid, electron-rich or electron-poor depending on their heteroatoms, and participate in the stacking interactions set out under non-covalent interactions below. Aromatic nitrogen comes in two kinds that behave completely differently: **pyridine-type** (two ring bonds, lone pair in the ring plane, basic, a hydrogen-bond acceptor) and **pyrrole-type** (two ring bonds plus an N–H, lone pair donated to the π system, not basic, a hydrogen-bond donor). Imidazole contains one of each, which is why histidine does what it does.
 
-### 1.2 Functional groups
+### Functional groups
 
 A functional group is a substructure whose chemistry is roughly transferable between molecules. The ones that matter for binding:
 
@@ -33,12 +33,12 @@ A functional group is a substructure whose chemistry is roughly transferable bet
 - **Amine** (–NH₂, –NHR, –NR₂): donor, and basic — protonated at physiological pH, hence cationic. **Amide** N–H is a donor but *not* basic, because the nitrogen lone pair is delocalized into the carbonyl; this also makes the amide bond planar and partially double, which is why peptide backbones are rigid.
 - **Carboxylic acid** (–COOH): deprotonated to carboxylate (–COO⁻) at pH 7.4, hence anionic.
 - **Nitrile** (–C≡N), **sulfonamide** (–SO₂N), **sulfone** (–SO₂–): acceptors, metabolically robust, common in drugs.
-- **Halogens** (F, Cl, Br, I): F blocks metabolism and tunes pKa and lipophilicity without adding bulk; Cl, Br and I can form the halogen bonds of §1.4.
+- **Halogens** (F, Cl, Br, I): F blocks metabolism and tunes pKa and lipophilicity without adding bulk; Cl, Br and I can form halogen bonds.
 - **Heterocycles**: pyridine, pyrimidine, imidazole, pyrazole, triazole, thiazole, oxazole, indole, quinoline, piperidine, piperazine, morpholine, tetrahydropyran. Most drug scaffolds are assemblies of these, and the choice among them is largely a choice of pKa, donor/acceptor pattern and metabolic stability.
 
 The **peptide bond** and the twenty proteinogenic side chains are the protein side of the interface; Ch. 5 covers protein structure, and the side-chain chemistry you need is: Asp/Glu are anionic carboxylates, Lys/Arg are cationic, His is a titratable imidazole near physiological pH, Ser/Thr/Tyr carry hydroxyls, Asn/Gln carry amides, Cys carries a thiol (nucleophilic — see Ch. 171), and Phe/Tyr/Trp carry aromatic rings.
 
-### 1.3 Acids, bases and ionization
+### Acids, bases and ionization
 
 The acid dissociation constant sets the charge state:
 
@@ -52,7 +52,7 @@ Substituents shift pK$_a$ predictably: electron-withdrawing groups (F, CF₃, NO
 
 Why this dominates docking: **the charge state determines the interaction pattern, and the input file determines the charge state.** A docking run with a neutral carboxylic acid and a neutral lysine will produce poses that make no sense. Protonation assignment is a preprocessing step with real consequences, and it is where most bad docking comes from.
 
-### 1.4 Non-covalent interactions
+### Non-covalent interactions
 
 Binding affinity is the sum of these, minus the desolvation cost of forming them.
 
@@ -72,7 +72,7 @@ Binding affinity is the sum of these, minus the desolvation cost of forming them
 
 **Water-mediated contacts.** A bridging water that both ligand and protein hydrogen-bond to. Common, often conserved across a target's crystal structures, and routinely decisive. Docking into a structure with waters stripped loses it; docking with waters retained constrains the pose. Which waters to keep is a judgement call and a known source of protocol-dependence.
 
-### 1.5 Binding thermodynamics
+### Binding thermodynamics
 
 $$\Delta G = \Delta H - T\Delta S = -RT \ln K_a = RT \ln K_d.$$
 
@@ -92,7 +92,7 @@ Two further terms:
 
 ---
 
-## 2. The docking problem
+## The docking problem
 
 Given a protein structure and a ligand, find the ligand pose — position, orientation, and conformation — that minimizes a scoring function, and report the score. Two separable subproblems, with separable failure modes:
 
@@ -107,7 +107,7 @@ The standard formulation holds the protein rigid and the ligand flexible. This i
 
 Partial remedies: soft-core potentials that tolerate small clashes; explicit side-chain flexibility for selected residues (Glide IFD, RosettaLigand); ensemble docking across multiple receptor conformations from crystal structures or MD (Ch. 190); and co-folding, which reorganizes both partners by construction (Ch. 166).
 
-## 3. Search algorithms
+## Search algorithms
 
 **Systematic / incremental construction.** Fragment the ligand at rotatable bonds, place an anchor fragment, and grow the rest, pruning by score. DOCK and FlexX use this; Glide's funnel is a staged variant — exhaustive rigid placement on a grid, then torsional refinement, then scoring with progressively more expensive functions.
 
@@ -147,7 +147,7 @@ Receptor preparation — add hydrogens at the right pH, assign His tautomers (HI
 
 Ligand preparation — enumerate protonation states at the assay pH, enumerate tautomers, enumerate unspecified stereocentres, generate a starting 3D geometry (Ch. 160) — multiplies the number of docking runs per compound by 2–10 and is routinely skipped at library scale, which biases screens against compounds whose bioactive form is a minor microstate.
 
-## 4. Scoring functions
+## Scoring functions
 
 ### Force-field based
 
@@ -171,7 +171,7 @@ Derive pairwise atom-type potentials from the distance distributions observed in
 
 Average or rank-combine several functions. Consistently improves enrichment in retrospective benchmarks by a modest amount, and is standard practice. The mechanism is error averaging rather than added physics, so the gain saturates with two or three functions.
 
-## 5. What docking is good at, and the scoring problem
+## What docking is good at, and the scoring problem
 
 **Docking reproduces poses well.** On self-docking benchmarks with well-prepared structures, the top pose is within 2 Å for 60–85% of cases depending on the program and set; cross-docking is substantially worse.
 
@@ -190,7 +190,7 @@ Why:
 
 **The decoy-bias caveat.** Retrospective benchmarks built with property-matched decoys (DUD-E) or with naive decoys overstate performance, because the model can separate actives from decoys on physicochemical property alone. Analyses of how bias shapes scoring-function leaderboards (bioRxiv 10.64898/2026.07.27.740774) find that ML scoring functions' reported superiority over classical ones is substantially attributable to dataset bias. Use LIT-PCBA, which is built from experimental actives and inactives from the same assays, and expect much lower absolute numbers than DUD-E reports.
 
-## 6. Pose validity checks
+## Pose validity checks
 
 A docking score is meaningless if the pose is physically impossible, and ML docking methods in particular produce such poses (Ch. 165). Check every pose that will inform a decision:
 
@@ -214,7 +214,7 @@ Manual checks a reviewer should perform on any pose presented as a design hypoth
 - Is the ligand conformer strained? Compute the energy difference against the relaxed conformer (Ch. 160) and be suspicious above ~5 kcal mol⁻¹.
 - Does the pose reproduce the binding mode of known ligands of the same chemotype?
 
-## 7. Protocol
+## Protocol
 
 For a campaign that will inform synthesis:
 

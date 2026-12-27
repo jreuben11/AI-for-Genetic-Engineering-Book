@@ -1,6 +1,6 @@
 # Chapter 394 - RNA-Targeting Small Molecules
 
-## 1. The premise and the record
+## The premise and the record
 
 Roughly 1.5% of the human genome encodes protein, while the great majority is transcribed. If small molecules could bind RNA selectively, the addressable target space would expand by orders of magnitude, reaching transcripts of undruggable proteins, non-coding regulatory RNAs, and repeat expansions.
 
@@ -8,7 +8,7 @@ Against that premise, the record is thin. **The FDA has approved exactly one sma
 
 The gap between premise and record is the subject of this chapter, and the specific reasons are worth enumerating because each is a tractable research problem rather than a fundamental barrier.
 
-## 2. Why RNA is a hard target
+## Why RNA is a hard target
 
 **It is flexible.** A protein binding site is a persistent cavity in a folded domain. An RNA adopts an ensemble of conformations with low barriers between them, and a small-molecule-binding pocket is often a minor conformational state. The conformational-selection penalty of Ch. 365 applies with much larger magnitude.
 
@@ -20,7 +20,7 @@ The gap between premise and record is the subject of this chapter, and the speci
 
 **Selectivity is against the whole transcriptome.** A ligand recognizing a three-base-pair bulge recognizes every such bulge in every transcript. The review above states plainly that even approved RNA-targeting drugs "interact pervasively with the human transcriptome", which may contribute to side effects, and that target engagement studies predominantly examine proteins and overlook RNA-mediated mechanisms — so the off-target footprint is largely unmeasured rather than measured and found acceptable.
 
-## 3. Pocket definition in RNA
+## Pocket definition in RNA
 
 What counts as a pocket in RNA is structurally different from a protein cavity. The recurring motifs that bind small molecules:
 
@@ -81,7 +81,7 @@ def pocket_persistence(topology, trajectory, pocket_detector,
 
 The `conformational_penalty_kcal` column is the decision-relevant output: a pocket open 2% of the time costs 2.3 kcal/mol — about 1.7 log units of affinity — before any favourable interaction is counted.
 
-## 4. Docking and scoring performance
+## Docking and scoring performance
 
 Benchmarked on 173 RNA–small-molecule structures, rDock achieved a 48% top-pose success rate (63% within the top five). AutoDock Vina reached about 27% without a prior ligand-bound structure. Affinity correlation is worse: PLANTS gave the best of the methods tested at Pearson $R_p = -0.461$, which the review characterizes as low. Learned pose predictors do better on geometry — RNAPosers identified poses within 2.5 Å with about 80% accuracy — without resolving the affinity problem.
 
@@ -93,7 +93,7 @@ Two technical pitfalls that generate a disproportionate share of false results:
 
 **Metal and water placement.** Mg²⁺ positions must be either taken from the structure or sampled; placing them wrong moves the electrostatic landscape by kilocalories.
 
-## 5. Screening artefacts
+## Screening artefacts
 
 RNA screening has its own characteristic false positives, and the evidentiary bar in this field has been repeatedly cleared too low:
 
@@ -105,7 +105,7 @@ RNA screening has its own characteristic false positives, and the evidentiary ba
 
 A reported hit rate of 9% — 28 hits from an RNA-focused library screened against r(CUG)ᵉˣᵖ — is typical of the field's primary screens and should be read with the above in mind.
 
-## 6. Risdiplam: what the one success actually is
+## Risdiplam: what the one success actually is
 
 Risdiplam does not inhibit an RNA. It binds a pre-mRNA 5′ splice site and *stabilizes* a weak interaction between that splice site and the U1 snRNP, promoting inclusion of SMN2 exon 7 and raising full-length SMN protein. Mechanistically it is closer to a molecular glue (Ch. 395) acting at an RNA–protein interface than to an occupancy-based RNA inhibitor, and recent work implicates the U1 snRNP protein U1C and helix H of U1 snRNA as required for splicing-modulator function.
 

@@ -2,7 +2,7 @@
 
 Learned models replaced the hand-fitted terms of Ch. 164's scoring functions, and then replaced the search algorithm too. The reported results were large; the subsequent audits were larger. This chapter covers the architectures, the benchmarks that exposed their failure modes, and what survives.
 
-## 1. Learned scoring functions
+## Learned scoring functions
 
 ### Formulations
 
@@ -38,7 +38,7 @@ The defects are structural, not incidental:
 - **Affinities are heterogeneous.** PDBbind mixes $K_d$, $K_i$ and IC₅₀ from different assays, labs and decades. The label noise is ~1 log unit, setting a hard ceiling.
 - **Protein redundancy.** A handful of target families (HIV protease, carbonic anhydrase, trypsin, kinases) dominate. A random split puts the same protein on both sides.
 - **The size shortcut.** Affinity correlates with ligand size in the dataset, so a model that counts heavy atoms achieves respectable $R^2$. Published ablations have shown networks trained on PDBbind whose predictions are nearly unchanged when the protein is removed entirely or scrambled — the model learned a ligand-only QSAR.
-- **Systematic leakage across the standard splits.** A 2026 analysis identified and quantified systematic data leakage in protein–ligand affinity benchmarks and showed that corrected splits substantially reduce reported performance (bioRxiv 10.64898/2026.06.29.735309). MIRAGE (arXiv:2609.14491) measures interpolation and redundancy directly, and finds that co-folding affinity results reported as approaching FEP accuracy sit largely inside the interpolation regime. PLABench (Wang and Cheng, bioRxiv 10.64898/2026.09.17.752433) supplies the controlled measurement: with PDBbind v2020 refined as the training corpus (CASF and CSAR-HiQ overlaps removed) and a ChEMBL35 test set stripped of every ligand within ECFP4 Tanimoto 0.85 of training, the best of nine methods reaches Pearson $r = 0.392$ (Ch. 167 §2).
+- **Systematic leakage across the standard splits.** A 2026 analysis identified and quantified systematic data leakage in protein–ligand affinity benchmarks and showed that corrected splits substantially reduce reported performance (bioRxiv 10.64898/2026.06.29.735309). MIRAGE (arXiv:2609.14491) measures interpolation and redundancy directly, and finds that co-folding affinity results reported as approaching FEP accuracy sit largely inside the interpolation regime. PLABench (Wang and Cheng, bioRxiv 10.64898/2026.09.17.752433) supplies the controlled measurement: with PDBbind v2020 refined as the training corpus (CASF and CSAR-HiQ overlaps removed) and a ChEMBL35 test set stripped of every ligand within ECFP4 Tanimoto 0.85 of training, the best of nine methods reaches Pearson $r = 0.392$ (Ch. 167).
 
 The diagnostic every reader should demand, and every developer should run:
 
@@ -55,7 +55,7 @@ def protein_ablation_check(model, complexes):
 
 High correlation under scrambling means the protein is decorative.
 
-## 2. Geometric deep learning for binding structure
+## Geometric deep learning for binding structure
 
 ### EquiBind
 
@@ -73,11 +73,11 @@ This is the architecture the field converged on, and it was also the one the aud
 
 DeltaDock separates pocket identification from pose refinement; BridgeDock uses a diffusion bridge from a co-folding prior; harmonic torsional diffusion replaces generic Euclidean torsion heads with periodic ones; curriculum learning addresses flexible (apo-structure) docking; reinforcement learning is used to teach physical validity to the sampler (Ch. 178's analogue for docking, bioRxiv 10.64898/2026.03.25.714128); DiffDock-Glide and similar hybrids use the generative model to propose and a physics function to score, which is the pattern that works.
 
-## 3. The audits
+## The audits
 
 ### PoseBusters
 
-Buttenschoen, Morris and Deane (2023) constructed a test set of complexes released after the models' training cut-offs and applied a battery of physical-validity checks (listed in Ch. 164 §6). Findings, which reset the field's expectations:
+Buttenschoen, Morris and Deane (2023) constructed a test set of complexes released after the models' training cut-offs and applied a battery of physical-validity checks (listed in Ch. 164). Findings, which reset the field's expectations:
 
 - Deep-learning docking methods produced **physically invalid poses** at high rates — broken bond geometry, internal clashes, non-planar aromatic rings, steric overlap with the protein.
 - When accuracy was conditioned on validity (correct *and* physically plausible), classical docking outperformed the learned methods.
@@ -101,9 +101,9 @@ The picture is not uniformly negative. PoseX (arXiv:2505.01700) evaluated **cros
 
 Benchmarking on drug-design-relevant data rather than PDBBind (Bento, bioRxiv 10.64898/2025.12.30.696741) and the consensus-rescoring study on LIT-PCBA (arXiv:2605.01681) both find practical utility that is real but much smaller than headline numbers suggest, and strongly dependent on the comparison protocol.
 
-## 4. What to use
+## What to use
 
-**For pose prediction with a good receptor structure and a ligand resembling known chemotypes**: classical docking with a validated protocol (Ch. 164 §7), rescored with `gnina` or a consensus. This is the highest-accuracy, most predictable option.
+**For pose prediction with a good receptor structure and a ligand resembling known chemotypes**: classical docking with a validated protocol (Ch. 164), rescored with `gnina` or a consensus. This is the highest-accuracy, most predictable option.
 
 **For cross-docking or apo receptors**: a learned method or co-folding (Ch. 166), with mandatory validity filtering and physics-based refinement of the surviving poses.
 
@@ -137,7 +137,7 @@ def relax_in_pocket(pose_sdf: str, pocket_pdb: str, out_sdf: str,
 
 For production, replace MMFF with OpenMM plus a GAFF2/OpenFF ligand parameterization and restrained protein heavy atoms; MMFF on a PDB-derived pocket is adequate for clash repair and not for energetics.
 
-## 5. Reading a pose-prediction claim
+## Reading a pose-prediction claim
 
 1. **Is the test set post-cut-off?** Any complex in the PDB before the training cut-off may be memorized. Report the cut-off date and the test-set release dates.
 2. **Is PoseBusters validity reported, and is accuracy conditioned on it?** "38% within 2 Å" and "38% within 2 Å and PB-valid" are different numbers, sometimes by half.

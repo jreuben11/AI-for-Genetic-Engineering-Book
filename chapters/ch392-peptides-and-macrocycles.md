@@ -1,12 +1,12 @@
 # Chapter 392 - Peptides and Macrocycles
 
-## 1. Why macrocycles
+## Why macrocycles
 
 A macrocycle occupies the space between small molecules and biologics: 500–2,000 Da, enough surface area to engage a flat protein–protein interface, enough conformational restriction to pay a smaller entropic penalty than a linear peptide, and — in a minority of cases — enough passive permeability to reach intracellular targets and be dosed orally.
 
 The approved precedent is almost entirely natural products: cyclosporin A, the rapamycins, the echinocandins, polymyxins, vancomycin, romidepsin. The two that matter most for design are cyclosporin A, an orally bioavailable 11-residue cyclic peptide with 1,202 Da and five N-methylations, and the rapamycins, which are macrolides rather than peptides. Synthetic macrocyclic peptides have reached approval primarily as parenteral agents, and the oral programmes — notably the MK-0616/enlicitide class against PCSK9 — are the test of whether the design principles below generalize.
 
-## 2. Permeability is the central obstacle
+## Permeability is the central obstacle
 
 A peptide's amide backbone is the problem. Each backbone NH is a hydrogen-bond donor that must be desolvated to cross a membrane, at a cost of roughly 1–2 kcal/mol per donor. A linear hexapeptide has five such donors and is effectively impermeable.
 
@@ -18,7 +18,7 @@ The quantitative framing: passive permeability correlates with the number of *ex
 
 **Backbone modification.** D-amino acids, β-amino acids, peptoids, aza-peptides, and thioamide substitution change both the donor count and the preferred conformation, and generally also improve protease stability.
 
-## 3. The chameleonic regime
+## The chameleonic regime
 
 Cyclosporin A's permeability is not explained by its structure in water or by its structure bound to cyclophilin. It is explained by a conformational interconversion: in aqueous solution the molecule adopts an open conformation with exposed polar groups; in a low-dielectric environment it closes, forming four intramolecular hydrogen bonds and burying the polar surface. The molecule presents a hydrophilic face to water and a lipophilic face to membrane — hence "molecular chameleon".
 
@@ -109,7 +109,7 @@ def permeability_descriptors(smiles, kT=0.593):
 
 `eps_min` and `closed_fraction` are the informative outputs. 2D TPSA is nearly useless for macrocycles — it counts polar atoms without regard to whether they are internally satisfied — and the field's persistent use of it is why bRo5 compounds appear to violate permeability rules that they in fact satisfy conformationally. The distinction is measurable: NMR in chloroform or in membrane-mimetic micelles reveals which amide NHs are solvent-shielded, and comparing that to the predicted ensemble is the validation step.
 
-## 4. mRNA display and its pairing with design
+## mRNA display and its pairing with design
 
 mRNA display (and the RaPID system in particular) generates and selects libraries of 10¹²–10¹⁴ cyclic peptides. The mechanics: a DNA library is transcribed, the mRNA is ligated to a puromycin linker, translated in a reconstituted system (PURE) so that each peptide stays covalently attached to its own message, cyclized — typically by a chloroacetyl group on the initiator residue reacting with a downstream cysteine thiol — and selected against immobilized target. Reverse transcription and PCR regenerate the library for the next round.
 
@@ -117,7 +117,7 @@ Flexizyme-mediated incorporation of non-canonical amino acids is what makes the 
 
 The output is high-affinity binders at hit rates far above any de novo design method, with essentially no permeability. The productive division of labour is therefore: display finds the pharmacophore, computation optimizes permeability while holding the pharmacophore fixed. That is a constrained optimization problem of exactly the kind generative models handle well — fix the residues making the critical contacts, vary N-methylation pattern, backbone modification and non-contacting residues, score on ensemble permeability descriptors.
 
-## 5. Generative macrocycle design
+## Generative macrocycle design
 
 Three framings in use:
 
@@ -129,7 +129,7 @@ Three framings in use:
 
 A specific caution for all three: synthesizability. A macrocycle with five non-canonical residues and two backbone modifications is a multi-week synthesis, and generated designs routinely specify residues that no supplier sells. Conditioning generation on an available building-block set, as in small-molecule design (Ch. 379), is the fix.
 
-## 6. The other properties
+## The other properties
 
 Permeability dominates the discussion and is not the only failure mode.
 

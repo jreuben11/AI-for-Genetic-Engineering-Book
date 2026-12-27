@@ -2,7 +2,7 @@
 
 The endpoint-prediction approach of Ch. 405 and Ch. 406 plateaus because clinical toxicity endpoints are mechanistically heterogeneous. Mechanistic safety modelling decomposes them: predict the molecular initiating event, model its propagation through the biology, and connect the result to the clinical finding.
 
-## 1. Adverse outcome pathways
+## Adverse outcome pathways
 
 An AOP is a structured, chemical-agnostic description of the causal chain from a molecular initiating event (MIE) to an adverse outcome (AO), through intermediate key events (KEs) connected by key event relationships (KERs). The framework was formalized by the OECD and is curated in the AOP-Wiki.
 
@@ -97,7 +97,7 @@ BSEP block 0.9 -> AO 0.932
 
 The chained Hill functions produce a sharp threshold and then saturation, which is the generic behaviour of a qAOP with cooperative KERs: the informative output is the *position* of the threshold, not the plateau height. The parameters in that graph are illustrative. The work of building a usable qAOP is measuring each KER's response–response relationship experimentally, and that is where the effort goes — the graph structure is the easy part and is frequently mistaken for the contribution.
 
-## 2. Pathway-level toxicity models
+## Pathway-level toxicity models
 
 Two distinct approaches, often conflated.
 
@@ -167,7 +167,7 @@ def benchmark_concentration(concentrations, module_scores, threshold=0.5):
 
 The benchmark concentration is the output that connects to risk assessment: an in vitro point of departure, which combined with in-vitro-to-in-vivo extrapolation (Ch. 408) gives an exposure at which the key event begins.
 
-## 3. Organ-on-chip calibration
+## Organ-on-chip calibration
 
 Microphysiological systems — liver, kidney proximal tubule, intestine, blood–brain barrier, heart, and multi-organ linked systems — provide a test substrate closer to human physiology than monolayer culture. Their value for safety depends entirely on calibration, and calibration is the step that distinguishes a usable system from a demonstration.
 
@@ -181,7 +181,7 @@ Microphysiological systems — liver, kidney proximal tubule, intestine, blood�
 
 The FDA Modernization Act 2.0 (2022) removed the statutory requirement for animal testing specifically, permitting alternatives including microphysiological systems. It did not establish that any particular system is accepted, and the subsequent qualification pathway — ISTAND and the equivalent EMA process — is where individual systems are being assessed context-of-use by context-of-use. The practical status is that organ-on-chip data supports internal decisions and appears in submissions as supporting evidence, with no system yet qualified as a replacement for a specific study.
 
-## 4. Linking molecular initiating events to clinical findings
+## Linking molecular initiating events to clinical findings
 
 The chain that must be completed, with the state of each link:
 

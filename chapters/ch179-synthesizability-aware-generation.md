@@ -2,7 +2,7 @@
 
 A generated molecule that cannot be made is not a design. Unconstrained generators produce such molecules at high rates, and the heuristic used to detect them — SA score — measures fragment frequency rather than route existence, so optimizing it makes the problem invisible rather than absent. This chapter covers the two families of fix: filter or reward against a real route search, and generate the route rather than the molecule.
 
-## 1. How to measure synthesizability
+## How to measure synthesizability
 
 In increasing fidelity and cost:
 
@@ -35,7 +35,7 @@ def synthesizability_report(smiles, planner, catalogue, max_steps=5, timeout_s=6
     return out
 ```
 
-## 2. Retrosynthesis in the loop
+## Retrosynthesis in the loop
 
 The direct approach: make route-search success part of the objective.
 
@@ -45,9 +45,9 @@ The direct approach: make route-search success part of the objective.
 
 **Constrained synthesizability** (arXiv:2410.11527, "It Takes Two to Tango") is the harder variant: not merely "a route exists" but "a route exists using *these* building blocks" or "within *this* reaction set" — which is what a project with a specific synthetic capability or a specific set of available intermediates actually needs. Multi-parameter optimization under that constraint is the realistic formulation and was unaddressed before this line of work.
 
-**Steerable and granular control** (arXiv:2505.08774, EPFL) addresses the next question: synthesizability is not binary and projects want to set the level. Their framework allows specifying how synthesizable, against which building-block set and which reactions, rather than accepting whatever a planner's default scope permits. This is the right interface, because the trade-off in §5 is a decision the project should make explicitly.
+**Steerable and granular control** (arXiv:2505.08774, EPFL) addresses the next question: synthesizability is not binary and projects want to set the level. Their framework allows specifying how synthesizable, against which building-block set and which reactions, rather than accepting whatever a planner's default scope permits. This is the right interface, because the measured trade-off below is a decision the project should make explicitly.
 
-## 3. Generating the route
+## Generating the route
 
 The structural fix: generate a synthetic pathway and read the molecule off its product. Synthesizability then holds by construction, with no filter and no reward term.
 
@@ -55,7 +55,7 @@ The structural fix: generate a synthetic pathway and read the molecule off its p
 
 **SynLlama** (arXiv:2503.12602) fine-tunes an LLM to emit routes and analogues. **SynGA** (MIT, arXiv:2509.20719) runs a genetic algorithm whose genotype *is* the synthesis route, so mutation and crossover act on building blocks and reactions and every individual is synthesizable — the same trick as REvoLd (Ch. 169) applied to generation rather than screening, and a reminder that the simplest method in this space is competitive.
 
-**RGFN** (arXiv:2406.08506) and its successors use GFlowNets over a reaction-action DAG, which combines synthesizability-by-construction with the diversity guarantee of proportional sampling (Ch. 174 §4). Soft-constrained GFlowNets with rich chemical priors (arXiv:2602.04119) relax the hard reaction constraint to a soft one so the model can propose slightly-off-catalogue chemistry when the objective justifies it. HRFlowNet (arXiv:2612.10833) scales the reaction-driven GFlowNet to million-scale building-block libraries, which is the engineering problem the approach runs into.
+**RGFN** (arXiv:2406.08506) and its successors use GFlowNets over a reaction-action DAG, which combines synthesizability-by-construction with the diversity guarantee of proportional sampling (Ch. 174). Soft-constrained GFlowNets with rich chemical priors (arXiv:2602.04119) relax the hard reaction constraint to a soft one so the model can propose slightly-off-catalogue chemistry when the objective justifies it. HRFlowNet (arXiv:2612.10833) scales the reaction-driven GFlowNet to million-scale building-block libraries, which is the engineering problem the approach runs into.
 
 **Iterative pathway refinement** (NVIDIA/KAIST, arXiv:2509.16084) attacks the search difficulty: the pathway space is exponential, so rather than generating a route in one shot, refine it iteratively.
 
@@ -111,11 +111,11 @@ def mutate_route(node, building_blocks, reactions, rng, p_bb=0.7):
     return node
 ```
 
-## 4. LLM-based editing
+## LLM-based editing
 
 A distinct recent line uses language models to propose *edit sequences* rather than molecules: SynCraft (arXiv:2512.20333) guides an LLM to predict edits that improve synthesizability, and LLM-guided dynamic action spaces (arXiv:2604.07669) lets the LLM propose which synthetic modifications are available at each step rather than fixing the action set in advance. The appeal is that reaction knowledge is well represented in text and a fixed template library is not; the risk is that an LLM will propose a plausible-sounding reaction that does not work, which a template library cannot do.
 
-## 5. The trade-off, measured
+## The trade-off, measured
 
 Constraining to synthesizable space costs something, and the honest literature reports it.
 
@@ -125,9 +125,9 @@ Constraining to synthesizable space costs something, and the honest literature r
 
 Against that, the gain: the molecules can be made. The relevant comparison is not property score at fixed compute but **property score among molecules that were actually synthesized and tested**, where an unconstrained generator's effective yield is its routable fraction. A generator with 20% higher predicted potency and a 20% route-found rate loses to one with a 95% rate.
 
-The trade-off also reframes: catalogue-constrained generation and ultra-large virtual screening (Ch. 169) converge on the same object from opposite directions. Generative access to make-on-demand space (Ch. 169 §3) is a generative model restricted to a catalogue; synthesizability-constrained generation is a generative model restricted to a reaction set and building blocks, which is what a catalogue is. The distinction between "screening" and "generation" dissolves at the limit, and what remains is whether the search is enumerative or model-guided.
+The trade-off also reframes: catalogue-constrained generation and ultra-large virtual screening (Ch. 169) converge on the same object from opposite directions. Generative access to make-on-demand space (Ch. 169) is a generative model restricted to a catalogue; synthesizability-constrained generation is a generative model restricted to a reaction set and building blocks, which is what a catalogue is. The distinction between "screening" and "generation" dissolves at the limit, and what remains is whether the search is enumerative or model-guided.
 
-## 6. Recommendation
+## Recommendation
 
 - **Always report route-found rate**, not SA score, as the synthesizability metric. SA score may be reported alongside; it must not be the only number.
 - **For analogue generation around a hit**, use catalogue-constrained or route-generating methods. The answer should be purchasable or one step from purchasable.

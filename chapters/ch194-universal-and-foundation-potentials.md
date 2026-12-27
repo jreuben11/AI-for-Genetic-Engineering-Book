@@ -2,7 +2,7 @@
 
 A system-specific MLIP (Ch. 193) needs a bespoke dataset: hundreds to thousands of reference calculations on configurations resembling the intended simulation. A foundation potential is trained once on a large, chemically broad dataset and applied to arbitrary compositions without new reference data. The change is practical rather than conceptual — the architectures are those of Ch. 193 — but it moves the bottleneck from data generation to knowing when the model is out of its depth (Ch. 195).
 
-## 1. The models
+## The models
 
 | Model | Training data / reference level | Scope |
 |---|---|---|
@@ -31,15 +31,15 @@ LBFGS(atoms).run(fmax=0.01)
 print(atoms.get_potential_energy())          # eV, at the wB97M-D3(BJ) reference
 ```
 
-## 2. Multiple levels of theory in one model
+## Multiple levels of theory in one model
 
-The datasets in the table above were computed at incompatible levels: PBE+U for MPtrj, RPBE for OC20, ωB97M-V for OMol25, PBE+D3 for the crystal and MOF sets. Naively concatenating them injects a systematic offset the model absorbs as spurious geometry dependence (Ch. 192 §5). UMA handles this by taking the DFT task as a model input alongside total charge and spin multiplicity, embedding it, and adding it to the degree-0 channels of every layer — so the model learns five related surfaces with shared representation rather than one averaged surface. Energies are referenced through a heat-of-formation scheme that brings the levels onto a comparable baseline.
+The datasets in the table above were computed at incompatible levels: PBE+U for MPtrj, RPBE for OC20, ωB97M-V for OMol25, PBE+D3 for the crystal and MOF sets. Naively concatenating them injects a systematic offset the model absorbs as spurious geometry dependence (Ch. 192). UMA handles this by taking the DFT task as a model input alongside total charge and spin multiplicity, embedding it, and adding it to the degree-0 channels of every layer — so the model learns five related surfaces with shared representation rather than one averaged surface. Energies are referenced through a heat-of-formation scheme that brings the levels onto a comparable baseline.
 
 The practical consequence: a prediction from such a model is only meaningful once the task label is set correctly, and energies obtained under different task labels cannot be subtracted. The same holds across models — a MACE-OFF energy and a MACE-MP-0 energy for the same geometry differ by far more than their respective errors.
 
 Charge and spin as explicit inputs matter for anything ionic or open-shell, and they are also a documented generalization limit: UMA reports degraded behaviour for charges and spin states absent from training.
 
-## 3. Capacity without inference cost
+## Capacity without inference cost
 
 Scaling laws for MLIPs follow the log-linear form familiar from language and vision within the ranges tested, and UMA's analysis puts the compute-optimal dense model at roughly 700M parameters for an $O(10^{22})$ FLOP budget, with training held to two or three epochs because longer training overfits. But MD needs $10^6$–$10^9$ force evaluations, so parameter count is paid millions of times over; a model that is 10× more accurate and 10× slower is usually worse.
 
@@ -47,9 +47,9 @@ Scaling laws for MLIPs follow the log-linear form familiar from language and vis
 
 Throughput is the number to compare, not parameters: UMA-S runs 1,000 atoms at 16 steps per second — about 1.4 ns per day — and fits 100,000-plus atoms on one 80 GB GPU.
 
-The inference bottleneck has attracted its own literature: TurboMACE (arXiv:2612.15932) reduces memory and time for MACE kernels, architecture-preserving inference optimizes equivariant foundation models without retraining (arXiv:2610.01036), and ILMlip (arXiv:2611.33538) targets the accuracy/cost frontier directly, observing that the Matbench Discovery leader is also among the most expensive to run. For domain-decomposed MD across many GPUs, the deep globally coupled architectures fit the classical spatial decomposition poorly (arXiv:2611.03892), which is the structural argument for strictly local models such as Allegro (Ch. 193 §3).
+The inference bottleneck has attracted its own literature: TurboMACE (arXiv:2612.15932) reduces memory and time for MACE kernels, architecture-preserving inference optimizes equivariant foundation models without retraining (arXiv:2610.01036), and ILMlip (arXiv:2611.33538) targets the accuracy/cost frontier directly, observing that the Matbench Discovery leader is also among the most expensive to run. For domain-decomposed MD across many GPUs, the deep globally coupled architectures fit the classical spatial decomposition poorly (arXiv:2611.03892), which is the structural argument for strictly local models such as Allegro (Ch. 193).
 
-## 4. Fine-tuning
+## Fine-tuning
 
 Zero-shot accuracy is rarely sufficient for a quantitative observable, and fine-tuning on a few hundred system-specific calculations is the standard remedy. A systematic study on MACE (arXiv:2606.12704) found that the choice among fine-tuning strategies matters less than one preliminary step.
 
@@ -99,9 +99,9 @@ E0S = isolated_atom_energies({1: "H", 6: "C", 7: "N", 8: "O"})
 
 The `E0s` values must come from single-point calculations of the isolated atoms at the model's own level of theory, in the correct spin state — not from a table, and not from the fit.
 
-## 5. Beyond the energy
+## Beyond the energy
 
-The local decomposition of Ch. 193 §1 omits long-range electrostatics by construction, and several lines of work add it back.
+The local decomposition of Ch. 193 omits long-range electrostatics by construction, and several lines of work add it back.
 
 **Learned charges with explicit Coulomb.** Predict per-atom charges or Born effective charges equivariantly and evaluate the Coulomb sum (or Ewald/PME) outside the cutoff. GRACE augmented with learned Born effective charges (arXiv:2612.36891) is a current instance; the general pattern is a short-range learned term plus a physically explicit long-range term, which is also how dispersion is handled.
 
@@ -111,13 +111,13 @@ The local decomposition of Ch. 193 §1 omits long-range electrostatics by constr
 
 **Solvation.** Universal potentials trained at a higher reference level for liquid-phase chemistry (arXiv:2612.26332, r²SCAN) target the conformational sampling, ion–dispersion balance, and bond-breaking that solution chemistry needs and that PBE-level training does not deliver. Hydration free energies and crystalline solubility for drug-like molecules have been computed end to end with MACE (arXiv:2611.33408), which is the clearest demonstration so far that these models reach pharmaceutically relevant observables.
 
-## 6. What to check before trusting one
+## What to check before trusting one
 
 The diatomic problem is the canonical illustration: UMA versions 1 and 1.1 produced qualitatively unphysical diatomic potential-energy curves, and the released 1.2 fixed this only after diatomic configurations were explicitly added to training. Nothing in a benchmark leaderboard revealed it, and the same failure mode affects every model whose training set contains only near-equilibrium condensed-phase geometries.
 
 Before a foundation potential is used for anything quantitative:
 
-1. **Match the level of theory to the question** (Ch. 192 §5). A PBE-trained model cannot give a conformer energy to 0.3 kcal mol⁻¹, however good its force RMSE.
+1. **Match the level of theory to the question** (Ch. 192). A PBE-trained model cannot give a conformer energy to 0.3 kcal mol⁻¹, however good its force RMSE.
 2. **Confirm conservativity.** Several fast models predict forces directly. The consequences are documented (Bigi et al., arXiv:2412.11569): non-conservative force fields break energy conservation and corrupt observables that depend on it, while showing competitive force errors. UMA's own recipe pre-trains with direct forces for speed and then fine-tunes to conservative forces and stresses by autodifferentiation precisely to avoid this.
 3. **Scan the pair curves** for every element pair in the system, including compression well inside equilibrium.
 4. **Reproduce one known observable** of the target system — a lattice constant, a density, a phonon spectrum, a torsion barrier.

@@ -2,7 +2,7 @@
 
 Molecular dynamics integrates Newton's equations for a system of atoms under a parameterized potential. It is the workhorse of biomolecular simulation, the engine under free-energy calculation (Ch. 168, Ch. 191), and the reference against which machine-learned potentials (Ch. 193) are measured on cost and against which they are an improvement on accuracy.
 
-## 1. The functional form
+## The functional form
 
 A classical biomolecular force field writes the potential energy as a sum of bonded and non-bonded terms:
 
@@ -21,7 +21,7 @@ Every term is an approximation with a known defect:
 
 The 1-4 interactions (atoms separated by three bonds) are double-counted between the dihedral and non-bonded terms, so they are scaled by force-field-specific factors (AMBER: 1/1.2 electrostatic, 1/2.0 Lennard-Jones; CHARMM uses explicit 1-4 parameters). Mixing parameters between force fields without matching these scalings produces a silently wrong potential.
 
-## 2. The force-field families
+## The force-field families
 
 | Family | Protein | Nucleic acid | Lipid | Small molecule | Water |
 |---|---|---|---|---|---|
@@ -73,7 +73,7 @@ The torsion check is the single most valuable validation step for a ligand param
 
 AMOEBA, CHARMM Drude and the polarizable OPLS variants add induced dipoles or Drude oscillators, so charge distribution responds to environment. They are 3–10× slower, harder to parameterize, and measurably better for ions, metal sites, cation–π interactions and anything where polarization matters. They are not the default and should be reached for when the physics requires them.
 
-## 3. Integration
+## Integration
 
 Velocity Verlet, which is symplectic (it conserves a shadow Hamiltonian, so energy does not drift secularly) and time-reversible:
 
@@ -85,7 +85,7 @@ The timestep is bounded by the fastest motion, which is X–H bond vibration at 
 - **Hydrogen mass repartitioning**: move mass from heavy atoms to the hydrogens they bear, slowing hydrogen motion without changing the total mass or the equilibrium thermodynamics. $\Delta t = 4$ fs. Now standard and nearly free.
 - **Multiple timestepping** (RESPA): evaluate expensive long-range forces less often.
 
-## 4. Thermostats and barostats
+## Thermostats and barostats
 
 Sampling the canonical (NVT) or isothermal–isobaric (NPT) ensemble requires coupling to a bath, and the coupling choice determines whether the sampled distribution is the right one.
 
@@ -94,17 +94,17 @@ Sampling the canonical (NVT) or isothermal–isobaric (NPT) ensemble requires co
 - **Nosé–Hoover (chains)**: deterministic, correct canonical ensemble, can be non-ergodic for small or stiff systems, which chains fix.
 - **Monte Carlo barostat**: periodic volume-change moves accepted by Metropolis. Correct by construction and the best default. **Parrinello–Rahman** allows anisotropic box changes, needed for membranes and crystals. **Berendsen barostat** has the same defect as its thermostat.
 
-## 5. Long-range electrostatics and solvation
+## Long-range electrostatics and solvation
 
-Coulomb interactions decay as $r^{-1}$ and cannot be truncated: cutting them produces artefacts in every charged system. **Particle mesh Ewald** splits the sum into a short-range real-space part and a long-range reciprocal-space part evaluated on an FFT grid, at $O(N \log N)$. PME requires periodic boundary conditions and a net-neutral system (a uniform neutralizing background otherwise, which introduces a known finite-size artefact in charge-changing free-energy calculations, Ch. 168 §2).
+Coulomb interactions decay as $r^{-1}$ and cannot be truncated: cutting them produces artefacts in every charged system. **Particle mesh Ewald** splits the sum into a short-range real-space part and a long-range reciprocal-space part evaluated on an FFT grid, at $O(N \log N)$. PME requires periodic boundary conditions and a net-neutral system (a uniform neutralizing background otherwise, which introduces a known finite-size artefact in charge-changing free-energy calculations, Ch. 168).
 
 Lennard-Jones is truncated with a long-range dispersion correction to the energy and pressure, or with LJ-PME where accuracy matters (membrane simulations particularly).
 
 **Explicit solvent** — TIP3P, TIP4P-Ew, OPC, SPC/E — is the standard. The water model matters: TIP3P has too-fast diffusion and too-low viscosity, which inflates apparent dynamics; OPC reproduces bulk water properties substantially better and is the better choice with ff19SB.
 
-**Implicit solvent** (Generalized Born, Poisson–Boltzmann) replaces water with a dielectric continuum, giving a 10–100× speedup. It omits water-mediated hydrogen bonds, hydrophobic effects are modelled by a surface-area term, and salt bridges are systematically over-stabilized. Adequate for coarse conformational sampling and for MMPBSA-style endpoint scoring (Ch. 168 §3); inadequate for anything in which specific waters participate.
+**Implicit solvent** (Generalized Born, Poisson–Boltzmann) replaces water with a dielectric continuum, giving a 10–100× speedup. It omits water-mediated hydrogen bonds, hydrophobic effects are modelled by a surface-area term, and salt bridges are systematically over-stabilized. Adequate for coarse conformational sampling and for MMPBSA-style endpoint scoring (Ch. 168); inadequate for anything in which specific waters participate.
 
-## 6. A production protocol
+## A production protocol
 
 ```python
 import openmm as mm
@@ -160,7 +160,7 @@ def build_and_equilibrate(pdb_path, ff_files, out_prefix,
 
 Minimization, restrained heating with gradual release, then unrestrained equilibration before any production data is collected. Skipping the restrained stages gives a trajectory whose first nanoseconds are a relaxation artefact, and those frames routinely appear in published analyses.
 
-## 7. The accuracy–cost frontier
+## The accuracy–cost frontier
 
 | Method | Cost per atom-step | System size | Timescale | Accuracy |
 |---|---|---|---|---|

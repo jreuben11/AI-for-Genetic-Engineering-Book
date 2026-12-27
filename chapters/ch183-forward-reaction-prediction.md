@@ -2,9 +2,9 @@
 
 Given reactants and conditions, predict the product. Forward prediction is the easier direction — a reaction has one major product and many possible precursor sets — and it is the direction that supplies the feasibility signal every retrosynthesis evaluation needs (Ch. 186).
 
-## 1. The Molecular Transformer
+## The Molecular Transformer
 
-Schwaller et al.'s Molecular Transformer (2019) treats the reaction as translation: tokenize `reactants.agents` as the source sequence, the product as the target, and train a standard encoder–decoder transformer with the tokenizer of Ch. 155 §6. No templates, no atom mapping, no graph machinery.
+Schwaller et al.'s Molecular Transformer (2019) treats the reaction as translation: tokenize `reactants.agents` as the source sequence, the product as the target, and train a standard encoder–decoder transformer with the tokenizer of Ch. 155 No templates, no atom mapping, no graph machinery.
 
 It works well — top-1 accuracy above 90% on USPTO-MIT with reagents given, and it remains the production baseline for forward prediction seven years on. Three reasons it is hard to beat:
 
@@ -43,7 +43,7 @@ def sequence_confidence(token_logprobs: np.ndarray, length_normalize: bool = Tru
     return float(np.exp(total / len(token_logprobs))) if length_normalize else float(np.exp(total))
 ```
 
-## 2. Template-based forward prediction
+## Template-based forward prediction
 
 The alternative formulation: enumerate candidate products by applying every applicable template, then rank them.
 
@@ -51,7 +51,7 @@ Coley's approach ranks candidates with a graph-convolutional network over the re
 
 A mechanistic variant predicts the *bond changes* directly — which bonds break and form — rather than the product string. This is a small output space (pairs of atoms with a bond-order delta), it generalizes better in principle because a bond-change pattern is more transferable than a template, and it yields an atom-mapped product for free. The weakness is multi-step mechanisms: a cascade appears as a set of simultaneous bond changes that no single prediction captures well.
 
-## 3. Regio- and stereoselectivity
+## Regio- and stereoselectivity
 
 Predicting the *major* product among constitutional isomers or stereoisomers is the harder problem and the one chemists actually want solved.
 
@@ -84,7 +84,7 @@ def fukui_indices(numbers, positions, charge=0, uhf=0):
 
 $$\Delta\Delta G^\ddagger = -RT \ln\frac{1 + ee}{1 - ee}$$
 
-## 4. Reaction feasibility and the round-trip test
+## Reaction feasibility and the round-trip test
 
 Forward prediction's most important application in this field is not prediction. It is **validating retrosynthesis**: given a proposed reactant set, does the forward model predict the target product?
 
@@ -112,15 +112,15 @@ def round_trip_accuracy(retro_model, forward_model, products, k=10, threshold=0.
 
 Two caveats on using round-trip accuracy as ground truth. The forward model has its own error rate, so round-trip accuracy conflates retrosynthesis precision with forward-model recall; and both models are usually trained on the same corpus, so they share biases — a precursor set that is wrong in a way the corpus is systematically wrong about will round-trip successfully. It is a far better precision measure than nothing, and it is not a feasibility oracle.
 
-## 5. Chemistry LLMs for forward prediction
+## Chemistry LLMs for forward prediction
 
-Chemma (Ch. 159 §1) reports yield prediction $R^2$ of 0.83 (Suzuki–Miyaura), 0.79 (Buchwald–Hartwig) and 0.74 (C–H arylation), and — the more striking figure — maintains $R^2 \approx 0.8$ on held-out substrate scopes where a random forest degrades substantially. Its training mix was 1.28 million reaction question–answer pairs from the Open Reaction Database and USPTO-50k.
+Chemma (Ch. 159) reports yield prediction $R^2$ of 0.83 (Suzuki–Miyaura), 0.79 (Buchwald–Hartwig) and 0.74 (C–H arylation), and — the more striking figure — maintains $R^2 \approx 0.8$ on held-out substrate scopes where a random forest degrades substantially. Its training mix was 1.28 million reaction question–answer pairs from the Open Reaction Database and USPTO-50k.
 
 ChemBART, ReactionT5 and the dual-task models that train forward prediction and retrosynthesis jointly share a motivation worth stating: the two tasks are inverses, so a model trained on both has a consistency constraint available that neither task alone provides. Reported gains are modest and the formulation is sound.
 
 What an LLM adds over the Molecular Transformer for pure forward prediction is unclear from the published comparisons; what it clearly adds is the ability to answer in natural language about conditions, mechanism and alternatives, which is Ch. 189's subject.
 
-## 6. Evaluation
+## Evaluation
 
 For a forward-prediction claim:
 

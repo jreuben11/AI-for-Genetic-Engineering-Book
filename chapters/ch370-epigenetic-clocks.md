@@ -2,7 +2,7 @@
 
 An epigenetic clock is a regression from DNA methylation β-values at selected CpG sites to a target variable. What the clock measures is determined entirely by that target variable, and the generations of clocks are generations of target variables.
 
-## 1. The measurement substrate
+## The measurement substrate
 
 Illumina BeadChip arrays (27K, 450K, EPIC v1 ~850K, EPIC v2 ~935K) quantify methylation at each interrogated CpG as
 
@@ -50,7 +50,7 @@ def horvath_transform(s, adult_age=20.0):
 
 The `min_coverage` guard is the practical point. Published clock implementations routinely mean-impute 5–20% of their CpGs on a new array version and report the result without comment.
 
-## 2. First-generation clocks: trained on chronological age
+## First-generation clocks: trained on chronological age
 
 **Horvath (2013)** — 353 CpGs, elastic net over 8,000 samples from 51 tissues, with the nonlinear age transformation above. It is multi-tissue, which is its distinguishing property, and it correlates with chronological age at $r \approx 0.96$ with a median absolute error around 3.6 years.
 
@@ -60,7 +60,7 @@ The `min_coverage` guard is the practical point. Published clock implementations
 
 These clocks answer the question "how old is this sample?" and are good at it. The limitation is that a perfect chronological-age predictor has zero residual, and the residual is the quantity of interest. A clock optimized for age prediction is, at the limit, optimized to discard exactly the information an aging biomarker should contain. The useful first-generation signal is in the error, which is why their mortality associations are weaker than later clocks'.
 
-## 3. Second generation: trained on phenotype and mortality
+## Second generation: trained on phenotype and mortality
 
 **PhenoAge (Levine 2018)** — 513 CpGs. Two-stage: first fit a "phenotypic age" from nine clinical chemistry measures plus chronological age against mortality in NHANES III via a Gompertz model, then regress methylation onto that composite. The clock predicts a mortality-calibrated phenotype rather than age.
 
@@ -72,7 +72,7 @@ These clocks answer the question "how old is this sample?" and are good at it. T
 
 **Composite and systems clocks** — SystemsAge decomposes into organ-system-specific scores; OMICmAge integrates methylation surrogates for a broad set of clinical and proteomic analytes.
 
-## 4. Reliability: technical and biological
+## Reliability: technical and biological
 
 This is the decisive practical issue and it is now well quantified. Sehgal et al. (*Aging Cell*, 2026) measured both technical and biological reliability as intraclass correlation coefficients across four technical datasets (replicate arrays, slide position, extraction protocol) and four biological datasets (meals, acute stress, altitude, air pollution).
 
@@ -128,7 +128,7 @@ ICC=0.40  minimum detectable effect = 0.88 SD
 
 At $n = 50$ per arm and biological ICC 0.4–0.5 — the range several common clocks occupy — a trial can detect effects of roughly 0.8–0.9 SD and nothing smaller. Published geroprotective effects on clocks are typically a fraction of an SD. Most such trials are therefore underpowered by a factor of several, and a positive result in one is more likely to be noise than effect.
 
-## 5. The critique: a clock measures its training labels
+## The critique: a clock measures its training labels
 
 The strongest objection to clocks as aging measures is definitional rather than technical. A clock is a supervised regression; it predicts the variable it was trained on. Horvath predicts chronological age. PhenoAge predicts a nine-analyte mortality composite. GrimAge predicts time-to-death with smoking as a major input. DunedinPACE predicts the slope of 19 specific biomarkers in one New Zealand birth cohort.
 
@@ -138,7 +138,7 @@ Three consequences:
 2. **Intervention effects on a clock inherit the clock's semantics.** An intervention that reduces GrimAge may be reducing the methylation signature of smoking exposure, which is a real and valuable effect that is not a change in the rate of aging.
 3. **The causal question is untouched.** No clock has been shown to be a surrogate endpoint in the regulatory sense: that a treatment effect on the clock reliably predicts a treatment effect on the clinical outcome. Establishing that requires several completed trials with both the clock and the hard endpoint measured, and the field has none.
 
-## 6. Using clocks defensibly
+## Using clocks defensibly
 
 - Report which clock, which normalization, which array version, and the fraction of clock CpGs actually measured.
 - Report the clock's technical **and** biological ICC in the dataset at hand, with replicates built into the design rather than assumed from the literature.

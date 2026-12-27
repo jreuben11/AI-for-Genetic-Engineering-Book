@@ -2,7 +2,7 @@
 
 Two-dimensional generative models operate on SMILES strings or molecular graphs and produce a connectivity, leaving conformation to a separate step (Ch. 160). They are older than the 3D methods of Ch. 175, simpler, faster by orders of magnitude, and — on the oracle-budget benchmarks that matter — not clearly worse.
 
-## 1. Autoregressive SMILES models
+## Autoregressive SMILES models
 
 A SMILES string is a token sequence, so a language model generates molecules:
 
@@ -73,7 +73,7 @@ REINVENT's augmented likelihood makes the prior penalty explicit. The agent's ob
 
 $$\log \pi_{\text{aug}}(s) = \log \pi_{\text{prior}}(s) + \sigma \cdot r(s), \qquad \mathcal{L} = \left[\log \pi_{\text{aug}}(s) - \log \pi_\theta(s)\right]^2$$
 
-so the policy is pulled toward a prior-reweighted-by-reward target rather than toward pure reward maximization. $\sigma$ sets the aggressiveness; large $\sigma$ produces reward hacking (Ch. 173 §4), small $\sigma$ produces the prior.
+so the policy is pulled toward a prior-reweighted-by-reward target rather than toward pure reward maximization. $\sigma$ sets the aggressiveness; large $\sigma$ produces reward hacking (Ch. 173), small $\sigma$ produces the prior.
 
 ```python
 def reinvent_loss(logp_agent, logp_prior, reward, sigma=120.0):
@@ -86,7 +86,7 @@ def reinvent_loss(logp_agent, logp_prior, reward, sigma=120.0):
 
 Uncertainty-aware RL for chemical language models (arXiv:2606.24990, AstraZeneca) attacks the reward-hacking problem directly by propagating reward-model uncertainty into the policy update, which is the right place for it.
 
-## 2. Variational autoencoders and latent-space optimization
+## Variational autoencoders and latent-space optimization
 
 Encode a molecule to a continuous latent $z$, decode back, and optimize properties in $z$-space:
 
@@ -98,7 +98,7 @@ The practical use is **Bayesian optimization in latent space**: fit a GP to (lat
 
 VAEs have largely been displaced for de novo generation by autoregressive models and diffusion, and the continuous latent remains useful where a differentiable, invertible embedding is genuinely needed.
 
-## 3. Autoregressive graph generation
+## Autoregressive graph generation
 
 Generate the graph directly: add a node, choose its type, add edges to existing nodes, repeat. The formulation avoids SMILES's ring-closure bookkeeping and makes validity checkable at each step (valence is known), at the cost of a node-ordering choice — the likelihood depends on the generation order, and marginalizing over orders is intractable, so models use a canonical order (BFS from a canonical root) and accept the resulting asymmetry.
 
@@ -120,7 +120,7 @@ def fragment_vocabulary(smiles_list, min_count=50):
     return [f for f, c in counts.items() if c >= min_count]
 ```
 
-## 4. GFlowNets
+## GFlowNets
 
 A GFlowNet learns a policy that constructs objects through a sequence of actions such that the probability of terminating at object $x$ is proportional to a reward:
 
@@ -146,7 +146,7 @@ The construction DAG is usually fragment addition, so every state is a valid mol
 
 What GFlowNets deliver, from their chemistry evaluations: comparable top-$k$ scores to RL with substantially higher diversity among the top candidates, which is the right trade for a downstream experimental campaign. Torsional-GFN (Ch. 160) applies the same machinery to conformer sampling, where the Boltzmann distribution is the target and proportional sampling is exactly what is wanted.
 
-## 5. Genetic algorithms, and why they are the baseline
+## Genetic algorithms, and why they are the baseline
 
 A genetic algorithm over SMILES or graph mutations — crossover at a random bond, substituent swap, ring fusion, atom-type change, with selection by the objective — is simple, needs no training, and is competitive with or better than deep generative models on goal-directed benchmarks under a fixed oracle budget.
 
@@ -184,7 +184,7 @@ def ga_step(population, fitness, rng, pop_size=200, mutation_rate=0.3):
     return elite + children
 ```
 
-## 6. Choosing among them
+## Choosing among them
 
 | Method | Needs training | Sample efficiency | Diversity | Structural constraints | Use when |
 |---|---|---|---|---|---|

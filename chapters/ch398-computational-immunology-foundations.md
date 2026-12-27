@@ -1,6 +1,6 @@
 # Chapter 398 - Computational Immunology Foundations
 
-## 1. The antigen presentation pathway as a prediction cascade
+## The antigen presentation pathway as a prediction cascade
 
 A peptide becomes a T-cell epitope only by surviving a sequence of filters, and every prediction tool addresses one of them. Conflating them is the commonest error in this literature.
 
@@ -19,7 +19,7 @@ Peptides are 8–11 residues, canonically 9, with both termini anchored in a clo
 
 The prediction problem is correspondingly harder for class II: the core register must be inferred, the length is variable, the data is sparser, and measured performance is substantially worse. Benchmarks consistently show class I prediction near the ceiling set by assay noise and class II well short of it.
 
-## 2. Binding and presentation prediction
+## Binding and presentation prediction
 
 **NetMHCpan** is the reference implementation for class I. Its central design choice is the *pan*-specific architecture: the MHC allele is represented by a pseudo-sequence of 34 polymorphic positions lining the binding groove, so the model learns a function of (peptide, allele pseudo-sequence) and generalizes to alleles with no training data. NetMHCpan-4.1 and NetMHCIIpan-4.0 (Reynisson et al., *Nucleic Acids Res* 2020) train jointly on binding-affinity data and on eluted-ligand mass spectrometry data in a multi-task NNAlign_MA framework, which matters because the two data types measure different things.
 
@@ -69,7 +69,7 @@ def netmhcpan(peptides, alleles, length=9, netmhcpan="netMHCpan",
 
 Three practical points on thresholds. The percentile rank is the right quantity because predicted IC₅₀ distributions differ by orders of magnitude between alleles, so a fixed 500 nM cut-off selects very different fractions per allele. The conventional 0.5%/2% strong/weak thresholds are arbitrary and were chosen for a false-positive rate on random peptides, not for immunogenicity. And a strong-binder call is a statement about step 4 or steps 1–5, never about step 6.
 
-## 3. HLA typing and population coverage
+## HLA typing and population coverage
 
 HLA is the most polymorphic locus in the human genome: IPD-IMGT/HLA catalogues tens of thousands of alleles, and HLA-B alone has over 10,000. Any epitope-based design must specify which alleles it covers.
 
@@ -111,7 +111,7 @@ Reported "95% population coverage" figures in the multi-epitope vaccine literatu
 
 A coverage figure is meaningless without the reference population, because allele frequencies differ substantially across ancestries: an epitope presented only by an allele at 0.5% frequency carries a different risk, and a different clinical relevance, from one presented by a common allele. Reporting coverage against a convenient population rather than the intended one is one of the concrete routes by which representation in reference datasets becomes unequal performance (Ch. 505).
 
-## 4. TCR and BCR repertoire analysis
+## TCR and BCR repertoire analysis
 
 **Sequencing.** Bulk TCR-seq (multiplex PCR on genomic DNA or 5′-RACE on RNA) gives clonotype frequencies at depth without α/β pairing; single-cell gives pairing at lower depth. The same unpaired/paired asymmetry as for antibodies (Ch. 384), with the same consequence: models of pairing are trained on a much smaller corpus.
 
@@ -141,7 +141,7 @@ def epitope_held_out_eval(model_factory, tcrs, epitopes, labels, n_splits=5):
             "n_test_epitopes": int(len(set(epitopes)))}
 ```
 
-## 5. The data biases every epitope predictor carries
+## The data biases every epitope predictor carries
 
 Each has a predictable direction of effect, and together they explain most of the gap between predicted and observed immunogenicity.
 

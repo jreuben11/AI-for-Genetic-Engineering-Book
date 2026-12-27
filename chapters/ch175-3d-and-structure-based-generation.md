@@ -2,7 +2,7 @@
 
 Pocket-conditioned generation produces atoms and coordinates inside a binding site, so the model proposes a molecule and its pose together. The appeal is that the generator reasons about complementarity directly rather than through a docking surrogate. The difficulty is that it must produce physically real geometry, which is a much harder output constraint than chemical validity, and which the first three generations of these models did not satisfy (Ch. 178).
 
-## 1. The four paradigms
+## The four paradigms
 
 The survey literature has converged on a taxonomy by *how the molecule is constructed*:
 
@@ -13,7 +13,7 @@ The survey literature has converged on a taxonomy by *how the molecule is constr
 
 A fifth category, scalable autoregressive 3D generation with set transformers over neighbourhoods (NEAT-POCKET, arXiv:2609.05097), targets throughput rather than a new formulation.
 
-## 2. Equivariant diffusion for pockets
+## Equivariant diffusion for pockets
 
 The generative process diffuses atom positions $x \in \mathbb{R}^{N\times 3}$ and types $h \in \mathbb{R}^{N\times d}$ jointly, conditioned on pocket atoms $(x_P, h_P)$:
 
@@ -74,7 +74,7 @@ DecompDiff (arXiv:2403.07902) observes that ligand atoms play different structur
 - **MLIPDiff** (arXiv:2610.33315) guides denoising with a machine-learned interatomic potential (Ch. 193), which is the most direct available fix for implausible geometry — the guidance term is a real energy gradient rather than a heuristic.
 - **Sheaf-based geometric transport** (arXiv:2612.11198) generalizes the equivariant message passing with a sheaf structure over the pocket graph.
 
-## 3. Flow matching
+## Flow matching
 
 Flow matching learns a velocity field $v_\theta(z, t)$ transporting a prior $p_0$ to the data distribution $p_1$ along a prescribed probability path. With a linear (optimal-transport) interpolation $z_t = (1-t) z_0 + t z_1$, the regression target is simply $z_1 - z_0$:
 
@@ -122,17 +122,17 @@ FLOWR (Pfizer/AstraZeneca, arXiv:2504.10564) combines continuous and categorical
 
 *The result that matters most*: **in a zero-shot setting on four proprietary pharmaceutical projects, FLOWR.root and Boltz-2 both showed negligible or negative correlation.** LoRA fine-tuning on project data recovered strong performance (Project 1: $R^2 = 0.73 \pm 0.11$, Pearson $0.86 \pm 0.05$); on the PDE10A benchmark, LoRA-fine-tuned FLOWR.root reached RMSE 0.31 and Spearman 0.96 on a random split. Read against Ch. 167, this is the same conclusion from a different direction: these models are priors that project data calibrates, not zero-shot potency predictors, and a public-benchmark correlation above FEP+ does not transfer to an unseen project. The authors state this themselves and design for it.
 
-Independent leakage-controlled evaluation puts a number on the gap. On PLABench's ChEMBL35 set, built by removing every test ligand within ECFP4 Tanimoto 0.85 of any training molecule, FLOWR.root's affinity head reaches Pearson $r = 0.392$ against the 0.86 it reports on the FEP+/OpenFE benchmark, and the same audit found 14 of 123 CASP16 Autotaxin ligands already present in its training data (Ch. 167 §2). FLOWR.root is still the best method in that evaluation; the point is the size of the correction.
+Independent leakage-controlled evaluation puts a number on the gap. On PLABench's ChEMBL35 set, built by removing every test ligand within ECFP4 Tanimoto 0.85 of any training molecule, FLOWR.root's affinity head reaches Pearson $r = 0.392$ against the 0.86 it reports on the FEP+/OpenFE benchmark, and the same audit found 14 of 123 CASP16 Autotaxin ligands already present in its training data (Ch. 167). FLOWR.root is still the best method in that evaluation; the point is the size of the correction.
 
-## 4. Bayesian flow networks
+## Bayesian flow networks
 
 BFNs operate on the *parameters* of the data distribution rather than on noisy samples: a sender transmits increasingly informative noisy observations, and a receiver network updates a Bayesian posterior over the data. For molecules this is attractive because discrete variables (atom types, bonds) live naturally in parameter space (a categorical's probability vector) rather than being awkwardly embedded in a continuous diffusion.
 
-Applications to structure-based design: controllable 3D generation via BFNs with gradient integration (arXiv:2508.21468), SculptDrug's spatial condition-aware BFN (arXiv:2511.12489), and fused BFNs for dual-target design (arXiv:2608.01007). The formulation is cleaner than continuous diffusion for mixed discrete–continuous data; whether it is better in practice is not yet established, since the published comparisons share the evaluation problems of §5.
+Applications to structure-based design: controllable 3D generation via BFNs with gradient integration (arXiv:2508.21468), SculptDrug's spatial condition-aware BFN (arXiv:2511.12489), and fused BFNs for dual-target design (arXiv:2608.01007). The formulation is cleaner than continuous diffusion for mixed discrete–continuous data; whether it is better in practice is not yet established, since the published comparisons share the evaluation problems described below.
 
-## 5. Evaluation
+## Evaluation
 
-Reported "better Vina score than the reference ligand" is the field's characteristic claim and should be read as described in Ch. 173 §2: a size artefact unless ligand efficiency is also reported. The evaluation that distinguishes methods is geometric and physical, and it is Ch. 178's subject.
+Reported "better Vina score than the reference ligand" is the field's characteristic claim and should be read as described in Ch. 173: a size artefact unless ligand efficiency is also reported. The evaluation that distinguishes methods is geometric and physical, and it is Ch. 178's subject.
 
 The additional axes that recent work has opened:
 
@@ -140,7 +140,7 @@ The additional axes that recent work has opened:
 - **Developability.** Pocket-conditioned diffusion with property-aware optimization for developable molecules (arXiv:2607.12349) adds ADMET-relevant objectives to the generation, which the pure-affinity formulation omits.
 - **Alignment.** RL-based alignment of denoising generative models for SBDD (arXiv:2612.15018) and denoising policy optimization for pocket-aware diffusion (arXiv:2605.17693) adapt the preference-optimization machinery to this setting, where gradient guidance is known to distort geometry.
 
-## 6. Where this belongs in practice
+## Where this belongs in practice
 
 A fair summary of the state as of late 2026: the geometry problem that PoseCheck exposed has been substantially addressed by the flow-matching generation with explicit geometric supervision — FLOWR.root's 0.97 PoseBusters validity and ~50 kcal mol⁻¹ strain energy against the first generation's 1240 kcal mol⁻¹ medians is a real two-orders-of-magnitude improvement, not a metric change. What has not been established is that pocket-conditioned de novo generation finds better molecules than screening a $10^{11}$-compound catalogue, because almost nobody has run the comparison prospectively (Ch. 181).
 

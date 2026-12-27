@@ -2,7 +2,7 @@
 
 Multi-step planning searches an AND–OR graph: a target molecule is an OR node whose children are candidate reactions, each reaction is an AND node whose children are its precursor molecules, and the search terminates when every leaf of a subtree is purchasable. The expansion operator is a single-step model (Ch. 184), and the search's job is to spend its budget on the expansions that lead somewhere.
 
-## 1. The search problem
+## The search problem
 
 Formally: find a subtree rooted at the target in which every leaf is in a building-block set $\mathcal{B}$, minimizing a cost (step count, estimated cost, estimated failure probability) and subject to a budget (wall-clock time, or single-step model calls).
 
@@ -11,7 +11,7 @@ The structural features that make it unlike ordinary graph search:
 - **AND nodes.** A reaction is solved only when *all* its precursors are solved. Standard shortest-path algorithms assume OR branching and do not apply unmodified.
 - **The graph is infinite and generated on demand.** Expansion is a neural network call costing $10^{-2}$–$10^0$ seconds, so the number of expansions is the budget.
 - **Molecules recur.** The same intermediate appears in many subtrees, so the search structure is a DAG, not a tree, and caching expansions is worth a large constant factor.
-- **Costs are uncertain.** A proposed reaction may not work. Planning for the most likely route and planning for a route that is robust to individual steps failing are different problems (§4).
+- **Costs are uncertain.** A proposed reaction may not work. Planning for the most likely route and planning for a route that is robust to individual steps failing are different problems, which is what planning under uncertainty addresses below.
 
 ```python
 from dataclasses import dataclass, field
@@ -45,7 +45,7 @@ def update_solved(node: MolNode):
     return node.solved
 ```
 
-## 2. Search algorithms
+## Search algorithms
 
 ### Monte Carlo tree search
 
@@ -72,7 +72,7 @@ Proof-number search is natively AND–OR and has been applied with neural guidan
 A 2026 cluster of work puts a language model in the search loop:
 
 - **AOT\*** uses LLM-empowered AND–OR tree search, with the model proposing and evaluating.
-- **RetroAgent** (arXiv:2607.14512, UCLA/MIT/Amazon/Penn) searches over *structured memory*: the agent accumulates and retrieves prior planning experience rather than re-deriving it, which is the agentic version of the precedent-retrieval argument of Ch. 184 §5.
+- **RetroAgent** (arXiv:2607.14512, UCLA/MIT/Amazon/Penn) searches over *structured memory*: the agent accumulates and retrieves prior planning experience rather than re-deriving it, which is the agentic version of the precedent-retrieval argument of Ch. 184
 - **RetroPlanner** (arXiv:2610.16391) adds multi-route expansion and multi-objective reasoning, on the premise that a route to purchasable materials is not the same as a practical route.
 - **ReTRACE** (arXiv:2610.24744) adds feedback-guided iteration in a chemistry harness; **RetroGraft** (arXiv:2612.17986) adds verifier-guided multi-scale repair; **verification-guided retrosynthesis** (arXiv:2610.38245) studies when in the search the reaction feedback should arrive.
 - **Reinforced reasoning for end-to-end planning** (arXiv:2603.29723) trains the planner as a reasoning model rather than assembling a hybrid framework.
@@ -81,7 +81,7 @@ The counter-result is worth as much as the methods. "The Bitter Lesson in Retros
 
 Hallucination is the distinctive failure of this family: an LLM will propose a reaction that does not exist, confidently, and a route built on it is worthless. SureRoute (arXiv:2609.05450, XtalPi) addresses it directly as a platform-level problem, and the verifier-guided methods above are all responses to the same thing. The general fix is to keep the search grounded in a validated single-step model or a reaction database and use the LLM for strategy, not for chemistry.
 
-## 3. Value functions and guidance
+## Value functions and guidance
 
 The value function — estimated cost to synthesize a molecule — is where most of the learnable structure in planning lives.
 
@@ -89,7 +89,7 @@ Training signal options, in increasing fidelity: a molecule's SA score or synthe
 
 A practical note that the Syntheseus evaluation makes explicit: when comparing *search algorithms*, the single-step model must be held fixed. The correct way to add learned guidance on top is to train a **policy that re-ranks a fixed single-step model's outputs**, not to swap in a different single-step model — otherwise the comparison confounds search with expansion, which is how several published search-algorithm comparisons went wrong.
 
-## 4. Planning under uncertainty
+## Planning under uncertainty
 
 A route is a plan, and plans fail. The standard objective — find the shortest route — assumes every proposed reaction works.
 
@@ -132,7 +132,7 @@ def portfolio_success_probability(routes, p_step, n_samples=10_000, seed=0):
 
 The difference between `route_success_probability` summed over routes and `portfolio_success_probability` is the value of disjointness, and it is large when routes share early steps.
 
-## 5. Synthesizability-aware and practical planning
+## Synthesizability-aware and practical planning
 
 **GuideRetro** and related work bias the search toward routes using available or preferred chemistry. The general problem — a solved search is not a workable synthesis — has produced several formulations:
 
@@ -144,18 +144,18 @@ The objectives that matter to a practising chemist, roughly in order: does every
 
 Most of these are not in any planner's objective function, which is the gap Ch. 186 measures.
 
-## 6. Building blocks
+## Building blocks
 
 The building-block set defines the search's termination condition and is the most underappreciated parameter. Syntheseus's multi-step evaluation used over **23 million purchasable molecules from eMolecules** against the 190 Retro\* hard targets. A planner with a 100,000-block catalogue and one with 23 million are solving different problems, and solve rates across papers with different catalogues are not comparable.
 
 Practical considerations: in-stock versus make-on-demand (a make-on-demand block is itself a synthesis, Ch. 156); price and quantity tiers; and the fact that availability changes, so a route validated six months ago may no longer have purchasable leaves.
 
-## 7. Protocol
+## Protocol
 
 1. **Fix the single-step model, the building-block set, and the budget**, and report all three. A solve rate without them is not a number.
 2. **Cap the search by a black-box resource** — wall-clock time or memory — rather than by model calls, when single-step models of differing speed are being compared; otherwise the slow model is handed more compute.
 3. **Cache single-step calls.** Molecules recur; a well-engineered system caches, and a benchmark that does not is measuring something no deployed system does.
 4. **Report time to first solution**, not only whether a solution was found.
 5. **Report route diversity** as disjoint-route count, not as the number of routes returned.
-6. **Report route quality**, not only solve rate — by a chemist's assessment on a sample, or by a feasibility model (Ch. 183 §4, Ch. 186).
+6. **Report route quality**, not only solve rate — by a chemist's assessment on a sample, or by a feasibility model (Ch. 183, Ch. 186).
 7. **Validate the top routes forward.** Every step through a forward model with calibrated confidence; a route containing a step the forward model will not reproduce is a route to inspect before it is a route to run.

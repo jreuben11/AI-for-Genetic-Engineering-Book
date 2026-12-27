@@ -2,7 +2,7 @@
 
 A CAR-T cell or an AAV vector is engineered by the methods of Track F and regulated as a drug product. The computational problems in between — potency assays, release criteria, dose–expression–response, durability — have no small-molecule analogue, because the product replicates, persists, or integrates.
 
-## 1. What the product is
+## What the product is
 
 | Product class | Active entity | Persistence | Redosing |
 |---|---|---|---|
@@ -15,7 +15,7 @@ A CAR-T cell or an AAV vector is engineered by the methods of Track F and regula
 
 Two properties distinguish these from every other modality. **The dose is not the exposure**: a CAR-T dose of 10⁸ cells expands 100–1,000-fold in vivo, so the pharmacologically relevant quantity is the expansion, which is patient-dependent and not controlled by the manufacturer. And **the effect is often not reversible**: an integrated transgene or an edited allele cannot be withdrawn, so safety assessment cannot rely on stopping the drug.
 
-## 2. Potency assays and release criteria
+## Potency assays and release criteria
 
 Every batch must be released against specifications. For a cell therapy the specifications include identity, purity, viability, sterility, endotoxin, mycoplasma, replication-competent virus, vector copy number, and — the hard one — potency.
 
@@ -55,7 +55,7 @@ def potency_to_outcome(batches: pd.DataFrame, assays, time="pfs_months",
 
 Specification setting is the inverse problem: given the assay–outcome relationship and the batch-to-batch distribution, choose a release threshold. Setting it too high fails batches that would have worked, which for an autologous product means a patient with no alternative. Setting it too low releases ineffective product. The decision is a cost asymmetry, and it should be made explicitly with the two costs stated rather than by defaulting to a statistical convention such as mean minus 3 SD.
 
-## 3. Dose–expression–response
+## Dose–expression–response
 
 **For gene transfer**, the chain is: vector dose → transduced cells → transgene copies per cell → transcript → protein → biomarker → clinical effect. Each link has a different dose-dependence, and the chain is usually saturating at more than one point.
 
@@ -114,7 +114,7 @@ burden 1e+11: expansion  1274.7x, peak at day 10, nadir 6.58e-24
 
 The three-order-of-magnitude spread in expansion from the same infused dose is the behaviour that matters, and it comes from the antigen coupling alone, with no patient-specific parameters. Real inter-patient variation adds lymphodepletion intensity and product composition on top of it.
 
-## 4. Durability and redosing
+## Durability and redosing
 
 **Durability failure modes**, each with a distinct computational signature in longitudinal data:
 
@@ -126,7 +126,7 @@ The three-order-of-magnitude spread in expansion from the same infused dose is t
 
 **Redosing** is constrained by immunity. AAV elicits neutralizing anti-capsid antibodies at titres that preclude re-administration with the same serotype, and pre-existing seroprevalence excludes 30–60% of patients from AAV trials depending on serotype and geography. Strategies: alternative serotypes, capsid engineering to escape pre-existing immunity (Ch. 435 territory), IgG-degrading enzymes (imlifidase) to clear antibodies transiently, and plasmapheresis. Each is a delivery problem that constrains which patients a therapy can reach, and it belongs in the target product profile from the start.
 
-## 5. What sits between engineering and the clinic
+## What sits between engineering and the clinic
 
 The models that have to exist for a cell or gene therapy to become a product, and which are the computational deliverables of this stage:
 

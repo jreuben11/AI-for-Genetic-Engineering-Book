@@ -1,6 +1,6 @@
 # Chapter 385 - Antibody Structure Prediction
 
-## 1. The problem decomposes unevenly
+## The problem decomposes unevenly
 
 An Fv has ~230 residues. The framework regions are nearly deterministic given the germline assignment — sequence identity to a solved structure is typically above 80%, and homology modelling alone reaches sub-Ångström accuracy. Five of the six CDRs cluster into canonical conformations determined by length and a few key residues, catalogued in PyIgClassify, and are predicted to 0.4–1.0 Å RMSD.
 
@@ -8,7 +8,7 @@ CDR-H3 is the exception, for the reasons in Ch. 384: no evolutionary history, la
 
 An unpaired comparison of whole-Fv RMSD between methods is therefore uninformative: it is dominated by the framework, which everything gets right. **Report CDR-H3 RMSD separately, stratified by loop length, or report nothing.**
 
-## 2. Antibody-specific predictors
+## Antibody-specific predictors
 
 | Method | Approach | Reported CDR-H3 RMSD |
 |---|---|---|
@@ -55,13 +55,13 @@ def predict_fv(heavy: str, light: str, ckpt: str,
     }
 ```
 
-## 3. General structure predictors on antibodies
+## General structure predictors on antibodies
 
 AlphaFold2 and AlphaFold-Multimer predict antibody Fv frameworks accurately and CDR-H3 no better than the specialist models, despite a much larger compute budget. The reason is the MSA: antibody MSAs are dominated by germline-similar sequences that carry no information about the somatically generated loop, so the co-evolutionary signal AlphaFold relies on is absent exactly where it is needed.
 
 AlphaFold3, Boltz-1/Boltz-2, Chai-1, Protenix and OpenFold3 improve antibody–antigen complex prediction over AlphaFold-Multimer, and remain substantially worse on antibody–antigen interfaces than on general protein–protein interfaces. The structural reason is the same: an antibody's binding mode is not determined by co-evolution with its antigen, because the pair has no shared evolutionary history. A general protein complex can be predicted from the covariation between the two partners' sequences; an antibody–antigen pair has none.
 
-## 4. Antibody–antigen co-folding
+## Antibody–antigen co-folding
 
 The practically important question is not "what is the Fv structure" — which is nearly solved to the limit set by CDR-H3 — but "where and how does this antibody bind this antigen". Performance here is the gate on design.
 
@@ -95,7 +95,7 @@ def confidence_calibration(iptm, bound, n_bins=10):
     return rows
 ```
 
-## 5. The accuracy threshold that separates interpretation from design
+## The accuracy threshold that separates interpretation from design
 
 Different downstream uses require different accuracy, and conflating them produces both unwarranted optimism and unwarranted dismissal.
 

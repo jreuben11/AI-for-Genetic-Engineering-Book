@@ -1,6 +1,6 @@
 # Chapter 375 - Intervention Discovery and Evaluation
 
-## 1. Signature-based discovery of geroprotectors
+## Signature-based discovery of geroprotectors
 
 The repurposing logic (Ch. 414 for the general method): define a transcriptional signature of aging, then search a compound-perturbation database for compounds whose signature is anti-correlated with it. The resources are LINCS L1000 (~1.3 million profiles, 978 landmark genes with the rest inferred) and the Connectivity Map.
 
@@ -42,7 +42,7 @@ Three structural problems with applying this to aging specifically:
 
 Compounds that recur across such analyses — rapamycin and rapalogs, metformin, HDAC inhibitors, PI3K/mTOR pathway inhibitors, NAD⁺ precursors, flavonoids — are also the compounds most heavily represented in the perturbation databases, which is a sampling observation as much as a biological one.
 
-## 2. What the mouse intervention record actually shows
+## What the mouse intervention record actually shows
 
 The NIA Interventions Testing Program is the only source of adequately powered, multi-site, genetically heterogeneous mouse lifespan data, and it is the correct reference against which to read any geroprotection claim. Across more than two decades it has tested 54 agents in over 30,000 UM-HET3 mice at three independent sites; **13 extended median lifespan significantly in at least one sex**, and most of those worked mainly or only in males.
 
@@ -75,7 +75,7 @@ Four readings that matter for human programmes.
 
 **Metformin, the compound with by far the largest human geroprotective literature, did not significantly extend lifespan in the ITP.** It contributed to the rapamycin combination, but alone it failed the primary test in the best-powered mouse system available. Read that against the observational human studies of metformin and diabetes outcomes before accepting the latter as evidence of geroprotection.
 
-## 3. Trial design for aging endpoints
+## Trial design for aging endpoints
 
 The regulatory obstacle is that aging is not a recognized indication, so a trial must be designed against a recognized one. Three designs:
 
@@ -114,7 +114,7 @@ HR=0.90: 2,532 events -> n=8,440 at a 30% six-year composite event rate
 
 This is the arithmetic that shapes the field. A geroprotector producing a 10% hazard reduction on a composite endpoint — a plausible effect for a safe, generic, orally available agent — needs on the order of 8,000 participants followed for six years. That is a cardiovascular-outcomes-trial budget for a drug with no patent, which is why TAME is unfunded and why the field keeps returning to surrogate endpoints.
 
-## 4. The evidentiary standard a geroprotective claim must meet
+## The evidentiary standard a geroprotective claim must meet
 
 Stated as a checklist, because the field's claims are routinely made at a lower standard than any other therapeutic area tolerates:
 

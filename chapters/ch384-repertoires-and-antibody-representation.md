@@ -1,6 +1,6 @@
 # Chapter 384 - Repertoires and Antibody Representation
 
-## 1. The Observed Antibody Space
+## The Observed Antibody Space
 
 OAS (Kovaltsuk et al., *J Immunol* 2018; Olsen et al., 2022) aggregates antibody repertoire sequencing studies into a cleaned, numbered, annotated resource: on the order of 10⁹ unpaired heavy or light chain sequences and, critically, a much smaller paired subset (paired OAS, on the order of 10⁵–10⁶ VH–VL pairs). Entries carry species, B-cell source, disease state, V/D/J assignment, IMGT numbering via ANARCI and redundancy counts.
 
@@ -61,7 +61,7 @@ def clonal_cluster(df, v_col="v_call", j_col="j_call",
 
 Splitting by `clone_id` — and, where donor metadata exists, by donor — is the minimum honest evaluation protocol for any model trained on repertoire data.
 
-## 2. Antibody-specific language models
+## Antibody-specific language models
 
 The models, with their distinguishing design choices:
 
@@ -76,7 +76,7 @@ The models, with their distinguishing design choices:
 
 The recurring empirical finding is that antibody-specific pretraining helps on repertoire-level tasks (species classification, germline assignment, naive-versus-memory discrimination, restoration of missing residues) and helps less, or not at all, on binding prediction. The ABodyBuilder3 authors found that general protein language model embeddings (ProtT5) outperformed their own paired antibody models (IgT5, IgBert) for structure prediction, and attributed it to dataset contamination and overfitting during antibody-specific pretraining — the antibody models have seen the structural test set's sequences in their pretraining corpus.
 
-## 3. Why general PLMs underperform on CDRs
+## Why general PLMs underperform on CDRs
 
 A protein language model learns $p(x_i \mid x_{\setminus i})$ from evolutionary covariation. That signal exists because homologous proteins share a fold and a function under selection, so positions co-vary in interpretable ways.
 
@@ -122,7 +122,7 @@ def positional_prior_baseline(train_sequences_by_imgt_position, query, positions
     return correct / max(len(positions), 1)
 ```
 
-## 4. Humanness scoring
+## Humanness scoring
 
 Humanness estimates how closely a sequence resembles a human repertoire, as a proxy for anti-drug antibody risk (Ch. 403). The approaches:
 
@@ -149,7 +149,7 @@ The list of non-human windows is the actionable output: it localizes the liabili
 
 Humanness is a weak predictor of clinical immunogenicity. Fully human antibodies elicit ADAs — adalimumab's ADA incidence in rheumatoid arthritis is substantial and clinically consequential — and humanized murine antibodies often do not. Humanness screens out the worst candidates and does not rank the rest, and the mechanistic determinants (T-cell epitope content, aggregation propensity, dose, route, immune status of the patient population) are covered in Ch. 403.
 
-## 5. Germline assignment
+## Germline assignment
 
 Assigning V, D and J genes underlies annotation, humanness, clonal clustering and any germline-conditioned model. IgBLAST and MiXCR are standard; the germline reference is IMGT/GENE-DB or, increasingly, OGRDB for inferred alleles.
 

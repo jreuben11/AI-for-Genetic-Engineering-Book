@@ -2,13 +2,13 @@
 
 Computer-aided synthesis planning has a well-documented evaluation problem, and unlike several of the cases in Part XVIII and XIX, the community response has been to build the shared infrastructure rather than only to publish the critique. This chapter covers what the re-evaluations found, what the frameworks enforce, and what route quality means once solve rate is no longer the metric.
 
-## 1. Syntheseus
+## Syntheseus
 
 Maziarz et al. (arXiv:2310.19796, Microsoft Research AI for Science with Cambridge, Jagiellonian and JKU Linz) argue that "imperfect benchmarks and inconsistent comparisons mask systematic shortcomings of existing techniques, and unnecessarily hamper progress," and ship an open-source library that enforces consistent evaluation by default.
 
 ### What it standardizes
 
-For **single-step models**, a minimal interface that automatically: strips atom maps from inputs (preventing the leakage channel of Ch. 182 §2); discards invalid outputs; deduplicates predictions; applies a consistent stereochemistry-matching rule; measures precision by round-trip accuracy against a forward model; measures inference time at batch size 1; and caches model calls during multi-step search.
+For **single-step models**, a minimal interface that automatically: strips atom maps from inputs (preventing the leakage channel of Ch. 182); discards invalid outputs; deduplicates predictions; applies a consistent stereochemistry-matching rule; measures precision by round-trip accuracy against a forward model; measures inference time at batch size 1; and caches model calls during multi-step search.
 
 For **multi-step search**, separation of the single-step model, the building-block set, the search graph and the search heuristics as independent components, so each can be varied while the others are held fixed; time-to-first-solution in both wall-clock and model calls; diversity metrics including packing-number-style disjoint-route counts; and route visualization for human inspection.
 
@@ -32,14 +32,14 @@ Worth reproducing as a checklist, because they are the field's current standard:
 
 *Multi-step*: hold the single-step model fixed when comparing search algorithms, adding guidance as a re-ranking policy over a fixed model; do not use solve rate alone to compare single-step models, since a permissive model finds unrealistic routes; cap search by a black-box resource; cache model calls; report diversity; and obtain controlled qualitative assessment from expert chemists.
 
-## 2. Other evaluation infrastructure
+## Other evaluation infrastructure
 
 - **Procrustean Bed for AI-Driven Retrosynthesis** (arXiv:2512.07079) makes the same argument from the reproducibility side: progress in CASP is obscured by the lack of standardized evaluation infrastructure and by metrics prioritizing topological completion over chemical validity.
 - **URSA** (arXiv:2607.04688, Insilico) is a chemistry-aware benchmark for *utilitarian* assessment, comparing specialized deep-learning planners with LLM-based ones on whether the output is usable.
 - **RetroOOD** (arXiv:2312.10900) isolates out-of-distribution generalization.
 - **AiZynthFinder** (AstraZeneca) is the widely used open implementation with a published evaluation and is the practical reference planner; **ASKCOS** (MIT) is the other, with forward prediction, condition recommendation and planning in one system.
 
-## 3. Route quality versus solve rate
+## Route quality versus solve rate
 
 Solve rate — the fraction of targets for which any route to purchasable materials is found — is the field's headline metric and is the wrong one on its own, for a specific reason: **a more permissive single-step model solves more targets and produces worse routes**, because it proposes reactions that do not work. Solve rate rewards exactly the model behaviour a chemist most objects to.
 
@@ -95,7 +95,7 @@ def route_metrics(route, forward_model, catalogue, reaction_db=None):
     }
 ```
 
-## 4. Expert assessment
+## Expert assessment
 
 The Segler–Preuss–Waller 2018 result stands as the methodological template: a double-blind A/B test in which chemists were shown computer-generated and literature routes for the same targets and could not reliably distinguish them. That design — blinded, paired, with a literature control — is what an expert-assessment claim needs, and most subsequent work substitutes a few hand-picked example routes in a figure.
 
@@ -109,13 +109,13 @@ Syntheseus's recommendation is to make controlled qualitative assessment routine
 6. Use several assessors and report inter-rater agreement, because synthetic strategy is a matter of opinion and a single chemist's verdict is one opinion.
 7. Report the rejection *reasons*, categorized. These are the most useful output of the whole exercise, because they say which objective is missing.
 
-## 5. The gap between solved and workable
+## The gap between solved and workable
 
 The honest state of the field: planners solve most drug-like targets, the routes are chemically reasonable at the level of individual transformations, and the gap to a workable synthesis is in dimensions the planners do not model — chemoselectivity in the presence of the rest of the molecule, scalability, and strategy.
 
 Three specific gaps, each a research direction:
 
-**Reaction feasibility models.** Syntheseus points to this as the key missing component: a model that scores whether a proposed reaction will actually work, usable post hoc to assess single-step precision and to assign realistic probabilities to whole routes. Forward prediction with calibrated confidence (Ch. 183) is the current proxy and conflates its own recall with retrosynthesis precision. A dedicated feasibility model trained on reaction outcomes including failures would resolve both, and the data for it barely exist (Ch. 182 §6).
+**Reaction feasibility models.** Syntheseus points to this as the key missing component: a model that scores whether a proposed reaction will actually work, usable post hoc to assess single-step precision and to assign realistic probabilities to whole routes. Forward prediction with calibrated confidence (Ch. 183) is the current proxy and conflates its own recall with retrosynthesis precision. A dedicated feasibility model trained on reaction outcomes including failures would resolve both, and the data for it barely exist (Ch. 182).
 
 **Conditions.** A route without conditions is not executable. Planners emit transformations; conditions are a separate prediction (Ch. 187) and are rarely integrated into the search, even though condition feasibility should constrain which disconnections are chosen.
 

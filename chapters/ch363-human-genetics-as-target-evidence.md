@@ -2,7 +2,7 @@
 
 Human genetics is the only source of target evidence in which the organism is the right species, the perturbation is lifelong, the sample size is large, and the endpoint is the disease rather than a model of it. It is also noisy, direction-agnostic, concentrated in a handful of ancestries, and systematically biased toward targets that were already obvious. This chapter covers what each study design actually establishes.
 
-## 1. The study designs and their inferential content
+## The study designs and their inferential content
 
 ### Common-variant GWAS
 
@@ -34,7 +34,7 @@ The most informative design. A gene with a graded set of variants spanning stron
 
 Homozygous LOF carriers model complete, lifelong target ablation. Consanguineous cohorts — notably the Pakistan Risk of Myocardial Infarction Study (PROMIS), which identified ~1,300 genes with homozygous LOF — and founder populations such as Iceland and Finland (FinnGen) are the main sources. A healthy human knockout is the strongest available safety evidence for a target, with one caveat: developmental compensation means a null from conception can be tolerated where acute adult ablation is not, and the inference does not run the other way.
 
-## 2. The 2.6-fold statistic, read precisely
+## The 2.6-fold statistic, read precisely
 
 Minikel et al. (*Nature* 629:624–629, 2024) estimated that **the probability of success for drug mechanisms with genetic support is 2.6 times greater than for those without**. This updates and refines the earlier Nelson et al. (2015) estimate of ~2-fold. It is the single most cited rationale for genomics-driven target identification and it is routinely misquoted. The precise content:
 
@@ -55,7 +55,7 @@ The limits, several of them stated by the authors:
 
 The honest summary: genetic support roughly doubles to triples the conditional success rate of mechanisms already judged worth developing, with the strongest signal from Mendelian evidence, and tells you little about the base rate for any individual candidate.
 
-## 3. Ancestry coverage and its consequences
+## Ancestry coverage and its consequences
 
 As of the most recent GWAS Diversity Monitor tabulations, the large majority of GWAS participants are of European ancestry; individuals of African and Hispanic/Latin American ancestry each account for low single-digit percentages. Three consequences for target discovery:
 
@@ -65,7 +65,7 @@ As of the most recent GWAS Diversity Monitor tabulations, the large majority of 
 
 Multi-ancestry meta-analysis (MR-MEGA, and the Global Biobank Meta-analysis Initiative) improves fine-mapping resolution precisely because LD differs between ancestries — shorter African haplotypes narrow credible sets. This is the rare case where a diversity argument is also a statistical-power argument.
 
-## 4. Working with the data
+## Working with the data
 
 The practical interface is the Open Targets Platform GraphQL API, which aggregates genetic, somatic, expression, pathway, drug and literature evidence per target–disease pair and exposes per-datasource scores.
 
@@ -117,7 +117,7 @@ Two cautions on using these scores. First, the overall association score is a ha
 
 For *cis*-MR, the standard pipeline is: extract instruments from a pQTL study (UK Biobank Pharma Proteomics Project, deCODE, or the SCALLOP consortium for cardiovascular proteins) within ±500 kb of the gene; clump to $r^2 < 0.001$ or retain correlated instruments with an LD matrix; harmonize effect alleles against the outcome GWAS; run IVW with the LD-aware weighting; test heterogeneity and colocalization. Colocalization (`coloc`, SuSiE-coloc) is the step most often omitted and the one that distinguishes a shared causal variant from two distinct variants in LD — without it, a *cis*-MR estimate can be driven entirely by a neighbouring gene.
 
-## 5. What human genetics cannot supply
+## What human genetics cannot supply
 
 - **Effect size at achievable exposures.** Lifelong modest perturbation and adult-onset strong perturbation are not interchangeable, and the mapping between them is not estimable from genetics.
 - **Reversibility.** Genetics cannot distinguish a target whose modulation prevents disease from one whose modulation reverses established disease. This is the central failure mode in neurodegeneration, where the genetics is strong and the intervention window is the open question.

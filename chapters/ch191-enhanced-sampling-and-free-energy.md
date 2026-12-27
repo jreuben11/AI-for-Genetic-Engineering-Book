@@ -2,7 +2,7 @@
 
 Unbiased molecular dynamics samples the Boltzmann distribution, and that is the problem: the events of interest — binding, unbinding, conformational switching, folding — are separated by free-energy barriers, so the system spends almost all its time in one basin. A barrier of $\Delta G^\ddagger$ costs a factor $e^{\Delta G^\ddagger / k_BT}$ in waiting time, which for 10 kcal mol⁻¹ at 298 K is $10^7$. Enhanced sampling buys that factor back by biasing the dynamics and correcting for the bias.
 
-## 1. Collective variables
+## Collective variables
 
 Almost every method needs a low-dimensional coordinate $s(\mathbf{x})$ along which to bias. The free energy along it is
 
@@ -42,7 +42,7 @@ def tica(features, lag, n_components=2):
 
 The implied timescales are the diagnostic: if they are not approximately constant as the lag time increases, the model is not Markovian in that space and the CVs are inadequate.
 
-## 2. Umbrella sampling
+## Umbrella sampling
 
 Add a harmonic restraint centred at $s_i$ in each of a series of windows, run each independently, and recombine:
 
@@ -77,7 +77,7 @@ def wham_1d(hists, centres, k, bin_centres, T=300.0, n_iter=10_000, tol=1e-10):
 
 Check window overlap before trusting the result: adjacent histograms should share at least ~10% of their area, and a gap means a missing window, not a barrier.
 
-## 3. Metadynamics
+## Metadynamics
 
 Deposit Gaussian bias at the system's current CV position, so it is pushed out of basins it has already visited:
 
@@ -113,7 +113,7 @@ PRINT ARG=d,metad.bias,metad.rct STRIDE=500 FILE=COLVAR
 
 The `UPPER_WALLS` term is not optional for a binding calculation: without it the ligand explores the whole solvent box and the bias is spent flattening a featureless region. The standard-state correction for the restrained volume must then be applied to the resulting binding free energy.
 
-## 4. Replica exchange
+## Replica exchange
 
 Run $N$ replicas at different temperatures (or with different Hamiltonians) and periodically attempt swaps, accepted with
 
@@ -123,11 +123,11 @@ High-temperature replicas cross barriers; swaps transport that mobility down to 
 
 The cost scales badly: the number of replicas needed for a target acceptance rate grows as $\sqrt{N_{\text{atoms}}}$, because the potential-energy distributions narrow as the system grows. A solvated protein needs tens to hundreds of replicas, most of the compute going into heating water.
 
-**REST2** (replica exchange with solute tempering) fixes this by scaling only the solute's interactions, so the replicas differ in the Hamiltonian over a small region rather than in global temperature. The replica count becomes independent of solvent size, and REST2 on the perturbed region is standard in production FEP (Ch. 168 §2).
+**REST2** (replica exchange with solute tempering) fixes this by scaling only the solute's interactions, so the replicas differ in the Hamiltonian over a small region rather than in global temperature. The replica count becomes independent of solvent size, and REST2 on the perturbed region is standard in production FEP (Ch. 168).
 
 Diagnostics: swap acceptance should be 20–40% between neighbours, and each replica should make round trips through the full temperature ladder. A replica that never reaches the top is not benefiting from the method.
 
-## 5. Markov state models
+## Markov state models
 
 Instead of biasing, run many short unbiased trajectories, discretize configuration space, and estimate the transition matrix $T_{ij}(\tau) = P(\text{state } j \text{ at } t+\tau \mid \text{state } i \text{ at } t)$. Its eigenvalues give the implied timescales, its stationary eigenvector the equilibrium populations, and the whole object reconstructs long-time kinetics from short simulations.
 
@@ -156,13 +156,13 @@ def implied_timescales(dtrajs, lags, n_states, n_timescales=5):
 
 Validation is mandatory and consists of: implied timescales flat in lag time; a Chapman–Kolmogorov test ($T(k\tau) \approx T(\tau)^k$ within error); and enough statistics per state that the transition counts are not dominated by single observations. An MSM built without these is a clustering of a trajectory, not a kinetic model.
 
-## 6. Adaptive sampling and weighted ensemble
+## Adaptive sampling and weighted ensemble
 
 **Adaptive sampling** runs short trajectories, builds an MSM, and launches the next round from the least-sampled or highest-uncertainty states. It converges to a global kinetic picture without bias and parallelizes perfectly, which is why distributed-computing projects use it.
 
 **Weighted ensemble** partitions the coordinate into bins and maintains a target number of weighted trajectories per bin, splitting walkers that advance and merging those that fall back. Because weights are tracked exactly, the resulting rates and free energies are unbiased with no reweighting needed, and it reaches rare events (unbinding, in particular) at a cost far below brute force.
 
-## 7. Reweighting
+## Reweighting
 
 Any biased simulation needs the bias removed to recover equilibrium averages:
 
@@ -174,9 +174,9 @@ $$N_{\text{eff}} = \frac{\left(\sum_i w_i\right)^2}{\sum_i w_i^2}$$
 
 An $N_{\text{eff}}$ of 50 from a $10^6$-frame trajectory means the reweighted average rests on 50 independent observations, whatever its apparent precision.
 
-For well-tempered metadynamics the time-dependent bias requires the $c(t)$ reweighting factor (PLUMED's `CALC_RCT`); for umbrella sampling and replica exchange, MBAR is the correct estimator (Ch. 168 §2).
+For well-tempered metadynamics the time-dependent bias requires the $c(t)$ reweighting factor (PLUMED's `CALC_RCT`); for umbrella sampling and replica exchange, MBAR is the correct estimator (Ch. 168).
 
-## 8. Choosing a method
+## Choosing a method
 
 | Situation | Method |
 |---|---|
@@ -184,7 +184,7 @@ For well-tempered metadynamics the time-dependent bias requires the $c(t)$ rewei
 | Unknown path, want a free-energy surface | well-tempered metadynamics or OPES |
 | Conformational sampling with no good CV | REST2, or adaptive sampling with an MSM |
 | Rates and mechanism | MSM from many short trajectories, or weighted ensemble |
-| Residence time / $k_{\text{off}}$ (Ch. 171 §3) | weighted ensemble, τ-RAMD for ranking, infrequent metadynamics for rates |
+| Residence time / $k_{\text{off}}$ (Ch. 171) | weighted ensemble, τ-RAMD for ranking, infrequent metadynamics for rates |
 | Relative binding affinity within a series | alchemical FEP (Ch. 168), not this chapter's methods |
 | Absolute binding affinity | ABFE with restraints, or a PMF along an unbinding path with the standard-state correction |
 

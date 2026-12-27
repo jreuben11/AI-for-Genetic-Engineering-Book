@@ -2,7 +2,7 @@
 
 A reaction is a transformation of one molecular graph into another, and almost every difficulty in computational synthesis traces back to how that transformation is recorded. The data are extracted from patents and papers, atom correspondences are inferred rather than measured, failed experiments are absent, and conditions are recorded as free text. Data quality, not model architecture, is this field's binding constraint.
 
-## 1. Reaction SMILES
+## Reaction SMILES
 
 The standard format concatenates reactants, agents and products with `>`:
 
@@ -15,11 +15,11 @@ The middle field holds species that do not contribute atoms to the product — s
 
 Three further representational facts:
 
-- **Reactions are many-to-many.** One product can come from many reactant sets; one reactant set under different conditions gives different products. Training on a single recorded reactant set per product, and evaluating by whether the model recovers it, misrepresents the task (Ch. 184 §4).
+- **Reactions are many-to-many.** One product can come from many reactant sets; one reactant set under different conditions gives different products. Training on a single recorded reactant set per product, and evaluating by whether the model recovers it, misrepresents the task (Ch. 184).
 - **Stoichiometry is absent.** `A.B>>C` does not say how many equivalents.
 - **Mechanism is absent.** The format records net transformation, not electron flow.
 
-## 2. Atom mapping
+## Atom mapping
 
 An atom map assigns each product atom to the reactant atom it came from, written as `[C:1]` indices:
 
@@ -55,7 +55,7 @@ def strip_atom_map(smiles: str) -> str:
     return Chem.MolToSmiles(mol)
 ```
 
-## 3. Templates
+## Templates
 
 A reaction template is a SMARTS transformation encoding the bond changes, typically with one or two shells of atom environment around the reaction centre:
 
@@ -83,7 +83,7 @@ print(tpl, precursors)
 
 Template statistics govern template-based methods: on USPTO-50K the extracted template set has a long tail, with a few hundred templates covering most reactions and thousands appearing once. A template-classification model has an output layer the size of the template set and cannot propose anything outside it, which is the structural limit of the approach.
 
-## 4. Root-aligned SMILES
+## Root-aligned SMILES
 
 For sequence-to-sequence models, the SMILES traversal root is arbitrary, so the product and reactant strings may be written from unrelated starting atoms, forcing the model to learn an implicit alignment. **Root-aligned SMILES** (RSMILES) fixes this: write the product rooted at a chosen atom and each reactant rooted at the corresponding mapped atom, so that the two strings share a prefix structure and the edit between them is local.
 
@@ -103,13 +103,13 @@ def root_aligned(product_smiles: str, reactant_smiles: str, map_num: int):
 
 Note the dependency: root alignment requires atom maps, so a root-aligned model depends on mapping quality, and its advantage over an unaligned model partly measures mapping quality on the dataset.
 
-## 5. The datasets
+## The datasets
 
 ### USPTO
 
 The foundation of the field, extracted by Lowe from US patent text (1976–2016) by parsing experimental procedures with a rule-based system. Derived subsets:
 
-- **USPTO-50K**: 50,016 reactions across 10 reaction classes, with class labels. The standard single-step retrosynthesis benchmark. Small, clean, class-balanced by construction, and **not representative** — it is a curated slice chosen for tractability, and performance on it does not predict performance on real reaction distributions (§6).
+- **USPTO-50K**: 50,016 reactions across 10 reaction classes, with class labels. The standard single-step retrosynthesis benchmark. Small, clean, class-balanced by construction, and **not representative** — it is a curated slice chosen for tractability, and performance on it does not predict performance on real reaction distributions, for the data-quality reasons below.
 - **USPTO-MIT** (~479K) and **USPTO-FULL** (~1M): larger, noisier, used for forward prediction and for scaling studies.
 - **USPTO-480K / STEREO** variants with stereochemistry retained.
 
@@ -125,13 +125,13 @@ The **Open Reaction Database (ORD)** is a structured schema and repository for r
 
 **Reaxys** and **CAS SciFinder** are the comprehensive commercial reaction databases, curated from the full literature rather than patents alone, with conditions and yields. **Pistachio** (NextMove Software) is the commercial text-mined patent corpus used in most industrial work; Syntheseus's out-of-distribution evaluation used Pistachio 2023Q2 at 3.4 million preprocessed reactions after removing duplicates, outliers and side products and refining atom mapping (Ch. 186).
 
-The practical consequence of this split: industrial results are reported on Pistachio or Reaxys and academic results on USPTO, and the two are not comparable. The performance gap between them is large and in one direction (§6).
+The practical consequence of this split: industrial results are reported on Pistachio or Reaxys and academic results on USPTO, and the two are not comparable. The performance gap between them is large and in one direction, and data quality is why.
 
 ### High-throughput experimentation
 
 HTE datasets are the only reaction data with reliable negatives and reliable yields, because the experiments were designed rather than reported. The canonical sets — Buchwald–Hartwig amination (Ahneman et al., *Science* 2018), Suzuki–Miyaura coupling (Perera et al., *Science* 2018), and the reductive amination and C–N coupling sets that followed — are small (hundreds to a few thousand reactions) and narrow (one reaction class, a defined substrate matrix), and they are what yield prediction is actually trained on (Ch. 187).
 
-## 6. Data quality as the binding constraint
+## Data quality as the binding constraint
 
 Three measurements make the case.
 
@@ -143,7 +143,7 @@ Three measurements make the case.
 
 **Negative results are absent.** Essentially no public dataset records reactions that were attempted and failed. A model trained only on successes learns what people publish, not what works, and cannot distinguish "this will not work" from "nobody has tried it." HTE datasets are the exception and are the reason yield prediction is possible at all.
 
-## 7. A curation protocol
+## A curation protocol
 
 Before training on any reaction corpus:
 

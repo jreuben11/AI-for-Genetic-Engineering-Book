@@ -1,6 +1,6 @@
 # Chapter 383 - Antibody Structure and Formats
 
-## 1. IgG architecture
+## IgG architecture
 
 An IgG is a ~150 kDa heterotetramer: two identical heavy chains (VH–CH1–hinge–CH2–CH3, ~50 kDa) and two identical light chains (VL–CL, ~25 kDa), held by interchain disulfides. The Fab arms carry the antigen-binding sites; the Fc stem carries the effector functions and the FcRn-mediated half-life.
 
@@ -40,7 +40,7 @@ def cdrs(sequence: str, scheme: str = "imgt", chain: str = "H"):
 
 **VH–VL orientation.** The relative orientation of the two variable domains is a sixth degree of freedom, described by six parameters in ABangle (HL, HC1, HC2, LC1, LC2, dc). It varies by several degrees between antibodies and shifts on antigen binding, and errors in it propagate to the paratope geometry even when each domain is individually accurate.
 
-## 2. Alternative formats
+## Alternative formats
 
 | Format | Size | Valency | Half-life | Tissue penetration | Production |
 |---|---|---|---|---|---|
@@ -55,7 +55,7 @@ def cdrs(sequence: str, scheme: str = "imgt", chain: str = "H"):
 
 **VHH.** Camelid heavy-chain-only antibodies lack a light chain entirely. The former VL interface is solvent-exposed and compensated by hallmark framework-2 substitutions (positions 42, 49, 50, 52 in IMGT: V→F/Y, G→E, L→R, W→G/L/F), which make the surface hydrophilic. Consequences: high thermostability, refolding after thermal denaturation, microbial expression, and a long CDR-H3 that often folds back over the former VL face and can insert into clefts and enzyme active sites that a flat IgG paratope cannot reach. This last property — access to concave epitopes — is the main functional reason to choose the format and not merely a size argument.
 
-## 3. Bispecifics and multispecifics
+## Bispecifics and multispecifics
 
 Bispecific formats number in the hundreds. The organizing distinction is whether the molecule retains an Fc.
 
@@ -71,7 +71,7 @@ Bispecific formats number in the hundreds. The organizing distinction is whether
 
 **Geometry is a design parameter.** For a T-cell engager, the distance between the CD3 binding site and the tumour-antigen epitope determines whether an immunological synapse of the correct dimensions can form; membrane-proximal epitopes engage better than membrane-distal ones because the synapse requires close apposition of the two membranes, excluding the bulky phosphatase CD45. Affinity is also a geometry-coupled parameter: for T-cell engagers, high CD3 affinity drives rapid T-cell sequestration in lymphoid tissue and cytokine release, so attenuated CD3 arms are frequently preferred.
 
-## 4. Fc engineering
+## Fc engineering
 
 The Fc is a separable engineering surface with four largely independent axes:
 
@@ -86,7 +86,7 @@ The Fc is a separable engineering surface with four largely independent axes:
 
 **Glycan.** N297 glycosylation is required for FcγR binding; high mannose accelerates clearance; sialylation reduces effector function; α-1,3-galactose and N-glycolylneuraminic acid from non-human production lines are immunogenic epitopes.
 
-## 5. Format choice as a design constraint
+## Format choice as a design constraint
 
 Format determines what can be designed, and is therefore a decision that precedes binder discovery rather than following it:
 

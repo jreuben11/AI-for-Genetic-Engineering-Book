@@ -2,7 +2,7 @@
 
 Alchemical free energy calculation is the reference against which every learned affinity model is measured (Ch. 167). It computes binding free energy from statistical mechanics by simulating an unphysical path between two chemical states, and in favourable conditions reaches ~1 kcal mol⁻¹ accuracy — enough to rank analogues in a series. This chapter covers the theory, the two production methods, the convergence problems, and the honest accuracy figures.
 
-## 1. Statistical mechanics of binding
+## Statistical mechanics of binding
 
 The binding free energy is a ratio of partition functions. The quantity that is actually computable is a *free energy difference* between two states connected by a reversible path, from the free energy perturbation identity:
 
@@ -30,7 +30,7 @@ Relative FEP is the production workhorse because the mutation is small — a met
 
 Absolute binding FEP (ABFE) has become practical more recently and is used for hit triage across unrelated chemotypes, where no common core exists to mutate through. It needs no reference compound and no atom mapping, which is the whole of its appeal, and it is harder for three reasons: the perturbation is the entire ligand rather than a substituent, the restraints that hold the decoupled ligand in the site carry the $\Delta G_{\text{restraint}}$ term of the cycle above, which is an analytic standard-state correction and an error source of its own, and the protein must relax to its apo state within the simulation — a reorganization that relative FEP never asks for, because both endpoints are bound.
 
-## 2. Relative FEP in practice
+## Relative FEP in practice
 
 ### Perturbation maps
 
@@ -123,7 +123,7 @@ settings.simulation_settings.n_replicas = 11    # Hamiltonian replica exchange
 protocol = RelativeHybridTopologyProtocol(settings)
 ```
 
-## 3. Endpoint methods: MMPBSA and ensemble variants
+## Endpoint methods: MMPBSA and ensemble variants
 
 MM/PBSA and MM/GBSA estimate binding free energy from a single simulated ensemble of the complex, decomposing it as molecular-mechanics interaction energy plus a continuum-solvation term plus (optionally) a configurational-entropy estimate:
 
@@ -135,7 +135,7 @@ The defensible version addresses the variance rather than the bias. **ESMACS** (
 
 This matters for how to read Ch. 167's comparison. The UCL evaluation benchmarked Boltz-2 against ESMACS rather than against experiment, which is a comparison between two approximate methods — but ESMACS run from different structural inputs (docked versus co-folded) correlated with itself at $r \approx 0.45$–$0.60$, while Boltz-2's top-100 predictions correlated with ESMACS at ≈ 0. A method that disagrees with a reproducible approximate method at chance level is not agreeing with experiment either.
 
-## 4. Accuracy, honestly
+## Accuracy, honestly
 
 **Relative FEP on a congeneric series with a good structure**: RMSE ~1.0–1.5 kcal mol⁻¹, Spearman $\rho$ typically 0.6–0.8 within series. This is the figure quoted as "FEP-level accuracy" and it is a statement about the favourable case: a validated force field, a crystal structure of the actual target with a ligand of the actual series, perturbations under 10 heavy atoms, no charge changes, no protonation ambiguity, no binding-site water reorganization, and 5+ ns per window.
 
@@ -180,7 +180,7 @@ def mbar_from_windows(u_kln, n_k):
     return res["Delta_f"], res["dDelta_f"], overlap
 ```
 
-## 5. FEP without a crystal structure
+## FEP without a crystal structure
 
 The cycle requires a bound pose. When none exists, the options are to dock or co-fold one and accept the pose uncertainty, which propagates into the free energy as a systematic error that convergence diagnostics will not catch — a well-converged calculation on a wrong pose gives a confident wrong answer.
 
@@ -188,11 +188,11 @@ The cycle requires a bound pose. When none exists, the options are to dock or co
 
 The UCL comparison supplies one data point: ESMACS calculations initiated from docked structures gave consistently more favourable binding free energies than those initiated from Boltz-2 structures for the same compounds — i.e. the input structure materially changes the answer.
 
-## 6. Where FEP belongs
+## Where FEP belongs
 
 - **Lead optimization within a series**, with a structure. This is the design case, and the method's accuracy is sufficient for it.
 - **Triaging the top 10–50 of a virtual screen** before synthesis, where the cost per compound is justified by the synthesis cost avoided.
-- **Validating a learned affinity model** on a project's own series, which is how the learned models should be deployed (Ch. 167 §7).
+- **Validating a learned affinity model** on a project's own series, which is how the learned models should be deployed (Ch. 167).
 - **Resolving a specific SAR question** — why does this substituent lose 10-fold? — where the decomposition into components is as useful as the number.
 
 Not for: screening, novel targets with no structure, scaffold hopping, charge-changing comparisons, or any system whose binding-site waters are known to reorganize, unless the protocol explicitly handles it.

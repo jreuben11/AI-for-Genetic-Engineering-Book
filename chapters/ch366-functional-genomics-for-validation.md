@@ -2,7 +2,7 @@
 
 Functional genomics tests the target hypothesis by perturbing the gene and measuring a phenotype. Its central problem is that the perturbations available at scale — knockout, knockdown, transcriptional repression — are not the perturbation a drug performs, and the discrepancy is large enough to invert conclusions.
 
-## 1. The perturbation menu and what each models
+## The perturbation menu and what each models
 
 | Perturbation | Molecular effect | Drug analogue | Timescale |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Functional genomics tests the target hypothesis by perturbing the gene and measu
 
 The ordering matters. A gene essential in a knockout screen may be dispensable to acute inhibition, because the knockout phenotype reflects ten days of cumulative loss plus any scaffolding function of the protein. Conversely, a gene with no knockout phenotype may show one under acute depletion, if the ten-day window permitted transcriptional compensation. Degron systems are the closest genetic analogue of a drug and are the right orthogonal arm when a genetic and pharmacological result disagree.
 
-## 2. Screen design and analysis
+## Screen design and analysis
 
 A pooled CRISPR screen transduces a library of 4–10 sgRNAs per gene at low MOI, selects, cultures under the condition of interest, and sequences the integrated guide cassette at two or more timepoints. The readout per guide is a log fold change in abundance; the per-gene statistic aggregates guides.
 
@@ -66,7 +66,7 @@ def gene_scores(counts: pd.DataFrame, gene_col="gene",
 
 The permutation null stratified by guide count is the part worth copying. Genes with fewer surviving guides have noisier means, and an unstratified null calls them significant at the tails.
 
-## 3. Dependency maps
+## Dependency maps
 
 DepMap (Broad) and Project Score (Sanger) are genome-wide CRISPR knockout screens across ~1,100 and ~350 cancer cell lines respectively, with matched omics. Two derived quantities are used constantly in target assessment:
 
@@ -101,7 +101,7 @@ print(selective_dependency("KRAS", lung))
 
 Cell lines are the limiting assumption. A dependency measured in 2D culture of an immortalized line reflects that line's rewired metabolism, absent stroma, absent immune compartment and absent drug exposure history. Organoid and in vivo CRISPR screens narrow the gap at one to two orders of magnitude lower throughput.
 
-## 4. Isogenic models and orthogonal perturbation
+## Isogenic models and orthogonal perturbation
 
 Isogenic pairs — the same genetic background with and without the edit — remove the confounding that makes cross-line comparisons weak. Constructing them with prime or base editing, including the specific patient variant rather than a knockout, converts a gene-level hypothesis into a variant-level one and is the right design when the human genetic evidence is an allelic series (Ch. 363).
 
@@ -112,7 +112,7 @@ Orthogonality is the discipline that makes a validation package credible. Four a
 3. **Rescue.** Re-expression of a guide-resistant cDNA should restore the phenotype. This is the single most informative control and the one most often omitted. A catalytically dead rescue construct additionally separates catalytic from scaffolding function.
 4. **Model system.** Cell line, primary cell, organoid, in vivo.
 
-## 5. The genetic–pharmacological discordance
+## The genetic–pharmacological discordance
 
 The recurring observation, documented most cleanly in Lin et al. (*Sci Transl Med* 2019;11:eaaw8412), who examined **10 anti-cancer drugs in clinical trials, directed at 6 proteins** — CASP3 (1541B, PAC-1), HDAC6 (citarinostat, ricolinostat), MAPK14/p38α (ralimetinib, SCIO-469), PAK4 (PF-3758309), PBK/TOPK (OTS514, OTS964) and PIM1 (SGI-1776). CRISPR knockout of the nominal target left cells at wild-type sensitivity to the corresponding inhibitor in every case: PF-3758309 had a GI₅₀ of ~9 nM in both control and PAK4-knockout melanoma cells. The targets were not required for the killing the drugs produced.
 

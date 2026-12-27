@@ -2,7 +2,7 @@
 
 Two strategies that start from weak binding and engineer it into potency by different means: fragments start small and grow; covalent inhibitors start reversible and add a bond. Both change what the modelling problem is — fragments because affinity is below the detection limit of most assays and below the resolution of any scoring function, covalent inhibitors because the quantity to predict is a rate rather than an equilibrium constant.
 
-## 1. Fragment-based drug discovery
+## Fragment-based drug discovery
 
 ### The thermodynamic argument
 
@@ -70,11 +70,11 @@ def grow_from_pose(core_mol_with_conf, attachment_idx, substituent_smiles):
 
 ### Why scoring functions fail on fragments
 
-Every weakness of empirical scoring (Ch. 164 §4) is amplified. The affinity range is 3–4 kcal mol⁻¹ wide rather than 12; desolvation is a larger fraction of a small ligand's binding free energy; fragments often bind at multiple sites and in multiple orientations; and the molecular-weight bias means a scoring function ranks every fragment near the bottom of the list. Docking *fragments* for pose prediction works acceptably; docking fragments for hit selection does not, and crystallography is used instead precisely because prediction is unreliable at this size.
+Every weakness of empirical scoring (Ch. 164) is amplified. The affinity range is 3–4 kcal mol⁻¹ wide rather than 12; desolvation is a larger fraction of a small ligand's binding free energy; fragments often bind at multiple sites and in multiple orientations; and the molecular-weight bias means a scoring function ranks every fragment near the bottom of the list. Docking *fragments* for pose prediction works acceptably; docking fragments for hit selection does not, and crystallography is used instead precisely because prediction is unreliable at this size.
 
 What does help computationally: hot-spot mapping (FTMap, SiteMap, MixMD and the co-solvent MD family) to identify where fragments should bind before screening, and PanDDA-style analysis to find them after.
 
-## 2. Covalent inhibitors
+## Covalent inhibitors
 
 ### Mechanism and the quantity to predict
 
@@ -151,7 +151,7 @@ The experimental method that makes covalent discovery tractable: activity-based 
 
 A representative application: chemoproteomic characterization of GPX4 covalent ligands, a target whose selenocysteine site is structurally constrained enough that conventional approaches fail (bioRxiv 10.64898/2026.04.29.721679).
 
-## 3. Binding kinetics and residence time
+## Binding kinetics and residence time
 
 Equilibrium affinity is not efficacy. The pharmacologically relevant quantity is often the **residence time** $\tau = 1/k_{\text{off}}$, because under non-equilibrium conditions *in vivo* — where free drug concentration falls as the drug is cleared — target occupancy persists for as long as the complex survives rather than for as long as the drug circulates. Drugs with long residence time show duration of action decoupled from plasma half-life.
 
@@ -170,7 +170,7 @@ Computational prediction is hard because dissociation is a rare event. The appro
 
 Structural determinants that are reliable enough to design against: buried hydrogen bonds with no water access (water must be excluded for the bond to break, which is an entropic barrier); induced-fit conformational change that must reverse on dissociation; occlusion of the exit path; and ligand rigidity, which reduces the entropic driving force for dissociation.
 
-## 4. Protocol notes
+## Protocol notes
 
 For a fragment campaign: run a crystallographic screen if crystals permit, analyse with PanDDA-class event maps, treat the resulting map as a site map rather than a hit list, merge overlapping fragments before attempting to link, and validate every growth step by structure rather than by score.
 

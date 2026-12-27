@@ -1,6 +1,6 @@
 # Chapter 399 - Epitope Prediction and Antigen Selection
 
-## 1. B-cell epitopes: linear and conformational
+## B-cell epitopes: linear and conformational
 
 A B-cell epitope is the surface an antibody contacts. Two classes, with very different predictability.
 
@@ -42,13 +42,13 @@ def rsa_baseline(pdb_path, epitope_resids, chain_id="A"):
             "auc_rsa_only": float(roc_auc_score(label, rsa))}
 ```
 
-## 2. T-cell epitopes
+## T-cell epitopes
 
 **CTL (class I) epitopes** for CD8⁺ responses: the pipeline of Ch. 398 — presentation prediction, then immunogenicity. Immunogenicity predictors beyond binding (IEDB's immunogenicity tool, PRIME, DeepImmuno, and the "foreignness" and "agretopicity" features of Ch. 404) add modest discrimination over binding rank, and the modesty is the point.
 
 **HTL (class II) epitopes** for CD4⁺ help: NetMHCIIpan-4.0 for binding, with the register-inference problem making the predictions weaker. These matter more than their treatment in the literature suggests, because CD4⁺ help is required for durable CD8⁺ memory and for class-switched antibody responses. A vaccine construct with CTL epitopes and no HTL epitopes is a construct designed to produce a transient response.
 
-## 3. Conservancy
+## Conservancy
 
 For a pathogen target, an epitope must be conserved across circulating genotypes or the vaccine covers only the strains it was designed against.
 
@@ -83,7 +83,7 @@ def epitope_conservancy(epitope: str, aligned_sequences, start_in_alignment,
 
 Two cautions. Sequence databases are sampling-biased — GISAID over-represents sequences from high-surveillance countries and from outbreak clusters — so a "99% conserved" figure reflects the sampled population, not the circulating one. And conservancy must be computed over the period and geography where the vaccine will be used, not over all sequences ever deposited; an epitope conserved across 20 years of accumulated sequences may be under active selection now.
 
-## 4. Antigenicity and allergenicity scoring
+## Antigenicity and allergenicity scoring
 
 These two scores appear in essentially every multi-epitope vaccine paper and deserve specific scrutiny, because they carry much less information than their routine presentation implies.
 
@@ -95,7 +95,7 @@ These two scores appear in essentially every multi-epitope vaccine paper and des
 
 The general rule for all of these: report what was matched and at what identity, not the classifier output. A reviewer can assess "no match above 25% identity to any allergen in the AllergenOnline database"; nobody can assess "AllerTOP: non-allergen".
 
-## 5. Selecting an antigen
+## Selecting an antigen
 
 For a pathogen, the question precedes epitope prediction: which protein?
 
@@ -107,7 +107,7 @@ For a pathogen, the question precedes epitope prediction: which protein?
 4. **Conformational state.** Class I fusion glycoproteins are metastable, and the prefusion conformation carries the potent neutralizing epitopes while the postfusion conformation carries immunodominant non-neutralizing ones. The RSV F prefusion stabilization (DS-Cav1: a disulfide plus cavity-filling substitutions) raised neutralizing titres by an order of magnitude over postfusion F and is the basis of the approved RSV vaccines; the SARS-CoV-2 spike 2P substitutions are the same strategy. **Stabilizing the correct conformation has mattered more than epitope selection in every recent successful viral vaccine**, and it is a protein-design problem, not an epitope-prediction problem.
 5. **Immunodominance and its drawbacks.** The immunodominant epitope is the one most readily recognized and therefore the one under strongest selection. Designing to focus the response on a subdominant conserved epitope — epitope-focused immunogen design, germline-targeting, resurfacing — is the approach taken for HIV and universal influenza vaccines, and it is harder because the response must be redirected against its natural hierarchy.
 
-## 6. Reading an epitope-prediction result
+## Reading an epitope-prediction result
 
 Questions that discriminate an informative result from a routine one:
 

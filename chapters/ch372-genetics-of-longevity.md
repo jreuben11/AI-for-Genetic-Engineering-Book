@@ -1,6 +1,6 @@
 # Chapter 372 - Genetics of Longevity
 
-## 1. The power problem is intrinsic to the phenotype
+## The power problem is intrinsic to the phenotype
 
 Human lifespan has a heritability of roughly 0.15–0.25 from classical twin studies, and recent pedigree analyses argue the true figure is lower still. Ruby et al. (*Genetics* 2018), analysing 54 million publicly available linked family trees from Ancestry.com, found that spousal correlations in lifespan were comparable to sibling correlations, and that correlations between relatives-in-law who share no genes were substantial. Correcting for assortative mating — people choose partners with correlated longevity-relevant traits — reduced the heritability estimate to below 10%, and plausibly to around 7%.
 
@@ -10,7 +10,7 @@ A phenotype with 7–15% heritability, polygenic architecture, and a measurement
 - **Survivorship in case definition.** "Extreme longevity" cohorts define cases as individuals surviving past a percentile threshold (often the 99th), giving case counts in the low thousands even in international consortia.
 - **Birth-cohort confounding.** People who died at 95 were born 95 years ago, into different nutrition, infection and smoking environments than the controls. Age-at-death GWAS confounds genetic effects with birth-year effects unless birth year is modelled, and modelling it absorbs part of the signal.
 
-## 2. What has replicated
+## What has replicated
 
 Only two loci reach genome-wide significance consistently across longevity GWAS:
 
@@ -22,7 +22,7 @@ Everything else — *CHRNA3/5* (smoking behaviour), *LPA*, *CDKN2A/B*, *HLA-DQA1
 
 Healthspan GWAS (UK Biobank, defining healthspan as time to first major morbidity) recovers more loci than lifespan GWAS, for the straightforward reason that the event is more common. Its signal is correspondingly dominated by the common morbidities — cardiovascular disease, diabetes, COPD, cancer — and by smoking behaviour.
 
-## 3. Polygenic analyses
+## Polygenic analyses
 
 Because single loci are sparse, the field relies on genome-wide approaches:
 
@@ -32,7 +32,7 @@ Because single loci are sparse, the field relies on genome-wide approaches:
 
 **Rare-variant burden in centenarians.** Exome and genome sequencing of long-lived cohorts has identified candidate protective variants, notably in *IGF1R* among Ashkenazi centenarians and in *CETP* and *APOC3*. Sample sizes remain in the hundreds to low thousands, so these are hypotheses.
 
-## 4. Mendelian randomization for aging traits
+## Mendelian randomization for aging traits
 
 MR with lifespan or healthspan as the outcome inverts the usual direction — instead of asking whether a target affects a disease, it asks whether a modifiable exposure affects lifespan. The results that replicate are unsurprising and worth stating because they calibrate the field's expectations: smoking reduces lifespan causally; adiposity and type 2 diabetes liability reduce it; educational attainment increases it (with the usual caveat that education instruments are suspected of broad pleiotropy).
 
@@ -65,7 +65,7 @@ def f_statistic(beta_exp, se_exp):
 
 The $F$-statistic check matters more here than in most MR applications. Weak instruments bias two-sample MR toward the null and one-sample MR toward the confounded observational association; longevity instruments are frequently at $F < 20$, and a positive MR result on weak instruments in a one-sample design is close to uninformative.
 
-## 5. Comparative genomics of long-lived species
+## Comparative genomics of long-lived species
 
 Maximum lifespan varies by more than three orders of magnitude across mammals — 2 years in shrews, over 200 in bowhead whales — at relatively modest genomic divergence. The comparative approach asks which genomic features covary with maximum lifespan after controlling for body mass and phylogeny.
 
@@ -100,7 +100,7 @@ def pgls(X, y, tree_cov):
 
 A feature that is significant under OLS and not under PGLS is a clade effect. A substantial fraction of published "genes associated with longevity across species" claims do not report the phylogenetic control, and should be read as clade descriptions until they do.
 
-## 6. What the genetics supports as a target hypothesis
+## What the genetics supports as a target hypothesis
 
 Little, directly. The honest position:
 

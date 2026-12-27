@@ -1,6 +1,6 @@
 # Chapter 413 - Real-World Evidence
 
-## 1. The data and what each source omits
+## The data and what each source omits
 
 Real-world data is health data collected outside a randomized trial. The sources differ in what they capture and, more importantly, in what they systematically miss.
 
@@ -15,7 +15,7 @@ Real-world data is health data collected outside a randomized trial. The sources
 
 The two omissions that defeat most analyses are **death** and **loss to follow-up**. An EHR dataset in which patients disappear from the record contains no distinction between death, recovery, transfer and insurance change, and any time-to-event analysis is uninterpretable without mortality linkage. Claims data has better capture of disenrolment but no clinical detail.
 
-## 2. Confounding and the forms it takes
+## Confounding and the forms it takes
 
 **Confounding by indication** is the dominant threat: the reason a patient received a treatment is associated with their prognosis. Sicker patients receive more aggressive therapy, so naive comparison makes the aggressive therapy look harmful.
 
@@ -70,7 +70,7 @@ def negative_control_outcome(df, treatment, outcomes, covariates,
 
 Negative control outcomes are the most useful single diagnostic available and are under-used. If the treatment appears to reduce the risk of an outcome it cannot plausibly affect — fractures, motor vehicle accidents, outcomes before treatment initiation — the analysis has residual confounding of that magnitude, and the primary estimate must be discounted accordingly.
 
-## 3. Target trial emulation
+## Target trial emulation
 
 The framework (Hernán and Robins; see also Part XXXVI) specifies the randomized trial that would answer the question, then emulates each of its components in the observational data. Its value is that it forces every design decision to be made explicitly, and the common biases arise precisely from leaving them implicit.
 
@@ -122,7 +122,7 @@ def emulate_target_trial(data, eligibility_fn, strategies, time_zero_col,
                     "adjusting for them introduces bias"}
 ```
 
-## 4. External control arms
+## External control arms
 
 An external control arm replaces a concurrent randomized control with patients from another source: a historical trial, a registry, or real-world data.
 
@@ -180,7 +180,7 @@ HR 0.3 (CI nearest null 0.45): {'e_value_point': 6.12, 'e_value_ci': 3.87}
 
 An HR of 0.8 has a point E-value of 1.81 and a confidence-limit E-value of 1.39: an unmeasured confounder associated with both treatment and outcome at RR 1.39 would push the interval across the null, and confounders of that strength are ubiquitous in observational data — the healthy-adherer association above is larger than that on its own. An HR of 0.3 requires a confounder at RR 6.12 to nullify the point estimate and 3.87 to nullify the interval, which is implausible for most unmeasured factors. **This is the quantitative content of condition 4 above**, and it is why external controls are accepted for large effects and not for modest ones.
 
-## 5. What RWE is reliably good for
+## What RWE is reliably good for
 
 Independent of the controversies about comparative effectiveness:
 

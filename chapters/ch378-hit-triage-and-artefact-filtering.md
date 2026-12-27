@@ -2,7 +2,7 @@
 
 Most primary screening hits are not inhibitors of the target. They are aggregators, reactive compounds, assay-technology interferents, redox cyclers, metal chelators, fluorescent compounds, or insoluble precipitates. Triage is the process of removing them before synthetic chemistry is committed, and the cost of failing at it is a lead series that cannot be optimized because the SAR is noise.
 
-## 1. Colloidal aggregation
+## Colloidal aggregation
 
 The dominant artefact class in biochemical screening. Above a compound-specific critical aggregation concentration, typically 1–50 μM for drug-like molecules, many compounds self-associate into colloids of 50–1,000 nm that sequester and partially denature protein non-specifically. The result is apparent inhibition of essentially any enzyme.
 
@@ -42,7 +42,7 @@ def aggregation_risk(smiles: str, known_aggregator_fps, sim_cut=0.70):
     }
 ```
 
-## 2. Reactive compounds
+## Reactive compounds
 
 Electrophiles that covalently modify the target or assay components non-specifically: Michael acceptors on activated scaffolds, epoxides, aldehydes, acyl halides, alkyl halides, quinones, isothiocyanates, maleimides. These give potent, irreversible, time-dependent apparent inhibition with flat SAR.
 
@@ -50,7 +50,7 @@ Detection: time-dependent pre-incubation dependence of IC₅₀, protection by e
 
 The distinction that matters: a *designed* covalent inhibitor is a legitimate and now well-precedented modality (osimertinib, ibrutinib, sotorasib, nirmatrelvir), characterized by a weakly electrophilic warhead (acrylamide, chloroacetamide, cyanoacrylamide) with reversible recognition driving selectivity, measured by k_inact/K_I rather than IC₅₀. An *accidental* reactive hit has a strongly electrophilic group with no recognition element. The filters below flag both, so a covalent programme must turn them off deliberately rather than accept their output.
 
-## 3. PAINS and the limits of substructure filters
+## PAINS and the limits of substructure filters
 
 Baell and Holloway (2010) derived 480 substructure filters from six AlphaScreen campaigns against protein–protein interaction targets, identifying classes that appear as hits repeatedly. The derivation is frequency-based: a substructure is an alert because compounds containing it hit often in that collection against those targets, not because a mechanism was demonstrated for it. The widely implemented families are toxoflavins, isothiazolones, hydroxyphenylhydrazones, curcumin-like enones, phenolic Mannich bases, catechols, rhodanines, quinones and 2-aminothiophenes.
 
@@ -83,7 +83,7 @@ def structural_alerts(smiles: str):
             for e in CATALOG.GetMatches(mol)]
 ```
 
-## 4. Assay-technology interference
+## Assay-technology interference
 
 Each detection technology has a characteristic artefact:
 
@@ -99,7 +99,7 @@ Each detection technology has a characteristic artefact:
 
 The structural generalization: no single detection technology should be trusted. A confirmed hit is one that reproduces in a second assay whose detection chemistry is unrelated to the first.
 
-## 5. Frequent hitters
+## Frequent hitters
 
 Compounds active across many unrelated targets. Two causes requiring different treatment:
 
@@ -109,7 +109,7 @@ Compounds active across many unrelated targets. Two causes requiring different t
 
 Distinguishing them requires knowing whether the targets hit are structurally related. A compound active against 40 kinases is polypharmacological; one active against 40 unrelated proteins across five folds is an artefact. Public frequent-hitter annotations (ChEMBL promiscuity counts, the NIH "badapple" promiscuity score) are useful, with the caveat that they are confounded by how often a compound has been tested — a heavily screened compound accumulates hits.
 
-## 6. Dose–response quality
+## Dose–response quality
 
 A confirmed hit requires a dose–response curve that is interpretable, not merely one with a fitted IC₅₀. Criteria:
 
@@ -147,7 +147,7 @@ def fit_dose_response(conc_M, response, solubility_M=None):
             "r2": 1 - np.sum(resid**2) / ss_tot, "flags": flags}
 ```
 
-## 7. The triage cascade
+## The triage cascade
 
 In order, with the cheapest discriminating experiment first:
 

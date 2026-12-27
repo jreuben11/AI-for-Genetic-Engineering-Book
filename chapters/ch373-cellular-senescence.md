@@ -2,7 +2,7 @@
 
 Senescence is a stable cell-cycle arrest accompanied by resistance to apoptosis and a secretory programme. It is the aging hallmark with the strongest intervention evidence in mice and the weakest definition — there is no single marker, and the computational problem is mostly a problem of defining the class.
 
-## 1. Why senescence has no marker
+## Why senescence has no marker
 
 The canonical markers each fail in a characteristic way:
 
@@ -19,7 +19,7 @@ Each marker individually is shared with quiescence or with terminal differentiat
 
 The computational consequence: a "senescence signature" scored on a transcriptome is scoring a correlate of an undefined class. Signature scores correlate with inflammation, with proliferative state, and with cell-type composition, and most reported senescence-score differences between conditions survive none of those adjustments.
 
-## 2. Heterogeneity by inducer and cell type
+## Heterogeneity by inducer and cell type
 
 Senescence programmes differ systematically by trigger — replicative exhaustion, oncogene activation (OIS), DNA damage, oxidative stress, mitochondrial dysfunction (MiDAS), therapy-induced — and by cell type. A fibroblast OIS programme and a hepatocyte therapy-induced programme share arrest and little else. SenMayo, the CellAge database, and the SenNet consortium's reference atlases are the main curated resources; SenNet is explicitly building multi-omic maps across tissues and inducers because single signatures do not transfer.
 
@@ -64,7 +64,7 @@ def score_senescence(adata, signatures=SIGNATURES, ctrl_size=100):
 
 Reporting the four components separately, rather than a single composite, is the part that matters. A composite that rises because `sen_sasp_core` rose in macrophages is reporting inflammation.
 
-## 3. The SASP
+## The SASP
 
 The senescence-associated secretory phenotype is the functional output: pro-inflammatory cytokines (IL-6, IL-1α, IL-1β, IL-8), chemokines (CXCL1/2, CCL2), matrix metalloproteinases, growth factors, and extracellular vesicles. It is regulated by NF-κB, C/EBPβ, mTOR, GATA4 and the cGAS–STING pathway, the last activated by cytoplasmic chromatin fragments extruded from senescent nuclei. The SASP is what makes a small number of senescent cells pathologically consequential — the paracrine effect converts a local population into a tissue-level inflammatory state and can induce senescence in neighbours.
 
@@ -72,7 +72,7 @@ Characterization is by secretome proteomics on conditioned medium, with two meth
 
 The SASP Atlas (Basisty et al., *PLoS Biology* 2020) is the reference resource, and its main finding is relevant to signature construction: the secretome differs substantially by inducer, with only a core subset shared.
 
-## 4. Senolytic target identification
+## Senolytic target identification
 
 The therapeutic logic is that senescent cells resist apoptosis through specific survival pathways, and blocking the pathway a given senescent population depends on kills it selectively. The dependency is cell-type-specific, which is why no senolytic is general.
 
@@ -85,7 +85,7 @@ Established senolytic classes:
 
 Computational contribution is largely in screening and in the dependency mapping that identifies which anti-apoptotic node a given senescent population uses. The screening problem is unusual in that the assay — selective killing of senescent over non-senescent cells of the same type — requires paired populations, which makes high-throughput screens expensive and makes the senescence call (Section 1) load-bearing.
 
-## 5. Distinguishing senescence from adjacent states
+## Distinguishing senescence from adjacent states
 
 The computational discrimination problem, stated precisely: given a transcriptome or multi-omic profile, assign a cell to senescence, quiescence, terminal differentiation, or stress response.
 
@@ -96,7 +96,7 @@ Features that separate the classes:
 - **Senescence vs acute DNA-damage response.** Both show p21 and γH2AX. The discriminator is persistence (days versus hours) and the subsequent p16 induction, so a single-timepoint measurement cannot distinguish them. This is why longitudinal or lineage-traced data is necessary and why cross-sectional senescence calls in human tissue are weak.
 - **Senescence vs macrophage.** Macrophages are SA-β-gal positive, express p16, and secrete much of the SASP. A substantial fraction of apparent senescent cells in tissue sections are macrophages, and in single-cell data a senescence score computed without cell-type stratification will peak in the myeloid compartment. This specific confound invalidates a nontrivial body of published tissue-senescence quantification.
 
-## 6. The trade-off that constrains the field
+## The trade-off that constrains the field
 
 Senescence is a tumour-suppressive mechanism: oncogene-induced senescence halts the proliferation of cells that have acquired an activating mutation, and p16/p21 are among the most frequently inactivated loci in cancer. Chronic systemic senolysis therefore removes a brake on transformation, and the effect of removing it over decades is unmeasured — mouse senolysis studies run for months, over which the tumour-suppression cost cannot manifest.
 

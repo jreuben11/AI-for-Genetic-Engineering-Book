@@ -2,7 +2,7 @@
 
 An unmodified oligonucleotide is degraded in serum within minutes, is cleared by the kidney, does not enter cells, and triggers innate immune sensors. Every approved oligonucleotide drug is therefore a chemically modified molecule, and the modification pattern — which positions carry which backbone and sugar chemistry — is as much the drug as the sequence is. This chapter is about that pattern: what each modification does, what it costs, and what can be predicted about it.
 
-## 1. Backbone chemistry
+## Backbone chemistry
 
 | Backbone | Effect | Cost |
 |---|---|---|
@@ -14,7 +14,7 @@ An unmodified oligonucleotide is degraded in serum within minutes, is cleared by
 
 Phosphorothioate is the enabling modification and the source of most problems. It is what makes an antisense oligonucleotide take up into liver, kidney, and other tissues after subcutaneous injection, by binding plasma proteins rather than by any targeting mechanism — so PS content is simultaneously a pharmacokinetic parameter and a toxicity parameter. Each PS linkage also creates a stereocentre: a 20-mer fully PS-modified is a mixture of $2^{19}$ diastereomers, and those diastereomers differ in nuclease stability, RNase H activation, and protein binding. Stereopure synthesis, specifying Rp/Sp at each position, converts a mixture into a defined molecule, and the stereochemical pattern becomes another design variable.
 
-## 2. Sugar chemistry and the RNase H constraint
+## Sugar chemistry and the RNase H constraint
 
 2′ modifications — 2′-O-methyl (2′-OMe), 2′-O-methoxyethyl (2′-MOE), 2′-fluoro (2′-F) — and conformationally locked sugars (LNA, constrained ethyl) all raise duplex affinity and nuclease resistance by pre-organizing the sugar into the C3′-endo pucker.
 
@@ -24,13 +24,13 @@ This is the central tension of ASO design. Higher affinity gives potency and als
 
 For **siRNA** the constraint is different, because the effector is Argonaute rather than RNase H and the duplex can be almost fully modified. Modern designs alternate 2′-OMe and 2′-F along both strands, place PS at the termini only, stabilize the antisense 5′-phosphate (5′-(E)-vinylphosphonate resists phosphatase while remaining Ago2-compatible), and set thermodynamic asymmetry so that the intended guide strand is loaded. A 2′-OMe at seed position 7 of the guide reduces miRNA-like off-targeting — the principal siRNA off-target mechanism, in which seed complementarity alone silences unintended transcripts. Seed chemistry is still an active design axis: site-specific incorporation of deoxyribonucleotide stereoisomers in the seed region tunes specificity directly (bioRxiv 10.64898/2026.01.13.699368).
 
-## 3. Conjugates
+## Conjugates
 
 The largest single advance in oligonucleotide delivery was not a modification but a ligand. Trivalent **N-acetylgalactosamine** binds the asialoglycoprotein receptor, which is expressed at very high density on hepatocytes and recycles rapidly. A GalNAc-conjugated siRNA given subcutaneously reaches hepatocytes efficiently enough to support quarterly or twice-yearly dosing, and this one conjugate underlies most approved siRNA drugs.
 
 Nothing comparable exists for other tissues. Antibody–oligonucleotide conjugates are the leading attempt to extend the principle, and their chemical architecture — linker, conjugation site, drug-to-antibody ratio, oligonucleotide chemistry — jointly determines efficacy in ways that are being worked out empirically (bioRxiv 10.64898/2026.09.23.753708). Lipid conjugates, peptides, and aptamer conjugates are the other routes, and LNP encapsulation (Ch. 203) remains the alternative for hepatic and, with SORT-type formulation, extrahepatic delivery.
 
-## 4. mRNA chemistry
+## mRNA chemistry
 
 mRNA is a different problem: a long transcript whose chemistry is set by the transcription reaction and capping strategy rather than by solid-phase synthesis.
 
@@ -40,7 +40,7 @@ mRNA is a different problem: a long transcript whose chemistry is set by the tra
 - **UTRs and codon usage**, optimized for translation and stability — a sequence-design problem rather than a chemical one.
 - **Purity.** Double-stranded RNA byproducts of *in vitro* transcription are potent interferon inducers, and their removal (cellulose adsorption, reversed-phase or ion-pair HPLC) is as important to tolerability as the nucleoside modification.
 
-## 5. Predicting potency from sequence and chemistry
+## Predicting potency from sequence and chemistry
 
 A large literature predicts siRNA and ASO activity from sequence. The field has moved from hand-derived rules (GC content, terminal thermodynamic asymmetry, seed composition) to transformers and graph models: ASOFormer (bioRxiv 10.64898/2026.09.18.752788) and ASOCompass (bioRxiv 10.64898/2026.08.03.742461) for ASOs, with the latter explicitly conditioning on chemistry, target-RNA context, dose, and cellular environment rather than on sequence alone; siDPT (arXiv:2509.15664), RNAiSpline (bioRxiv 10.64898/2026.02.14.705949), OligoGraph (bioRxiv 10.64898/2026.02.23.707354) and FENNEC (bioRxiv 10.64898/2026.06.13.732049) for siRNA, the last addressing chemically modified siRNA specifically. Generative design has followed: efficacy-guided discrete masked diffusion (siDiff, bioRxiv 10.64898/2026.08.11.744092) and position-proposal-plus-guide-generation pipelines (siProGenA, bioRxiv 10.64898/2026.08.31.748303).
 
@@ -108,7 +108,7 @@ Representation is the remaining open question. Most models encode a predefined m
 
 Analytical chemistry is a quiet but real bottleneck: retention-time prediction for ASOs supports the purification and characterization that manufacturing requires (arXiv:2511.15753), and an oligonucleotide's impurity profile — n−1 deletions, diastereomer distribution, residual protecting groups — is a regulatory object.
 
-## 6. What to require
+## What to require
 
 - The **full modification pattern**, position by position, not "modified siRNA". Two molecules with the same sequence and different patterns are different drugs.
 - **Stereochemistry** where PS linkages are present: mixture or stereopure, and if stereopure, the configuration at each position.

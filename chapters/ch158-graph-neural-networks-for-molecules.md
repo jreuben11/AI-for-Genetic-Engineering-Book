@@ -2,7 +2,7 @@
 
 A molecular graph neural network learns the featurization that Ch. 155 hand-codes. Atoms carry hidden states, messages pass along bonds, and a readout pools atom states into a molecular vector. The architecture is a natural fit to the data and its practical advantage over a fingerprint baseline is narrower than the literature suggests; this chapter covers both the mechanics and the conditions.
 
-## 1. Message passing
+## Message passing
 
 The message-passing neural network (MPNN) formalism: for atom $v$ with hidden state $h_v^{(t)}$ and neighbours $\mathcal{N}(v)$,
 
@@ -79,7 +79,7 @@ The `a2b_mask` dense matrix is the readable formulation; production code uses sc
 - **AttentiveFP**: attention-based readout with a gated recurrent update; still a common baseline.
 - **Attention-based readouts in general** (Set2Set, attention pooling) outperform mean/sum pooling on tasks where one substructure determines the label (toxicity alerts) and make no difference on additive properties.
 
-## 2. Equivariant GNNs for 3D
+## Equivariant GNNs for 3D
 
 When the input is a conformer, the network must respect the symmetries of Euclidean space: the prediction of a scalar must be invariant to rotation, translation and reflection; the prediction of a force must be equivariant.
 
@@ -90,7 +90,7 @@ The full treatment of equivariant architectures and their expressivity belongs w
 - Chirality requires either explicit tetrahedral parity features in a 2D model or a network that is equivariant to rotation but *not* invariant to reflection, i.e. one carrying odd-parity features. A distance-only or invariant-feature network cannot distinguish enantiomers and will average their labels.
 - 3D networks on a single conformer inherit the conformer-selection problem, which is Ch. 160's subject and is the dominant source of error in practice.
 
-## 3. Pretraining molecular GNNs
+## Pretraining molecular GNNs
 
 The transfer-learning recipe — pretrain on $10^6$–$10^8$ unlabelled molecules, fine-tune on $10^3$ labels — was imported from NLP and has underdelivered.
 
@@ -104,7 +104,7 @@ The empirical record:
 
 What does transfer: supervised multi-task pretraining on large *labelled* collections (ChEMBL multi-task, PubChem bioassays), and chemistry-specific regression pretraining. ChemBERTa's multi-task-regression variant substantially outperformed its masked-language-modelling variant at every pretraining data size, which is the same lesson in the sequence-model setting (Ch. 159).
 
-## 4. When GNNs beat fingerprints, and when they do not
+## When GNNs beat fingerprints, and when they do not
 
 **GNNs win when:**
 
@@ -126,7 +126,7 @@ Two failure modes bound depth. **Over-smoothing**: repeated neighbourhood averag
 
 For drug-like molecules (20–60 heavy atoms, diameter 10–20 bonds) the practical consequence is that $T$ beyond ~5 rarely helps. Mitigations: residual connections and layer normalization; virtual nodes connected to every atom, which give an $O(1)$ global path and are cheap and effective; graph transformers with global attention and a structural bias; and graph rewiring. A virtual node is usually the first thing to try.
 
-## 5. Training details that matter
+## Training details that matter
 
 **Normalization of targets.** Standardize $y$ per task; with multi-task training, per-task standardization is essential or the loss is dominated by whichever endpoint has the largest variance.
 
@@ -145,7 +145,7 @@ def masked_mse(pred, target, mask, task_weight):
 
 **Scaffold-split cross-validation**, not a single split. Variance across scaffold splits is large enough that single-split comparisons between architectures are uninformative.
 
-## 6. Evaluating a GNN claim
+## Evaluating a GNN claim
 
 A claim that architecture X beats baseline Y on molecular property prediction should be checked against:
 

@@ -1,6 +1,6 @@
 # Chapter 412 - Machine Learning in Clinical Trials
 
-## 1. Where models enter a trial
+## Where models enter a trial
 
 Six distinct applications, with very different regulatory status. The distinction that governs is whether the model's output affects a regulatory conclusion about safety, effectiveness or quality — if it does, the credibility framework of Ch. 417 applies; if it affects only operations, it does not.
 
@@ -14,7 +14,7 @@ Six distinct applications, with very different regulatory status. The distinctio
 | Covariate adjustment and prognostic score in the analysis | yes | prespecified in the SAP; accepted (Section 4) |
 | Digital endpoint derivation | yes | requires full endpoint validation |
 
-## 2. Site and patient selection
+## Site and patient selection
 
 **Site selection** models predict enrolment rate from historical trial performance, disease prevalence in the catchment, competing trials, and investigator track record. The gain is real and operational: enrolment is the dominant determinant of trial duration, and a substantial fraction of sites in a typical multi-centre trial enrol no patients at all.
 
@@ -52,7 +52,7 @@ The asymmetry in the note is the design point: the costs of the two error types 
 
 Two obligations attach regardless of model quality. Screening identifiable records requires an appropriate legal basis and typically IRB approval with a waiver of authorization. And a model that systematically under-identifies eligible patients in a subgroup — because that subgroup's records are sparser, or coded differently, or in a different language — produces an unrepresentative trial population by a mechanism that is invisible in the aggregate performance metric. Report recall by subgroup.
 
-## 3. Endpoint and dropout prediction
+## Endpoint and dropout prediction
 
 **Dropout prediction** supports retention effort allocation and enrolment planning. Its value is operational, and its validity requirement is that the prediction not influence the outcome it predicts: if high-risk patients receive extra retention effort, the model's calibration degrades and the trial's arms may become differentially retained if the model's inputs correlate with treatment.
 
@@ -85,7 +85,7 @@ def tipping_point_analysis(observed_effect, se, n_missing_treated,
                               "outcomes at which significance is lost"}
 ```
 
-## 4. Digital endpoints
+## Digital endpoints
 
 A digital endpoint is derived from sensor data — accelerometry, continuous glucose, ECG patch, smartphone-based assessment — rather than from a clinic visit. The appeal is continuous measurement in the patient's own environment, higher sensitivity to change, and smaller sample sizes.
 
@@ -98,7 +98,7 @@ Validation requirements, which are the full endpoint-validation burden and not m
 
 The precedent is instructive: the EMA qualified stride velocity 95th centile as a secondary endpoint in Duchenne muscular dystrophy, the first wearable-derived digital endpoint to receive such qualification. The qualification process took years and required all four steps above, which sets the realistic expectation for a new digital endpoint.
 
-## 5. Adaptive designs
+## Adaptive designs
 
 Adaptive designs modify the trial based on accumulating data under a prespecified rule, and they are the area where quantitative methods have the clearest accepted role.
 
@@ -161,7 +161,7 @@ The shape is the whole point of O'Brien–Fleming: stopping at the first look ne
 
 The FDA's adaptive design guidance accepts prespecified adaptations with simulation-based demonstration of type I error control and of operating characteristics across a range of plausible scenarios. The expectation is that the simulation be submitted, with its assumptions, which makes the simulation itself part of the regulatory record.
 
-## 6. Regulatory expectations, by application
+## Regulatory expectations, by application
 
 Summarizing what each application must satisfy:
 

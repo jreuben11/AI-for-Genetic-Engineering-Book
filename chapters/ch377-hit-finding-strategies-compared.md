@@ -1,6 +1,6 @@
 # Chapter 377 - Hit Finding Strategies Compared
 
-## 1. The strategies
+## The strategies
 
 **High-throughput screening.** Physical testing of a curated compound collection, typically 10⁵–2×10⁶ compounds, in a miniaturized biochemical or cellular assay. Requires the compounds to exist on plates.
 
@@ -12,7 +12,7 @@
 
 **Generative design.** Sampling molecules conditioned on a target structure or activity model, then synthesizing and testing. The candidate set is unbounded in principle and bounded in practice by synthesizability and by the scoring function.
 
-## 2. Measured hit rates, with their denominators
+## Measured hit rates, with their denominators
 
 Hit rates across methods are not comparable unless the denominator and the hit definition are stated. The convention differs in a way that systematically favours virtual methods: HTS hit rate is hits per compound *screened*; virtual-screening hit rate is hits per compound *purchased and tested* after computational triage. These differ by the selection ratio, which is 10⁵ or more.
 
@@ -29,7 +29,7 @@ Two features of that dataset deserve emphasis. First, hit rate tracked docking s
 
 **Fragment screening.** Hit rates of 1–10% by crystallography at high fragment concentration — far higher than HTS, because the potency bar is 0.1–10 mM. The high hit rate is the point: a target with a fragment hit rate below ~0.5% across a diverse library is probably not ligandable (Ch. 365), making fragment screening the most informative druggability assay available.
 
-## 3. The axes that actually differentiate the methods
+## The axes that actually differentiate the methods
 
 Hit rate is the least informative comparison. The decision-relevant axes:
 
@@ -51,7 +51,7 @@ Two entries carry disproportionate weight in real decisions.
 
 **Allosteric and cryptic site discovery.** HTS and DEL find sites nobody specified, because they are functional or affinity selections over the whole protein. Docking and generative design find the site they were pointed at. A programme that docks into the orthosteric pocket will not discover the allosteric pocket, and this is the main argument for retaining an unbiased physical screen alongside computational methods.
 
-## 4. The expansion of accessible chemistry
+## The expansion of accessible chemistry
 
 The structural change reshaping this stage is the growth of enumerable make-on-demand space. Enamine REAL passed 10⁹ compounds and the combined tangible space across vendors is now in the tens of billions; ZINC-22 organizes a comparable space for docking, and Enamine's REAL Space Navigator and similar tools support similarity search without enumeration. Projections of fully enumerable reaction-based space reach 10¹⁴–10²⁰.
 
@@ -96,7 +96,7 @@ def active_screen(fps, oracle, n_init=50_000, n_rounds=5, batch=50_000,
 
 The `beta * sigma` term is what keeps the surrogate from collapsing onto the chemotype it saw first. With `beta = 0` the procedure is pure exploitation and recall of the true top-0.1% drops sharply, because the surrogate never samples regions the initial random draw underrepresented.
 
-## 5. Choosing
+## Choosing
 
 A defensible default by target class:
 
@@ -108,7 +108,7 @@ A defensible default by target class:
 
 Running two orthogonal methods is almost always correct, because the failure modes are disjoint: a docking screen that returns only aggregators and a DEL selection that returns only DNA-binders fail differently and are caught by each other.
 
-## 6. Reading reported hit rates
+## Reading reported hit rates
 
 Questions to ask of any hit-rate claim:
 

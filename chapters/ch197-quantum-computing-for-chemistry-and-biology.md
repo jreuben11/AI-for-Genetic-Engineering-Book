@@ -2,19 +2,19 @@
 
 Electronic structure is the textbook application for a quantum computer: the obstacle to exact classical solution is the exponential dimension of the many-electron Hilbert space, and a quantum register represents that space with a linear number of qubits. The argument is sound and has been known since Feynman. What has changed, and what this chapter is about, is that the field has moved from asking whether it is possible to asking whether it is worthwhile — and the honest current answer, for molecules of biological interest, is that classical methods are still cheaper almost everywhere.
 
-## 1. Mapping electrons to qubits
+## Mapping electrons to qubits
 
 In second quantization the molecular Hamiltonian is
 
 $$\hat{H} = \sum_{pq} h_{pq}\, a_p^\dagger a_q + \tfrac{1}{2}\sum_{pqrs} h_{pqrs}\, a_p^\dagger a_q^\dagger a_r a_s$$
 
-over $N$ spin orbitals, with the one- and two-electron integrals computed classically at a chosen basis (Ch. 192 §4). A fermion-to-qubit mapping turns the creation and annihilation operators into Pauli strings:
+over $N$ spin orbitals, with the one- and two-electron integrals computed classically at a chosen basis (Ch. 192). A fermion-to-qubit mapping turns the creation and annihilation operators into Pauli strings:
 
 - **Jordan–Wigner**: one qubit per spin orbital, occupation stored locally, but a parity string of length up to $N$ attached to each operator, so operator weight is $O(N)$.
 - **Bravyi–Kitaev**: weight $O(\log N)$, at the cost of a less readable encoding.
 - **Parity** and various tapered encodings exploit particle-number and spin symmetries to remove two or more qubits outright.
 
-Qubit count is therefore roughly twice the number of *active spatial orbitals*, which immediately frames the problem: the hard part of a biological system is choosing an active space that captures the chemistry (Ch. 192 §2), and that choice is classical work that no quantum algorithm removes.
+Qubit count is therefore roughly twice the number of *active spatial orbitals*, which immediately frames the problem: the hard part of a biological system is choosing an active space that captures the chemistry (Ch. 192), and that choice is classical work that no quantum algorithm removes.
 
 The Hamiltonian has $O(N^4)$ terms, and the constant matters for every algorithm that measures them.
 
@@ -63,7 +63,7 @@ def active_space_cost(atom, basis, ncas, nelecas):
 
 The `lambda_1norm` and `shots_for_1mHa` outputs are the two numbers that decide whether an algorithm is practical, and both are usually omitted from announcements.
 
-## 2. Variational algorithms, and why they stalled
+## Variational algorithms, and why they stalled
 
 The variational quantum eigensolver prepares a parameterized state $|\psi(\boldsymbol\theta)\rangle$ on hardware, measures $\langle \hat{H}\rangle$, and optimizes classically. It was designed for noisy intermediate-scale devices because the circuits are shallow and errors are partly absorbed into the variational parameters.
 
@@ -75,7 +75,7 @@ Three obstacles, all now well characterized:
 
 No VQE experiment has produced a chemistry result beyond classical reach, and the consensus has moved: variational methods are a useful testbed and a source of state-preparation subroutines, not a path to advantage.
 
-## 3. Phase estimation and the fault-tolerant path
+## Phase estimation and the fault-tolerant path
 
 Quantum phase estimation extracts an eigenvalue of $e^{-i\hat{H}t}$ from a prepared eigenstate-overlapping input, with cost that scales polynomially in $N$ and as $1/\epsilon$ rather than $1/\epsilon^2$. It needs deep coherent circuits, so it needs error correction.
 
@@ -87,7 +87,7 @@ The algorithmic progress of the last several years is in how the Hamiltonian is 
 
 The resulting estimates have fallen dramatically — this is the field's real progress, and it has come from algorithms rather than hardware. The nitrogenase FeMo cofactor, the canonical target, went from an early estimate implying years of runtime to concrete modern figures: a recent compilation of the sum-of-squares block encoding onto superconducting cat qubits puts ground-state energy estimation for FeMoco-54 at 6,808 qubits in 23.6 hours (arXiv:2610.37840). Formal verification has reached these circuits too — a 76-orbital, 113-electron fixed-point FeMoco Hamiltonian with a Lean 4-certified 1 mHa RMS error bound (arXiv:2612.41007) — and cost reductions continue through subspace methods such as contextual subspaces (arXiv:2612.35351).
 
-## 4. The state-preparation bottleneck
+## The state-preparation bottleneck
 
 Phase estimation returns the ground-state energy with probability equal to the squared overlap of the prepared state with the true ground state. If that overlap is $|\langle\psi_0|\psi_{\text{trial}}\rangle|^2 = s$, the algorithm must be repeated $O(1/s)$ times. For strongly correlated systems the Hartree–Fock overlap decays exponentially with system size, which is the same reason the system is hard classically.
 
@@ -95,31 +95,31 @@ This is the substantive argument against exponential quantum advantage in ground
 
 Consequently, state preparation is now a large fraction of the research effort, and classical methods supply the trial states: compiling classically optimized matrix product states into circuits (arXiv:2610.33834), spin-adapted preparation (arXiv:2611.30014), and symmetry projectors for $U(1)$ particle number and $SU(2)$ total spin as resource-efficient fault-tolerant primitives (arXiv:2601.08533). The pattern is that a quantum advantage in chemistry depends on a classical calculation good enough to start it.
 
-## 5. What error correction costs
+## What error correction costs
 
 A logical qubit at the error rates needed for these circuits requires on the order of $10^3$–$10^4$ physical qubits in the surface code at physical error rates near $10^{-3}$, and the non-Clifford gates — Toffoli or T — dominate the runtime because they require magic-state distillation. Resource estimates are therefore quoted in Toffoli or T counts and logical qubits, and translated to physical qubits and wall-clock time only under an assumed architecture and error rate. The translation is where estimates diverge, and improvements in codes change it: a denser planar surface code on a hex grid with up to 4.5× the encoding rate of a rotated surface code patch (arXiv:2605.30455) rescales every downstream figure.
 
 Reading a resource estimate requires knowing which of these are assumed: the physical error rate, the code and its rate, the cycle time, the distillation factory's footprint, and whether the quoted qubit count includes it.
 
-## 6. Molecules of biological size
+## Molecules of biological size
 
 Three recent studies frame the state of the art better than any general claim.
 
 **Warfarin hydroxylation by CYP2C9** (arXiv:2612.26986) is the clearest biological case study, and its result is a classical one. Large-scale coupled-cluster calculations — correlating 255 electrons in 834 orbitals in cc-pVDZ, with the protein as MM point charges — gave an electronic activation barrier of 20.17 kcal mol⁻¹, close to the activation free energies inferred from experimental kinetics. DMRG across 100 active orbitals confirmed substantial multiconfigurational character and showed that correlation *outside* the active space matters; combining both approaches gave barriers largely insensitive to active-space size. Classically optimized 100-qubit circuits reached squared overlaps above 91% with correlated reference states using fewer than 6,000 T gates. The authors' own framing is the right one: this establishes a stringent classical benchmark that a quantum calculation would have to beat.
 
-**Glutathione reactivity** has been given a fault-tolerant resource estimate (arXiv:2612.16840) for a reaction that matters directly to covalent drug design (Ch. 171 §2) — an example of the field moving from model systems to quantities a medicinal chemist would use.
+**Glutathione reactivity** has been given a fault-tolerant resource estimate (arXiv:2612.16840) for a reaction that matters directly to covalent drug design (Ch. 171) — an example of the field moving from model systems to quantities a medicinal chemist would use.
 
 **The price comparison** is the most useful single result. Koh, Gratsea, Zhang and Otten (arXiv:2611.34889) examined 26 benchmark instances — FeMoco, iron–sulfur clusters, cytochrome P450, ruthenium catalysts — with two selected-configuration-interaction solvers (SHCI and TrimCI), compared classical workloads against fault-tolerant resource estimates, and computed the break-even hourly price of a whole QPU. At an optimistic US\$7,000 per whole-QPU hour, against mid-range CPU clusters, classical computation remains cheaper for six of seven systems. FeMoco alone is sensitive to the classical method and the extrapolation strategy, which is to say the one system usually cited as the flagship application is the one where the classical reference is least settled.
 
 And the classical baseline keeps moving: a new record variational energy certificate for the 76-orbital FeMoCo model was obtained via an AI-discovered orbital basis (arXiv:2612.39749). A quantum advantage argued against a stale classical number is not an advantage.
 
-## 7. Quantum machine learning
+## Quantum machine learning
 
 Claims of quantum advantage for machine learning on *classical* data should be treated with more scepticism still. Several early proposals were dequantized — classical algorithms with matching asymptotic scaling were found once the same data-access assumptions were granted — and quantum kernel methods face the same measurement-cost and trainability problems as VQE. No quantum machine-learning result on chemical or biological data has demonstrated an advantage over a classical model on the same task.
 
 The exception worth watching is quantum data: using a quantum computer to generate high-accuracy labels for strongly correlated systems that classical reference methods handle poorly, then training a classical potential on them. Hybrid workflows along these lines have been proposed for precursor design (arXiv:2612.40116), and the logic is sound — the quantum computer substitutes for the reference method (Ch. 192), not for the learned model.
 
-## 8. A realistic assessment
+## A realistic assessment
 
 - Chemistry on quantum computers is a fault-tolerant-era application. NISQ-era variational chemistry did not produce a result beyond classical reach and is not expected to.
 - Resource estimates have fallen by many orders of magnitude, almost entirely through algorithmic improvement in Hamiltonian encoding. That progress is real and is the strongest reason for optimism.

@@ -2,11 +2,11 @@
 
 Given a product, propose precursor sets. Single-step retrosynthesis is the expansion operator inside every multi-step planner (Ch. 185), and its quality determines what the planner can find. It is also the task whose benchmark the field has most comprehensively misread: USPTO-50K top-$k$ accuracy does not predict route-finding success, and the models that top that leaderboard are not necessarily the ones to plan with.
 
-## 1. Three formulations
+## Three formulations
 
 ### Template-based
 
-Classify the product into one of $N$ extracted templates (Ch. 182 §3), then apply the template to get precursors.
+Classify the product into one of $N$ extracted templates (Ch. 182), then apply the template to get precursors.
 
 - **RetroSim** retrieves templates from similar products by fingerprint similarity. No training; a strong baseline.
 - **NeuralSym** is a feed-forward classifier over templates from a product fingerprint, the original neural formulation.
@@ -22,7 +22,7 @@ Structural properties: precursors are guaranteed chemically constructible by a k
 Translate the product SMILES into the reactant SMILES.
 
 - **Chemformer** is a BART-style pretrained model fine-tuned for the task.
-- **RootAligned (R-SMILES)** applies the root alignment of Ch. 182 §4 so the edit is local, and achieves strong top-1 accuracy.
+- **RootAligned (R-SMILES)** applies the root alignment of Ch. 182 so the edit is local, and achieves strong top-1 accuracy.
 - **Retroformer** and the transformer variants add reaction-centre awareness to the attention.
 - LLM-based: **RetroDFM-R** (arXiv:2507.17448) trains reasoning-driven retrosynthesis with reinforcement learning, on the argument that existing methods pattern-match rather than reason, and that a model rewarded for correct outcomes can learn transferable chemical reasoning.
 
@@ -39,7 +39,7 @@ Predict the transformation as a graph edit rather than as a template index or a 
 
 Properties: the leaving-group vocabulary is a bounded set, so semi-template methods inherit a weaker version of the template limitation; the edit representation transfers better than a whole template; and the predictions come atom-mapped.
 
-## 2. What the benchmark numbers mean
+## What the benchmark numbers mean
 
 On USPTO-50K, top-50 accuracy approaches 100% for most modern methods and top-1 sits in the 50–60% range. Neither number is what it appears.
 
@@ -55,7 +55,7 @@ On USPTO-50K, top-50 accuracy approaches 100% for most modern methods and top-1 
 
 **RetroOOD** (arXiv:2312.10900) measures the out-of-distribution degradation directly and is the benchmark to use for a generalization claim.
 
-## 3. Single-step quality does not predict planning success
+## Single-step quality does not predict planning success
 
 The most consequential result in this chapter. Torren-Peraire et al. (arXiv:2308.05522, "Models Matter", from Helmholtz Munich, Janssen, Leiden, Pfizer and AstraZeneca) embedded multiple single-step models inside a multi-step planner and evaluated on public and proprietary reaction data. They found **a disconnection between high single-step performance and route-finding success**: the single-step model used changes planning outcomes substantially, but its top-$k$ accuracy does not predict which model plans better.
 
@@ -63,7 +63,7 @@ Two conclusions follow, and the paper states both. Single-step models must be ev
 
 The mechanism is not mysterious. A planner rewards a model that proposes *diverse, applicable, reliably-forward-correct* precursor sets for an arbitrary molecule, including molecules unlike anything in the training distribution, within a tight time budget. Top-$k$ recall on a curated benchmark measures the ability to recover one recorded answer for a familiar molecule. These are different properties and they come apart.
 
-## 4. The one-to-many problem
+## The one-to-many problem
 
 A product has many valid precursor sets. Training and evaluating against the single recorded one treats every alternative as wrong, which:
 
@@ -73,12 +73,12 @@ A product has many valid precursor sets. Training and evaluating against the sin
 
 Responses:
 
-- **Round-trip accuracy** as a precision measure (Ch. 183 §4): what fraction of the proposed sets does a forward model map back to the target. This measures validity rather than agreement.
+- **Round-trip accuracy** as a precision measure (Ch. 183): what fraction of the proposed sets does a forward model map back to the target. This measures validity rather than agreement.
 - **Multi-reference evaluation.** Insilico's line of work makes this case explicitly — single-answer evaluation is inadequate for an intrinsically one-to-many task (arXiv:2602.03554), chemical-plausibility-aware training addresses it (arXiv:2608.18940), and URSA (arXiv:2607.04688) is their chemistry-aware benchmark for utilitarian assessment.
 - **RL from forward feedback** (arXiv:2610.15141): reward any precursor set the forward model maps to the target, rather than only the recorded one. This supplies the positive signal that reference-based training lacks.
 - **Controllability.** Chemists often need to choose among precursor sets for a reason — available starting materials, a protecting-group strategy, a convergent plan. Route-instruction grounding and steering (arXiv:2609.39955) and steerable flow-matching formulations (arXiv:2611.03696) make the choice an input rather than an artefact of the ranking.
 
-## 5. Precedent retrieval
+## Precedent retrieval
 
 A substantial fraction of single-step failures are coverage failures rather than reasoning failures. Retrieval addresses coverage directly: find similar reactions in a corpus and adapt their disconnection.
 
@@ -121,7 +121,7 @@ class PrecedentRetriever:
         return sorted(best.items(), key=lambda t: -t[1])
 ```
 
-## 6. Choosing a model
+## Choosing a model
 
 For use inside a planner:
 

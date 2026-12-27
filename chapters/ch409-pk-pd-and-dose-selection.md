@@ -1,6 +1,6 @@
 # Chapter 409 - PK/PD and Dose Selection
 
-## 1. The exposure–response chain
+## The exposure–response chain
 
 Dose selection connects four quantities, and each link is a separate model:
 
@@ -20,7 +20,7 @@ The exposure metric that matters depends on the pharmacology, and choosing the w
 
 Toxicity frequently tracks a different metric from efficacy, and where it does the therapeutic index is schedule-dependent: an agent whose efficacy tracks AUC and whose toxicity tracks $C_{max}$ is improved by fractionating the dose, and one with the reverse relationship by consolidating it. This is the single most useful structural observation in dose optimization and it is available from preclinical data.
 
-## 2. Receptor occupancy
+## Receptor occupancy
 
 For a reversible competitive inhibitor at equilibrium, fractional occupancy is
 
@@ -65,7 +65,7 @@ print(cheng_prusoff_shift(ki_nM=2.0, km_atp_uM=30.0))
 
 **Measuring occupancy in humans** is the step that converts a model into evidence. PET with a radiolabelled tracer competing for the same site is the reference method and the only one giving tissue occupancy directly; it is how CNS programmes set dose, and the occupancy–dose relationship from a PET study is the most valuable single dataset a Phase I can produce. Ex vivo occupancy in accessible cells (receptor occupancy by flow cytometry on circulating lymphocytes, for immune targets) is the practical substitute. Downstream pharmacodynamic markers are a weaker substitute because they confound occupancy with pathway amplification.
 
-## 3. PK/PD model structures
+## PK/PD model structures
 
 **Direct effect.** Effect tracks concentration instantaneously: $E = E_0 + E_{max} C^\gamma / (\mathrm{EC}_{50}^\gamma + C^\gamma)$. Applies where the biomarker responds in seconds to minutes (blood pressure, bronchodilation).
 
@@ -126,7 +126,7 @@ mediator t1/2 30 d -> 95% of new steady state in 130 days
 
 This arithmetic determines trial duration. A biomarker with a 30-day turnover cannot be read at 4 weeks, and trials that read it there report a partial effect as the effect.
 
-## 4. Therapeutic index
+## Therapeutic index
 
 $$\mathrm{TI} = \frac{\text{exposure at which toxicity appears}}{\text{exposure required for efficacy}}$$
 
@@ -138,7 +138,7 @@ The quantity is only meaningful with the exposure metric specified for *both* nu
 
 A target with on-mechanism toxicity has a TI bounded by biology and not improvable by chemistry. A target with off-mechanism toxicity has a TI improvable by selectivity. Distinguishing the two at nomination (Ch. 367) determines whether medicinal chemistry can help.
 
-## 5. Model-informed drug development as practised
+## Model-informed drug development as practised
 
 MIDD is the use of exposure–response and quantitative models to inform regulatory decisions, and its accepted applications are specific:
 

@@ -2,7 +2,7 @@
 
 Anti-drug antibodies (ADAs) are an adaptive immune response against a therapeutic protein. They reduce exposure, neutralize activity, cause infusion reactions, and in the worst case cross-react with an endogenous counterpart. The prediction problem is the inverse of vaccine design: the same tools, used to minimize rather than maximize immunogenicity.
 
-## 1. What ADAs do
+## What ADAs do
 
 | Consequence | Mechanism | Detection |
 |---|---|---|
@@ -13,7 +13,7 @@ Anti-drug antibodies (ADAs) are an adaptive immune response against a therapeuti
 
 The pure red cell aplasia cases following a formulation change in one epoetin alfa product are the clearest illustration that immunogenicity is not a property of the amino-acid sequence alone: the sequence was unchanged, and a change in formulation and container closure was associated with a breaking of tolerance to endogenous erythropoietin.
 
-## 2. The determinants
+## The determinants
 
 **Sequence-intrinsic.**
 
@@ -37,7 +37,7 @@ The pure red cell aplasia cases following a formulation change in one epoetin al
 
 The HLA dependence and the regimen dependence together explain why reported ADA incidences for the same molecule vary by an order of magnitude between trials, and why cross-product comparisons of ADA rates from different trials are uninterpretable.
 
-## 3. T-cell epitope prediction for deimmunization
+## T-cell epitope prediction for deimmunization
 
 The workflow: scan the therapeutic's sequence for predicted MHC class II binders across a panel of alleles covering the target population, weight by allele frequency, and localize the risk.
 
@@ -101,7 +101,7 @@ The practical procedure: identify substitutions that remove the anchor residue a
 
 **Tolerogenic design** is the alternative to epitope removal: co-opt regulatory mechanisms rather than hide from recognition. Routes include engineered regulatory T-cell epitopes ("Tregitopes", sequences from IgG Fc that expand Tregs), fusion to tolerizing moieties, nanoparticle co-delivery with rapamycin, and antigen-specific tolerance induction protocols. These have the advantage of addressing patient-specific HLA variation, which epitope removal cannot.
 
-## 4. Experimental immunogenicity risk assessment
+## Experimental immunogenicity risk assessment
 
 Prediction is weak enough that experimental assessment is required, and a tiered cascade exists:
 
@@ -113,7 +113,7 @@ Prediction is weak enough that experimental assessment is required, and a tiered
 
 The assay format for clinical ADA measurement is itself a source of between-study variability: bridging ELISA and electrochemiluminescence assays differ in drug tolerance (the ability to detect ADA in the presence of circulating drug), and a molecule with a long half-life measured by a drug-intolerant assay will show an artificially low ADA rate. Reported ADA incidences must be read with the assay's drug tolerance and sensitivity stated.
 
-## 5. Engineered proteins and capsids
+## Engineered proteins and capsids
 
 Two cases where immunogenicity assessment is both harder and more consequential.
 
@@ -127,7 +127,7 @@ Two cases where immunogenicity assessment is both harder and more consequential.
 
 Capsid immunogenicity feeds directly into the delivery problem of Part LIV: the capsid is both the delivery vehicle and the immunogen, and the two cannot be optimized independently.
 
-## 6. What the prediction is worth
+## What the prediction is worth
 
 Summarizing the predictive value of each input, because immunogenicity is an area where the gap between what is computed and what is known is unusually wide:
 

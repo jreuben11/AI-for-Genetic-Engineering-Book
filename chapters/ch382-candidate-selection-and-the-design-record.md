@@ -1,6 +1,6 @@
 # Chapter 382 - Candidate Selection and the Design Record
 
-## 1. Preclinical candidate criteria
+## Preclinical candidate criteria
 
 Nomination commits the organization to roughly 12–18 months and a seven- to eight-figure spend on IND-enabling work before any human data. The criteria are the TPP (Ch. 376) plus a set of development-readiness requirements that do not appear in the TPP because they are not pharmacology.
 
@@ -16,7 +16,7 @@ Nomination commits the organization to roughly 12–18 months and a seven- to ei
 
 The two criteria most often waived under pressure are the polymorph landscape and the backup series. Both are expensive to waive. An uncharacterized solid form produces a formulation crisis at first GMP manufacture; no backup series means a candidate failure ends the programme rather than costing a year.
 
-## 2. Backup series
+## Backup series
 
 A backup is a compound from a chemically distinct series — distinct enough that a failure mode of the lead does not apply. "Distinct" means a different scaffold with a different metabolic soft spot, a different ionization state, or a different binding mode, not a close analogue.
 
@@ -24,7 +24,7 @@ The decision is economic. Carrying a backup costs perhaps 15–25% of programme 
 
 What a backup must share with the lead: the target and the mechanism, so that the biology is not re-tested. What it must not share: the liability most likely to kill the lead. Identifying that liability in advance is the useful exercise, and it is usually visible — the series' highest-risk property is the one where the lead is closest to its TPP threshold.
 
-## 3. The information a programme should hold at nomination
+## The information a programme should hold at nomination
 
 Beyond the criteria, a set of facts that will be needed later and is expensive to reconstruct:
 
@@ -36,7 +36,7 @@ Beyond the criteria, a set of facts that will be needed later and is expensive t
 - **The resistance liability** where relevant, with the predicted escape mutations (Ch. 380) and whether the candidate retains activity against them.
 - **The failure analysis for the compounds that did not advance**, which is the dataset that tells a future team what has already been tried.
 
-## 4. Audit trails for computationally designed molecules
+## Audit trails for computationally designed molecules
 
 Where a molecule's structure originated in a generative model or was selected by a predictive model, the record must support reconstruction. This matters for three reasons: regulatory submissions increasingly ask how a molecule was selected (Ch. 417); IP prosecution may require evidence of conception; and a failure analysis is impossible without knowing what the model was asked and what it said.
 
@@ -97,7 +97,7 @@ Four fields carry most of the value and are the ones usually missing.
 
 **Predicted versus measured.** Recording the prediction at design time, against which the measurement is later compared, is what makes the model's prospective accuracy measurable. An organization that does not store predictions cannot report its models' prospective performance, and almost none do — which is why the published evidence for prospective generative-design performance is so thin.
 
-## 5. Reconciling prediction with outcome
+## Reconciling prediction with outcome
 
 The discipline worth building is a standing comparison of design-time predictions against subsequent measurements, per model and per property, reported as prospective error rather than retrospective fit.
 
@@ -129,7 +129,7 @@ def prospective_calibration(records: pd.DataFrame, prop: str):
 
 The bias term is the one that changes behaviour. Models trained on public bioactivity data systematically over-predict potency on new chemotypes, because the training data is enriched for compounds reported *because* they were active. A model with an RMSE of 0.8 log and a bias of +0.6 log is usable once the bias is known and corrected; the same model, used uncorrected, nominates compounds that are consistently weaker than designed.
 
-## 6. What nomination should not be
+## What nomination should not be
 
 Two anti-patterns, both common:
 

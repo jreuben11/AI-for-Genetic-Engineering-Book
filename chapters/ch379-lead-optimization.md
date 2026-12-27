@@ -2,7 +2,7 @@
 
 Lead optimization is a constrained multi-objective search in which each evaluation costs one to four weeks of synthesis plus assay time, the objective is a dozen correlated properties, and the search space is the analogues a chemist can make. The methods below are the ones that survive contact with that regime.
 
-## 1. Matched molecular pairs
+## Matched molecular pairs
 
 A matched molecular pair is two molecules differing by a single, well-defined structural transformation. The MMP analysis aggregates the property change over all pairs sharing a transformation, giving an empirical distribution of effects for that substitution.
 
@@ -62,7 +62,7 @@ def transformation_effects(smiles_list, prop, index, min_pairs=5):
 
 Report the interquartile range alongside the median. A transformation with median +0.4 log and IQR spanning −0.6 to +1.3 is not a reliable potency improvement; it is a coin flip with a favourable bias.
 
-## 2. Free–Wilson and QSAR in practice
+## Free–Wilson and QSAR in practice
 
 **Free–Wilson** decomposes activity into additive substituent contributions on a fixed scaffold:
 
@@ -97,7 +97,7 @@ The residuals are the useful output. A large positive residual identifies a subs
 - **Assay consistency.** Merging IC₅₀ values across assays, laboratories and substrate concentrations introduces between-assay variance of the same magnitude as the effects being modelled, which the model then attributes to structure (Ch. 15). The measured reproducibility ceiling on pooled public potency data, and the RMSE below which a reported result is evidence of leakage rather than accuracy, are in Ch. 157.
 - **The dynamic-range problem.** Lead optimization operates on a series spanning perhaps 2 log units of potency, where a global model trained on ChEMBL's 8 log units looks excellent by $R^2$ and is uninformative within the series. Evaluate on the within-series variance, not the global variance.
 
-## 3. Scaffold hopping and bioisosterism
+## Scaffold hopping and bioisosterism
 
 **Scaffold hopping** replaces the core while preserving the pharmacophore arrangement. Motivations: escaping IP, fixing a liability intrinsic to the core (metabolic lability, hERG, poor solubility), improving ligand efficiency, and selectivity. Computational approaches: shape and electrostatic similarity (ROCS, with Tanimoto-combo scores), pharmacophore fingerprints, fragment replacement in a bound structure (BROOD, SPARK), and generative models conditioned on a shape, pharmacophore or exit-vector constraint (Ch. 177). Overlay-based shape matching is pre-generative and still competitive here, for the simple reason that the objective of a scaffold hop *is* 3D similarity under a fixed decoration, which is what the overlay scores directly.
 
@@ -105,7 +105,7 @@ The residuals are the useful output. A large positive residual identifies a subs
 
 Curated and data-mined replacement tables — BIOSTER, SwissBioisostere — formalize the practice. They are reliable and limited in exactly the same way: they contain what has been tried, so a table lookup will never propose the replacement that has not been made. Data-driven bioisostere mining extends them using the MMP machinery above with property filters: find transformations whose median potency effect is near zero and whose median effect on the liability being fixed is favourable. This is a search over the MMP table rather than a model, and it inherits the MMP table's context-dependence — a replacement that is neutral on potency across 200 pairs can still cost a log unit in this series.
 
-## 4. Property-based design
+## Property-based design
 
 The lipophilicity-related metrics that constrain the series:
 
@@ -150,7 +150,7 @@ def campaign_trajectory(df):
 
 A programme should be able to show a positive LLE slope. A rising potency curve with a flat LLE curve is a programme adding grease, and the ADME failures arrive in six months.
 
-## 5. The medicinal chemist's actual objective function
+## The medicinal chemist's actual objective function
 
 The formal MPO scores of Ch. 381 omit several terms that govern real decisions:
 

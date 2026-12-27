@@ -2,7 +2,7 @@
 
 Methylation is not the only substrate from which an age estimate can be regressed, and the alternatives differ in what they capture, how stably they can be measured, and how readily they connect to a mechanism.
 
-## 1. Transcriptomic clocks
+## Transcriptomic clocks
 
 Bulk tissue transcriptomes predict chronological age poorly relative to methylation — typical median absolute errors of 7–10 years against methylation's 3–4 — for reasons that are informative rather than incidental. Transcript abundance is dominated by cell-type composition, circadian phase, feeding state and acute stress; it is a state variable on a timescale of hours. Methylation at clock CpGs changes on a timescale of years.
 
@@ -42,7 +42,7 @@ def transcriptional_noise(adata, group_key, cell_type, min_cells=50):
 
 Subtracting the Poisson expectation is what distinguishes this from a measurement of sequencing depth. Reports of increased transcriptional noise with age that compare raw CV² between groups with different depths are measuring depth.
 
-## 2. Proteomic clocks
+## Proteomic clocks
 
 Plasma proteomics — SomaScan (aptamer, ~7,000–11,000 analytes) and Olink (proximity extension, panels up to ~5,400) — supports age regression with the practical advantage that the analytes are themselves candidate mediators rather than epigenetic marks requiring interpretation.
 
@@ -56,11 +56,11 @@ The caution on organ clocks is that "organ-enriched plasma protein" is an infere
 
 Platform comparability is a serious operational problem. SomaScan aptamer measurements and Olink PEA measurements of the same protein correlate at median Spearman ρ of roughly 0.4–0.6 across large comparison studies, with a substantial minority of proteins near zero. Cross-platform clock transfer therefore requires refitting, not coefficient transfer.
 
-## 3. Metabolomic and glycomic measures
+## Metabolomic and glycomic measures
 
 Metabolomic clocks (Nightingale NMR, Metabolon LC-MS) are less accurate than methylation or proteomic clocks for chronological age but track metabolic health strongly, and the Nightingale platform's standardization across biobanks makes them unusually portable. GlycanAge, derived from IgG N-glycosylation (principally agalactosylated and sialylated species), is notable for responding to inflammatory state on a months timescale, which makes it unusually suitable as an intervention readout and unusually sensitive to confounding by acute illness.
 
-## 4. Imaging-derived age
+## Imaging-derived age
 
 **Brain age** from structural MRI is the most developed: a CNN or kernel regression from T1-weighted volumes to chronological age, with the residual ("brain-predicted age difference", brain-PAD) as the biomarker. Trained on UK Biobank-scale data, MAE reaches 2.5–4 years. Brain-PAD associates with cognitive decline, mortality and multiple neurological and psychiatric diagnoses.
 
@@ -94,7 +94,7 @@ class AgeGapCorrector:
         return p - (alpha * a + beta)          # residual about the fitted line
 ```
 
-## 5. Functional and frailty measures
+## Functional and frailty measures
 
 The measures with the strongest outcome associations are the simplest.
 
@@ -126,7 +126,7 @@ def deficit_frailty_index(records: pd.DataFrame, deficit_codes: dict,
 
 The index is remarkably insensitive to which deficits are chosen, provided there are enough of them and they are not all from one organ system — which is itself evidence that it is measuring a system-level quantity rather than any specific pathology.
 
-## 6. Concordance between measures
+## Concordance between measures
 
 The empirical finding, across cohorts with multiple measures, is that aging biomarkers of different modalities correlate weakly with each other once chronological age is partialled out — typically $r = 0.1$–$0.4$ between methylation age acceleration, proteomic age gap, brain-PAD and frailty index. Three readings, all partly true:
 

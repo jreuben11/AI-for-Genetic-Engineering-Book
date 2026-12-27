@@ -2,7 +2,7 @@
 
 Diffusion and flow models over atom coordinates operate on a fixed-dimensional state space, so the number of atoms must be decided before generation begins. Standard practice samples it from a pocket-size-conditioned empirical distribution and then holds it fixed. This is a modelling artefact with real consequences: the optimal ligand size for a pocket is not known in advance, and fixing it forecloses the part of the design space where size is the decision.
 
-## 1. Why fixed size is a problem
+## Why fixed size is a problem
 
 Three consequences, in increasing severity:
 
@@ -12,7 +12,7 @@ Three consequences, in increasing severity:
 
 The simple workaround — generate at several $N$ and pick — is $O(|N|)$ samplers and does not let an objective *drive* the size choice.
 
-## 2. Generative molecular morphing via unbalanced optimal transport
+## Generative molecular morphing via unbalanced optimal transport
 
 Optimal transport moves one probability distribution onto another at minimum cost, and requires equal total mass. **Unbalanced** optimal transport (UOT) relaxes the mass constraint by penalizing mass creation and destruction with a divergence term instead of enforcing equality:
 
@@ -47,7 +47,7 @@ def atom_cost_matrix(xyz_a, z_a, xyz_b, z_b, type_penalty=10.0):
     return d2 + mismatch
 ```
 
-## 3. Jump diffusion and trans-dimensional flows
+## Jump diffusion and trans-dimensional flows
 
 A trans-dimensional generative process lets the dimension of the state change during generation. Two formulations are in use.
 
@@ -90,15 +90,15 @@ def sample_with_jumps(key, state, model, params, n_steps=100, dt=0.01):
 
 The practical difficulty is that insertion must place an atom somewhere sensible — a uniformly sampled position inside the pocket is almost always a clash — so the insertion proposal is itself a conditional generative model, and the quality of the whole method rests on it.
 
-## 4. Steering trans-dimensional flows with RL
+## Steering trans-dimensional flows with RL
 
 A flexible-size generator can adapt size to the objective, which is exactly the capability that makes out-of-distribution design possible — and that makes steering necessary, since the model's prior over size comes from its training set.
 
 RL on trans-dimensional flows (arXiv:2612.07744) addresses the specific difficulty: policy-gradient methods assume a fixed action space, while here the trajectory's dimension changes, so the likelihood ratio between the policy and the reference spans spaces of different dimension. The formulation treats the jump events as additional actions with their own log-probabilities, so the trajectory likelihood factorizes over continuous steps and jumps together, and standard policy-gradient or trajectory-balance objectives apply.
 
-What this buys: a reward that depends on size — ligand efficiency, a molecular-weight ceiling, a fragment-regime constraint — can actually drive generation rather than being imposed by filtering. The risk is the usual one amplified: a reward that rewards size (any raw docking score, Ch. 173 §2) will drive the model to grow without bound, and a size-dependent reward in a size-flexible model is the purest form of reward hacking available. Ligand efficiency, or a hard atom-count constraint, is mandatory in this setting rather than merely advisable.
+What this buys: a reward that depends on size — ligand efficiency, a molecular-weight ceiling, a fragment-regime constraint — can actually drive generation rather than being imposed by filtering. The risk is the usual one amplified: a reward that rewards size (any raw docking score, Ch. 173) will drive the model to grow without bound, and a size-dependent reward in a size-flexible model is the purest form of reward hacking available. Ligand efficiency, or a hard atom-count constraint, is mandatory in this setting rather than merely advisable.
 
-## 5. Where flexible size matters
+## Where flexible size matters
 
 - **Fragment campaigns.** Generating in the 12–18 heavy-atom regime requires a model whose size prior is not drug-sized, and growing a fragment requires adding atoms (Ch. 171, Ch. 177).
 - **Ligand-efficiency optimization.** The objective is explicitly a function of size.

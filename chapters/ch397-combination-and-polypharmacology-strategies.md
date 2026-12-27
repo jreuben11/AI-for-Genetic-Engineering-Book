@@ -1,6 +1,6 @@
 # Chapter 397 - Combination and Polypharmacology Strategies
 
-## 1. Why combinations
+## Why combinations
 
 Three distinct rationales, often conflated:
 
@@ -12,7 +12,7 @@ Three distinct rationales, often conflated:
 
 Only the second requires synergy in any technical sense. The first and third require additivity and non-overlapping resistance or toxicity. Much of the synergy-prediction literature is answering a question that most combination programmes do not ask.
 
-## 2. Synergy: definitions and their disagreements
+## Synergy: definitions and their disagreements
 
 "Synergy" means more than additive, and "additive" has at least four non-equivalent definitions.
 
@@ -73,7 +73,7 @@ def synergy_scores(d1, d2, observed, p1, p2):
 
 The `agreement` field is the one to report. A combination where Bliss and Loewe disagree in sign is a combination whose synergy is a modelling artefact.
 
-## 3. Reproducibility
+## Reproducibility
 
 Synergy prediction has a reproducibility problem at the data level, which bounds what any model trained on it can achieve. The key finding is from the comparison of the two large published oncology combination screens: the NCI-ALMANAC and the Merck/O'Neil datasets overlap in drug pairs and cell lines, and the correlation between their synergy scores on the overlapping subset is modest. The AstraZeneca-DREAM drug combination prediction challenge (Menden et al., *Nat Commun* 2019) found that the best-performing methods achieved Spearman correlations in the region of 0.4 on held-out combinations, and that performance collapsed for combinations involving drugs absent from training — the realistic deployment case.
 
@@ -87,7 +87,7 @@ Sources of the irreproducibility, each addressable:
 
 Any model trained on these datasets inherits all of it, which is why reported prediction correlations of 0.5–0.7 on held-out *wells* fall to 0.2–0.4 on held-out *combinations* and lower still on held-out drugs.
 
-## 4. Dose–response surfaces
+## Dose–response surfaces
 
 The complete description of a two-drug combination is a response surface $E(d_1, d_2)$, and the useful information is in its shape rather than in a single scalar.
 
@@ -99,7 +99,7 @@ This intersection is computable and almost never reported. A screen that identif
 
 The second practical consideration is scheduling. A combination's effect depends on sequence and timing when the mechanisms interact dynamically: sequential administration can outperform concurrent administration when the first agent sensitizes to the second, and concurrent administration can be antagonistic when one agent arrests the cycle that the other requires. A static dose–response surface cannot represent this, and the experiments that would — full schedule matrices — are rarely run.
 
-## 5. Resistance modelling
+## Resistance modelling
 
 The mathematics of resistance is the strongest argument for combinations and is often stated loosely. The Goldie–Coldman framing: for a tumour of $N$ cells with per-division mutation rate $\mu$ to resistance against a given agent, the probability that no resistant cell pre-exists is approximately $e^{-\mu N}$.
 
@@ -140,7 +140,7 @@ With $\mu = 10^{-6}$ and $N = 10^9$, single-agent resistance pre-exists with nea
 
 The design requirement is therefore to establish mechanistic independence of resistance, not merely structural dissimilarity of the agents. The experiment is a resistance-selection campaign against each agent alone, followed by cross-resistance testing of each resistant line against the other agent. This is the same experiment as in Ch. 366, run for a different purpose, and it is the evidence a combination rationale needs.
 
-## 6. Designing combinations rather than finding them
+## Designing combinations rather than finding them
 
 Combination screens are large: $n$ drugs give $\binom{n}{2}$ pairs, each needing a dose matrix, each in multiple cell lines. A 100-drug screen is 4,950 pairs and, at a 6×6 matrix in 50 lines, about 9 million wells. Prioritization is unavoidable.
 
@@ -154,7 +154,7 @@ Rational prioritization, in order of evidential strength:
 
 The honest ordering is that 1 and 3 have produced approved combinations, 2 has produced one major class, and 4 and 5 have produced publications. The asymmetry is informative: combinations that work are usually explicable mechanistically before they are tested, and the screening approaches have mostly rediscovered what pathway reasoning already indicated.
 
-## 7. Polypharmacology as a single-molecule alternative
+## Polypharmacology as a single-molecule alternative
 
 A single molecule hitting several targets avoids combination pharmacokinetics entirely: one exposure profile, one dose, no risk of the two agents reaching the same cell at different times, and a much simpler regulatory path than a fixed-dose combination of two new molecular entities.
 

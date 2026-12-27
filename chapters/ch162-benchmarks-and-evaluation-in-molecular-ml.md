@@ -2,7 +2,7 @@
 
 Molecular machine learning has a measurement problem. Reported progress on public benchmarks has substantially outrun prospective performance, and several 2026 re-analyses conclude that the field's conclusions about architecture are artefacts of evaluation design. This chapter covers the benchmark suites, their defects, and the evaluation protocol that survives scrutiny.
 
-## 1. The suites
+## The suites
 
 ### MoleculeNet
 
@@ -22,7 +22,7 @@ MoleculeNet remains useful as a smoke test and as a point of comparison with pub
 
 TDC organizes ~66 datasets into problem groups — single-instance prediction (ADMET, HTS), multi-instance (DTI, DDI), and generation — with a Python API, prescribed splits (scaffold, random, cold-start, temporal where available), and leaderboards. The ADMET group (22 datasets) is the de facto standard for ADMET claims.
 
-TDC is a real improvement: more data, cleaner provenance, split functions as code rather than prose, and support for cold-start and temporal splits. The audits in Ch. 161 §3 nonetheless found reproducibility problems and leakage sensitivity in the ADMET leaderboard procedures, and the leaderboard's five-seed protocol does not separate tuning from architecture.
+TDC is a real improvement: more data, cleaner provenance, split functions as code rather than prose, and support for cold-start and temporal splits. The audits in Ch. 161 nonetheless found reproducibility problems and leakage sensitivity in the ADMET leaderboard procedures, and the leaderboard's five-seed protocol does not separate tuning from architecture.
 
 ```python
 from tdc.benchmark_group import admet_group
@@ -61,7 +61,7 @@ Polaris is the right default for a new benchmark claim in 2026. Its limitation i
 - **PoseBusters** and **Runs N' Poses**: structure prediction and docking validity (Ch. 165, Ch. 166).
 - **OpenADMET / Chem World**: newer consolidations aiming at physics-aware and large-scale protocols.
 
-## 2. Splits
+## Splits
 
 The split is the experiment. Ch. 14 covers leakage in general and Ch. 157 argues the scaffold-split case; what follows is the molecular-ML specific hierarchy, weakest first.
 
@@ -105,7 +105,7 @@ def butina_cluster_split(mols, cutoff=0.35, frac_train=0.8, seed=0):
 
 A further leakage channel specific to this field, and routinely missed: **the same compound under a different SMILES, salt form, tautomer or stereo-specification appears on both sides of the split.** Deduplicate by InChIKey skeleton block (Ch. 155) *before* splitting, not after.
 
-## 3. Metrics
+## Metrics
 
 ### Regression
 
@@ -162,7 +162,7 @@ Single-dataset comparisons do not support method claims. The protocol that does:
 2. Compare by a test that accounts for multiple datasets and multiple models — the Bayesian Bradley–Terry model with a region of practical equivalence used in the 25-model embedding benchmark (Ch. 155), or the Friedman test with post-hoc Nemenyi, or paired bootstrap per dataset with Holm correction.
 3. Declare practical equivalence explicitly. A 0.3% AUROC difference is not a result, and reporting it as one is the field's most common error.
 
-## 4. The reproducibility findings
+## The reproducibility findings
 
 Three 2026 results, taken together, define the current state of evaluation:
 
@@ -174,7 +174,7 @@ Three 2026 results, taken together, define the current state of evaluation:
 
 None of these say deep learning does not work. They say the published evidence does not establish by how much, and that a method claim requires a specific experimental design to be meaningful.
 
-## 5. The protocol
+## The protocol
 
 For a new method claim in molecular property prediction:
 

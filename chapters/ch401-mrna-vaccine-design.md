@@ -2,7 +2,7 @@
 
 An mRNA vaccine is a nucleoside-modified, capped, polyadenylated transcript encoding an antigen, formulated in a lipid nanoparticle. Every element outside the coding sequence is engineered, and the coding sequence itself is one of ~10^(0.5·L) synonymous options for a protein of length L.
 
-## 1. Construct anatomy
+## Construct anatomy
 
 ```
 Cap1 — 5'UTR — Kozak — ORF — 3'UTR — poly(A)
@@ -22,7 +22,7 @@ The m1Ψ substitution is the single modification that made the modality viable: 
 
 One consequence of m1Ψ deserves note because it bears on design: m1Ψ increases ribosomal frameshifting at slippery sequences, and +1 frameshifted products from BNT162b2 have been detected as off-target T-cell responses in vaccinees. Designing out slippery sites (runs that permit tandem-slip, particularly U-rich tracts) is therefore part of ORF optimization and not merely a stability concern.
 
-## 2. Codon optimization
+## Codon optimization
 
 The objective is not simply "use frequent codons". Four quantities trade off.
 
@@ -125,7 +125,7 @@ Two points on this. The weight vector is the design: changing `w_u` relative to 
 
 The strongest published result in this area is LinearDesign (Zhang et al., *Nature* 2023), which casts joint codon optimization and structure minimization as a lattice-parsing problem and solves it in linear time, producing mRNAs with substantially increased half-life and antibody response in mice relative to a codon-optimized baseline. Its framing — that the objective is a *joint* optimum of CAI and MFE rather than either alone — is the useful contribution.
 
-## 3. UTR selection and structure
+## UTR selection and structure
 
 5′ UTR requirements: short, unstructured near the cap, no upstream AUG (which would initiate translation of an upstream ORF and reduce main-ORF output), and no upstream ORF overlapping the start codon. Synthetic 5′ UTRs selected by massively parallel reporter assays — screening 10⁴–10⁵ UTR variants for polysome loading or protein output, then modelling the sequence-to-expression map — outperform natural UTRs and are the current approach.
 
@@ -153,7 +153,7 @@ def start_codon_accessibility(mrna: str, start_index: int, window: int = 15):
             "min_unpaired": min(unpaired)}
 ```
 
-## 4. Antigen design within the construct
+## Antigen design within the construct
 
 The mRNA encodes a protein, and the protein-engineering decisions dominate the immunogenicity outcome (Ch. 399, Section 5):
 
@@ -163,7 +163,7 @@ The mRNA encodes a protein, and the protein-engineering decisions dominate the i
 - **Encoded adjuvants.** Co-encoding a cytokine (IL-12, GM-CSF), a STING agonist pathway component, or a constitutively active innate signalling protein (such as a TRIF or MAVS variant) in the same or a second transcript. Self-amplifying mRNA (replicons derived from alphavirus nsP1–4) is adjuvanting by a different route: the double-stranded replication intermediates are themselves innate agonists, which both lowers the required dose and raises reactogenicity.
 - **Signal peptide choice.** Native versus heterologous (tPA, IgE) signal peptides change secretion efficiency measurably and are a cheap optimization.
 
-## 5. Unified design protocols
+## Unified design protocols
 
 Protocols spanning epitope selection through construct optimization are now published as end-to-end pipelines: antigen or epitope selection (Ch. 399, Ch. 400), fusion with trafficking and adjuvant elements, codon and structure optimization, UTR selection, and in-silico evaluation. They are useful as checklists of the decisions that must be made, and they inherit the evaluation problem of Ch. 402 — a pipeline that terminates in predicted antigenicity and a simulated immune response has not evaluated anything.
 

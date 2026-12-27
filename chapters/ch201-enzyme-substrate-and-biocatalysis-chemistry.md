@@ -2,7 +2,7 @@
 
 Enzyme design (Part XVI) produces sequences; biocatalysis (Part LVI) runs reactions. Between them sits the chemistry: which substrates an enzyme accepts, what transition state it stabilizes, which cofactor it needs, and why a designed active site is typically orders of magnitude slower than a natural one.
 
-## 1. Three different substrate questions
+## Three different substrate questions
 
 They are routinely conflated and have different difficulty:
 
@@ -12,7 +12,7 @@ They are routinely conflated and have different difficulty:
 
 The second is the one that matters for retrobiosynthesis (Ch. 202) and biocatalyst retrieval, and it is where published models have been weakest. The reason is structural: global sequence similarity does not imply substrate similarity. Enzymes with high sequence identity can have distinct substrate preferences, and similar reactions are catalyzed by sequence-divergent enzymes — so homology gives a starting point and not an answer, while the candidates to be discriminated are precisely the close homologues.
 
-## 2. The evaluation problem, measured
+## The evaluation problem, measured
 
 Mahood, Komorníková, Pluskal and Chatterjee (arXiv:2607.05084) benchmarked four recent enzyme–substrate and enzyme–reaction models under discovery-relevant conditions, and the results are worth stating plainly. Two representative enzyme–substrate models performed **near random baselines** across two enzyme families once enzymes and substrates absent from training were required. The authors then assembled the largest cytochrome P450 reaction dataset to date — 2,922 reactions across 768 enzymes — and built a ranking benchmark requiring the correct enzyme to be prioritized among all CYPs in its native organism. **Most models did not outperform a BLAST baseline, even after fine-tuning.**
 
@@ -22,7 +22,7 @@ Two lessons generalize. First, a model that beats BLAST only on a random split h
 
 Current work on the ranking problem includes mixed-attention models for enzyme–reaction matching (MAERM, bioRxiv 10.64898/2026.07.06.736902), evidence-guided multi-agent retrieval (RIVER, arXiv:2611.07757), and conditional generation over enzyme function that predicts not only acceptance but which bonds change (bioRxiv 10.64898/2026.09.09.750355) — the last being the more informative output, since a scope prediction without a mechanism cannot be checked.
 
-## 3. Promiscuity
+## Promiscuity
 
 Three kinds, with different engineering consequences:
 
@@ -32,26 +32,26 @@ Three kinds, with different engineering consequences:
 
 Promiscuity is not a defect to be engineered out. Specialization trades generality for rate, and the relationship is close to a conservation law: highly specialized enzymes are poor engineering starting points precisely because their active sites are tightly complementary to one substrate.
 
-## 4. Kinetics
+## Kinetics
 
 $k_{\text{cat}}$, $K_M$, and $k_{\text{cat}}/K_M$ are what a pathway model (Ch. 202, and Part XXIX onward) actually needs, and predicting them is harder than predicting acceptance because the label is a continuous quantity measured under conditions that vary between papers.
 
 Multimodal protein language models that combine sequence with substrate representation are the current approach (arXiv:2603.12845), with architectural attention to how residue-level information is pooled — pooling residues uniformly discards the active site, which is the only part that matters, and substrate-conditioned residual readout addresses this directly (KineCouple, arXiv:2611.09377).
 
-The data problem dominates. BRENDA and SABIO-RK aggregate values measured at different pH, temperature, ionic strength, and with different assay chemistries; the same enzyme–substrate pair often appears with values differing by an order of magnitude. Any model's achievable accuracy is bounded by that spread, in the same way as for degraders (Ch. 200 §3). Leakage in these datasets is treated in Ch. 14 and the enzyme-kinetics instance specifically in Ch. 228. Family-specific curated benchmarks with explicit metrics — such as one for medium-chain dehydrogenases/reductases (bioRxiv 10.64898/2026.11.13.766581) — are the practical response: a smaller, consistent dataset supports a conclusion that a large inconsistent one does not.
+The data problem dominates. BRENDA and SABIO-RK aggregate values measured at different pH, temperature, ionic strength, and with different assay chemistries; the same enzyme–substrate pair often appears with values differing by an order of magnitude. Any model's achievable accuracy is bounded by that spread, in the same way as for degraders (Ch. 200). Leakage in these datasets is treated in Ch. 14 and the enzyme-kinetics instance specifically in Ch. 228. Family-specific curated benchmarks with explicit metrics — such as one for medium-chain dehydrogenases/reductases (bioRxiv 10.64898/2026.11.13.766581) — are the practical response: a smaller, consistent dataset supports a conclusion that a large inconsistent one does not.
 
-## 5. Transition states and theozymes
+## Transition states and theozymes
 
 Catalysis is transition-state stabilization. An enzyme binds the transition state more tightly than the substrate by a factor equal to the rate enhancement, so designing a catalyst means designing a binding site for a species that exists for a femtosecond and cannot be crystallized.
 
 The workflow:
 
-1. **Compute the transition state** for the uncatalyzed reaction at an adequate level of theory (Ch. 192 §7 — barriers need 1–2 kcal mol⁻¹, so a semi-local functional is not enough), locating the saddle point and confirming it by a single imaginary frequency and an intrinsic reaction coordinate calculation.
+1. **Compute the transition state** for the uncatalyzed reaction at an adequate level of theory (Ch. 192 — barriers need 1–2 kcal mol⁻¹, so a semi-local functional is not enough), locating the saddle point and confirming it by a single imaginary frequency and an intrinsic reaction coordinate calculation.
 2. **Build a theozyme**: place idealized catalytic functional groups — a general base, an oxyanion-stabilizing hydrogen-bond donor, a metal, a $\pi$-stacking residue — around the transition state and optimize their positions quantum-mechanically. The result is a geometric specification: distances, angles, and dihedrals between catalytic atoms and transition-state atoms, each with a tolerance.
 
    The alternative provenance is extraction rather than construction: take a characterized active site from the PDB or M-CSA and keep the catalytic residues' functional-group atoms, which fixes the arrangement to one that demonstrably works and restricts the design to chemistry some enzyme already performs. Quantum-chemical construction is the only route for a reaction no natural enzyme catalyzes, and the price is that the arrangement rests on the computed transition state alone: nothing outside the calculation establishes that the groups placed there are sufficient, or that no further group is needed.
 3. **Match the theozyme into a scaffold**, finding backbone positions whose side chains can adopt the prescribed geometry (RosettaMatch and its successors), then design the surrounding sequence.
-4. **Validate** the designed geometry, then the mechanism (Ch. 196 §4), then experimentally.
+4. **Validate** the designed geometry, then the mechanism (Ch. 196), then experimentally.
 
 ```python
 import numpy as np
@@ -114,7 +114,7 @@ Geometric satisfaction is necessary and far from sufficient, which is the centra
 
 Generative approaches now condition on the pocket and substrate directly (EnzyPGM, arXiv:2601.19205) rather than matching a fixed theozyme into a scaffold library, and catalytic-knowledge-guided systems aim at the discovery-plus-evolution loop as a whole (AlphaEnzyme, bioRxiv 10.64898/2026.11.04.764416).
 
-## 6. Cofactor chemistry
+## Cofactor chemistry
 
 Most interesting enzymatic chemistry is cofactor chemistry, and the cofactor constrains both what the enzyme can do and what a process can afford.
 
@@ -132,13 +132,13 @@ Most interesting enzymatic chemistry is cofactor chemistry, and the cofactor con
 
 Two design consequences. The cofactor is part of the active-site geometry, so a theozyme for a PLP-dependent reaction specifies the cofactor's position as well as the residues' — and this is exactly where scaffolding is hardest. And cofactor *specificity* is itself a prediction target: switching an enzyme from NADPH to the cheaper NADH is a standard engineering objective, and predicting protein–cofactor selectivity by transferring from protein–ligand interaction data (MINT, bioRxiv 10.64898/2026.10.08.757560) addresses the sparse-annotation problem that makes it hard.
 
-## 7. Mechanism
+## Mechanism
 
 Knowing that an enzyme acts on a substrate says nothing about how. Mechanism prediction — which bonds break, in what order, with which residue acting as base — has moved from rule-based systems keyed to EC class toward learned approaches: template-free prediction of polar enzymatic mechanisms by bidirectional flow matching and search (EZSolver, bioRxiv 10.64898/2026.07.08.737313) generates mechanisms rather than retrieving them, which is necessary for reactions with no characterized precedent.
 
-A predicted mechanism is a hypothesis to be tested by the quantum machinery of Ch. 196 §4, where the barrier for each proposed elementary step distinguishes the viable paths from the drawn ones. Mapping and probing a substrate scope by computational design, then testing it — as done for a ketoamide-forming splicease (bioRxiv 10.64898/2026.11.03.763875) — is the full loop, and the measured scope is the only thing that settles it.
+A predicted mechanism is a hypothesis to be tested by the quantum machinery of Ch. 196, where the barrier for each proposed elementary step distinguishes the viable paths from the drawn ones. Mapping and probing a substrate scope by computational design, then testing it — as done for a ketoamide-forming splicease (bioRxiv 10.64898/2026.11.03.763875) — is the full loop, and the measured scope is the only thing that settles it.
 
-## 8. What to require
+## What to require
 
 - For a specificity or scope model: a **homology-aware split**, a **BLAST baseline**, and the task posed as ranking among plausible candidates where that is the application.
 - For a kinetics model: the assay conditions behind the labels, and the inter-source spread as a stated bound on achievable accuracy.

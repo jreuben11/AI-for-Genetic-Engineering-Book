@@ -1,6 +1,6 @@
 # Chapter 388 - Affinity Maturation and Specificity
 
-## 1. The maturation problem
+## The maturation problem
 
 A primary hit at 1 μM must usually reach 0.1–10 nM. That is 2–4 log units of affinity, or 3–5.5 kcal/mol, obtained by mutating a handful of interface residues. The search space for even 10 mutable positions over 19 alternatives is $20^{10}$; the experimental budget is 10²–10⁴ variants.
 
@@ -58,7 +58,7 @@ def propose_batch(parent, measured_seqs, measured_dG, candidate_seqs,
 
 A Matérn kernel on one-hot features is a deliberately plain choice: with 10²–10³ measured variants, a Gaussian process on one-hot encodings is competitive with sequence models and gives calibrated uncertainty, which is what the acquisition function needs. Learned embeddings help when transferring across related campaigns, and hurt when their uncertainty is miscalibrated.
 
-## 2. Epistasis and the limits of additivity
+## Epistasis and the limits of additivity
 
 The additive assumption is $\Delta\Delta G_{AB} = \Delta\Delta G_A + \Delta\Delta G_B$. Measured double-mutant cycles show deviations of 0.5–2 kcal/mol when the two positions contact each other or contact the same antigen residue. Positive epistasis, where the combination exceeds the sum, is what makes multi-round maturation productive; negative epistasis is why naive combination of all beneficial singles frequently produces a worse variant than the best single.
 
@@ -68,7 +68,7 @@ $$\Delta\Delta G_{\text{int}} = \Delta\Delta G_{AB} - \Delta\Delta G_A - \Delta\
 
 A non-zero interaction energy identifies a coupled pair and localizes it structurally. Measuring a sparse set of cycles between positions predicted to interact (by contact distance in the model) is far more informative per experiment than measuring more singles.
 
-## 3. Polyreactivity and off-target binding
+## Polyreactivity and off-target binding
 
 An antibody that binds many unrelated molecules has fast clearance, poor tissue distribution and a higher immunogenicity risk. Polyreactivity is also the most common artefact in de novo design validation — the AbGround reassessment found that 21 of 46 independently confirmed binders showed nonspecific signals in the initial screen, in some cases exceeding the on-target response (Ch. 387).
 
@@ -131,7 +131,7 @@ def cdr_surface_descriptors(pdb_path, cdr_residue_ids, patch_radius=7.5):
 
 The arginine count is separated out deliberately: it is the single most actionable sequence feature, and substituting surface CDR arginines for lysine or a neutral residue frequently reduces polyreactivity with modest affinity cost.
 
-## 4. Epitope binning
+## Epitope binning
 
 Epitope binning groups antibodies by competition for overlapping epitopes, without determining the epitope structurally. The experiment is pairwise competition — classical sandwich, premix, or tandem format on an SPR/BLI array — producing a competition matrix that is clustered into bins.
 
@@ -139,7 +139,7 @@ Interpretation requires care on two points. Competition implies steric overlap o
 
 What binning is actually for: ensuring that a lead panel covers multiple epitopes before any structural work, selecting a pair for a sandwich diagnostic or a biparatopic construct, and detecting that an entire de novo design panel has converged on one epitope — which the controlled benchmark of Ch. 387 found to be the common case.
 
-## 5. Species cross-reactivity for toxicology
+## Species cross-reactivity for toxicology
 
 A toxicology programme requires a pharmacologically relevant species: one in which the antibody binds the orthologous target with comparable affinity and produces the same functional effect. Absent that, the toxicology study measures the molecule's non-specific effects and nothing about on-mechanism safety, and the regulatory path requires a surrogate antibody against the animal target, which is a second molecule with its own properties.
 
@@ -175,7 +175,7 @@ def epitope_conservation(human_seq, ortholog_seqs: dict, epitope_positions):
 
 Origin-1's IL36RA programme is the worked example of getting this right by construction: the selected epitope had >90% identity between human and mouse orthologues, and the matured binders were active in both, enabling mouse functional confirmation without a surrogate.
 
-## 6. Escape resistance for anti-infectives
+## Escape resistance for anti-infectives
 
 For a target under selection — a viral surface glycoprotein, a bacterial toxin — the antibody's useful lifetime is set by how quickly escape variants arise. Design responses:
 

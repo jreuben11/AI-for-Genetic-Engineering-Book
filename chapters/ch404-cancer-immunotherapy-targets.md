@@ -1,6 +1,6 @@
 # Chapter 404 - Cancer Immunotherapy Targets
 
-## 1. Neoantigens and the prediction pipeline
+## Neoantigens and the prediction pipeline
 
 A neoantigen is a peptide arising from a tumour-specific alteration — a non-synonymous SNV, an indel, a frameshift, a gene fusion, an aberrant splice junction, a retained intron, or an endogenous retroelement — that is presented on MHC and recognized by T cells. Because the sequence is absent from the normal proteome, the T-cell repertoire against it has not been deleted by central tolerance, which is the mechanistic basis of the whole approach.
 
@@ -23,7 +23,7 @@ Each step has a characteristic failure that propagates:
 - **Expression.** A variant in an unexpressed gene produces no peptide. Allele-specific expression matters further: a heterozygous variant on the silenced allele is invisible.
 - **HLA loss of heterozygosity.** Tumours lose HLA alleles under immune pressure. Predicting presentation on an allele the tumour has deleted is a systematic error, and LOHHLA-class tools detect it from the same sequencing data.
 
-## 2. The measured validation rate
+## The measured validation rate
 
 The decisive dataset is the Tumor Neoantigen Selection Alliance (Wells et al., *Cell* 2020;183:818–834.e13), a prospective consortium benchmark. Its design: six patients (three metastatic melanoma, three NSCLC), 28 teams submitting ranked peptide–MHC predictions (25 analysed), and experimental testing of the top predictions by multimer staining and functional assays.
 
@@ -92,7 +92,7 @@ def tesla_filter(candidates, aff_cut=34.0, tpm_cut=33.0, stability_cut=1.4,
     return kept
 ```
 
-## 3. Tumour antigen classes beyond neoantigens
+## Tumour antigen classes beyond neoantigens
 
 | Class | Example | Tumour specificity | Tolerance |
 |---|---|---|---|
@@ -110,7 +110,7 @@ def tesla_filter(candidates, aff_cut=34.0, tpm_cut=33.0, stability_cut=1.4,
 
 **Viral antigens** are the best targets in principle: absolutely tumour-specific, no tolerance, and shared across patients. HPV-driven cancers are the demonstrated case.
 
-## 4. TCR engineering and cross-reactivity safety
+## TCR engineering and cross-reactivity safety
 
 A TCR-engineered T-cell therapy redirects T cells against an intracellular antigen via MHC, reaching targets that CAR-T (which requires a surface antigen) cannot. The safety problem is specific and severe, with two well-documented failure modes that define the field's testing requirements.
 
@@ -158,7 +158,7 @@ Full affinity-enhancement safety packages additionally require: X-scan (every po
 
 **The affinity trade-off is the design decision.** Natural tumour-reactive TCRs have micromolar affinity for pMHC, because thymic selection removes high-affinity self-reactive clones. Affinity enhancement improves potency and *removes the safety margin that selection provided*. Both fatal cases above involved affinity-enhanced TCRs. The current preference in the field is for natural-affinity or modestly enhanced TCRs with improved signalling or co-stimulation instead, which is a deliberate retreat from the enhancement strategy.
 
-## 5. The link to engineered cell circuits
+## The link to engineered cell circuits
 
 Where antigen specificity alone cannot provide a therapeutic window, the alternative is to make recognition conditional. The circuit designs of Part XLIII supply the logic, and the target-selection question this Part asks determines which logic is needed:
 

@@ -2,7 +2,7 @@
 
 A chemical probe is a small molecule used to test what a protein does. Its output is a biological conclusion, which makes a bad probe worse than no probe: a promiscuous compound used as a selective inhibitor produces a phenotype attributed to the wrong target, and that conclusion propagates into the literature and into target selection for everything downstream. The standards in this chapter exist because that has happened repeatedly and at scale.
 
-## 1. What makes a probe
+## What makes a probe
 
 The community criteria (Frye 2010, *Nat. Chem. Biol.*; maintained in practice by the Chemical Probes Portal and the Structural Genomics Consortium) are a conjunction, not a menu:
 
@@ -56,11 +56,11 @@ def probe_scorecard(p):
 
 A compound that fails any criterion is a tool compound. The distinction is not pedantic — it determines whether a phenotype can be attributed to a target.
 
-Two recurring classes of false probe. **Assay interferers** — aggregators, redox cyclers, covalent promiscuous electrophiles, PAINS substructures (Ch. 156 §4) — produce activity in many assays through mechanisms unrelated to any target. And **promiscuous kinase or bromodomain inhibitors** repurposed as selective probes on the strength of one panel: selectivity measured against 50 kinases says nothing about the other 450, and a probe's selectivity claim is only as broad as its panel.
+Two recurring classes of false probe. **Assay interferers** — aggregators, redox cyclers, covalent promiscuous electrophiles, PAINS substructures (Ch. 156) — produce activity in many assays through mechanisms unrelated to any target. And **promiscuous kinase or bromodomain inhibitors** repurposed as selective probes on the strength of one panel: selectivity measured against 50 kinases says nothing about the other 450, and a probe's selectivity claim is only as broad as its panel.
 
 The downstream value of good probes is measurable: a systematic analysis of chemical probes in the literature quantified their contribution to target–disease evidence in early drug discovery (bioRxiv 10.64898/2026.02.19.706919), which is the argument for the investment the quality bar requires.
 
-## 2. Target deconvolution
+## Target deconvolution
 
 A phenotypic screen gives a compound and a phenotype. Finding the target is the hard part, and no single method settles it.
 
@@ -88,13 +88,13 @@ Learned approaches to the interactome are arriving, and the useful ones are expl
 
 Converging evidence is the standard: a target identified by one method and confirmed by a second of a different kind — ideally one chemoproteomic and one genetic — plus a negative control compound showing no phenotype, plus rescue by a resistant allele. Anything less is a candidate.
 
-## 3. Chemical genetics
+## Chemical genetics
 
 Forward chemical genetics goes phenotype to target, as above. Reverse chemical genetics goes target to phenotype, which is what a validated probe enables, and where the bump-and-hole and degron systems of Ch. 198 and Ch. 199 are superior to any inhibitor: they give acute, selective, reversible loss of function with a built-in control.
 
 Chemical-genetic interaction maps — profiling a compound library against a genome-wide deletion or knockdown collection — place compounds into mechanism classes by the genetic dependencies that modulate them, and identify pathway rather than protein. The yeast chemogenomic collections remain the most complete, and the approach is the chemical analogue of a genetic interaction map.
 
-## 4. AI-driven antimicrobial discovery
+## AI-driven antimicrobial discovery
 
 Antibacterials are the clearest case where machine learning has produced novel chemical matter, and also the clearest case for careful reading of what was shown.
 
@@ -118,9 +118,9 @@ Current directions: pipelines that begin from target selection using structure p
 
 The same discipline applies to the screening design itself: pooling strategies for high-throughput antimicrobial screens have their own statistical design questions (arXiv:2602.16616), and a screen whose pooling confounds actives with interferers delivers a hit list that step 2 will demolish.
 
-## 5. What to require
+## What to require
 
-- For a probe: every criterion in §1 met, the selectivity panel stated, and the negative control used in the same experiments — not merely available.
+- For a probe: every criterion for a probe above met, the selectivity panel stated, and the negative control used in the same experiments — not merely available.
 - For a target claim from a phenotypic screen: two methods of different kinds, a negative control compound, and ideally a resistant allele that rescues.
 - For an AI-derived hit: how many molecules were **tested**, not how many were scored; and the mechanism class established before potency is optimized.
 - For an antibacterial: MIC by a standard method, selectivity index, resistance frequency, and accumulation data for Gram-negatives.

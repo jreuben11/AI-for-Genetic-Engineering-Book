@@ -1,6 +1,6 @@
 # Chapter 393 - Oligonucleotide Therapeutics
 
-## 1. Mechanisms
+## Mechanisms
 
 **Antisense oligonucleotides (ASOs)**, 16–25 nt single strands, act by three distinct mechanisms, and the mechanism determines the chemistry:
 
@@ -12,7 +12,7 @@
 
 The duration difference is the practical consequence: a single GalNAc-siRNA dose suppresses hepatic target expression for 3–6 months, because loaded RISC persists, whereas ASOs require more frequent dosing.
 
-## 2. Target-site selection
+## Target-site selection
 
 The accessibility problem: a transcript is folded and protein-bound in the cell, and most positions are not available for hybridization. Three inputs:
 
@@ -47,7 +47,7 @@ def hybridization_energy(target_window: str, oligo: str):
 
 In practice, computational site selection produces 50–200 candidate sequences and a tiling screen measures them. The models rank; they do not select. The reported correlation between predicted and measured knockdown is modest enough that a programme skipping the screen is gambling.
 
-## 3. Off-target hybridization prediction
+## Off-target hybridization prediction
 
 Two mechanistically distinct off-target classes, requiring different predictions.
 
@@ -90,7 +90,7 @@ Mitigations once an off-target is identified: move the site, or reduce the gap l
 
 The engineering solution is chemical rather than computational: a 2′-O-methyl or glycol nucleic acid (GNA) modification at guide position 7 attenuates seed-mediated off-targeting substantially while preserving on-target potency, and this is now standard in clinical siRNA design.
 
-## 4. Chemistry and its functional consequences
+## Chemistry and its functional consequences
 
 | Modification | Position | Effect |
 |---|---|---|
@@ -106,7 +106,7 @@ The engineering solution is chemical rather than computational: a 2′-O-methyl 
 
 Two general rules. Raising T_m increases potency and increases mismatch tolerance, so the same modification that improves on-target activity worsens off-target specificity — the affinity–specificity trade-off is built into the chemistry. And phosphorothioate content governs tissue distribution: PS binds plasma proteins, which prevents immediate renal clearance and drives uptake into liver and kidney. Reducing PS content to improve tolerability reduces tissue uptake.
 
-## 5. Delivery determines the addressable target space
+## Delivery determines the addressable target space
 
 **Liver.** Triantennary GalNAc conjugation binds the asialoglycoprotein receptor, expressed at ~10⁶ copies per hepatocyte with rapid recycling. Subcutaneous administration, hepatocyte-selective, and the basis of every approved siRNA except patisiran (which uses a lipid nanoparticle). This single conjugate is why the siRNA field is a liver field.
 
@@ -120,7 +120,7 @@ Two general rules. Raising T_m increases potency and increases mismatch toleranc
 
 Within a reachable tissue, the second constraint is the endosome. The large majority of internalized oligonucleotide is trafficked to the lysosome and degraded; productive release to the cytoplasm or nucleus is estimated at a small percentage of what enters the cell. Endosomal escape is the dominant inefficiency in the field and has no good computational model.
 
-## 6. Prediction quality, summarized
+## Prediction quality, summarized
 
 | Quantity | Predictability |
 |---|---|
