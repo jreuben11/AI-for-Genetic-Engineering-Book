@@ -101,7 +101,7 @@ For design, the practical content is that charge placement determines orientatio
 | Question | Method | Principal limitation |
 |---|---|---|
 | Lipid-protein structural annulus | All-atom, hundreds of ns | Lipid mixing equilibration |
-| Large-scale bilayer remodelling, curvature | Martini 3 | Barriers to headgroup traversal are too low |
+| Large-scale bilayer remodelling, curvature (Ch. 589) | Martini 3 | Barriers to headgroup traversal are too low |
 | Small-molecule permeability | 2D PMF plus position-dependent $D$ | Exponential sensitivity to $W$; experimental reference varies 2-5× |
 | Ion conductance | Fixed-charge MD with charge scaling | Rate correctable, selectivity not |
 | Transporter cycle populations | Ensemble methods of Part XXIV | Side-chain-gated steps missed by backbone-only models |

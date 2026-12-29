@@ -11,7 +11,7 @@ Two metres of DNA fits in a 10 µm nucleus and remains accessible to transcripti
 
 147 bp of DNA wraps 1.65 left-handed superhelical turns around a histone octamer, contacting it at about 14 points where the minor groove faces inward, at superhelical locations $\pm0.5$ through $\pm6.5$. The contacts are made to the phosphate backbone through arginines inserted into the minor groove, which is why nucleosome positioning depends on sequence-dependent minor groove width (Ch. 220) and on bendability rather than on base identity.
 
-Wrapping is mechanically costly. Bending 147 bp around a 4.2 nm radius requires far more than the thermal energy available, and the cost is paid by octamer-DNA adhesion. Reported figures: total wrapping free energy about 20 kcal/mol with about 10 kcal/mol recovered against adhesion; outer-turn unwrapping in optical tweezers at about 3 pN, quasi-equilibrium and reversible; inner-turn release at about 8-20 pN and irreversible under typical loading. Breathing — spontaneous transient unwrapping from the ends — has site-exposure equilibrium constants from about $10^{-1}$ to $10^{-5}$ depending on depth, measured by FRET and restriction-enzyme accessibility. These are standard literature values and were not verified against primary sources here.
+Wrapping is mechanically costly. Bending 147 bp around a 4.2 nm radius requires far more than the thermal energy available, and the cost is paid by octamer-DNA adhesion. Reported figures: total wrapping free energy about 20 kcal/mol with about 10 kcal/mol recovered against adhesion; outer-turn unwrapping in optical tweezers at about 3 pN, quasi-equilibrium and reversible; inner-turn release at about 8-20 pN and irreversible under typical loading (Ch. 591). Breathing — spontaneous transient unwrapping from the ends — has site-exposure equilibrium constants from about $10^{-1}$ to $10^{-5}$ depending on depth, measured by FRET and restriction-enzyme accessibility. These are standard literature values and were not verified against primary sources here.
 
 The breathing equilibrium is the quantitative link to transcription-factor binding. A site buried at superhelical location $\pm 2$ has an exposure constant of perhaps $10^{-3}$, which costs about 4 kcal/mol — comparable to the specific binding free energy of a typical transcription factor. This is why a strong motif in a nucleosome is unoccupied and why pioneer factors, which bind partially wrapped DNA, are a distinct functional class.
 
@@ -54,7 +54,7 @@ def effective_binding_affinity(intrinsic_kd_molar, superhelical_location, kT=KT_
 
 ## Polymer models
 
-At scales above the nucleosome, chromatin is a polymer and the measured observable is the contact probability $P(s)$ as a function of genomic separation.
+At scales above the nucleosome, chromatin is a polymer (Ch. 588) and the measured observable is the contact probability $P(s)$ as a function of genomic separation.
 
 The **fractal or crumpled globule** predicts $P(s) \sim s^{-1}$ and an absence of knots, matching Hi-C over roughly 0.5 to 7 Mb. The **equilibrium globule** predicts $s^{-3/2}$ and fails against the data — which is itself informative, because it says chromatin is not at equilibrium on these scales. **Strings-and-binders-switch** produces TADs and compartments from bridging factors that crosslink specific loci.
 
@@ -145,7 +145,7 @@ def insulation_score(contacts, window=10):
 
 **Monomeric or dimeric extrusion.** Whether a cohesin complex extrudes one loop with two motor legs or two complexes act together has been contested. A universal polymer signature in Hi-C has been used to resolve cohesin loop density and is reported to support monomeric extrusion (bioRxiv 2025.09.04.674214).
 
-**The force scale.** SMC motor proteins are reported to operate at near-minimal forces for DNA loop extrusion (10.64898/2026.03.05.709531), which constrains the mechanochemical models of Ch. 236 — a motor working near the minimum force is operating close to thermodynamic reversibility and is correspondingly sensitive to load.
+**The force scale.** SMC motor proteins are reported to operate at near-minimal forces for DNA loop extrusion (10.64898/2026.03.05.709531), which constrains the mechanochemical models of Ch. 236 — a motor working near the minimum force is operating close to thermodynamic reversibility (Ch. 590) and is correspondingly sensitive to load.
 
 **Active versus diffusive motion.** The interplay of diffusive and active motion governing cohesin extrusion and CTCF barrier function (10.64898/2026.11.10.765814) addresses whether extrusion is a directed motor process throughout or includes diffusive excursions.
 

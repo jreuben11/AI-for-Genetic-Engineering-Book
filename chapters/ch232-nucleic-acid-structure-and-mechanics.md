@@ -99,7 +99,7 @@ Supercoiling also couples to recognition. Supercoiling has been reported to alte
 
 **i-motifs** are the cytosine counterpart, built on hemiprotonated C·C$^+$ pairs with a pK$_a$ near 6.5, so they require acidic pH, molecular crowding or negative superhelical stress. Reported unfolding forces are lower, about 5-25 pN.
 
-Both show substantial hysteresis in force spectroscopy, meaning unfolding and refolding curves do not coincide, so equilibrium fitting is invalid and Jarzynski or Crooks fluctuation-theorem analysis is required instead (Ch. 239).
+Both show substantial hysteresis in force spectroscopy (Ch. 591), meaning unfolding and refolding curves do not coincide, so equilibrium fitting is invalid and Jarzynski or Crooks fluctuation-theorem analysis is required instead (Ch. 239).
 
 ## Force-field deficiencies
 

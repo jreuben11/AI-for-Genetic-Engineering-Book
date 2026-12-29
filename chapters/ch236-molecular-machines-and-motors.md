@@ -18,7 +18,7 @@ Tight versus loose coupling distinguishes mechanisms. A tightly coupled motor ta
 
 F$_1$-ATPase is the best-characterized rotary motor. The $\gamma$ subunit rotates within an $\alpha_3\beta_3$ ring in 120° steps, resolved at low ATP into an 80° substep associated with ATP binding and ADP release and a 40° substep associated with hydrolysis and phosphate release. Reported stall torque is about 40 pN·nm, with near-100% thermodynamic efficiency, and the motor is reversible: forced rotation synthesizes ATP. These are standard literature values and were not verified against primary sources here.
 
-Reversibility near 100% efficiency is the property that makes F$_1$ the reference system for stochastic thermodynamics, and that is where the 2025-2026 work sits. A minimal chemo-mechanical Markov model for rotary catalysis has been developed (bioRxiv 2025.06.26.661389); the lower $\gamma$ region has been argued to ensure unidirectional rotation and torque generation in the latter half of the 80° substep (10.64898/2026.05.07.723410); a distortion-push mechanism has been proposed (bioRxiv 2025.02.03.636200); and optimal-control work addresses efficiently driving the motor by suppressing nonequilibrium variation (arXiv:2505.01101).
+Reversibility near 100% efficiency is the property that makes F$_1$ the reference system for stochastic thermodynamics (Ch. 590), and that is where the 2025-2026 work sits. A minimal chemo-mechanical Markov model for rotary catalysis has been developed (bioRxiv 2025.06.26.661389); the lower $\gamma$ region has been argued to ensure unidirectional rotation and torque generation in the latter half of the 80° substep (10.64898/2026.05.07.723410); a distortion-push mechanism has been proposed (bioRxiv 2025.02.03.636200); and optimal-control work addresses efficiently driving the motor by suppressing nonequilibrium variation (arXiv:2505.01101).
 
 That last line is the conceptually significant one. Treating a motor as a system to be driven optimally, and asking what protocol minimizes dissipation, is a different question from asking how the motor works, and it connects motor biophysics to the thermodynamics of computation and control.
 
@@ -28,7 +28,7 @@ Kinesin-1 takes 8 nm hand-over-hand steps, one ATP per step, with a stall force 
 
 Processivity requires gating: the two heads must not both detach, which is achieved by strain-dependent communication through the neck linker — the leading head's nucleotide state is influenced by tension from the trailing head, so ADP release is accelerated in one and suppressed in the other. This is a mechanochemical coupling in the strict sense: a mechanical variable, intramolecular strain, modulates a chemical rate.
 
-The 2026 literature extends the thermodynamic framing to linear motors as well: energy conversion, fluctuation suppression and information transfer in kinesin's thermodynamic performance (arXiv:2607.18905), information-driven stepping in dimeric transport motors (arXiv:2607.27495), and structural insights into the mechanical coupling of kinesin-3 motors (10.64898/2026.12.10.772913).
+The 2026 literature extends the thermodynamic framing to linear motors as well: energy conversion, fluctuation suppression and information transfer in kinesin's thermodynamic performance (arXiv:2607.18905; Ch. 590), information-driven stepping in dimeric transport motors (arXiv:2607.27495), and structural insights into the mechanical coupling of kinesin-3 motors (10.64898/2026.12.10.772913).
 
 ## Helicases and polymerases
 

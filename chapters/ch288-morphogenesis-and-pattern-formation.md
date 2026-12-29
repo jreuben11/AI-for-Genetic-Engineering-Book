@@ -91,7 +91,7 @@ The reported figures are for a 100-cell one-dimensional lattice, where $\log_2 N
 
 ## Mechanical feedback
 
-Mechanics enters morphogenesis in two distinct ways, and conflating them causes confusion. The weak version is that chemistry patterns and mechanics executes: a gradient specifies where cells constrict, and constriction folds the sheet. The strong version is that mechanics is itself the patterning instability, with chemistry modulating it.
+Mechanics enters morphogenesis in two distinct ways, and conflating them causes confusion. The weak version is that chemistry patterns and mechanics executes: a gradient specifies where cells constrict, and constriction folds the sheet. The strong version is that mechanics is itself the patterning instability, with chemistry modulating it (Ch. 592).
 
 Digit patterning is the system where the strong version has displaced the weak one. The textbook account is a Turing mechanism in the limb bud mesenchyme producing a periodic prepattern of digit condensations, with Shh from the zone of polarizing activity setting digit identity. Work on digit-forming organoids instead identifies self-organized mechanochemical instabilities: cell traction biases cell-cell interactions, and the resulting aggregation is a phase-separation problem rather than a chemical-wavelength problem. Reduced to a continuum, it becomes a one-sided degenerate Cahn-Hilliard equation with anisotropic traction flux — degenerate because the mobility vanishes where cell density does, one-sided because traction acts only in compression — whose fingering dynamics produce digit-like protrusions. The analytical work on existence of weak solutions and on structure-preserving discretization for that equation matters here because a Cahn-Hilliard system with degenerate mobility is easy to discretize in a way that violates mass conservation or positivity, and a simulation that loses either produces spurious morphologies.
 
@@ -101,7 +101,7 @@ Mechanochemical coupling also propagates signals faster than diffusion alone. Ce
 
 ## Growth and remodelling
 
-A growing tissue is not an elastic body with extra material added. The standard kinematic device is the multiplicative decomposition of the deformation gradient,
+A growing tissue is not an elastic body with extra material added. The standard kinematic device is the multiplicative decomposition of the deformation gradient (Ch. 586),
 
 $$\mathbf{F} = \mathbf{F}_e\,\mathbf{F}_g$$
 
