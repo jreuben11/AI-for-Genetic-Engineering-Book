@@ -1,6 +1,6 @@
 # Chapters
 
-Index of all 561 chapters and the eight appendices. Chapter numbers follow `ai-for-genetic-engineering-outline.md`, which is the authoritative source for scope; filenames follow `CONVENTIONS.md`. A missing file is a chapter not yet written.
+Index of all 585 chapters and the eight appendices. Chapter numbers follow `ai-for-genetic-engineering-outline.md`, which is the authoritative source for scope; filenames follow `CONVENTIONS.md`. A missing file is a chapter not yet written.
 
 
 ## Part I — Molecular Foundations for the Computational Reader
@@ -923,6 +923,51 @@ Index of all 561 chapters and the eight appendices. Chapter numbers follow `ai-f
 | 583 | Identifiability and Parameter Inference for Developmental Models | [`ch583-identifiability-and-parameter-inference-for-developmental-models.md`](ch583-identifiability-and-parameter-inference-for-developmental-models.md) |
 | 584 | Benchmarks and What Counts as Prediction in Development | [`ch584-benchmarks-and-what-counts-as-prediction-in-development.md`](ch584-benchmarks-and-what-counts-as-prediction-in-development.md) |
 | 585 | Development as a Design Target | [`ch585-development-as-a-design-target.md`](ch585-development-as-a-design-target.md) |
+
+## Part LXXVII — Physical Foundations Beyond the Molecule
+
+| # | Chapter | File |
+|---|---------|------|
+| 586 | Continuum Mechanics for Biology | [`ch586-continuum-mechanics-for-biology.md`](ch586-continuum-mechanics-for-biology.md) |
+| 587 | Constitutive Models of Soft Tissue | [`ch587-constitutive-models-of-soft-tissue.md`](ch587-constitutive-models-of-soft-tissue.md) |
+| 588 | Polymer Physics of Biomolecules and Chromatin | [`ch588-polymer-physics-of-biomolecules-and-chromatin.md`](ch588-polymer-physics-of-biomolecules-and-chromatin.md) |
+| 589 | Membrane Mechanics and Biophysics | [`ch589-membrane-mechanics-and-biophysics.md`](ch589-membrane-mechanics-and-biophysics.md) |
+| 590 | Stochastic Thermodynamics and Molecular Machines | [`ch590-stochastic-thermodynamics-and-molecular-machines.md`](ch590-stochastic-thermodynamics-and-molecular-machines.md) |
+| 591 | Single-Molecule Force Spectroscopy and Its Analysis | [`ch591-single-molecule-force-spectroscopy-and-its-analysis.md`](ch591-single-molecule-force-spectroscopy-and-its-analysis.md) |
+| 592 | Active Matter and Cytoskeletal Mechanics | [`ch592-active-matter-and-cytoskeletal-mechanics.md`](ch592-active-matter-and-cytoskeletal-mechanics.md) |
+
+## Part LXXVIII — Cells and Tissues as Mechanical Systems
+
+| # | Chapter | File |
+|---|---------|------|
+| 593 | Cell Rheology and Mechanical Phenotyping | [`ch593-cell-rheology-and-mechanical-phenotyping.md`](ch593-cell-rheology-and-mechanical-phenotyping.md) |
+| 594 | Mechanotransduction | [`ch594-mechanotransduction.md`](ch594-mechanotransduction.md) |
+| 595 | Force Inference from Images | [`ch595-force-inference-from-images.md`](ch595-force-inference-from-images.md) |
+| 596 | Tissue-Scale Finite Element Modelling | [`ch596-tissue-scale-finite-element-modelling.md`](ch596-tissue-scale-finite-element-modelling.md) |
+| 597 | Biological Fluid Mechanics | [`ch597-biological-fluid-mechanics.md`](ch597-biological-fluid-mechanics.md) |
+| 598 | Fluid–Structure Interaction | [`ch598-fluid-structure-interaction.md`](ch598-fluid-structure-interaction.md) |
+| 599 | Growth and Remodelling Mechanics | [`ch599-growth-and-remodelling-mechanics.md`](ch599-growth-and-remodelling-mechanics.md) |
+
+## Part LXXIX — Organ-Scale and Physiological Mechanics
+
+| # | Chapter | File |
+|---|---------|------|
+| 600 | Musculoskeletal Dynamics and Muscle Models | [`ch600-musculoskeletal-dynamics-and-muscle-models.md`](ch600-musculoskeletal-dynamics-and-muscle-models.md) |
+| 601 | Cardiac Electromechanics | [`ch601-cardiac-electromechanics.md`](ch601-cardiac-electromechanics.md) |
+| 602 | Vascular Biomechanics and Hemodynamics | [`ch602-vascular-biomechanics-and-hemodynamics.md`](ch602-vascular-biomechanics-and-hemodynamics.md) |
+| 603 | Respiratory and Airway Mechanics | [`ch603-respiratory-and-airway-mechanics.md`](ch603-respiratory-and-airway-mechanics.md) |
+| 604 | Specimen- and Patient-Specific Model Pipelines | [`ch604-specimen-and-patient-specific-model-pipelines.md`](ch604-specimen-and-patient-specific-model-pipelines.md) |
+| 605 | Verification, Validation, and Uncertainty Quantification | [`ch605-verification-validation-and-uncertainty-quantification.md`](ch605-verification-validation-and-uncertainty-quantification.md) |
+| 606 | Mechanics in Drug and Device Evaluation | [`ch606-mechanics-in-drug-and-device-evaluation.md`](ch606-mechanics-in-drug-and-device-evaluation.md) |
+
+## Part LXXX — Learning Physics
+
+| # | Chapter | File |
+|---|---------|------|
+| 607 | Learned Constitutive Models and Differentiable Mechanics | [`ch607-learned-constitutive-models-and-differentiable-mechanics.md`](ch607-learned-constitutive-models-and-differentiable-mechanics.md) |
+| 608 | Operator Learning and Surrogates for Biological PDEs | [`ch608-operator-learning-and-surrogates-for-biological-pdes.md`](ch608-operator-learning-and-surrogates-for-biological-pdes.md) |
+| 609 | Limits of Learned Physics in Biology | [`ch609-limits-of-learned-physics-in-biology.md`](ch609-limits-of-learned-physics-in-biology.md) |
+
 ## Appendices
 
 | # | Appendix | File |
