@@ -28,7 +28,7 @@ The limitation is that a handle is identified by perturbation within a species o
 
 ## Cross-species morphometric variance
 
-Quantifying form across species is the data problem, and geometric morphometrics is the established apparatus: landmark configurations aligned by Procrustes superimposition, with shape variation analysed in the resulting tangent space. Its modern extension is generative. `PhyloSDF` generates complete 3D skull morphology from few scans per species by integrating phylogenetic regularization with residual flow matching, sharing information across species while retaining their differences (arXiv:2604.25371) — which is the right statistical structure, since species are not independent draws and a model that treats them as such will interpolate through forms no lineage occupies.
+Quantifying form across species is the data problem, and geometric morphometrics is the established apparatus: landmark configurations aligned by Procrustes superimposition, with shape variation analysed in the resulting tangent space (Ch. 515). Its modern extension is generative (Ch. 536). `PhyloSDF` generates complete 3D skull morphology from few scans per species by integrating phylogenetic regularization with residual flow matching, sharing information across species while retaining their differences (arXiv:2604.25371) — which is the right statistical structure, since species are not independent draws (Ch. 534) and a model that treats them as such will interpolate through forms no lineage occupies.
 
 ```python
 import numpy as np
@@ -92,7 +92,7 @@ The analogy to mechanical CAD is worth taking seriously because it exposes what 
 
 **A forward model with an uncertainty estimate.** A prediction of the resulting form, with the variance that canalization and developmental noise impose, since the organism will not realize the modal prediction exactly.
 
-**An inverse method that respects locality.** The developmental-encoding result says locality is poor, so gradient descent on genotype is not available; the alternatives are search over handle settings, where the space is small, or amortized inference, where a model is trained to invert the forward process.
+**An inverse method that respects locality.** The developmental-encoding result says locality is poor, so gradient descent on genotype is not available; the alternatives are search over handle settings, where the space is small, or amortized inference, where a model is trained to invert the forward process (Ch. 539).
 
 **A validation path.** Every step above is computational, and a morphological design is verified only by growing the organism — which takes a generation, cannot be parallelized the way a protein assay can, and for vertebrates raises the whole of Ch. 503 and Ch. 506.
 
