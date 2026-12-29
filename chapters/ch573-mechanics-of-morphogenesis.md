@@ -64,7 +64,7 @@ Shape can also miss a change in fluidity entirely. Bera et al. (arXiv:2603.05548
 
 ## Inferring forces from images
 
-Force inference reads tensions from geometry. At mechanical equilibrium the forces at each vertex sum to zero, and the angles between junctions fix the ratios of their tensions. The general problem, including traction and stress microscopy, is covered in Ch. 595. Three properties matter for its use on embryos.
+Force inference reads tensions from geometry. At mechanical equilibrium the forces at each vertex sum to zero, and the angles between junctions fix the ratios of their tensions. Three properties matter for its use on embryos.
 
 **The result is relative.** One image fixes tensions up to a common factor and pressures up to a common offset. Comparisons between images need an external calibration or an assumption that the mean tension is unchanged, and it is usually the mean that a developmental hypothesis concerns.
 
