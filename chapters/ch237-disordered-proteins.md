@@ -12,7 +12,7 @@ Roughly a third of eukaryotic proteome residues are in regions that do not fold,
 
 ## Polymer scaling
 
-A disordered chain's dimensions follow a scaling law in chain length:
+A disordered chain's dimensions follow a scaling law in chain length (Ch. 588):
 
 $$R_g = R_0 N^{\nu}$$
 
