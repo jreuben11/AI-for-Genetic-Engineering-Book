@@ -97,9 +97,9 @@ $$\begin{aligned}
 
 with $\psi$ the Helmholtz free energy per reference volume.
 
-Three modifications bring them to living tissue. *Inertia is usually negligible.* The ratio of inertial to elastic stress is $(L/cT)^2$ for wave speed $c$ and loading time $T$. Shear waves in soft tissue travel at metres per second, so a centimetre-scale organ loaded over a second is quasi-static, while a blow to the head or a heart-valve closure is not. *Mass is not conserved when tissue grows.* A source term appears and, in the usual kinematic treatment, $\mathbf F=\mathbf F^e\mathbf F^g$ (Ch. 288, Ch. 599). *Several constituents interpenetrate.* Mixture and poroelastic theories write one set of balances per constituent with exchange terms (Ch. 587).
+Three modifications bring them to living tissue. *Inertia is usually negligible.* The ratio of inertial to elastic stress is $(L/cT)^2$ for wave speed $c$ and loading time $T$. Shear waves in soft tissue travel at metres per second, so a centimetre-scale organ loaded over a second is quasi-static, while a blow to the head or a heart-valve closure is not. *Mass is not conserved when tissue grows.* A source term appears and, in the usual kinematic treatment, $\mathbf F=\mathbf F^e\mathbf F^g$ (Ch. 288). *Several constituents interpenetrate.* Mixture and poroelastic theories write one set of balances per constituent with exchange terms (Ch. 587).
 
-At the cellular scale both inertia and body force drop out and force balance reads $\nabla\cdot\boldsymbol\sigma=\mathbf 0$ or, for a layer sliding on a substrate, $\nabla\cdot\boldsymbol\sigma=\mathbf f$ with $\mathbf f$ the friction or traction density. That equation is the basis of stress inference from images (Ch. 595) and of cortical-flow models (Ch. 592).
+At the cellular scale both inertia and body force drop out and force balance reads $\nabla\cdot\boldsymbol\sigma=\mathbf 0$ or, for a layer sliding on a substrate, $\nabla\cdot\boldsymbol\sigma=\mathbf f$ with $\mathbf f$ the friction or traction density. Cortical-flow models start from that equation (Ch. 592).
 
 ### Two constraints on constitutive laws
 
@@ -113,7 +113,7 @@ Finite-element codes do not solve the pointwise momentum balance. Multiplying by
 
 $$\int_{\Omega_0}\mathbf P:\nabla_{\!X}\delta\mathbf u\;dV=\int_{\Omega_0}\rho_0(\mathbf b-\ddot{\mathbf x})\cdot\delta\mathbf u\;dV+\int_{\partial\Omega_0^t}\bar{\mathbf T}\cdot\delta\mathbf u\;dA .$$
 
-One derivative has moved from stress to test function, so piecewise-linear displacement is admissible, and prescribed traction $\bar{\mathbf T}$ appears naturally in the surface term. For a hyperelastic body under conservative loads the equation is the stationarity condition of the total potential energy, which is why a differentiable-programming framework can solve small problems by minimizing energy directly. In practice Newton's method is applied, and it needs the consistent tangent $\partial\mathbf P/\partial\mathbf F$. Automatic differentiation supplies that from an energy function, removing the most error-prone step in implementing a new material. Tissue-scale solution is covered in Ch. 596 and meshing of anatomy in Ch. 537.
+One derivative has moved from stress to test function, so piecewise-linear displacement is admissible, and prescribed traction $\bar{\mathbf T}$ appears naturally in the surface term. For a hyperelastic body under conservative loads the equation is the stationarity condition of the total potential energy, which is why a differentiable-programming framework can solve small problems by minimizing energy directly. In practice Newton's method is applied, and it needs the consistent tangent $\partial\mathbf P/\partial\mathbf F$. Automatic differentiation supplies that from an energy function, removing the most error-prone step in implementing a new material. Meshing of anatomy is covered in Ch. 537.
 
 A pressure that follows the deforming surface, such as blood on an endocardium, is not a dead load: its direction and area change with $\mathbf F$ through Nanson's formula. Treating it as fixed in the reference configuration is a common source of error in cardiac and vascular models.
 
@@ -125,7 +125,7 @@ $$\boldsymbol\sigma=-p\,\mathbf I+2\,\mathbf F\frac{\partial\bar\psi}{\partial\m
 
 The pressure $p$ is not determined by the deformation. It follows from equilibrium and boundary conditions, so two bodies with identical strain fields can carry different pressures, and no strain measurement recovers absolute stress without a boundary condition on force.
 
-Numerically, a low-order displacement element cannot satisfy $J=1$ at each quadrature point without suppressing legitimate modes. The mesh then responds far too stiffly, which is **volumetric locking**. Its signature is displacement that rises steadily under refinement with a checkerboard pressure. Mixed displacement-pressure elements that satisfy an inf-sup condition, or reduced and selective integration, avoid it (Ch. 596).
+Numerically, a low-order displacement element cannot satisfy $J=1$ at each quadrature point without suppressing legitimate modes. The mesh then responds far too stiffly, which is **volumetric locking**. Its signature is displacement that rises steadily under refinement with a checkerboard pressure. Mixed displacement-pressure elements that satisfy an inf-sup condition, or reduced and selective integration, avoid it.
 
 Two cautions apply. Incompressibility is a statement about a timescale: a cartilage plug compressed for an hour loses fluid and volume, and is poroelastic. And the additive split applied to anisotropic fibre terms lets a sphere under hydrostatic load remain spherical whatever its fibres, so fibre energies are commonly written with the full and not the isochoric invariants.
 
@@ -182,7 +182,7 @@ Four strategies are used where the stress-free state cannot be measured.
 
 - **Inverse elastostatics or fixed-point iteration** finds the unloaded geometry that deforms into the imaged one under the known in vivo load. It removes the error of treating a pressurized scan as unloaded, and assumes that the unloaded state is stress-free.
 - **Prestress or prestrain fields** assign a deformation from a fictitious stress-free state to the imaged configuration, often constituent by constituent, and adjust until equilibrium holds.
-- **Constrained mixtures** deposit each constituent at a homeostatic stretch, so that residual stress emerges from turnover (Ch. 599).
+- **Constrained mixtures** deposit each constituent at a homeostatic stretch, so that residual stress emerges from turnover.
 - **Growth models** generate it as the elastic accommodation of incompatible growth, the mechanism invoked for cortical folding and tubular buckling (Ch. 538, Ch. 573).
 
 The first is the minimum for any model built from in vivo images. A finite-element model that loads the diastolic geometry with the full pressure counts the diastolic deformation twice.

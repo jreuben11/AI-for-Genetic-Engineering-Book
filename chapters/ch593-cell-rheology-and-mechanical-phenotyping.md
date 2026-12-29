@@ -151,7 +151,7 @@ A multi-laboratory comparison measured one cell line, MCF-7, by each technique (
 | Optical stretcher | suspended | 8 s stretch | $E=18\pm24$ Pa |
 | Particle tracking, 100 nm beads | adherent, cytoplasm | 1 Hz | $G'=4.5\pm0.4$ Pa |
 
-The abstract puts the spread at 1,000-fold for elastic and 100-fold for viscous moduli. The authors estimate instrument error at below 20% in general and assign the spread to stress level, deformation rate, probe geometry, location and adhesion state. Every entry is a correct measurement of a different quantity. Two consequences follow. A modulus must be reported with probe, rate, depth, substrate, temperature and contact model, or it cannot be reused. And a literature value cannot parameterize a simulation unless the simulated load resembles the measuring load in scale and rate (Ch. 596).
+The abstract puts the spread at 1,000-fold for elastic and 100-fold for viscous moduli. The authors estimate instrument error at below 20% in general and assign the spread to stress level, deformation rate, probe geometry, location and adhesion state. Every entry is a correct measurement of a different quantity. Two consequences follow. A modulus must be reported with probe, rate, depth, substrate, temperature and contact model, or it cannot be reused. And a literature value cannot parameterize a simulation unless the simulated load resembles the measuring load in scale and rate.
 
 ## Deformability cytometry
 
