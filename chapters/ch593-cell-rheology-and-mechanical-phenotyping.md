@@ -49,7 +49,7 @@ The last of these is usable. While contact area grows, the Lee-Radok solution re
 
 $$F(t)=\frac{16}{9}\sqrt R\,E_0t_0^{\beta}\,v^{3/2}\,\tfrac32\,B\!\left(\tfrac32,1-\beta\right)t^{3/2-\beta},$$
 
-where $B$ is the beta function. The force curve is itself a power law with exponent $3/2-\beta$, so an ordinary approach curve carries both modulus and fluidity. A recent preprint exploits this class of information on standard curves without a hold segment and reports agreement with hold-based fluidity at a Spearman correlation above 0.9 (bioRxiv 2026.11.30.770348).
+where $B$ is the beta function. The force curve is itself a power law with exponent $3/2-\beta$, so an ordinary approach curve carries both modulus and fluidity. A recent preprint exploits this class of information on standard curves without a hold segment and reports agreement with hold-based fluidity at a Spearman correlation above 0.9 (bioRxiv 2026.11.30.770348; the figure is from the abstract and was not checked against the full text).
 
 ```python
 import numpy as np
