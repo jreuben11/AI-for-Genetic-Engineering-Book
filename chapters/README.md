@@ -1,6 +1,6 @@
 # Chapters
 
-Index of all 513 chapters and the eight appendices. Chapter numbers follow `ai-for-genetic-engineering-outline.md`, which is the authoritative source for scope; filenames follow `CONVENTIONS.md`. A missing file is a chapter not yet written.
+Index of all 539 chapters and the eight appendices. Chapter numbers follow `ai-for-genetic-engineering-outline.md`, which is the authoritative source for scope; filenames follow `CONVENTIONS.md`. A missing file is a chapter not yet written.
 
 
 ## Part I — Molecular Foundations for the Computational Reader
@@ -835,6 +835,52 @@ Index of all 513 chapters and the eight appendices. Chapter numbers follow `ai-f
 | 511 | AI Scientists in Biology | [`ch511-ai-scientists-in-biology.md`](ch511-ai-scientists-in-biology.md) |
 | 512 | Theoretical Biology | [`ch512-theoretical-biology.md`](ch512-theoretical-biology.md) |
 | 513 | Open Problems | [`ch513-open-problems.md`](ch513-open-problems.md) |
+
+## Part LXV — Shape Spaces and Morphometrics
+
+| # | Chapter | File |
+|---|---------|------|
+| 514 | What Computational Anatomy Is | [`ch514-what-computational-anatomy-is.md`](ch514-what-computational-anatomy-is.md) |
+| 515 | Landmarks and Shape Spaces | [`ch515-landmarks-and-shape-spaces.md`](ch515-landmarks-and-shape-spaces.md) |
+| 516 | Geometric Morphometrics in Practice | [`ch516-geometric-morphometrics-in-practice.md`](ch516-geometric-morphometrics-in-practice.md) |
+| 517 | Size, Allometry and Growth | [`ch517-size-allometry-and-growth.md`](ch517-size-allometry-and-growth.md) |
+| 518 | Landmark-Free Shape Representations | [`ch518-landmark-free-shape-representations.md`](ch518-landmark-free-shape-representations.md) |
+| 519 | Riemannian Geometry of Shape | [`ch519-riemannian-geometry-of-shape.md`](ch519-riemannian-geometry-of-shape.md) |
+| 520 | Statistics on Shape Manifolds | [`ch520-statistics-on-shape-manifolds.md`](ch520-statistics-on-shape-manifolds.md) |
+
+## Part LXVI — Registration, Atlases, and Anatomical Measurement
+
+| # | Chapter | File |
+|---|---------|------|
+| 521 | Anatomical Imaging Data | [`ch521-anatomical-imaging-data.md`](ch521-anatomical-imaging-data.md) |
+| 522 | Intensity-Based Registration | [`ch522-intensity-based-registration.md`](ch522-intensity-based-registration.md) |
+| 523 | Diffeomorphic Registration and LDDMM | [`ch523-diffeomorphic-registration-and-lddmm.md`](ch523-diffeomorphic-registration-and-lddmm.md) |
+| 524 | Stationary Velocity Fields and Production Pipelines | [`ch524-stationary-velocity-fields-and-production-pipelines.md`](ch524-stationary-velocity-fields-and-production-pipelines.md) |
+| 525 | Learned Registration | [`ch525-learned-registration.md`](ch525-learned-registration.md) |
+| 526 | Surface and Mesh Registration | [`ch526-surface-and-mesh-registration.md`](ch526-surface-and-mesh-registration.md) |
+| 527 | Segmentation for Anatomical Measurement | [`ch527-segmentation-for-anatomical-measurement.md`](ch527-segmentation-for-anatomical-measurement.md) |
+| 528 | Atlas and Template Estimation | [`ch528-atlas-and-template-estimation.md`](ch528-atlas-and-template-estimation.md) |
+| 529 | Validating Anatomical Measurement | [`ch529-validating-anatomical-measurement.md`](ch529-validating-anatomical-measurement.md) |
+
+## Part LXVII — Anatomical Phenotypes and Genetics
+
+| # | Chapter | File |
+|---|---------|------|
+| 530 | Imaging-Derived Phenotypes at Biobank Scale | [`ch530-imaging-derived-phenotypes-at-biobank-scale.md`](ch530-imaging-derived-phenotypes-at-biobank-scale.md) |
+| 531 | Imaging Genetics and Shape GWAS | [`ch531-imaging-genetics-and-shape-gwas.md`](ch531-imaging-genetics-and-shape-gwas.md) |
+| 532 | Craniofacial and Skeletal Genetics | [`ch532-craniofacial-and-skeletal-genetics.md`](ch532-craniofacial-and-skeletal-genetics.md) |
+| 533 | Model-Organism Phenomics | [`ch533-model-organism-phenomics.md`](ch533-model-organism-phenomics.md) |
+| 534 | Comparative and Evolutionary Morphometrics | [`ch534-comparative-and-evolutionary-morphometrics.md`](ch534-comparative-and-evolutionary-morphometrics.md) |
+| 535 | Development and the Origins of Shape Variation | [`ch535-development-and-the-origins-of-shape-variation.md`](ch535-development-and-the-origins-of-shape-variation.md) |
+| 536 | Generative Models of Anatomy | [`ch536-generative-models-of-anatomy.md`](ch536-generative-models-of-anatomy.md) |
+
+## Part LXVIII — Anatomy as a Design Target
+
+| # | Chapter | File |
+|---|---------|------|
+| 537 | Biomechanics on Anatomical Geometry | [`ch537-biomechanics-on-anatomical-geometry.md`](ch537-biomechanics-on-anatomical-geometry.md) |
+| 538 | Growth, Remodelling, and Form Optimization | [`ch538-growth-remodelling-and-form-optimization.md`](ch538-growth-remodelling-and-form-optimization.md) |
+| 539 | Inverse Problems from Genotype to Form | [`ch539-inverse-problems-from-genotype-to-form.md`](ch539-inverse-problems-from-genotype-to-form.md) |
 
 ## Appendices
 
