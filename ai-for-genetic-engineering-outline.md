@@ -6,7 +6,7 @@ A graduate / practitioner-level textbook spanning the full computational stack o
 
 **Code convention:** every chapter carrying a method ships runnable code. Python/JAX for models and training; PyTorch where the reference implementation demands it; RDKit and ASE for chemistry; Rust for sequence indexing, k-mer and alignment kernels, graph traversal, and anything in the inner loop of genome- or library-scale search. Pipelines expressed in Nextflow. Datasets pinned by accession; all notebooks reproducible from a lockfile.
 
-**Structure:** Parts I–II are shared foundations. Track A (III–XIII) reads biology. Track B (XIV–XVII) models and writes it. Track C (XVIII–XXIII) covers the chemical layer. Track D (XXIV–XXVIII) covers mechanism and energetics. Track E (XXIX–XXXVI) scales to networks, cells and organisms. Track F (XXXVII–XLIV) builds: parts, genomes, circuits and cells. Track G (XLV–LII) covers drug discovery end to end. Track H (LIII–LXIV) applies all of it to engineering, evaluation, translation, privacy and governance. Each concept has one canonical chapter; other chapters cite it by number rather than restating it.
+**Structure:** Parts I–II are shared foundations. Track A (III–XIII) reads biology. Track B (XIV–XVII) models and writes it. Track C (XVIII–XXIII) covers the chemical layer. Track D (XXIV–XXVIII) covers mechanism and energetics. Track E (XXIX–XXXVI) scales to networks, cells and organisms. Track F (XXXVII–XLIV) builds: parts, genomes, circuits and cells. Track G (XLV–LII) covers drug discovery end to end. Track H (LIII–LXIV) applies all of it to engineering, evaluation, translation, privacy and governance. Track I (LXV–LXVIII) is the anatomy track: shape, registration, anatomical genetics and form as a design target. Each concept has one canonical chapter; other chapters cite it by number rather than restating it.
 
 ---
 ## Part I — Molecular Foundations for the Computational Reader
@@ -745,6 +745,47 @@ A graduate / practitioner-level textbook spanning the full computational stack o
 512. **Theoretical Biology** — fitness landscape theory, information theory of regulation and development, thermodynamic limits of cellular computation, evolvability and robustness theory, and what a general principle in biology would even look like.
 513. **Open Problems** — the labeled-data ceiling, the oracle-circularity problem, wet-lab validation throughput, segmentation and measurement error as hidden limits, generalization beyond evolution's sampled manifold, and the measurement technologies that would most change the field.
 
+---
+
+# TRACK I — COMPUTATIONAL ANATOMY: SHAPE, FORM, AND ORGANISM-SCALE PHENOTYPE
+
+## Part LXV — Shape Spaces and Morphometrics
+
+514. **What Computational Anatomy Is** — anatomy as a deformable-template orbit, group actions on landmarks, images, surfaces and measures, observation models over the orbit, what separates it from generic image analysis, the measurement-to-inference chain and where error enters it.
+515. **Landmarks and Shape Spaces** — Kendall shape space, the pre-shape sphere, ordinary and generalized Procrustes superimposition, Riemannian and Procrustes distances, tangent-space projection and when it distorts, coordinate-free alternatives.
+516. **Geometric Morphometrics in Practice** — landmark types and schemes, semilandmarks and sliding by bending energy or Procrustes distance, missing landmarks, digitization and measurement error, automated landmarking, Procrustes ANOVA.
+517. **Size, Allometry and Growth** — centroid size, multivariate allometric regression, the common allometric component, shape versus form space, growth trajectories and their comparison, separating size from shape and the cases where it fails.
+518. **Landmark-Free Shape Representations** — currents, varifolds and normal cycles, point clouds and meshes, signed distance and occupancy fields, spectral descriptors and functional maps, what each representation is invariant to and what it discards.
+519. **Riemannian Geometry of Shape** — metrics on deformations and the metrics they induce on shapes, elastic and Sobolev metrics, geodesics, exponential and log maps, parallel transport, curvature and its practical consequences.
+520. **Statistics on Shape Manifolds** — the Fréchet mean and its existence, tangent PCA, principal geodesic analysis, geodesic regression, hypothesis testing on manifolds, permutation methods, inference when the dimension exceeds the sample size.
+
+## Part LXVI — Registration, Atlases, and Anatomical Measurement
+
+521. **Anatomical Imaging Data** — MRI, CT and micro-CT, light-sheet and histological volumes, surface scans, resolution, contrast and artefact by modality, coordinate conventions and header geometry, public collections and their access terms.
+522. **Intensity-Based Registration** — similarity metrics (SSD, normalized cross-correlation, mutual information), rigid, affine and free-form transformation models, regularization, multi-resolution optimization, interpolation artefacts, initialization failure.
+523. **Diffeomorphic Registration and LDDMM** — flows of time-varying velocity fields, reproducing-kernel norms, the Euler–Lagrange and shooting formulations, momentum conservation and the EPDiff equation, landmark, image and measure matching, the metric LDDMM induces on anatomy.
+524. **Stationary Velocity Fields and Production Pipelines** — the Lie-group exponential by scaling and squaring, log-Demons, DARTEL and symmetric normalization (ANTs), inverse consistency, what is lost against the time-varying formulation, whole-cohort pipelines and their settings.
+525. **Learned Registration** — amortized networks (VoxelMorph-class), unsupervised and weakly supervised losses, diffeomorphic layers, contrast-agnostic and foundation-model registration, implicit neural fields, instance optimization, Learn2Reg evidence on when learning beats optimization.
+526. **Surface and Mesh Registration** — iterative closest point and its non-rigid extensions, coherent point drift, spherical and cortical surface registration, functional-map correspondence, template fitting to scans, correspondence error as a downstream confound.
+527. **Segmentation for Anatomical Measurement** — atlas-based and multi-atlas label fusion, U-Net and nnU-Net baselines, promptable and foundation segmentation models, topology-aware losses, partial volume, segmentation error propagated into volumes, thickness and shape.
+528. **Atlas and Template Estimation** — unbiased group-wise templates, Bayesian template estimation on the deformation orbit, multi-modal and spatiotemporal atlases, common coordinate frameworks, conditional and learned templates, template bias.
+529. **Validating Anatomical Measurement** — overlap and surface-distance metrics and what they miss, landmark target registration error, folding and Jacobian checks, test–retest reliability, phantoms and simulated deformation, site and scanner harmonization.
+
+## Part LXVII — Anatomical Phenotypes and Genetics
+
+530. **Imaging-Derived Phenotypes at Biobank Scale** — automated phenotype extraction from UK Biobank-class imaging, quality control without manual review, confounds of head motion, body size and scanner, normative modelling, learned against hand-defined phenotypes.
+531. **Imaging Genetics and Shape GWAS** — heritability of anatomical phenotypes, univariate, multivariate and voxel- or vertex-wise association, global-to-local shape segmentation, multiple testing over correlated phenotypes, replication, from locus to mechanism.
+532. **Craniofacial and Skeletal Genetics** — facial-shape loci, neural crest regulatory variation, rare craniofacial syndromes and facial phenotyping, limb patterning and limb-bone proportion, bone density and geometry, enrichment in developmental enhancers.
+533. **Model-Organism Phenomics** — knockout-mouse embryo and adult imaging, automated three-dimensional phenotyping, zebrafish micro-CT, statistical power and control designs, inbred-strain variation, linking anatomical phenotype to gene function.
+534. **Comparative and Evolutionary Morphometrics** — morphospace and disparity, phylogenetic comparative methods for shape, Brownian and Ornstein–Uhlenbeck models in high dimension, integration and modularity, fossils and incomplete specimens, homology across distant taxa.
+535. **Development and the Origins of Shape Variation** — developmental variation and canalization, the developmental G and P matrices, fluctuating asymmetry, morphogen dosage and nonlinear genotype–phenotype maps, staging embryos by shape, growth fields estimated from time series.
+536. **Generative Models of Anatomy** — statistical shape models, mesh and implicit-field autoencoders, diffusion and flow models for anatomical volumes and surfaces, conditioning on covariates and phylogeny, anatomical validity, memorization of training subjects.
+
+## Part LXVIII — Anatomy as a Design Target
+
+537. **Biomechanics on Anatomical Geometry** — image-to-mesh pipelines, finite element analysis of bone and soft tissue, material assignment from imaging, boundary and muscle loads, mesh convergence and validation, differentiable and learned surrogate solvers.
+538. **Growth, Remodelling, and Form Optimization** — volumetric growth kinematics, mechanically driven bone remodelling, topology optimization and its relation to trabecular architecture, functional trade-offs and Pareto fronts in morphospace, the limits of optimality as an explanation of form.
+539. **Inverse Problems from Genotype to Form** — predicting anatomy from genotype, developmental simulators as forward models, amortized and simulation-based inference of developmental parameters, identifiability, uncertainty over reachable forms, what a validated morphological design would require.
 
 ---
 
