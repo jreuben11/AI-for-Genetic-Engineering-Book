@@ -12,7 +12,7 @@ Perturbing one cell type in a living brain requires three independent things to 
 
 Cell-type-specific promoters that work in an AAV are rare, because most endogenous promoters are long and depend on chromatin context. Short distal enhancers are the practical substitute: 300–700 bp of sequence, within the ~4.7 kb AAV packaging budget alongside a minimal promoter and the payload.
 
-Discovery starts from the cell-type taxonomy (Ch. 296) with matched single-cell ATAC-seq. For a target subclass, candidate enhancers are peaks accessible in that subclass and closed elsewhere, near a marker gene, with sequence conservation across species if cross-species use is intended. Sequence-to-epigenome models (Ch. 120, Ch. 124) are then used as oracles to rank candidates and to propose truncations and point mutations that sharpen predicted specificity.
+Discovery starts from the cell-type taxonomy (Ch. 296) with matched single-cell ATAC-seq. For a target subclass, candidate enhancers are peaks accessible in that subclass and closed elsewhere, near a marker gene, with sequence conservation across species if cross-species use is intended (Ch. 557, Ch. 559). Sequence-to-epigenome models (Ch. 120, Ch. 124) are then used as oracles to rank candidates and to propose truncations and point mutations that sharpen predicted specificity.
 
 ```python
 import numpy as np
