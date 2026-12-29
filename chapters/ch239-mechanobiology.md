@@ -16,7 +16,7 @@ $$k(F) = k_0 \, e^{F\Delta x^\ddagger / k_B T}$$
 
 where $\Delta x^\ddagger$ is the distance from the bound state to the transition state along the pulling direction. A plot of $\ln k$ against $F$ is strictly linear under this model, and $\Delta x^\ddagger$ is read from the slope.
 
-Measured $\ln k(F)$ curves are often not linear, and the Bell model systematically overestimates $\Delta x^\ddagger$ when fitted to curved data. Dudko, Hummer and Szabo generalize it with a barrier-shape parameter $\nu$ — $\nu = 2/3$ for a cusp barrier, $\nu = 1/2$ for a linear-cubic potential — and recover both $\Delta x^\ddagger$ and the barrier height $\Delta G^\ddagger$ from rupture-force histograms (Ch. 591):
+Measured $\ln k(F)$ curves are often not linear, and the Bell model systematically underestimates $\Delta x^\ddagger$ and overestimates $k_0$ when fitted to curved data (Getfert et al., arXiv:0805.2849). Dudko, Hummer and Szabo generalize it with a barrier-shape parameter $\nu$ — $\nu = 1/2$ for a cusp barrier, $\nu = 2/3$ for a linear-cubic potential — and recover both $\Delta x^\ddagger$ and the barrier height $\Delta G^\ddagger$ from rupture-force histograms (Ch. 591):
 
 $$k(F) = k_0\left(1 - \frac{\nu F \Delta x^\ddagger}{\Delta G^\ddagger}\right)^{1/\nu - 1} \exp\left\{\frac{\Delta G^\ddagger}{k_BT}\left[1 - \left(1 - \frac{\nu F \Delta x^\ddagger}{\Delta G^\ddagger}\right)^{1/\nu}\right]\right\}$$
 
@@ -50,7 +50,7 @@ def dhs_rate(force_pn, k0, dx_nm, dg_kt, nu=0.5, kT=KT_PN_NM):
 def fit_rupture_rates(forces_pn, rates_per_s, nu=0.5):
     """Fit both models and report which the data supports.
 
-    A Bell fit to curved data inflates dx; if the DHS fit improves the residual
+    A Bell fit to curved data underestimates dx; if the DHS fit improves the residual
     substantially, check for parallel pathways before interpreting nu physically.
     """
     f = np.asarray(forces_pn, float)
