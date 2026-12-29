@@ -3,6 +3,8 @@
 - [The cohorts](#the-cohorts)
 - [What a pipeline emits](#what-a-pipeline-emits)
 - [Confounds](#confounds)
+- [Quality control without manual review](#quality-control-without-manual-review)
+- [Normative modelling](#normative-modelling)
 - [Heritability of anatomical measures](#heritability-of-anatomical-measures)
 - [Learned phenotypes inherit the field of view](#learned-phenotypes-inherit-the-field-of-view)
 - [Effect sizes and what replicates](#effect-sizes-and-what-replicates)
@@ -90,6 +92,20 @@ def confound_decodability(Z, target, n_features=1024, n_folds=5, rng=None):
     y = np.asarray(target, dtype=float)
     return {"linear": ridge_r2(Zs, y), "nonlinear": ridge_r2(Phi, y)}
 ```
+
+## Quality control without manual review
+
+Visual inspection of 40,000 scans is not available, so quality control is itself automated and itself a phenotype. The practical scheme has three layers. Acquisition-level checks reject scans that failed outright. Pipeline-level checks detect registration and segmentation failures by their geometric signature — an implausible Jacobian determinant, a label volume far outside the cohort distribution, a surface that self-intersects (Ch. 529). Outlier detection on the IDP table itself flags participants whose measures are jointly improbable, using a robust Mahalanobis distance rather than per-column thresholds, because a plausible volume and a plausible thickness can be jointly impossible.
+
+The loop closes by treating QC measures as covariates rather than as exclusion criteria wherever possible. Excluding on a QC measure that correlates with the phenotype of interest induces collider bias; including it as a covariate does not, and keeps the sample. The UK Biobank brain pipeline releases its QC measures as IDPs for exactly this use, and they appear among the 3,935 phenotypes scanned for association (Smith et al., 2020).
+
+## Normative modelling
+
+A normative model turns an absolute measure into a position within a reference distribution, conditional on age, sex and site — the anatomical analogue of a paediatric growth chart. Rather than asking whether a hippocampal volume is large, it asks what centile that volume occupies among people of the same age and sex scanned under comparable conditions.
+
+The reference implementation at scale aggregated 123,984 MRI scans from 101,457 participants across more than 100 primary studies, spanning 115 days post-conception to 100 years, and fitted generalized additive models for location, scale and shape (GAMLSS) so that the mean, variance and skew of each measure all vary with age (Bethlehem, Seidlitz et al., *Nature* 2022). Three results bear on phenotype construction. Centile scores were stable within individuals across longitudinal assessments, with median interquartile range under 0.05 centile points. They were robust to technical differences between studies, with jack-knife and leave-one-study-out analysis indicating that around 100 scans suffice for a stable site estimate. And across two twin studies, centiling raised narrow-sense heritability by an average of 11.8 percentage points over the non-centiled phenotype.
+
+That last figure is the reason normative modelling belongs in a genetics chapter rather than a clinical one. Centiling is a form of confound adjustment that removes age- and site-driven variance from the phenotype before it reaches the association model, and the heritability gain measures how much of the non-genetic variance it removed. The authors are explicit that the charts are not yet suitable for diagnosing individual patients, which is the correct reading of a reference distribution estimated from research cohorts.
 
 ## Heritability of anatomical measures
 
