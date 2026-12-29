@@ -17,7 +17,7 @@ chapters/ch001-the-central-dogma-as-an-information-system.md
 chapters/ch012-representing-expression-and-multi-omics.md
 ```
 
-`chapters/README.md` is the generated index of all 513 chapters and their filenames.
+`chapters/README.md` is the generated index of every chapter and appendix, with filenames.
 
 ## Headings
 
