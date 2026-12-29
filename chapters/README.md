@@ -882,6 +882,38 @@ Index of all 585 chapters and the eight appendices. Chapter numbers follow `ai-f
 | 538 | Growth, Remodelling, and Form Optimization | [`ch538-growth-remodelling-and-form-optimization.md`](ch538-growth-remodelling-and-form-optimization.md) |
 | 539 | Inverse Problems from Genotype to Form | [`ch539-inverse-problems-from-genotype-to-form.md`](ch539-inverse-problems-from-genotype-to-form.md) |
 
+## Part LXX — Observing Animals
+
+| # | Chapter | File |
+|---|---------|------|
+| 547 | Bioacoustic Monitoring | [`ch547-bioacoustic-monitoring.md`](ch547-bioacoustic-monitoring.md) |
+| 548 | Animal Communication and Repertoire Discovery | [`ch548-animal-communication-and-repertoire-discovery.md`](ch548-animal-communication-and-repertoire-discovery.md) |
+| 549 | Camera Traps and Wildlife Detection | [`ch549-camera-traps-and-wildlife-detection.md`](ch549-camera-traps-and-wildlife-detection.md) |
+| 550 | Individual Identification and Re-Identification | [`ch550-individual-identification-and-re-identification.md`](ch550-individual-identification-and-re-identification.md) |
+| 551 | Pose Estimation and Markerless Tracking | [`ch551-pose-estimation-and-markerless-tracking.md`](ch551-pose-estimation-and-markerless-tracking.md) |
+| 552 | Quantitative Behaviour | [`ch552-quantitative-behaviour.md`](ch552-quantitative-behaviour.md) |
+| 553 | Biologging and Movement Ecology | [`ch553-biologging-and-movement-ecology.md`](ch553-biologging-and-movement-ecology.md) |
+| 554 | Species Distribution and Abundance Models | [`ch554-species-distribution-and-abundance-models.md`](ch554-species-distribution-and-abundance-models.md) |
+
+## Part LXXI — Organism Function
+
+| # | Chapter | File |
+|---|---------|------|
+| 555 | Comparative Physiology and Allometric Scaling | [`ch555-comparative-physiology-and-allometric-scaling.md`](ch555-comparative-physiology-and-allometric-scaling.md) |
+| 556 | Animal Biomechanics and Locomotion | [`ch556-animal-biomechanics-and-locomotion.md`](ch556-animal-biomechanics-and-locomotion.md) |
+| 557 | Neuroethology and Comparative Neuroscience | [`ch557-neuroethology-and-comparative-neuroscience.md`](ch557-neuroethology-and-comparative-neuroscience.md) |
+| 558 | Sensory Ecology and Perception | [`ch558-sensory-ecology-and-perception.md`](ch558-sensory-ecology-and-perception.md) |
+| 559 | Evo-Devo Across Animals | [`ch559-evo-devo-across-animals.md`](ch559-evo-devo-across-animals.md) |
+
+## Part LXXII — Engineering with Animals
+
+| # | Chapter | File |
+|---|---------|------|
+| 560 | Livestock and Aquaculture Genomics | [`ch560-livestock-and-aquaculture-genomics.md`](ch560-livestock-and-aquaculture-genomics.md) |
+| 561 | Animal Models and Their Informatics | [`ch561-animal-models-and-their-informatics.md`](ch561-animal-models-and-their-informatics.md) |
+| 562 | De-Extinction and Genetic Rescue | [`ch562-de-extinction-and-genetic-rescue.md`](ch562-de-extinction-and-genetic-rescue.md) |
+| 563 | Animal Welfare, Ethics, and Biodiversity Governance | [`ch563-animal-welfare-ethics-and-biodiversity-governance.md`](ch563-animal-welfare-ethics-and-biodiversity-governance.md) |
+
 ## Part LXXIII — Measuring Development
 
 | # | Chapter | File |
