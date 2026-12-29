@@ -23,7 +23,7 @@ Three measurement steps precede any perceptual model.
 
 **Measure receptor properties.** Photoreceptor spectral sensitivities from microspectrophotometry or electroretinography, auditory tuning from auditory brainstem responses or single-unit recording, olfactory receptor response spectra from heterologous expression or in vivo imaging.
 
-**Reconstruct what the behaving animal actually received.** The stimulus depends on the animal's own movement, which makes this a tracking problem as much as a measurement one. Reconstructing the visual histories of individual desert ants over their natural routes is an example of what this requires and what it reveals: the sequence of views an animal has during navigation is not recoverable from the environment alone (bioRxiv preprint `2026.10.22.760929`). Tracking methods are covered elsewhere (Ch. 551).
+**Reconstruct what the behaving animal actually received.** The stimulus depends on the animal's own movement, which makes this a tracking problem as much as a measurement one. Reconstructing the visual histories of individual desert ants over their natural routes is an example of what this requires and what it reveals: the sequence of views an animal has during navigation is not recoverable from the environment alone (bioRxiv preprint 10.64898/2026.10.22.760929). Tracking methods are covered elsewhere (Ch. 551).
 
 ## Vision and colour discrimination
 
@@ -197,9 +197,9 @@ This is human psychophysics. Transferring it to another species requires that sp
 
 ### Receptor spaces and natural odour statistics
 
-The animal-side programme works from receptors rather than descriptors. Each odorant activates a subset of receptors, and the perceptual question is what metric on that activation pattern predicts behaviour. Recent work derives a low-dimensional receptor space in which perceptual relationships become tractable, having been obscured by the high dimensionality of the raw combinatorial code (bioRxiv preprint `2026.12.05.771605`), and complementary work learns receptor-anchored representations by metric learning against perceptual consistency where receptor affinity measurements are scarce (bioRxiv preprint `2026.05.08.723701`).
+The animal-side programme works from receptors rather than descriptors. Each odorant activates a subset of receptors, and the perceptual question is what metric on that activation pattern predicts behaviour. Recent work derives a low-dimensional receptor space in which perceptual relationships become tractable, having been obscured by the high dimensionality of the raw combinatorial code (bioRxiv preprint 10.64898/2026.12.05.771605), and complementary work learns receptor-anchored representations by metric learning against perceptual consistency where receptor affinity measurements are scarce (bioRxiv preprint 10.64898/2026.05.08.723701).
 
-The ecological constraint is that the relevant stimulus distribution is the animal's own. Across drosophilid species, the natural statistics of host odours predict species-specific olfactory behaviour, which is the strongest available evidence that receptor repertoires are tuned to an odour environment rather than to a general chemical space (bioRxiv preprint `2026.03.27.714575`). For any engineering question about changing a receptor repertoire, this is the operative result: the consequence of adding or removing a receptor depends on the odour distribution the animal will encounter.
+The ecological constraint is that the relevant stimulus distribution is the animal's own. Across drosophilid species, the natural statistics of host odours predict species-specific olfactory behaviour, which is the strongest available evidence that receptor repertoires are tuned to an odour environment rather than to a general chemical space (bioRxiv preprint 10.64898/2026.03.27.714575). For any engineering question about changing a receptor repertoire, this is the operative result: the consequence of adding or removing a receptor depends on the odour distribution the animal will encounter.
 
 ## Electroreception and mechanoreception
 
