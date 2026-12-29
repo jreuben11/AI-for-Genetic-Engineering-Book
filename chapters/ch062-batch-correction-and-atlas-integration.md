@@ -219,7 +219,7 @@ The general statement: every method removes the component of variation that its 
 
 Three cases where this is predictable rather than accidental.
 
-**Disease or treatment nested in batch.** If every patient sample is its own batch and the comparison is disease versus control, the disease signal is a batch signal and a strong correction will attenuate it. scArches is explicit that disease variation is preserved only when it was unseen during reference training; the COVID-19 analysis works because the reference is healthy. The design rule is to set the batch key to the technical nesting level (run, chemistry, site) and never to the variable under study, and to verify afterwards that the disease effect survives.
+**Disease or treatment nested in batch.** If every patient sample is its own batch and the comparison is disease versus control, the disease signal is a batch signal and a strong correction will attenuate it. scArches is explicit that disease variation is preserved only when it was unseen during reference training; the COVID-19 analysis works because the reference is healthy. The design rule is to set the batch key to the technical nesting level (run, chemistry, site) and never to the variable under study, and to verify afterwards that the disease effect survives. Developmental stage nested in batch is the same case, and Ch. 567 covers the multiplexed designs that break that nesting.
 
 **Genuine composition differences.** A batch that lacks a cell type because the tissue lacks it is not a batch effect. Methods that penalize non-uniform cluster composition will manufacture mixing. Diagnosing this requires looking at the cluster-by-batch composition table before and after, not at the UMAP.
 

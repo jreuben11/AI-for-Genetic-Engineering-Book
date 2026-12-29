@@ -217,3 +217,5 @@ Read together, those results say that formalism choice should be driven by what 
 - If the mechanism is cell rheology itself: SEM, and budget for Chapter 287.
 
 Robustness of a conclusion to the choice of paradigm remains the unanswered question that Fletcher and Osborne raise as their seventh challenge (Ch. 286), and it matters most exactly where these models are starting to be used for clinical prediction.
+
+Running any of these formalisms at whole-embryo scale, with initial and boundary conditions taken from imaging rather than assumed, is treated in Ch. 575.
