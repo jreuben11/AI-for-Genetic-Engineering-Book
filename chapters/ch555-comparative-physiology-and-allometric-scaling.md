@@ -203,7 +203,7 @@ def fit_tpc(temp_c, rate, steps: int = 4000, lr: float = 5e-3):
     return {"theta": theta, "t_opt_c": float(t_opt), "loss": float(loss(theta))}
 ```
 
-Thermal performance curves are routinely used to project climate vulnerability, and two measurement problems undercut that use. Performance metrics estimated for fish vary with the thermal environment of the population and with the level of biological organization at which performance is measured, so a curve fitted to one metric does not transfer to another (FishTPC collaboration, bioRxiv preprint `2026.03.05.709660`). In sessile invertebrates, behavioural metabolic suppression during respirometry means measured oxygen consumption does not reflect physiological state, which biases curves and the vulnerability assessments built on them (bioRxiv preprint `2026.07.13.738316`). A curve is a property of an assay, not only of an animal.
+Thermal performance curves are routinely used to project climate vulnerability, and two measurement problems undercut that use. Performance metrics estimated for fish vary with the thermal environment of the population and with the level of biological organization at which performance is measured, so a curve fitted to one metric does not transfer to another (FishTPC collaboration, bioRxiv preprint 10.64898/2026.03.05.709660). In sessile invertebrates, behavioural metabolic suppression during respirometry means measured oxygen consumption does not reflect physiological state, which biases curves and the vulnerability assessments built on them (bioRxiv preprint 10.64898/2026.07.13.738316). A curve is a property of an assay, not only of an animal.
 
 ## Physiological limits and safety margins
 
