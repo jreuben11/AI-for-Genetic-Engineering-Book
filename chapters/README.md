@@ -1,6 +1,6 @@
 # Chapters
 
-Index of all 539 chapters and the eight appendices. Chapter numbers follow `ai-for-genetic-engineering-outline.md`, which is the authoritative source for scope; filenames follow `CONVENTIONS.md`. A missing file is a chapter not yet written.
+Index of all 561 chapters and the eight appendices. Chapter numbers follow `ai-for-genetic-engineering-outline.md`, which is the authoritative source for scope; filenames follow `CONVENTIONS.md`. A missing file is a chapter not yet written.
 
 
 ## Part I — Molecular Foundations for the Computational Reader
@@ -882,6 +882,47 @@ Index of all 539 chapters and the eight appendices. Chapter numbers follow `ai-f
 | 538 | Growth, Remodelling, and Form Optimization | [`ch538-growth-remodelling-and-form-optimization.md`](ch538-growth-remodelling-and-form-optimization.md) |
 | 539 | Inverse Problems from Genotype to Form | [`ch539-inverse-problems-from-genotype-to-form.md`](ch539-inverse-problems-from-genotype-to-form.md) |
 
+## Part LXXIII — Measuring Development
+
+| # | Chapter | File |
+|---|---------|------|
+| 564 | Embryo Imaging Pipelines | [`ch564-embryo-imaging-pipelines.md`](ch564-embryo-imaging-pipelines.md) |
+| 565 | Cell Tracking and Lineage Reconstruction from Imaging | [`ch565-cell-tracking-and-lineage-reconstruction-from-imaging.md`](ch565-cell-tracking-and-lineage-reconstruction-from-imaging.md) |
+| 566 | Molecular Lineage Recording | [`ch566-molecular-lineage-recording.md`](ch566-molecular-lineage-recording.md) |
+| 567 | Single-Cell Developmental Atlases | [`ch567-single-cell-developmental-atlases.md`](ch567-single-cell-developmental-atlases.md) |
+| 568 | Spatiotemporal Atlases and the Canonical Embryo | [`ch568-spatiotemporal-atlases-and-the-canonical-embryo.md`](ch568-spatiotemporal-atlases-and-the-canonical-embryo.md) |
+| 569 | Fate Mapping and Trajectory Inference in Practice | [`ch569-fate-mapping-and-trajectory-inference-in-practice.md`](ch569-fate-mapping-and-trajectory-inference-in-practice.md) |
+| 570 | Perturbation Screens in Development | [`ch570-perturbation-screens-in-development.md`](ch570-perturbation-screens-in-development.md) |
+
+## Part LXXIV — Models of Fate and Form
+
+| # | Chapter | File |
+|---|---------|------|
+| 571 | Gene Regulatory Networks of Fate | [`ch571-gene-regulatory-networks-of-fate.md`](ch571-gene-regulatory-networks-of-fate.md) |
+| 572 | Dynamical Systems Views of Differentiation | [`ch572-dynamical-systems-views-of-differentiation.md`](ch572-dynamical-systems-views-of-differentiation.md) |
+| 573 | Mechanics of Morphogenesis | [`ch573-mechanics-of-morphogenesis.md`](ch573-mechanics-of-morphogenesis.md) |
+| 574 | Growth, Scaling, and Size Control | [`ch574-growth-scaling-and-size-control.md`](ch574-growth-scaling-and-size-control.md) |
+| 575 | Multiscale Embryo Simulation | [`ch575-multiscale-embryo-simulation.md`](ch575-multiscale-embryo-simulation.md) |
+| 576 | Learned Surrogates and Foundation Models for Development | [`ch576-learned-surrogates-and-foundation-models-for-development.md`](ch576-learned-surrogates-and-foundation-models-for-development.md) |
+| 577 | Comparing Model to Embryo | [`ch577-comparing-model-to-embryo.md`](ch577-comparing-model-to-embryo.md) |
+
+## Part LXXV — Engineered Development
+
+| # | Chapter | File |
+|---|---------|------|
+| 578 | Organoids and Gastruloids as Computational Objects | [`ch578-organoids-and-gastruloids-as-computational-objects.md`](ch578-organoids-and-gastruloids-as-computational-objects.md) |
+| 579 | Synthetic Morphogenesis | [`ch579-synthetic-morphogenesis.md`](ch579-synthetic-morphogenesis.md) |
+| 580 | Optimizing Differentiation Protocols | [`ch580-optimizing-differentiation-protocols.md`](ch580-optimizing-differentiation-protocols.md) |
+| 581 | Reprogramming and Fate Conversion | [`ch581-reprogramming-and-fate-conversion.md`](ch581-reprogramming-and-fate-conversion.md) |
+| 582 | Embryo Models, Standards, and Governance | [`ch582-embryo-models-standards-and-governance.md`](ch582-embryo-models-standards-and-governance.md) |
+
+## Part LXXVI — Inference and Design
+
+| # | Chapter | File |
+|---|---------|------|
+| 583 | Identifiability and Parameter Inference for Developmental Models | [`ch583-identifiability-and-parameter-inference-for-developmental-models.md`](ch583-identifiability-and-parameter-inference-for-developmental-models.md) |
+| 584 | Benchmarks and What Counts as Prediction in Development | [`ch584-benchmarks-and-what-counts-as-prediction-in-development.md`](ch584-benchmarks-and-what-counts-as-prediction-in-development.md) |
+| 585 | Development as a Design Target | [`ch585-development-as-a-design-target.md`](ch585-development-as-a-design-target.md) |
 ## Appendices
 
 | # | Appendix | File |
